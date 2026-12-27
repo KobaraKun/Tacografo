@@ -15,7 +15,7 @@ import java.time.ZoneId;
 public class Alerts extends BroadcastReceiver {
     static final String FIRE = "es.tacografo.descansos.AVISO";
     private static final String CH_ALERT = "avisos", CH_NOW = "actual";
-    private static final int ID_NOW = 1, ID_ALERT = 2;
+    private static final int ID_NOW = 1, ID_ALERT = 2, ID_UPDATE = 3;
 
     @Override public void onReceive(Context c, Intent i) {
         if (FIRE.equals(i.getAction())) {
@@ -24,7 +24,16 @@ public class Alerts extends BroadcastReceiver {
                     .setCategory(Notification.CATEGORY_ALARM).setAutoCancel(true);
             manager(c).notify(ID_ALERT, b.build());
         }
+        if (Intent.ACTION_MY_PACKAGE_REPLACED.equals(i.getAction())) manager(c).cancel(ID_UPDATE);
+        Update.plan(c);
         schedule(c); // tambien tras reiniciar, actualizar o cambiar la hora
+    }
+
+    static void update(Context c, String title, String text, Intent open) {
+        Notification.Builder b = base(c, CH_NOW).setContentTitle(title).setContentText(text).setAutoCancel(true);
+        if (open != null) b.setContentIntent(PendingIntent.getActivity(c, 3, open,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+        manager(c).notify(ID_UPDATE, b.build());
     }
 
     static void schedule(Context c) {

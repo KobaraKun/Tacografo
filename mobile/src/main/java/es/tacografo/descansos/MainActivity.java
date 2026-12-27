@@ -109,6 +109,11 @@ public class MainActivity extends Activity {
                 + "Cambia de actividad con el vehículo parado.", 13, RingView.DIM, false);
         note.setPadding(0, dp(20), 0, 0);
         page.addView(note);
+        TextView ver = text("Versión 1." + Update.current(this) + "  ·  Buscar actualización", 15, RingView.COLORS[Engine.AVAIL], true);
+        ver.setGravity(Gravity.CENTER_VERTICAL);
+        ver.setMinHeight(dp(52));
+        ver.setOnClickListener(v -> { toast("Buscando…"); Update.run(this, true, r -> updated(r, true)); });
+        page.addView(ver);
         ScrollView sv = new ScrollView(this);
         sv.setBackgroundColor(0xFF0F1317);
         sv.addView(page);
@@ -294,9 +299,26 @@ public class MainActivity extends Activity {
 
     private void store(List<Engine.Ev> l) { Store.save(this, l); refresh(); toast("Tarjeta importada"); }
 
+    private void autoUpdate() { Update.plan(this); Update.run(this, true, r -> updated(r, false)); }
+
+    private void updated(int r, boolean asked) {
+        if (isFinishing() || isDestroyed()) return;
+        if (r == Update.NEEDS_PERMISSION && (asked || !askedPermission)) {
+            askedPermission = true;
+            new AlertDialog.Builder(this).setTitle("Hay una versión nueva")
+                    .setMessage("Permite a Descansos instalar sus actualizaciones. Solo hace falta una vez.")
+                    .setPositiveButton("Permitir", (d, w) -> { if (!Update.askPermission(this)) toast("No se puede abrir ese ajuste"); })
+                    .setNegativeButton("Ahora no", null).show();
+        } else if (r == Update.STARTED) toast("Instalando la versión nueva…");
+        else if (asked) toast(r == Update.NONE ? "Ya tienes la última versión"
+                : r == Update.WAIT_DRIVING ? "Hay versión nueva. Se instalará cuando no estés conduciendo" : "No se ha podido comprobar");
+    }
+
+    private boolean askedPermission;
+
     private void toast(String s) { Toast.makeText(this, s, Toast.LENGTH_LONG).show(); }
 
     @Override public void onRequestPermissionsResult(int c, String[] p, int[] r) { Alerts.schedule(this); }
-    @Override protected void onResume() { super.onResume(); Sync.pull(this); Alerts.schedule(this); h.post(tick); }
+    @Override protected void onResume() { super.onResume(); Sync.pull(this); autoUpdate(); Alerts.schedule(this); h.post(tick); }
     @Override protected void onPause() { h.removeCallbacks(tick); super.onPause(); }
 }

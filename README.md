@@ -17,3 +17,6 @@ descanso diario 11 h, 9 h o 3 + 9 h, 56 h semanales, 90 h bisemanales y descanso
 ni la excepción de 12 días de autocares.
 
 Al empezar, añade en el móvil tu último descanso semanal y las actividades desde entonces para que los límites cuadren.
+
+**Actualizaciones:** la app mira cada 6 h (y al abrirla) `version.txt` en el repositorio público `KobaraKun/Tacografo-descargas`
+y se instala el APK que haya allí. Nunca lo hace mientras la actividad es Conducción. Allí solo van los dos APK y `version.txt`, nunca la firma.

@@ -80,7 +80,22 @@ public class MainActivity extends Activity {
         ring.set(Engine.compute(Store.load(this), now, ZoneId.systemDefault()), now);
     }
 
+    private boolean askedPermission;
+
+    private void autoUpdate() {
+        Update.plan(this);
+        Update.run(this, true, r -> {
+            if (r != Update.NEEDS_PERMISSION || askedPermission || isFinishing() || isDestroyed()) return;
+            askedPermission = true;
+            new android.app.AlertDialog.Builder(this).setMessage("Hay una versión nueva. ¿Permitir que la app se actualice?")
+                    .setPositiveButton("Sí", (d, w) -> {
+                        if (!Update.askPermission(this)) android.widget.Toast.makeText(this,
+                                "Este reloj no tiene ese ajuste", android.widget.Toast.LENGTH_LONG).show();
+                    }).setNegativeButton("No", null).show();
+        });
+    }
+
     @Override public void onRequestPermissionsResult(int c, String[] p, int[] r) { Alerts.schedule(this); }
-    @Override protected void onResume() { super.onResume(); Sync.pull(this); Alerts.schedule(this); h.post(tick); }
+    @Override protected void onResume() { super.onResume(); Sync.pull(this); autoUpdate(); Alerts.schedule(this); h.post(tick); }
     @Override protected void onPause() { h.removeCallbacks(tick); menu.setVisibility(View.GONE); super.onPause(); }
 }
