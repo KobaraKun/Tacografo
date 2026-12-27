@@ -1,0 +1,16 @@
+# Descansos
+
+Pausas y descansos del tacógrafo en el móvil y en el reloj (Wear OS), con avisos por vibración.
+Marcas la actividad en cualquiera de los dos y se copia al otro. No lee el tacógrafo: es una ayuda orientativa.
+
+**Descargar:** pestaña *Releases*. `descansos-movil.apk` para el teléfono y `descansos-reloj.apk` para el reloj.
+
+**Mantén este repositorio privado:** `firma.jks` es la clave con la que se firman las actualizaciones.
+
+**Qué calcula** (Reglamento CE 561/2006, conductor en solitario): pausa de 45 o 15 + 30, conducción diaria 9/10 h,
+descanso diario 11 h, 9 h o 3 + 9 h, 56 h semanales, 90 h bisemanales y descanso semanal de 24/45 h.
+
+**Qué no calcula:** compensaciones de descansos semanales reducidos, conducción en equipo, ferry o tren,
+ni la excepción de 12 días de autocares.
+
+Al empezar, añade en el móvil tu último descanso semanal y las actividades desde entonces para que los límites cuadren.

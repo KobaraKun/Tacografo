@@ -1,0 +1,223 @@
+package es.tacografo.descansos;
+
+import android.Manifest;
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.app.DatePickerDialog;
+import android.app.TimePickerDialog;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.Gravity;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import android.widget.Toast;
+import java.time.Instant;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
+import java.util.Locale;
+import java.util.function.LongConsumer;
+
+public class MainActivity extends Activity {
+    private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("EEE d MMM, HH:mm", new Locale("es"));
+    private final Handler h = new Handler(Looper.getMainLooper());
+    private RingView ring;
+    private LinearLayout info, history;
+    private final TextView[] buttons = new TextView[4];
+    private long shown = -1;
+    private final Runnable tick = new Runnable() {
+        @Override public void run() { refresh(); h.postDelayed(this, 1000); }
+    };
+
+    private int dp(float v) { return Math.round(v * getResources().getDisplayMetrics().density); }
+
+    private static LinearLayout.LayoutParams lp(int w, int height, float weight) {
+        return new LinearLayout.LayoutParams(w, height, weight);
+    }
+
+    private LinearLayout column() {
+        LinearLayout l = new LinearLayout(this);
+        l.setOrientation(LinearLayout.VERTICAL);
+        return l;
+    }
+
+    private TextView text(String s, float size, int color, boolean bold) {
+        TextView t = new TextView(this);
+        t.setText(s); t.setTextSize(size); t.setTextColor(color);
+        if (bold) t.setTypeface(Typeface.DEFAULT_BOLD);
+        return t;
+    }
+
+    private GradientDrawable box(int color) {
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(color); g.setCornerRadius(dp(16));
+        return g;
+    }
+
+    @Override protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        LinearLayout page = column();
+        page.setPadding(dp(16), dp(16), dp(16), dp(32));
+        ring = new RingView(this);
+        page.addView(ring, lp(-1, dp(290), 0));
+        int[] order = {Engine.DRIVE, Engine.REST, Engine.WORK, Engine.AVAIL};
+        for (int row = 0; row < 2; row++) {
+            LinearLayout line = new LinearLayout(this);
+            for (int k = 0; k < 2; k++) {
+                int type = order[row * 2 + k];
+                TextView t = text(Engine.NAMES[type], 17, 0xFFFFFFFF, true);
+                t.setGravity(Gravity.CENTER);
+                t.setOnClickListener(v -> { Store.switchTo(this, type); refresh(); });
+                buttons[type] = t;
+                LinearLayout.LayoutParams p = lp(0, dp(68), 1);
+                p.setMargins(dp(4), dp(4), dp(4), dp(4));
+                line.addView(t, p);
+            }
+            page.addView(line);
+        }
+        page.addView(header("Límites"));
+        info = column();
+        page.addView(info);
+        page.addView(header("Actividades"));
+        page.addView(text("Toca una para corregir la hora o borrarla.", 14, RingView.DIM, false));
+        TextView add = text("+ Añadir actividad pasada", 16, RingView.COLORS[Engine.AVAIL], true);
+        add.setGravity(Gravity.CENTER_VERTICAL);
+        add.setMinHeight(dp(52));
+        add.setOnClickListener(v -> addPast());
+        page.addView(add);
+        history = column();
+        page.addView(history);
+        TextView note = text("Ayuda orientativa para conductor en solitario (Reglamento CE 561/2006). No lee el tacógrafo "
+                + "ni calcula compensaciones de descansos semanales. Lo que vale es lo que registra el tacógrafo. "
+                + "Cambia de actividad con el vehículo parado.", 13, RingView.DIM, false);
+        note.setPadding(0, dp(20), 0, 0);
+        page.addView(note);
+        ScrollView sv = new ScrollView(this);
+        sv.setBackgroundColor(0xFF0F1317);
+        sv.addView(page);
+        setContentView(sv);
+        if (Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
+    }
+
+    private TextView header(String s) {
+        TextView t = text(s, 20, 0xFFFFFFFF, true);
+        t.setPadding(0, dp(24), 0, dp(6));
+        return t;
+    }
+
+    private void row(String a, String b, boolean bad) {
+        LinearLayout l = new LinearLayout(this);
+        l.setPadding(0, dp(9), 0, dp(9));
+        l.addView(text(a, 16, RingView.DIM, false), lp(0, -2, 1));
+        TextView v = text(b, 16, bad ? RingView.ALERT : 0xFFFFFFFF, true);
+        v.setGravity(Gravity.END);
+        l.addView(v);
+        info.addView(l);
+    }
+
+    private static String day(long t) { return DAY.format(Instant.ofEpochMilli(t).atZone(ZoneId.systemDefault())); }
+
+    private void refresh() {
+        long now = System.currentTimeMillis();
+        List<Engine.Ev> evs = Store.load(this);
+        Engine.Status s = Engine.compute(evs, now, ZoneId.systemDefault());
+        ring.set(s, now);
+        for (int i = 0; i < 4; i++) {
+            boolean on = !s.empty && s.act == i;
+            buttons[i].setBackground(box(on ? RingView.COLORS[i] : RingView.TRACK));
+            buttons[i].setTextColor(on ? 0xFF101418 : RingView.COLORS[i]);
+        }
+        info.removeAllViews();
+        if (s.empty) row("Elige tu actividad para empezar", "", false);
+        else {
+            row("Conducción seguida", Engine.hm(s.cont, true) + " / 4:30", s.cont > Engine.CONT);
+            row("Próxima pausa", s.cont == 0 ? "Hecha" : s.first15 ? "30 min (15 ya hechos)" : "45 min o 15 + 30", false);
+            row("Conducción de hoy", Engine.hm(s.dayDrive, true) + " / " + s.dayLimit / Engine.H + ":00", s.dayDrive > s.dayLimit);
+            row("Días de 10 h esta semana", s.extendedUsed + " / 2", s.extendedUsed > 2);
+            if (s.restReducedBy >= 0) {
+                if (s.restNormalBy < s.restReducedBy)
+                    row("Empezar descanso de 11 h", "antes de " + Engine.clock(s.restNormalBy), now > s.restNormalBy);
+                row("Empezar descanso de " + (s.split || s.reducedUsed < 3 ? "9 h" : "11 h"),
+                        "antes de " + Engine.clock(s.restReducedBy), now > s.restReducedBy);
+            } else row("Descanso diario", "Hecho", false);
+            row("Descansos reducidos", s.reducedUsed + " / 3", false);
+            row("Descanso semanal", s.weeklyBy < 0 ? "Añade el último" : "antes de " + day(s.weeklyBy),
+                    s.weeklyBy >= 0 && now > s.weeklyBy && s.act != Engine.REST);
+            row("Conducción esta semana", Engine.hm(s.weekDrive, true) + " / 56:00", s.weekDrive > 56 * Engine.H);
+            row("Conducción en dos semanas", Engine.hm(s.fortDrive, true) + " / 90:00", s.fortDrive > 90 * Engine.H);
+        }
+        if (shown != Store.version(this)) { shown = Store.version(this); showHistory(evs); }
+    }
+
+    private void showHistory(List<Engine.Ev> evs) {
+        history.removeAllViews();
+        for (int i = evs.size() - 1; i >= Math.max(0, evs.size() - 40); i--) {
+            Engine.Ev e = evs.get(i);
+            LinearLayout l = new LinearLayout(this);
+            l.setGravity(Gravity.CENTER_VERTICAL);
+            l.setMinimumHeight(dp(52));
+            l.addView(text(Engine.NAMES[e.type], 16, RingView.COLORS[e.type], true), lp(0, -2, 1));
+            String dur = i + 1 < evs.size() ? "  ·  " + Engine.hm(evs.get(i + 1).start - e.start, false) : "  ·  ahora";
+            l.addView(text(day(e.start) + dur, 15, 0xFFFFFFFF, false));
+            l.setOnClickListener(v -> edit(e));
+            history.addView(l);
+        }
+    }
+
+    private void edit(Engine.Ev e) {
+        new AlertDialog.Builder(this).setTitle(Engine.NAMES[e.type] + ", " + day(e.start))
+                .setItems(new String[]{"Cambiar hora de inicio", "Borrar"}, (d, w) -> {
+                    if (w == 0) pick(e.start, t -> replace(e, new Engine.Ev(e.type, t)));
+                    else replace(e, null);
+                }).setNegativeButton("Cancelar", null).show();
+    }
+
+    private void replace(Engine.Ev old, Engine.Ev neu) {
+        List<Engine.Ev> l = Store.load(this);
+        int at = -1;
+        for (int i = 0; i < l.size(); i++) if (l.get(i).start == old.start) at = i;
+        if (at < 0) return;
+        if (neu != null && ((at > 0 && neu.start <= l.get(at - 1).start)
+                || (at + 1 < l.size() && neu.start >= l.get(at + 1).start))) {
+            toast("La hora debe quedar entre la actividad anterior y la siguiente");
+            return;
+        }
+        l.remove(at);
+        if (neu != null) l.add(neu);
+        Store.save(this, l);
+        refresh();
+    }
+
+    private void addPast() {
+        new AlertDialog.Builder(this).setTitle("¿Qué empezaste?").setItems(Engine.NAMES, (d, type) ->
+                pick(System.currentTimeMillis(), t -> {
+                    List<Engine.Ev> l = Store.load(this);
+                    l.add(new Engine.Ev(type, t));
+                    Store.save(this, l);
+                    refresh();
+                })).show();
+    }
+
+    private void pick(long initial, LongConsumer done) {
+        ZonedDateTime z = Instant.ofEpochMilli(initial).atZone(ZoneId.systemDefault());
+        new DatePickerDialog(this, (v, y, m, d) -> new TimePickerDialog(this, (tv, hh, mm) -> {
+            long t = ZonedDateTime.of(y, m + 1, d, hh, mm, 0, 0, ZoneId.systemDefault()).toInstant().toEpochMilli();
+            if (t > System.currentTimeMillis()) toast("Esa hora aún no ha llegado");
+            else if (t < System.currentTimeMillis() - Store.KEEP) toast("Solo se guardan los últimos 35 días");
+            else done.accept(t);
+        }, z.getHour(), z.getMinute(), true).show(), z.getYear(), z.getMonthValue() - 1, z.getDayOfMonth()).show();
+    }
+
+    private void toast(String s) { Toast.makeText(this, s, Toast.LENGTH_LONG).show(); }
+
+    @Override public void onRequestPermissionsResult(int c, String[] p, int[] r) { Alerts.schedule(this); }
+    @Override protected void onResume() { super.onResume(); Sync.pull(this); Alerts.schedule(this); h.post(tick); }
+    @Override protected void onPause() { h.removeCallbacks(tick); super.onPause(); }
+}

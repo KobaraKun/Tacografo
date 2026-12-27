@@ -1,0 +1,22 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'es.tacografo.descansos'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'es.tacografo.descansos' // el mismo en movil y reloj: lo exige la sincronizacion
+        minSdk 30
+        targetSdk 34
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int)
+        versionName "1.${versionCode}"
+    }
+    signingConfigs {
+        propia { storeFile rootProject.file('firma.jks'); storePassword 'android'; keyAlias 'app'; keyPassword 'android' }
+    }
+    buildTypes { release { signingConfig signingConfigs.propia; minifyEnabled false } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    sourceSets { main { java.srcDir '../shared/java'; res.srcDir '../shared/res' } }
+    lint { checkReleaseBuilds false }
+}
+
+dependencies { implementation 'com.google.android.gms:play-services-wearable:18.2.0' }
