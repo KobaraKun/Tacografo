@@ -14,6 +14,17 @@ jobs:
         run: |
           javac -encoding UTF-8 -d /tmp/t shared/java/es/tacografo/descansos/Engine.java mobile/src/main/java/es/tacografo/descansos/{Ccid,Card}.java $(find shared/test -name '*.java')
           java -cp /tmp/t EngineTest && java -cp /tmp/t es.tacografo.descansos.CardTest
+      - name: Preparar la firma
+        env: { FIRMA: '${{ secrets.FIRMA }}' }
+        run: |
+          FIRMA=$(printf '%s' "$FIRMA" | tr -d '[:space:]')
+          if [ -z "$FIRMA" ]; then echo '::error::Falta el secret FIRMA'; exit 1; fi
+          PASS=${FIRMA%%:*}
+          echo "::add-mask::$PASS"
+          printf '%s' "${FIRMA#*:}" | base64 -d > "$RUNNER_TEMP/firma.p12"
+          keytool -list -keystore "$RUNNER_TEMP/firma.p12" -storepass "$PASS" -alias app > /dev/null
+          echo "FIRMA_FILE=$RUNNER_TEMP/firma.p12" >> "$GITHUB_ENV"
+          echo "FIRMA_PASS=$PASS" >> "$GITHUB_ENV"
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
       - run: gradle :mobile:assembleRelease :wear:assembleRelease --stacktrace
@@ -22,4 +33,5 @@ jobs:
         run: |
           cp mobile/build/outputs/apk/release/mobile-release.apk descansos-movil.apk
           cp wear/build/outputs/apk/release/wear-release.apk descansos-reloj.apk
-          gh release create "v1.$GITHUB_RUN_NUMBER" descansos-movil.apk descansos-reloj.apk --target "$GITHUB_SHA" --title "Descansos 1.$GITHUB_RUN_NUMBER" --notes "descansos-movil.apk va en el teléfono y descansos-reloj.apk en el reloj."
+          echo "$GITHUB_RUN_NUMBER" > version.txt
+          gh release create "v1.$GITHUB_RUN_NUMBER" descansos-movil.apk descansos-reloj.apk version.txt --latest --target "$GITHUB_SHA" --title "Descansos 1.$GITHUB_RUN_NUMBER" --notes "descansos-movil.apk va en el teléfono y descansos-reloj.apk en el reloj."

@@ -26,9 +26,9 @@ import java.time.ZoneId;
 import java.util.List;
 import java.util.function.Consumer;
 
-/** Se actualiza sola desde el repositorio publico de descargas. Android exige que la firma sea la misma. */
+/** Se actualiza sola desde la ultima release publica de GitHub. Android exige que la firma sea la misma. */
 public class Update extends JobService {
-    private static final String BASE = "https://raw.githubusercontent.com/KobaraKun/Tacografo-descargas/main/";
+    private static final String BASE = "https://github.com/KobaraKun/Tacografo/releases/latest/download/";
     private static final long EVERY = 6 * Engine.H;
     private static volatile boolean busy;
 

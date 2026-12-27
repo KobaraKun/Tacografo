@@ -8,7 +8,7 @@ Solo lee actividades (ni nombre ni número) y no escribe nada: no sustituye a la
 
 **Descargar:** pestaña *Releases*. `descansos-movil.apk` para el teléfono y `descansos-reloj.apk` para el reloj.
 
-**Mantén este repositorio privado:** `firma.jks` es la clave con la que se firman las actualizaciones.
+**Firma:** la clave está en el secret `FIRMA` del repositorio. Nunca se sube al código.
 
 **Qué calcula** (Reglamento CE 561/2006, conductor en solitario): pausa de 45 o 15 + 30, conducción diaria 9/10 h,
 descanso diario 11 h, 9 h o 3 + 9 h, 56 h semanales, 90 h bisemanales y descanso semanal de 24/45 h.
@@ -18,5 +18,5 @@ ni la excepción de 12 días de autocares.
 
 Al empezar, añade en el móvil tu último descanso semanal y las actividades desde entonces para que los límites cuadren.
 
-**Actualizaciones:** la app mira cada 6 h (y al abrirla) `version.txt` en el repositorio público `KobaraKun/Tacografo-descargas`
-y se instala el APK que haya allí. Nunca lo hace mientras la actividad es Conducción. Allí solo van los dos APK y `version.txt`, nunca la firma.
+**Actualizaciones:** la app mira cada 6 h (y al abrirla) `version.txt` en la última release y se instala el APK de allí.
+Nunca lo hace mientras la actividad es Conducción.

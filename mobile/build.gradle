@@ -11,7 +11,10 @@ android {
         versionName "1.${versionCode}"
     }
     signingConfigs {
-        propia { storeFile rootProject.file('firma.jks'); storePassword 'android'; keyAlias 'app'; keyPassword 'android' }
+        propia { // la clave solo existe en el secret FIRMA de GitHub
+            storeFile file(System.getenv('FIRMA_FILE') ?: 'sin-clave.p12'); storeType 'PKCS12'
+            storePassword System.getenv('FIRMA_PASS'); keyAlias 'app'; keyPassword System.getenv('FIRMA_PASS')
+        }
     }
     buildTypes { release { signingConfig signingConfigs.propia; minifyEnabled false } }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
