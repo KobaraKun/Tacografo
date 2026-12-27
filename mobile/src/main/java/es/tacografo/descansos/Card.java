@@ -1,0 +1,157 @@
+package es.tacografo.descansos;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.TreeMap;
+
+/** Lee las actividades de una tarjeta de conductor (1.ª y 2.ª generacion). Solo ordenes de lectura. */
+final class Card {
+    interface Link { byte[] apdu(byte[] cmd) throws IOException; }
+    interface Progress { void at(int days); }
+
+    static final long DAY = 24 * Engine.H;
+    private static final byte[][] APPS = {
+            {(byte) 0xFF, 'T', 'A', 'C', 'H', 'O'}, {(byte) 0xFF, 'S', 'M', 'R', 'D', 'T'}};
+
+    static final class Result {
+        List<Engine.Ev> events = new ArrayList<>();
+        int days; boolean crew;
+        /** Desde aqui la tarjeta ya no sabe nada. */
+        long end;
+    }
+
+    private static final class Day {
+        long date; boolean crew;
+        List<Engine.Ev> changes = new ArrayList<>();
+    }
+
+    private final Link link;
+    Card(Link link) { this.link = link; }
+
+    private static boolean ok(byte[] r) { return r.length >= 2 && r[r.length - 2] == (byte) 0x90 && r[r.length - 1] == 0; }
+
+    private boolean select(int p1, byte[] id) throws IOException {
+        byte[] c = new byte[5 + id.length];
+        c[1] = (byte) 0xA4; c[2] = (byte) p1; c[3] = 0x0C; c[4] = (byte) id.length;
+        System.arraycopy(id, 0, c, 5, id.length);
+        return ok(link.apdu(c));
+    }
+
+    private byte[] read(int off, int len) throws IOException {
+        byte[] r = link.apdu(new byte[]{0, (byte) 0xB0, (byte) (off >> 8), (byte) off, (byte) len});
+        if (!ok(r) || r.length != len + 2) throw new IOException("La tarjeta no deja leer las actividades");
+        return r;
+    }
+
+    private static int u16(byte[] b, int i) { return (b[i] & 255) << 8 | b[i + 1] & 255; }
+
+    Result readAll(long now, Progress p) throws IOException {
+        TreeMap<Long, Day> days = new TreeMap<>();
+        boolean any = false;
+        for (byte[] app : APPS) {
+            if (!select(4, app)) continue;
+            if (!select(2, new byte[]{5, 1})) continue;
+            byte[] id = read(0, 7);
+            if (id[0] != 1) throw new IOException("Esta tarjeta no es de conductor");
+            any = true;
+            if (!select(2, new byte[]{5, 4})) continue;
+            activities(u16(id, 5), now - Engine.KEEP, days, p);
+        }
+        if (!any) throw new IOException("No parece una tarjeta de tacógrafo");
+        if (days.isEmpty()) throw new IOException("La tarjeta no tiene actividades de los últimos 35 días");
+        return build(new ArrayList<>(days.values()));
+    }
+
+    /** El fichero es circular: se recorre desde el dia mas reciente hacia atras, leyendo solo lo necesario. */
+    private void activities(int size, long from, TreeMap<Long, Day> days, Progress p) throws IOException {
+        if (size < 16 || size > 32_000) throw new IOException("Formato de tarjeta no reconocido");
+        byte[] ptr = read(0, 4);
+        int oldest = u16(ptr, 0), pos = u16(ptr, 2);
+        byte[] buf = new byte[size];
+        boolean[] have = new boolean[size / 200 + 1];
+        if (pos >= size || oldest >= size) throw new IOException("Formato de tarjeta no reconocido");
+        for (int n = 0; n < 400; n++) {
+            byte[] h = ring(buf, have, pos, 12);
+            int prev = u16(h, 0), len = u16(h, 2);
+            long date = ((long) u16(h, 4) << 16 | u16(h, 6)) * 1000;
+            if (len < 12 || len > size || date == 0) {
+                if (n == 0 && date == 0) return; // tarjeta sin estrenar
+                throw new IOException("Datos de la tarjeta no reconocidos");
+            }
+            if (date < from - DAY) return;
+            byte[] b = ring(buf, have, pos, len);
+            Day d = new Day();
+            d.date = date;
+            for (int i = 12; i + 1 < len; i += 2) {
+                int v = u16(b, i), min = v & 0x7FF;
+                if (min >= 1440) continue;
+                boolean out = (v & 0x2000) != 0, c = (v & 0x4000) != 0;
+                int[] map = {Engine.REST, Engine.AVAIL, Engine.WORK, Engine.DRIVE};
+                if (!out && c) d.crew = true;
+                // Sin tarjeta insertada solo vale lo anotado a mano por el conductor.
+                d.changes.add(new Engine.Ev(out && !c ? Engine.UNKNOWN : map[v >> 11 & 3], date + min * Engine.MIN));
+            }
+            Day old = days.get(date);
+            if (old == null || d.changes.size() > old.changes.size()) days.put(date, d);
+            p.at(days.size());
+            if (prev == 0 || pos == oldest) return;
+            pos = Math.floorMod(pos - prev, size);
+        }
+    }
+
+    private byte[] ring(byte[] buf, boolean[] have, int pos, int len) throws IOException {
+        byte[] r = new byte[len];
+        for (int i = 0; i < len; i++) {
+            int at = (pos + i) % buf.length, k = at / 200;
+            if (!have[k]) {
+                int n = Math.min(200, buf.length - k * 200);
+                System.arraycopy(read(4 + k * 200, n), 0, buf, k * 200, n);
+                have[k] = true;
+            }
+            r[i] = buf[at];
+        }
+        return r;
+    }
+
+    private static Result build(List<Day> days) {
+        Result r = new Result();
+        r.days = days.size();
+        List<Engine.Ev> l = new ArrayList<>();
+        long next = -1;
+        for (Day d : days) {
+            if (next >= 0 && d.date > next) l.add(new Engine.Ev(Engine.UNKNOWN, next)); // dias sin registro
+            l.addAll(d.changes);
+            if (d.changes.isEmpty()) l.add(new Engine.Ev(Engine.UNKNOWN, d.date));
+            r.crew |= d.crew;
+            next = d.date + DAY;
+        }
+        r.events = Engine.normalize(l);
+        Engine.Ev last = r.events.get(r.events.size() - 1);
+        r.end = last.start;
+        if (last.type != Engine.UNKNOWN) for (Engine.Ev e : l) r.end = Math.max(r.end, e.start);
+        return r;
+    }
+
+    /** La tarjeta manda en lo que cubre; antes y despues se conserva lo marcado en la app. */
+    static List<Engine.Ev> merge(Result c, List<Engine.Ev> local) {
+        long first = c.events.get(0).start;
+        List<Engine.Ev> l = new ArrayList<>(c.events);
+        Engine.Ev atEnd = null, tail = l.get(l.size() - 1);
+        for (Engine.Ev e : Engine.normalize(local)) {
+            if (e.start < first || e.start > c.end) l.add(e);
+            if (e.start <= c.end) atEnd = e;
+        }
+        if (tail.type == Engine.UNKNOWN && atEnd != null) {
+            l.remove(tail);
+            l.add(new Engine.Ev(atEnd.type, tail.start));
+        }
+        return Engine.normalize(l);
+    }
+
+    static List<Engine.Ev> gapsAsRest(List<Engine.Ev> in) {
+        List<Engine.Ev> l = new ArrayList<>();
+        for (Engine.Ev e : in) l.add(e.type == Engine.UNKNOWN ? new Engine.Ev(Engine.REST, e.start) : e);
+        return Engine.normalize(l);
+    }
+}

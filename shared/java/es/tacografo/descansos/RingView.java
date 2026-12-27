@@ -8,7 +8,7 @@ import android.view.View;
 
 /** Anillo con la cuenta atras principal. Se usa en el movil y en el reloj. */
 final class RingView extends View {
-    static final int[] COLORS = {0xFFFF7A59, 0xFFF2C14E, 0xFF6FB1FF, 0xFF4CD08A};
+    static final int[] COLORS = {0xFFFF7A59, 0xFFF2C14E, 0xFF6FB1FF, 0xFF4CD08A, 0xFFB4BCC6};
     static final int DIM = 0xFFB4BCC6, TRACK = 0xFF262C34, ALERT = 0xFFFF4D4D;
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private Engine.Status s;

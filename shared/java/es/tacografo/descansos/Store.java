@@ -7,7 +7,7 @@ import java.util.List;
 
 /** Guarda la lista de actividades. Movil y reloj tienen la suya y gana la modificada mas tarde. */
 final class Store {
-    static final long KEEP = 35L * 24 * Engine.H;
+    static final long KEEP = Engine.KEEP;
 
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("estado", Context.MODE_PRIVATE); }
     static long version(Context c) { return prefs(c).getLong("v", 0); }

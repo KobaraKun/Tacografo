@@ -9,8 +9,9 @@ import java.util.List;
 
 /** Calculos del Reglamento (CE) 561/2006, conductor en solitario. Java puro, sin Android. */
 public final class Engine {
-    public static final int DRIVE = 0, WORK = 1, AVAIL = 2, REST = 3;
-    public static final String[] NAMES = {"Conducción", "Otros trabajos", "Disponibilidad", "Descanso"};
+    public static final int DRIVE = 0, WORK = 1, AVAIL = 2, REST = 3, UNKNOWN = 4;
+    public static final String[] NAMES = {"Conducción", "Otros trabajos", "Disponibilidad", "Descanso", "Sin registrar"};
+    static final long KEEP = 35L * 24 * 60 * 60_000;
     public static final long MIN = 60_000L, H = 60 * MIN;
     public static final long CONT = 270 * MIN;
 
@@ -233,7 +234,7 @@ public final class Engine {
             if (a.length != 2) continue;
             try {
                 int t = Integer.parseInt(a[0]);
-                if (t >= 0 && t <= 3) l.add(new Ev(t, Long.parseLong(a[1])));
+                if (t >= 0 && t <= 4) l.add(new Ev(t, Long.parseLong(a[1])));
             } catch (NumberFormatException ignored) { }
         }
         return normalize(l);

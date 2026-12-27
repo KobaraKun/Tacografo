@@ -6,6 +6,7 @@ import android.app.AlertDialog;
 import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
 import android.graphics.Typeface;
+import android.hardware.usb.UsbDevice;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
 import android.os.Bundle;
@@ -21,8 +22,10 @@ import java.time.Instant;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import java.util.function.IntConsumer;
 import java.util.function.LongConsumer;
 
 public class MainActivity extends Activity {
@@ -87,6 +90,13 @@ public class MainActivity extends Activity {
         page.addView(info);
         page.addView(header("Actividades"));
         page.addView(text("Toca una para corregir la hora o borrarla.", 14, RingView.DIM, false));
+        TextView card = text("Leer tarjeta de conductor", 17, 0xFF101418, true);
+        card.setGravity(Gravity.CENTER);
+        card.setBackground(box(RingView.COLORS[Engine.AVAIL]));
+        card.setOnClickListener(v -> readCard());
+        LinearLayout.LayoutParams cp = lp(-1, dp(56), 0);
+        cp.setMargins(0, dp(12), 0, dp(4));
+        page.addView(card, cp);
         TextView add = text("+ Añadir actividad pasada", 16, RingView.COLORS[Engine.AVAIL], true);
         add.setGravity(Gravity.CENTER_VERTICAL);
         add.setMinHeight(dp(52));
@@ -94,8 +104,8 @@ public class MainActivity extends Activity {
         page.addView(add);
         history = column();
         page.addView(history);
-        TextView note = text("Ayuda orientativa para conductor en solitario (Reglamento CE 561/2006). No lee el tacógrafo "
-                + "ni calcula compensaciones de descansos semanales. Lo que vale es lo que registra el tacógrafo. "
+        TextView note = text("Ayuda orientativa para conductor en solitario (Reglamento CE 561/2006). La tarjeta solo se lee, no se escribe: no sustituye a la descarga legal. No "
+                + "calcula compensaciones de descansos semanales. Lo que vale es lo que registra el tacógrafo. "
                 + "Cambia de actividad con el vehículo parado.", 13, RingView.DIM, false);
         note.setPadding(0, dp(20), 0, 0);
         page.addView(note);
@@ -158,7 +168,7 @@ public class MainActivity extends Activity {
 
     private void showHistory(List<Engine.Ev> evs) {
         history.removeAllViews();
-        for (int i = evs.size() - 1; i >= Math.max(0, evs.size() - 40); i--) {
+        for (int i = evs.size() - 1; i >= Math.max(0, evs.size() - 80); i--) {
             Engine.Ev e = evs.get(i);
             LinearLayout l = new LinearLayout(this);
             l.setGravity(Gravity.CENTER_VERTICAL);
@@ -173,8 +183,9 @@ public class MainActivity extends Activity {
 
     private void edit(Engine.Ev e) {
         new AlertDialog.Builder(this).setTitle(Engine.NAMES[e.type] + ", " + day(e.start))
-                .setItems(new String[]{"Cambiar hora de inicio", "Borrar"}, (d, w) -> {
+                .setItems(new String[]{"Cambiar hora de inicio", "Cambiar actividad", "Borrar"}, (d, w) -> {
                     if (w == 0) pick(e.start, t -> replace(e, new Engine.Ev(e.type, t)));
+                    else if (w == 1) chooseType(t -> replace(e, new Engine.Ev(t, e.start)));
                     else replace(e, null);
                 }).setNegativeButton("Cancelar", null).show();
     }
@@ -195,14 +206,19 @@ public class MainActivity extends Activity {
         refresh();
     }
 
+    private void chooseType(IntConsumer done) {
+        new AlertDialog.Builder(this).setTitle("¿Qué actividad?")
+                .setItems(Arrays.copyOf(Engine.NAMES, 4), (d, t) -> done.accept(t)).show();
+    }
+
     private void addPast() {
-        new AlertDialog.Builder(this).setTitle("¿Qué empezaste?").setItems(Engine.NAMES, (d, type) ->
+        chooseType(type ->
                 pick(System.currentTimeMillis(), t -> {
                     List<Engine.Ev> l = Store.load(this);
                     l.add(new Engine.Ev(type, t));
                     Store.save(this, l);
                     refresh();
-                })).show();
+                }));
     }
 
     private void pick(long initial, LongConsumer done) {
@@ -214,6 +230,69 @@ public class MainActivity extends Activity {
             else done.accept(t);
         }, z.getHour(), z.getMinute(), true).show(), z.getYear(), z.getMonthValue() - 1, z.getDayOfMonth()).show();
     }
+
+    private void message(String title, String body) {
+        if (!isFinishing() && !isDestroyed())
+            new AlertDialog.Builder(this).setTitle(title).setMessage(body).setPositiveButton("Vale", null).show();
+    }
+
+    private void readCard() {
+        UsbDevice d = Reader.find(this);
+        if (d == null) {
+            message("No veo ningún lector", "Conecta el lector al móvil, con un adaptador USB-C si hace falta, y mete la "
+                    + "tarjeta. Si no aparece, busca OTG en los ajustes del móvil o prueba otro adaptador.");
+            return;
+        }
+        Reader.withPermission(this, d, () -> readFrom(d),
+                () -> message("Falta el permiso", "Sin permiso para usar el lector no se puede leer la tarjeta."));
+    }
+
+    private void readFrom(UsbDevice d) {
+        if (isFinishing() || isDestroyed()) return;
+        AlertDialog wait = new AlertDialog.Builder(this).setTitle("Leyendo la tarjeta")
+                .setMessage("No la saques. Puede tardar un minuto.").setCancelable(false).show();
+        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        new Thread(() -> {
+            Card.Result r = null; String error = null;
+            try {
+                r = Reader.read(this, d, n -> h.post(() -> wait.setMessage("No la saques. Días leídos: " + n)));
+            } catch (Exception e) { error = e.getMessage() == null ? e.toString() : e.getMessage(); }
+            final Card.Result res = r; final String err = error;
+            h.post(() -> {
+                getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                if (isFinishing() || isDestroyed()) return;
+                wait.dismiss();
+                if (res == null) message("No se ha podido leer", err); else confirm(res);
+            });
+        }).start();
+    }
+
+    /** Enseña lo leido y los huecos antes de cambiar nada. */
+    private void confirm(Card.Result r) {
+        List<Engine.Ev> l = Card.merge(r, Store.load(this));
+        StringBuilder b = new StringBuilder("Días con registro: " + r.days + "\nÚltimo dato de la tarjeta: " + day(r.end));
+        if (r.crew) b.append("\n\nHay conducción en equipo. La app calcula como conductor solo.");
+        int gaps = 0;
+        StringBuilder g = new StringBuilder();
+        for (int i = l.size() - 1; i >= 0; i--) {
+            if (l.get(i).type != Engine.UNKNOWN) continue;
+            long end = i + 1 < l.size() ? l.get(i + 1).start : System.currentTimeMillis();
+            if (++gaps <= 8) g.append("\n• ").append(day(l.get(i).start)).append("  (")
+                    .append(Engine.hm(end - l.get(i).start, false)).append(" h)");
+        }
+        AlertDialog.Builder a = new AlertDialog.Builder(this).setTitle("Tarjeta leída").setNegativeButton("Cancelar", null);
+        if (gaps == 0) a.setPositiveButton("Importar", (d, w) -> store(l));
+        else {
+            b.append("\n\nHuecos sin registrar: ").append(gaps).append(g);
+            if (gaps > 8) b.append("\n• y ").append(gaps - 8).append(" más antiguos");
+            b.append("\n\n¿Estabas descansando en todos? Si no, impórtalos sin registrar y corrige cada uno en la lista.");
+            a.setPositiveButton("Sí, descanso", (d, w) -> store(Card.gapsAsRest(l)));
+            a.setNeutralButton("Sin registrar", (d, w) -> store(l));
+        }
+        a.setMessage(b).show();
+    }
+
+    private void store(List<Engine.Ev> l) { Store.save(this, l); refresh(); toast("Tarjeta importada"); }
 
     private void toast(String s) { Toast.makeText(this, s, Toast.LENGTH_LONG).show(); }
 

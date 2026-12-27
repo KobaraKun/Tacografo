@@ -1,7 +1,10 @@
 # Descansos
 
 Pausas y descansos del tacógrafo en el móvil y en el reloj (Wear OS), con avisos por vibración.
-Marcas la actividad en cualquiera de los dos y se copia al otro. No lee el tacógrafo: es una ayuda orientativa.
+Marcas la actividad en cualquiera de los dos y se copia al otro. Es una ayuda orientativa.
+
+**Leer la tarjeta:** conecta un lector USB (CCID) al móvil, mete la tarjeta de conductor y pulsa *Leer tarjeta de conductor*.
+Solo lee actividades (ni nombre ni número) y no escribe nada: no sustituye a la descarga legal.
 
 **Descargar:** pestaña *Releases*. `descansos-movil.apk` para el teléfono y `descansos-reloj.apk` para el reloj.
 

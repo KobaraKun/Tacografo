@@ -12,8 +12,8 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - name: Comprobar los cálculos
         run: |
-          javac -encoding UTF-8 -d /tmp/t shared/java/es/tacografo/descansos/Engine.java shared/test/EngineTest.java
-          java -cp /tmp/t EngineTest
+          javac -encoding UTF-8 -d /tmp/t shared/java/es/tacografo/descansos/Engine.java mobile/src/main/java/es/tacografo/descansos/{Ccid,Card}.java $(find shared/test -name '*.java')
+          java -cp /tmp/t EngineTest && java -cp /tmp/t es.tacografo.descansos.CardTest
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
       - run: gradle :mobile:assembleRelease :wear:assembleRelease --stacktrace
