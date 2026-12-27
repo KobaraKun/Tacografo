@@ -37,13 +37,17 @@ public class MainActivity extends Activity {
         menu.setBackgroundColor(0xFF000000);
         menu.setClickable(true);
         int pad = Math.round(getResources().getDisplayMetrics().widthPixels * 0.10f);
-        menu.setPadding(pad, pad, pad, pad);
+        menu.setPadding(pad, pad, pad, 0);
         int[] order = {Engine.DRIVE, Engine.REST, Engine.WORK, Engine.AVAIL};
         for (int row = 0; row < 2; row++) {
             LinearLayout line = new LinearLayout(this);
             for (int k = 0; k < 2; k++) line.addView(button(order[row * 2 + k]), cell(0, -1));
             menu.addView(line, new LinearLayout.LayoutParams(-1, 0, 1));
         }
+        TextView ver = new TextView(this);
+        ver.setText("v1." + Update.current(this)); ver.setTextSize(11); ver.setTextColor(RingView.DIM);
+        ver.setGravity(Gravity.CENTER);
+        menu.addView(ver, new LinearLayout.LayoutParams(-1, pad));
         menu.setVisibility(View.GONE);
         root.addView(menu, new FrameLayout.LayoutParams(-1, -1));
         setContentView(root);
