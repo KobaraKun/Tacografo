@@ -42,6 +42,8 @@ public class EngineTest {
         int[] d10 = {D, 270, R, 45, D, 270, R, 45, D, 30, R, 660};
         s = run(T0, D, 270, R, 45, D, 270, R, 45, D, 30, R, 660, D, 270, R, 45, D, 270, R, 45, D, 30, R, 660, D, 1);
         eq("2 ampliadas", s.extendedUsed, 2); eq("limite 9h", s.dayLimit, 9 * Engine.H);
+        s = run(T0, D, 270, R, 45, D, 200, R, 45, D, 10); eq("9 h normal", m(s.mainAt - end), 60L); eq("etiq 9", s.mainLabel, "Límite de 9 h de conducción");
+        s = run(T0, D, 270, R, 45, D, 270, R, 45, D, 10); eq("ampliada", m(s.mainAt - end), 50L); eq("etiq 10", s.mainLabel, "Límite de 10 h de conducción");
         s = run(T0, D, 540); eq("9h justas no amplía", s.extendedUsed, 0);
         s = run(T0, D, 60, R, 540, D, 60, R, 1440, D, 60);
         eq("semanal reinicia reducidos", s.reducedUsed, 0); eq("144h", s.weeklyBy, s.dayStart + 144 * Engine.H);
