@@ -18,5 +18,5 @@ ni la excepción de 12 días de autocares.
 
 Al empezar, añade en el móvil tu último descanso semanal y las actividades desde entonces para que los límites cuadren.
 
-**Actualizaciones:** la app mira cada 6 h (y al abrirla) `version.txt` en la última release y se instala el APK de allí.
-Nunca lo hace mientras la actividad es Conducción.
+**Actualizaciones:** la app mira cada 6 h (y al abrirla) `version.txt` en la última release y avisa si hay una nueva.
+Solo la descarga e instala cuando tú lo confirmas, y nunca mientras la actividad es Conducción.

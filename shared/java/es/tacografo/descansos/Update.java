@@ -26,17 +26,20 @@ import java.time.ZoneId;
 import java.util.List;
 import java.util.function.Consumer;
 
-/** Se actualiza sola desde la ultima release publica de GitHub. Android exige que la firma sea la misma. */
+/** Avisa de versiones nuevas (ultima release publica de GitHub) y las instala solo si el usuario lo pide. */
 public class Update extends JobService {
     private static final String BASE = "https://github.com/KobaraKun/Tacografo/releases/latest/download/";
     private static final long EVERY = 6 * Engine.H;
     private static volatile boolean busy;
 
     /** Resultado de una comprobacion. */
-    static final int NONE = 0, STARTED = 1, NEEDS_PERMISSION = 2, WAIT_DRIVING = 3, FAILED = 4;
+    static final int NONE = 0, STARTED = 1, NEEDS_PERMISSION = 2, WAIT_DRIVING = 3, FAILED = 4, AVAILABLE = 5;
 
     @Override public boolean onStartJob(JobParameters p) {
-        run(this, false, r -> jobFinished(p, false));
+        run(this, false, r -> {
+            if (r == AVAILABLE) Alerts.update(this, "Hay una versión nueva", "Toca para actualizar Descansos", null);
+            jobFinished(p, false);
+        });
         return true;
     }
     @Override public boolean onStopJob(JobParameters p) { return false; }
@@ -53,30 +56,28 @@ public class Update extends JobService {
         catch (PackageManager.NameNotFoundException e) { throw new IllegalStateException(e); }
     }
 
-    /** Comprueba y, si toca, descarga e instala. El resultado llega en el hilo principal. */
-    static void run(Context ctx, boolean manual, Consumer<Integer> done) {
+    /** Comprueba si hay version nueva; con install la descarga y pide a Android que la instale. El resultado llega en el hilo principal. */
+    static void run(Context ctx, boolean install, Consumer<Integer> done) {
         Context c = ctx.getApplicationContext();
         Handler h = new Handler(Looper.getMainLooper());
-        if (busy) { h.post(() -> done.accept(manual ? STARTED : NONE)); return; }
+        if (busy) { h.post(() -> done.accept(install ? STARTED : NONE)); return; }
         busy = true;
         new Thread(() -> {
             int r;
-            try { r = work(c, manual); } catch (Exception e) { r = FAILED; }
+            try { r = work(c, install); } catch (Exception e) { r = FAILED; }
             busy = false;
             int res = r;
             h.post(() -> done.accept(res));
         }).start();
     }
 
-    private static int work(Context c, boolean manual) throws IOException {
+    private static int work(Context c, boolean install) throws IOException {
         if (latest() <= current(c)) return NONE;
         // Instalar cierra la app un momento: nunca mientras se conduce.
         Engine.Status s = Engine.compute(Store.load(c), System.currentTimeMillis(), ZoneId.systemDefault());
         if (!s.empty && s.act == Engine.DRIVE) return WAIT_DRIVING;
-        if (!c.getPackageManager().canRequestPackageInstalls()) {
-            if (!manual) Alerts.update(c, "Hay una versión nueva", "Abre Descansos para permitir las actualizaciones", null);
-            return NEEDS_PERMISSION;
-        }
+        if (!install) return AVAILABLE;
+        if (!c.getPackageManager().canRequestPackageInstalls()) return NEEDS_PERMISSION;
         install(c);
         return STARTED;
     }
@@ -103,7 +104,6 @@ public class Update extends JobService {
         PackageInstaller pi = c.getPackageManager().getPackageInstaller();
         PackageInstaller.SessionParams p = new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
         p.setAppPackageName(c.getPackageName());
-        if (Build.VERSION.SDK_INT >= 31) p.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED);
         int id = pi.createSession(p);
         HttpURLConnection h = null;
         try (PackageInstaller.Session s = pi.openSession(id)) {
@@ -142,7 +142,7 @@ public class Update extends JobService {
                 if (ask == null) return;
                 Alerts.update(c, "Versión nueva lista", "Toca para instalarla", ask);
                 try { c.startActivity(ask.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (RuntimeException ignored) { }
-            } else Alerts.update(c, "No se ha podido actualizar", "Se volverá a intentar más tarde", null);
+            } else Alerts.update(c, "No se ha podido actualizar", "Abre Descansos para volver a intentarlo", null);
         }
     }
 }

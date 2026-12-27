@@ -84,20 +84,29 @@ public class MainActivity extends Activity {
         ring.set(Engine.compute(Store.load(this), now, ZoneId.systemDefault()), now);
     }
 
-    private boolean askedPermission;
+    private boolean offered;
 
     private void autoUpdate() {
         Update.plan(this);
-        Update.run(this, true, r -> {
-            if (r != Update.NEEDS_PERMISSION || askedPermission || isFinishing() || isDestroyed()) return;
-            askedPermission = true;
-            new android.app.AlertDialog.Builder(this).setMessage("Hay una versión nueva. ¿Permitir que la app se actualice?")
-                    .setPositiveButton("Sí", (d, w) -> {
-                        if (!Update.askPermission(this)) android.widget.Toast.makeText(this,
-                                "Este reloj no tiene ese ajuste", android.widget.Toast.LENGTH_LONG).show();
-                    }).setNegativeButton("No", null).show();
+        Update.run(this, false, r -> {
+            if (r != Update.AVAILABLE || offered || isFinishing() || isDestroyed()) return;
+            offered = true;
+            new android.app.AlertDialog.Builder(this).setMessage("Hay una versión nueva. ¿Actualizar?")
+                    .setPositiveButton("Sí", (d, w) -> { toast("Descargando…"); Update.run(this, true, this::updated); })
+                    .setNegativeButton("No", null).show();
         });
     }
+
+    private void updated(int r) {
+        if (isFinishing() || isDestroyed()) return;
+        if (r == Update.NEEDS_PERMISSION) {
+            offered = false; // al volver de los ajustes se ofrece otra vez
+            if (Update.askPermission(this)) toast("Permite a Descansos instalar apps");
+            else toast("Este reloj no tiene ese ajuste");
+        } else if (r != Update.STARTED) toast("No se ha podido actualizar");
+    }
+
+    private void toast(String s) { android.widget.Toast.makeText(this, s, android.widget.Toast.LENGTH_LONG).show(); }
 
     @Override public void onRequestPermissionsResult(int c, String[] p, int[] r) { Alerts.schedule(this); }
     @Override protected void onResume() { super.onResume(); Sync.pull(this); autoUpdate(); Alerts.schedule(this); h.post(tick); }

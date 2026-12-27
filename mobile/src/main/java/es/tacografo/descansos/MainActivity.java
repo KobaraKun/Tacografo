@@ -112,7 +112,7 @@ public class MainActivity extends Activity {
         TextView ver = text("Versión 1." + Update.current(this) + "  ·  Buscar actualización", 15, RingView.COLORS[Engine.AVAIL], true);
         ver.setGravity(Gravity.CENTER_VERTICAL);
         ver.setMinHeight(dp(52));
-        ver.setOnClickListener(v -> { toast("Buscando…"); Update.run(this, true, r -> updated(r, true)); });
+        ver.setOnClickListener(v -> { toast("Buscando…"); Update.run(this, false, r -> updated(r, true)); });
         page.addView(ver);
         ScrollView sv = new ScrollView(this);
         sv.setBackgroundColor(0xFF0F1317);
@@ -299,22 +299,30 @@ public class MainActivity extends Activity {
 
     private void store(List<Engine.Ev> l) { Store.save(this, l); refresh(); toast("Tarjeta importada"); }
 
-    private void autoUpdate() { Update.plan(this); Update.run(this, true, r -> updated(r, false)); }
+    private void autoUpdate() { Update.plan(this); Update.run(this, false, r -> updated(r, false)); }
 
     private void updated(int r, boolean asked) {
         if (isFinishing() || isDestroyed()) return;
-        if (r == Update.NEEDS_PERMISSION && (asked || !askedPermission)) {
-            askedPermission = true;
+        if (r == Update.AVAILABLE) {
+            if (!asked && offered) return;
+            offered = true;
             new AlertDialog.Builder(this).setTitle("Hay una versión nueva")
-                    .setMessage("Permite a Descansos instalar sus actualizaciones. Solo hace falta una vez.")
+                    .setMessage("Se descarga de GitHub y Android te pedirá confirmación.")
+                    .setPositiveButton("Actualizar", (d, w) -> {
+                        toast("Descargando…");
+                        Update.run(this, true, x -> updated(x, true));
+                    }).setNegativeButton("Ahora no", null).show();
+        } else if (r == Update.NEEDS_PERMISSION) {
+            new AlertDialog.Builder(this).setTitle("Falta un permiso")
+                    .setMessage("Permite a Descansos instalar sus actualizaciones y vuelve a pulsar Actualizar. Solo hace falta una vez.")
                     .setPositiveButton("Permitir", (d, w) -> { if (!Update.askPermission(this)) toast("No se puede abrir ese ajuste"); })
                     .setNegativeButton("Ahora no", null).show();
-        } else if (r == Update.STARTED) toast("Instalando la versión nueva…");
+        } else if (r == Update.STARTED) offered = false;
         else if (asked) toast(r == Update.NONE ? "Ya tienes la última versión"
-                : r == Update.WAIT_DRIVING ? "Hay versión nueva. Se instalará cuando no estés conduciendo" : "No se ha podido comprobar");
+                : r == Update.WAIT_DRIVING ? "Hay versión nueva. Actualiza cuando no estés conduciendo" : "No se ha podido comprobar");
     }
 
-    private boolean askedPermission;
+    private boolean offered;
 
     private void toast(String s) { Toast.makeText(this, s, Toast.LENGTH_LONG).show(); }
 
