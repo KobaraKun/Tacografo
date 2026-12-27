@@ -187,9 +187,11 @@ public final class Engine {
         if (r.restReducedBy >= 0) { at = r.restReducedBy; label = "Empezar descanso diario"; r.mainFrom = r.dayStart; }
         if (r.weeklyBy >= 0 && r.weeklyBy < at) { at = r.weeklyBy; label = "Empezar descanso semanal"; r.mainFrom = at - 144 * H; }
         if (r.act == DRIVE) {
-            long[] left = {CONT - r.cont, r.dayLimit - r.dayDrive, 56 * H - r.weekDrive, 90 * H - r.fortDrive};
-            long[] total = {CONT, r.dayLimit, 56 * H, 90 * H};
-            String[] n = {r.first15 ? "Pausa de 30 min" : "Pausa de 45 min", "Fin de conducción diaria",
+            boolean ext = r.dayLimit > 9 * H && r.dayDrive >= 9 * H;
+            long day = ext ? r.dayLimit : 9 * H;
+            long[] left = {CONT - r.cont, day - r.dayDrive, 56 * H - r.weekDrive, 90 * H - r.fortDrive};
+            long[] total = {CONT, day, 56 * H, 90 * H};
+            String[] n = {r.first15 ? "Pausa de 30 min" : "Pausa de 45 min", ext ? "Límite de 10 h de conducción" : "Límite de 9 h de conducción",
                     "Límite semanal", "Límite bisemanal"};
             for (int i = 0; i < 4; i++) if (now + left[i] < at) {
                 at = now + left[i]; label = n[i]; r.mainFrom = at - total[i];
