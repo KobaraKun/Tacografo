@@ -35,6 +35,11 @@ public class Ring extends Service {
         startForeground(Alerts.ID_RING, Alerts.ringing(this, t, x, left, true, false, i.getBooleanExtra("s", false)));
         silence();
         on = true;
+        // En el reloj el sistema puede dejar el aviso en una notificacion: la pantalla se abre desde aqui, si tiene el permiso.
+        if (watch(this)) try {
+            startActivity(new Intent(this, RingActivity.class).putExtra("t", t).putExtra("x", x).putExtra("n", left)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP));
+        } catch (RuntimeException ignored) { }
         int secs = Settings.seconds(this);
         play();
         getSystemService(Vibrator.class).vibrate(VibrationEffect.createWaveform(PATTERN, 0), ALARM);

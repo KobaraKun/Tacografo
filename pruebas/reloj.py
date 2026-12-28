@@ -28,7 +28,7 @@ mal = False
 H = 3600; M = 60
 print(sh('wm size; wm density; getprop ro.build.version.release; date'))
 print(adb('install', '-r', 'wear/build/outputs/apk/debug/wear-debug.apk', t=300))
-sh(f'pm grant {P} android.permission.POST_NOTIFICATIONS; svc power stayon true; input keyevent KEYCODE_WAKEUP')
+sh(f'appops set {P} SYSTEM_ALERT_WINDOW allow; pm grant {P} android.permission.POST_NOTIFICATIONS; svc power stayon true; input keyevent KEYCODE_WAKEUP')
 time.sleep(20); sh(f'am start -W -n {P}/.MainActivity'); time.sleep(20); foto('r-00vacio')
 semana = (3, 50 * H), (1, 30 * M), (0, 4 * H), (3, 45 * M), (0, 3 * H), (3, 30 * H)
 estado(*semana, (1, 10 * M), (0, 2 * H + 40 * M)); avisa('cuenta', any('1:4' in t for t, _ in textos())); foto('r-01conduciendo')
@@ -46,7 +46,7 @@ def espera_alarma(que, n):
     for i in range(4): time.sleep(1); foto(f'{n}{"abcd"[i]}')
     print(delante(), textos()); print(sh('dumpsys power | grep -E "mWakefulness=|mHoldingDisplay"'))
     print(sh(f'dumpsys notification --noredact | grep -E "id=[0-9]+ .*" | grep {P} | cut -c1-200'))
-    print(sh('logcat -d | grep -i -E "background activity|BAL_|fullscreen|full_screen|full-screen|HeadsUp|RingActivity|es.tacografo.descansos" | tail -40 | cut -c1-260'))
+    print('\n'.join([x[:330] for x in sh('logcat -d').splitlines() if re.search('Background activity|BAL_|lerting|RingActivity', x)][-12:]))
 sh('logcat -c'); estado(*semana, (1, 10 * M), (0, 3 * H), (3, 44 * M + 30)); espera_alarma('vibra con la app abierta', 'r-10')
 avisa('pantalla de alarma con la app abierta', 'RingActivity' in delante())
 sh('logcat -c'); estado(*semana, (1, 10 * M), (0, 3 * H), (3, 44 * M + 30)); sh('input keyevent KEYCODE_HOME'); espera_alarma('vibra en la esfera', 'r-11')
@@ -57,9 +57,14 @@ avisa('pantalla de alarma con la pantalla apagada', 'RingActivity' in delante())
 sh('input swipe 227 252 240 262 200'); time.sleep(1); avisa('deslizar poco no la para', suena())
 sh('input swipe 227 252 227 130 300'); time.sleep(1); avisa('deslizar la para', not suena()); foto('r-13parada')
 sh('input keyevent KEYCODE_HOME; svc power stayon true; input keyevent KEYCODE_WAKEUP'); time.sleep(2)
-print(sh('dumpsys wallpaper | grep -i component'))
-print(sh('cmd package query-services --brief -a android.service.wallpaper.WallpaperService'))
-print(sh('dumpsys activity service com.google.android.wearable.sysui | grep -i complic | head -20'))
-print(sh('logcat -d | grep -i -E "Esfera|complication" | tail -15'))
+W = 'com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.utilita.UtilitaWatchFaceService'
+print(sh(f'am broadcast -a com.google.android.wearable.app.DEBUG_SURFACE --es operation set-watchface --ecn component {W}')); time.sleep(6); foto('r-14esfera')
+estado(*semana, (1, 10 * M), (0, 2 * H + 40 * M)); sh('input keyevent KEYCODE_HOME'); time.sleep(3)
+for hueco in range(6):
+    for tipo in (5, 3):
+        o = sh(f"am broadcast -a com.google.android.wearable.app.DEBUG_SURFACE --es operation set-complication --ecn component '{P}/.Esfera' --ecn watchface '{W}' --ei slot {hueco} --ei type {tipo}"); time.sleep(1.5)
+        print(hueco, tipo, o.strip()[-110:])
+        if 'fail' not in o: break
+time.sleep(5); foto('r-15esfera'); print(textos())
 c = adb('logcat', '-d', '-b', 'crash'); avisa('sin cierres', P not in c, c[-1500:] if P in c else '')
 raise SystemExit(mal)
