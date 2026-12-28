@@ -331,7 +331,7 @@ public class MainActivity extends Activity {
         if (s.empty) { shown = ""; return; }
         ring.set(s, now);
         // Lo demas solo cambia con el minuto o al tocar algo.
-        String key = now / Engine.MIN + "/" + Store.stamp(this);
+        String key = now / Engine.MIN + "/" + s.elapsed / Engine.MIN + "/" + Store.stamp(this);
         if (key.equals(shown)) return;
         shown = key;
         for (int i = 0; i < 4; i++) {
