@@ -203,13 +203,20 @@ public class MainActivity extends Activity {
     private void alarmSettings() {
         String[] rows = {"Duración: " + Ring.Settings.seconds(Ring.Settings.seconds(this)),
                 "Repetir: " + Ring.Settings.every(Ring.Settings.every(this)),
-                "Veces: " + (Ring.Settings.every(this) == 0 ? "no se repite" : Ring.Settings.times(Math.max(0, Ring.Settings.repeats(this))))};
+                "Veces: " + (Ring.Settings.every(this) == 0 ? "no se repite" : Ring.Settings.times(Math.max(0, Ring.Settings.repeats(this)))),
+                "Botón de parar: " + Ring.Settings.style(Ring.Settings.style(this))};
         new AlertDialog.Builder(this).setTitle("Alarma de pausas y límites").setItems(rows, (d, i) -> {
             if (i == 0) choose("¿Cuánto suena?", "segundos", Ring.Settings.SECONDS, Ring.Settings.seconds(this), Ring.Settings::seconds);
             else if (i == 1) choose("Si no la paras", "cada", Ring.Settings.MINUTES, Ring.Settings.every(this), Ring.Settings::every);
+            else if (i == 3) choose("¿Cómo se desliza?", "estilo", Ring.Settings.STYLES, Ring.Settings.style(this), Ring.Settings::style);
             else if (Ring.Settings.every(this) == 0) { toast("Elige antes cada cuánto se repite"); alarmSettings(); }
             else choose("¿Cuántas veces se repite?", "veces", Ring.Settings.TIMES, Math.max(0, Ring.Settings.repeats(this)), Ring.Settings::times);
-        }).setPositiveButton("Listo", null).setNeutralButton("Probar", (d, w) -> Alerts.test(this, "Pausa completa", "Así te avisará la app", true)).show();
+        }).setPositiveButton("Listo", null).setNeutralButton("Probar", (d, w) -> {
+            Alerts.test(this, "Pausa completa", "Así te avisará la app", true);
+            // con el movil en uso solo saldria la notificacion: aqui se enseña la pantalla entera
+            startActivity(new android.content.Intent(this, RingActivity.class).putExtra("t", "PRUEBA: Pausa completa")
+                    .putExtra("x", "Así te avisará la app").putExtra("n", Ring.Settings.repeats(this)));
+        }).show();
     }
 
     private void choose(String title, String key, int[] values, int now, java.util.function.IntFunction<String> name) {

@@ -83,10 +83,23 @@ def texto_en_pantalla(t, vueltas=7):
 def suena(): return 'ServiceRecord' in sh(f'dumpsys activity services {P} | grep "Ring}}"')
 
 
+def boton():
+    for _, d, b in nodos():
+        if d == 'Parar la alarma': return (b[0] + b[2]) // 2, (b[1] + b[3]) // 2
+
+
+def desliza(px):
+    x, y = boton(); sh(f'input swipe {x} {y} {x + px} {y - px // 4} 350'); time.sleep(1.5)
+
+
 def parar():
     """Para la alarma desde la notificacion flotante o desde su pantalla, si esta sonando."""
     if not suena(): return False
     for _ in range(4):
+        if boton():
+            desliza(430)
+            if not suena(): return True
+            continue
         p = busca('PARAR') or (377, 564)
         sh(f'input tap {p[0]} {p[1]}'); time.sleep(1.5)
         if not suena(): return True
@@ -161,7 +174,8 @@ def avisos():
     toca('Revisar que los avisos funcionan'); toca('Probar con el móvil bloqueado')
     sh('input keyevent SLEEP'); time.sleep(26)
     comprueba('suena bloqueado', suena()); foto('4-bloqueado')
-    comprueba('pantalla completa', busca('PARAR')); comprueba('parar', parar())
+    comprueba('pantalla completa', boton())
+    desliza(150); comprueba('deslizar poco no la para', suena()); foto('4b-tras-poco'); desliza(430); comprueba('deslizar la para', not suena())
     sh('input keyevent WAKEUP; wm dismiss-keyguard'); time.sleep(1)
     sh('cmd statusbar collapse'); time.sleep(2)
     if not busca('Llegó a su hora'): sh(f'am start -W -n {P}/.MainActivity'); time.sleep(2); toca('Revisar que los avisos funcionan')
@@ -172,7 +186,7 @@ def avisos():
     print('Posponer y parar')
     actividad('Conducción'); time.sleep(1)
     toca('Ajustes de la alarma'); toca('Probar', False); time.sleep(8); foto('6-sonando')
-    comprueba('hasta que la pare', suena()); sh('input tap 780 564'); time.sleep(2)
+    comprueba('hasta que la pare', suena()); toca('Posponer 1 min', False); time.sleep(1)
     if suena(): sh('cmd statusbar expand-notifications'); time.sleep(2); foto('posponer'); falla('posponer', 'sigue sonando')
     comprueba('pospuesta', 'REPETIR' in sh('dumpsys alarm')); time.sleep(62)
     comprueba('vuelve a sonar', suena()); comprueba('parada', parar()); time.sleep(1)
