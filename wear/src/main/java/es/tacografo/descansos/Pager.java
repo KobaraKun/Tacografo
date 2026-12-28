@@ -36,7 +36,11 @@ final class Pager extends HorizontalScrollView {
         moved = false;
         boolean r = super.onTouchEvent(e);
         int a = e.getActionMasked();
-        if (!moved && (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL)) go(Math.round(getScrollX() / (float) width), true);
+        if (!moved && (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL)) {
+            // Basta con mover un 15 % para pasar de pagina, aunque el gesto sea lento.
+            int off = getScrollX() - page * width;
+            step(Math.abs(off) > width * 0.15f ? Integer.signum(off) : 0);
+        }
         return r;
     }
 }
