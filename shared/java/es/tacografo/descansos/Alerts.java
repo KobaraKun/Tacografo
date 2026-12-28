@@ -67,7 +67,8 @@ public class Alerts extends BroadcastReceiver {
             int type = i.getIntExtra("a", -1);
             if (type >= 0 && type < Engine.UNKNOWN) Store.switchReal(c, type);
         }
-        // Si el usuario quita la notificacion, no vuelve hasta que cambie de actividad.
+        // Si el usuario quita la notificacion, no vuelve hasta que cambie de actividad, llegue un aviso o reinicie.
+        if (Intent.ACTION_BOOT_COMPLETED.equals(i.getAction())) Store.prefs(c).edit().remove("quitada").commit();
         if (GONE.equals(i.getAction())) Store.prefs(c).edit().putLong("quitada", Store.version(c)).apply();
         if (Intent.ACTION_MY_PACKAGE_REPLACED.equals(i.getAction())) manager(c).cancel(ID_UPDATE);
         Update.plan(c);
