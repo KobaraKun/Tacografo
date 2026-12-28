@@ -161,6 +161,7 @@ public class Alerts extends BroadcastReceiver {
     private static Notification.Builder base(Context c, String channel) {
         // Local: cada dispositivo avisa por su cuenta, asi no llegan dobles al reloj.
         return new Notification.Builder(c, channel).setSmallIcon(R.drawable.ic_reloj).setLocalOnly(true)
+                .setGroup(channel) // que Android no junte el aviso con la cuenta atras
                 .setContentIntent(PendingIntent.getActivity(c, 1, new Intent(c, MainActivity.class)
                         .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE));
     }
