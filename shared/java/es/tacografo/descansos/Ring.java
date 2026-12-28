@@ -71,7 +71,8 @@ public class Ring extends Service {
 
     /** Como suena la alarma, elegido por el usuario. */
     static final class Settings {
-        static final int[] SECONDS = {5, 10, 15, 30, 60, 0}, MINUTES = {0, 1, 3, 5, 10, 15, 30}, TIMES = {1, 2, 3, 5, 10, 0};
+        static final int[] SECONDS = {5, 10, 15, 30, 60, 0}, MINUTES = {0, 1, 3, 5, 10, 15, 30}, TIMES = {1, 2, 3, 5, 10, 0},
+                STYLES = {SlideView.BOTH, SlideView.RING, SlideView.HALO};
 
         private static int get(Context c, String k, int def) { return c.getSharedPreferences("alarma", MODE_PRIVATE).getInt(k, def); }
         static void set(Context c, String k, int v) { c.getSharedPreferences("alarma", MODE_PRIVATE).edit().putInt(k, v).commit(); }
@@ -81,6 +82,9 @@ public class Ring extends Service {
         static int every(Context c) { return get(c, "cada", 5); }
         /** Repeticiones despues de la primera vez; -1 = sin limite. */
         static int repeats(Context c) { return every(c) == 0 ? 0 : get(c, "veces", 3) == 0 ? -1 : get(c, "veces", 3); }
+
+        static int style(Context c) { return get(c, "estilo", SlideView.BOTH); }
+        static String style(int s) { return s == SlideView.RING ? "Anillo que se llena" : s == SlideView.HALO ? "Halo suave" : "Anillo y halo juntos"; }
 
         static String seconds(int s) { return s == 0 ? "Hasta que la pare" : s == 60 ? "1 minuto" : s + " segundos"; }
         static String every(int m) { return m == 0 ? "No repetir" : m == 1 ? "Cada minuto" : "Cada " + m + " minutos"; }
