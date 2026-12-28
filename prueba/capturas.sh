@@ -19,6 +19,11 @@ poner(){ adb shell am force-stop $P; echo "<?xml version='1.0' encoding='utf-8'?
 D=$((24*H)); N=$NOW
 baja(){ adb shell input swipe 700 1900 700 1000 700; sleep 1; }
 toca(){ adb shell uiautomator dump /sdcard/u.xml >/dev/null; adb pull /sdcard/u.xml /tmp/u.xml >/dev/null; XY=$(python3 prueba/xy.py "$1"); echo "toca $1: $XY" >> prueba/pasos.txt; adb shell input tap $XY; sleep 2; }
-poner "0:$((N-2*H));"
-abajo; tap "Modo prueba"; tap Entrar; toca "Descanso"; adb shell input swipe 700 1000 700 2600 300; toca "+4 h"; sleep 1; cap 5-aviso; sleep 7; abajo; cap 6-tira-fija
+est(){ echo "== $1" >> prueba/pasos.txt; adb shell dumpsys notification --noredact | grep -E "NotificationRecord\(|channel=NotificationChannel" | grep -A0 "es.tacografo" | sed "s/ *//" | cut -c1-210 >> prueba/pasos.txt; adb shell dumpsys vibrator_manager 2>/dev/null | grep -iE "es.tacografo" | tail -2 | cut -c1-300 >> prueba/pasos.txt; }
+adb shell cmd audio set-ringer-mode SILENT 2>/dev/null
+AHORA=$(($(date +%s)*1000)); poner "0:$((AHORA-3*H));3:$((AHORA-14*M-20000));"; cap 1-descanso; est antes
+adb shell input keyevent SLEEP; sleep 45; est "15 min bloqueado"; adb shell dumpsys audio | grep -iE "USAGE_ALARM" | tail -4 | cut -c1-250 >> prueba/pasos.txt
+adb shell input keyevent WAKEUP; sleep 1; cap 2-bloqueo; adb shell wm dismiss-keyguard; sleep 2
+AHORA=$(($(date +%s)*1000)); poner "0:$((AHORA-3*H));3:$((AHORA-44*M-10000));"; adb shell input swipe 700 1900 700 1300 500; sleep 1; toca "Sin sonido hasta"; cap 3-largo; sleep 45; est "45 min callado"
+adb shell dumpsys notification | grep -A40 "AppSettings: es.tacografo.descansos" | grep -oE "mId='[a-z]+'|mImportance=[0-9]|mSound=[^,]*" | head -14 >> prueba/pasos.txt
 adb logcat -d -b crash > prueba/fallos.txt

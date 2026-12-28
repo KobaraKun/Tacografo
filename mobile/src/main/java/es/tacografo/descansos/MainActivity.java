@@ -39,9 +39,9 @@ public class MainActivity extends Activity {
     private ScrollView scroll;
     private TextView trialClock;
     private View trialLink, muted;
-    private LinearLayout crew;
+    private LinearLayout crew, quiet;
     private TextView crewText;
-    private Switch crewSwitch;
+    private Switch crewSwitch, quietSwitch;
     private LinearLayout trialBox, weekly, welcome, main, cards, info, history;
     private final LinearLayout[] buttons = new LinearLayout[4];
     private String shown = "";
@@ -118,24 +118,16 @@ public class MainActivity extends Activity {
         main.addView(grid(buttons));
         cards = new LinearLayout(this);
         main.addView(cards, gap(8));
-        crew = new LinearLayout(this);
-        crew.setGravity(Gravity.CENTER_VERTICAL);
-        crew.setPadding(dp(14), dp(8), dp(14), dp(8));
-        crew.setMinimumHeight(dp(56));
-        crew.setBackground(box(0xFF171C22));
-        LinearLayout ct = column();
-        ct.addView(text("En equipo", 16, 0xFFFFFFFF, true));
         crewText = text("", 14, RingView.DIM, false);
-        ct.addView(crewText);
-        crew.addView(ct, lp(0, -2, 1));
         crewSwitch = new Switch(this);
-        crewSwitch.setClickable(false);
-        // Colores fijos: con el tema de Samsung, encendido no se veia.
-        int[][] st = {{android.R.attr.state_checked}, {}};
-        crewSwitch.setThumbTintList(new ColorStateList(st, new int[]{0xFFFFFFFF, RingView.DIM}));
-        crewSwitch.setTrackTintList(new ColorStateList(st, new int[]{RingView.COLORS[Engine.REST], 0xFF4A535E}));
-        crew.addView(crewSwitch);
-        crew.setOnClickListener(v -> askCrew());
+        crew = toggle("En equipo", crewText, crewSwitch, this::askCrew);
+        quietSwitch = new Switch(this);
+        quiet = toggle("Descanso largo", text("Sin sonido hasta que cambies de actividad", 14, RingView.DIM, false), quietSwitch, () -> {
+            Engine.Status s = Engine.compute(Store.load(this), Store.now(this), ZoneId.systemDefault());
+            Store.setQuiet(this, quietSwitch.isChecked() ? -1 : s.actStart);
+            refresh();
+        });
+        main.addView(quiet, gap(8));
         main.addView(crew, gap(8));
         weekly = column();
         weekly.setPadding(dp(14), dp(13), dp(14), dp(14));
@@ -202,7 +194,7 @@ public class MainActivity extends Activity {
         a.addView(chip("+15 min", () -> jump(15 * Engine.MIN)), chipSize());
         a.addView(chip("+1 h", () -> jump(Engine.H)), chipSize());
         a.addView(chip("+4 h", () -> jump(4 * Engine.H)), chipSize());
-        b.addView(chip("Probar aviso", () -> Alerts.test(this, "Pausa completa", "Así te avisará la app")), chipSize());
+        b.addView(chip("Probar aviso", () -> Alerts.test(this, "Pausa completa", "Así te avisará la app", true)), chipSize());
         b.addView(chip("Salir", () -> mode(false)), chipSize());
         trialBox.addView(a);
         trialBox.addView(b);
@@ -232,8 +224,29 @@ public class MainActivity extends Activity {
         Store.advance(this, ms);
         Engine.Mark last = null;
         if (!s.empty) for (Engine.Mark m = Engine.nextAlert(s, from); m != null && m.at <= to; m = Engine.nextAlert(s, m.at)) last = m;
-        if (last != null) Alerts.test(this, last.title, last.text);
+        if (last != null) Alerts.test(this, last.title, last.text,
+                last.loud && !(s.act == Engine.REST && Store.quiet(this, s.actStart, true)));
         refresh();
+    }
+
+    private LinearLayout toggle(String title, TextView sub, Switch sw, Runnable r) {
+        LinearLayout l = new LinearLayout(this);
+        l.setGravity(Gravity.CENTER_VERTICAL);
+        l.setPadding(dp(14), dp(8), dp(14), dp(8));
+        l.setMinimumHeight(dp(56));
+        l.setBackground(box(0xFF171C22));
+        LinearLayout t = column();
+        t.addView(text(title, 16, 0xFFFFFFFF, true));
+        t.addView(sub);
+        l.addView(t, lp(0, -2, 1));
+        sw.setClickable(false);
+        // Colores fijos: con el tema de Samsung, encendido no se veia.
+        int[][] st = {{android.R.attr.state_checked}, {}};
+        sw.setThumbTintList(new ColorStateList(st, new int[]{0xFFFFFFFF, RingView.DIM}));
+        sw.setTrackTintList(new ColorStateList(st, new int[]{RingView.COLORS[Engine.REST], 0xFF4A535E}));
+        l.addView(sw);
+        l.setOnClickListener(v -> r.run());
+        return l;
     }
 
     private LinearLayout.LayoutParams gap(int top) {
@@ -377,6 +390,8 @@ public class MainActivity extends Activity {
         showCards(s, now);
         crew.setVisibility(s.dayStart >= 0 ? View.VISIBLE : View.GONE);
         crewSwitch.setChecked(s.crewNow);
+        quiet.setVisibility(s.act == Engine.REST ? View.VISIBLE : View.GONE);
+        quietSwitch.setChecked(Store.quiet(this, s.actStart, Store.testing(this)));
         crewText.setText(s.crewDay ? "Descanso dentro de 30 h" : s.crewNow ? "Esta jornada no cumple como equipo"
                 : "Con otro conductor a bordo");
         showWeekly(s, now);

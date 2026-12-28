@@ -24,7 +24,15 @@ final class Store {
     /** Lo que se ve en pantalla: datos y hora de prueba o reales. */
     static long now(Context c) { return System.currentTimeMillis() + (testing(c) ? trial(c).getLong("off", 0) : 0); }
     static List<Engine.Ev> load(Context c) { return testing(c) ? Engine.decode(trial(c).getString("s", "")) : real(c); }
-    static String stamp(Context c) { return (testing(c) ? "p" + trial(c).getLong("v", 0) : "r" + version(c)) + settled(c, testing(c)); }
+    static String stamp(Context c) { return (testing(c) ? "p" + trial(c).getLong("v", 0) : "r" + version(c)) + settled(c, testing(c))
+            + (testing(c) ? trial(c) : prefs(c)).getLong("callado", -1); }
+
+    /** Descanso largo: el que empezo a esa hora no hace sonar nada. */
+    static boolean quiet(Context c, long rest, boolean trial) { return (trial ? trial(c) : prefs(c)).getLong("callado", -1) == rest; }
+    static void setQuiet(Context c, long rest) {
+        (testing(c) ? trial(c) : prefs(c)).edit().putLong("callado", rest).commit();
+        Alerts.schedule(c);
+    }
 
     /** Descansos reducidos que el conductor da por compensados (hora de inicio). */
     static java.util.Set<Long> settled(Context c, boolean trial) {

@@ -61,6 +61,9 @@ public class EngineTest {
         s = run(sat, W, 60, R, 30 * 60); eq("debera", s.wouldOwe, 15 * h); eq("nada fijo aun", s.owed(), 0L); eq("no obliga", s.needFull, false);
         s = run(sat, R, 1800, W, 780, R, 3600); eq("completo", s.complete, true); eq("desde las 45", s.mainAt, s.actStart + 45 * h); eq("no pasado", s.over, false);
         s = run(sat, R, 1800, W, 780, R, 2800); eq("falta compensar", s.complete, false); eq("a las 60", s.mainAt, s.actStart + 60 * h);
+        s = run(T0, D, 60, R, 20); eq("45 suena", Engine.nextAlert(s, end).loud, true);
+        s = run(T0, D, 60, R, 50); eq("3 h callado", Engine.nextAlert(s, end).loud, false); s = run(T0, D, 60, R, 200); eq("9 h callado", Engine.nextAlert(s, end).loud, false);
+        s = run(T0, D, 200); eq("limite suena", Engine.nextAlert(s, end).loud, true);
         // pausa hecha, avisos repetidos, insertar descanso
         s = run(T0, D, 60, R, 44); eq("aun no", s.pauseDone, false); s = run(T0, D, 60, R, 50); eq("pausa hecha", s.pauseDone, true);
         s = run(T0, D, 275); eq("repite", Engine.nextAlert(s, end).title, "Para a hacer la pausa"); eq("a los 15", m(Engine.nextAlert(s, end).at - end), 10L);
