@@ -20,10 +20,11 @@ D=$((24*H)); N=$NOW
 baja(){ adb shell input swipe 700 1900 700 1000 700; sleep 1; }
 toca(){ adb shell uiautomator dump /sdcard/u.xml >/dev/null; adb pull /sdcard/u.xml /tmp/u.xml >/dev/null; XY=$(python3 prueba/xy.py "$1"); echo "toca $1: $XY" >> prueba/pasos.txt; adb shell input tap $XY; sleep 2; }
 est(){ echo "== $1" >> prueba/pasos.txt; adb shell dumpsys notification --noredact | grep -E "NotificationRecord\(|channel=NotificationChannel" | grep -A0 "es.tacografo" | sed "s/ *//" | cut -c1-210 >> prueba/pasos.txt; adb shell dumpsys vibrator_manager 2>/dev/null | grep -iE "es.tacografo" | tail -2 | cut -c1-300 >> prueba/pasos.txt; }
-adb shell cmd audio set-ringer-mode SILENT 2>/dev/null
-AHORA=$(($(date +%s)*1000)); poner "0:$((AHORA-3*H));3:$((AHORA-14*M-20000));"; cap 1-descanso; est antes
-adb shell input keyevent SLEEP; sleep 45; est "15 min bloqueado"; adb shell dumpsys audio | grep -iE "USAGE_ALARM" | tail -4 | cut -c1-250 >> prueba/pasos.txt
-adb shell input keyevent WAKEUP; sleep 1; cap 2-bloqueo; adb shell wm dismiss-keyguard; sleep 2
-AHORA=$(($(date +%s)*1000)); poner "0:$((AHORA-3*H));3:$((AHORA-44*M-10000));"; adb shell input swipe 700 1900 700 1300 500; sleep 1; toca "Sin sonido hasta"; cap 3-largo; sleep 45; est "45 min callado"
-adb shell dumpsys notification | grep -A40 "AppSettings: es.tacografo.descansos" | grep -oE "mId='[a-z]+'|mImportance=[0-9]|mSound=[^,]*" | head -14 >> prueba/pasos.txt
-adb logcat -d -b crash > prueba/fallos.txt
+sonido(){ echo "== $1" >> prueba/pasos.txt; adb shell dumpsys package es.tacografo.descansos | grep -m1 "userId=" >> prueba/pasos.txt; adb shell dumpsys audio | grep -E "^- mode|Ringer mode|mode \(external\)|USAGE_ALARM.*(event|player)|player piid.*ALARM|requestAudioFocus.*ALARM|event:(started|released)" | tail -8 | cut -c1-230 >> prueba/pasos.txt; }
+adb shell cmd notification set_dnd off; adb shell media volume --stream 4 --set 5 >/dev/null
+adb shell cmd audio set-ringer-mode SILENT >> prueba/pasos.txt 2>&1
+AHORA=$(($(date +%s)*1000)); poner "0:$((AHORA-3*H));3:$((AHORA-14*M-20000));"; cap 1-descanso
+adb shell input keyevent SLEEP; sleep 45; est "15 min bloqueado"; sonido "15 min"
+adb shell input keyevent WAKEUP; adb shell wm dismiss-keyguard; sleep 2; adb shell cmd statusbar expand-notifications; sleep 2; cap 2-separadas; adb shell cmd statusbar collapse
+adb shell media volume --stream 4 --set 0 >/dev/null; sleep 2; adb shell am start -W -n $P/.MainActivity; sleep 3; cap 3-volumen-cero
+adb logcat -d -b crash | grep -A15 "es.tacografo" > prueba/fallos.txt

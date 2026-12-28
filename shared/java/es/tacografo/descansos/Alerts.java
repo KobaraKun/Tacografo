@@ -14,7 +14,9 @@ import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.Icon;
 import android.media.AudioAttributes;
-import android.net.Uri;
+import android.media.AudioFocusRequest;
+import android.media.AudioManager;
+import android.media.MediaPlayer;
 import android.os.Build;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
@@ -25,7 +27,7 @@ import java.util.List;
 public class Alerts extends BroadcastReceiver {
     static final String FIRE = "es.tacografo.descansos.AVISO", SWITCH = "es.tacografo.descansos.CAMBIAR",
             TICK = "es.tacografo.descansos.REFRESCO", GONE = "es.tacografo.descansos.QUITADA";
-    private static final String CH_ALERT = "alarma", CH_QUIET = "descansos", CH_NOW = "actual";
+    private static final String CH_ALERT = "alarma2", CH_QUIET = "descansos", CH_NOW = "actual";
     private static final AudioAttributes ALARM = new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM)
             .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build();
     private static final int ID_NOW = 1, ID_ALERT = 2, ID_UPDATE = 3, ID_TEST = 4;
@@ -53,8 +55,9 @@ public class Alerts extends BroadcastReceiver {
     @Override public void onReceive(Context c, Intent i) {
         if (FIRE.equals(i.getAction())) {
             Store.prefs(c).edit().remove("quitada").commit(); // con cada aviso vuelve la cuenta atras
+            PendingResult wait = goAsync(); // que Android no pare la app hasta que acabe de sonar
             fire(c, ID_ALERT, i.getStringExtra("t"), i.getStringExtra("x"), i.getBooleanExtra("l", true),
-                    Store.real(c), System.currentTimeMillis());
+                    Store.real(c), System.currentTimeMillis(), wait::finish);
         }
         if (SWITCH.equals(i.getAction())) {
             int type = i.getIntExtra("a", -1);
@@ -69,17 +72,38 @@ public class Alerts extends BroadcastReceiver {
 
     /** Aviso del modo prueba: suena y vibra igual que uno real. */
     static void test(Context c, String title, String text, boolean loud) {
-        fire(c, ID_TEST, "PRUEBA: " + title, text, loud, Store.load(c), Store.now(c));
+        fire(c, ID_TEST, "PRUEBA: " + title, text, loud, Store.load(c), Store.now(c), () -> { });
     }
 
-    private static void fire(Context c, int id, String title, String text, boolean loud, List<Engine.Ev> l, long now) {
+    static boolean alarmMuted(Context c) { return c.getSystemService(AudioManager.class).getStreamVolume(AudioManager.STREAM_ALARM) == 0; }
+
+    /** Suena por el volumen de alarma, tambien en silencio. En una llamada, solo vibra. */
+    private static void ring(Context c, Runnable done) {
+        AudioManager am = c.getSystemService(AudioManager.class);
+        if (am.getMode() != AudioManager.MODE_NORMAL) { done.run(); return; }
+        AudioFocusRequest f = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+                .setAudioAttributes(ALARM).build();
+        MediaPlayer p = null;
+        try {
+            p = MediaPlayer.create(c.getApplicationContext(), R.raw.aviso, ALARM, am.generateAudioSessionId());
+        } catch (RuntimeException ignored) { }
+        if (p == null) { done.run(); return; }
+        am.requestAudioFocus(f);
+        p.setOnCompletionListener(x -> { x.release(); am.abandonAudioFocusRequest(f); done.run(); });
+        p.setOnErrorListener((x, a, b) -> { x.release(); am.abandonAudioFocusRequest(f); done.run(); return true; });
+        p.start();
+    }
+
+    private static void fire(Context c, int id, String title, String text, boolean loud, List<Engine.Ev> l, long now,
+                             Runnable done) {
         NotificationManager m = manager(c);
         m.cancel(id);
         m.notify(id, icon(c, base(c, loud ? CH_ALERT : CH_QUIET).setContentTitle(title).setContentText(text)
                 .setStyle(new Notification.BigTextStyle().bigText(text))
                 .setCategory(loud ? Notification.CATEGORY_ALARM : Notification.CATEGORY_STATUS).setAutoCancel(true), l, now).build());
-        // La vibracion va aparte: con el movil en silencio, la del canal no funcionaria.
-        if (loud && enabled(c)) c.getSystemService(Vibrator.class).vibrate(VibrationEffect.createWaveform(
+        if (!loud || !enabled(c)) { done.run(); return; }
+        ring(c, done);
+        c.getSystemService(Vibrator.class).vibrate(VibrationEffect.createWaveform(
                 new long[]{0, 600, 250, 600, 250, 900, 400, 900}, -1), ALARM);
     }
 
@@ -146,9 +170,10 @@ public class Alerts extends BroadcastReceiver {
 
     private static NotificationManager manager(Context c) {
         NotificationManager nm = c.getSystemService(NotificationManager.class);
-        nm.deleteNotificationChannel("avisos"); // el de versiones anteriores
+        nm.deleteNotificationChannel("avisos"); // los de versiones anteriores
+        nm.deleteNotificationChannel("alarma");
         NotificationChannel a = new NotificationChannel(CH_ALERT, "Alarma de pausas y límites", NotificationManager.IMPORTANCE_HIGH);
-        a.setSound(Uri.parse("android.resource://" + c.getPackageName() + "/" + R.raw.aviso), ALARM);
+        a.setSound(null, null); // lo pone ring(): Samsung calla el del canal con el movil en silencio
         a.enableVibration(false);
         nm.createNotificationChannel(a);
         nm.createNotificationChannel(new NotificationChannel(CH_QUIET, "Descansos largos, sin sonido",
@@ -161,6 +186,7 @@ public class Alerts extends BroadcastReceiver {
     private static Notification.Builder base(Context c, String channel) {
         // Local: cada dispositivo avisa por su cuenta, asi no llegan dobles al reloj.
         return new Notification.Builder(c, channel).setSmallIcon(R.drawable.ic_reloj).setLocalOnly(true)
+                .setGroup(channel) // que Android no junte el aviso con la cuenta atras
                 .setContentIntent(PendingIntent.getActivity(c, 1, new Intent(c, MainActivity.class)
                         .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE));
     }
