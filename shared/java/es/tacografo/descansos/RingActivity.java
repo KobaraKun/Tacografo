@@ -85,7 +85,7 @@ public class RingActivity extends Activity {
         l.addView(line(getIntent().getStringExtra("x"), 18, RingView.DIM, false));
         space(l);
         TextView hint = line("Desliza para parar", 16, 0xFFDDE1E6, true);
-        l.addView(new SlideView(this, Ring.Settings.style(this), color, () -> { Alerts.hush(this); finish(); },
+        l.addView(new SlideView(this, color, () -> { Alerts.hush(this); finish(); },
                 full -> hint.setText(full ? "Suelta para parar" : "Desliza para parar")), new LinearLayout.LayoutParams(-1, dp(212)));
         hint.setPadding(0, dp(8), 0, dp(4));
         l.addView(hint);
