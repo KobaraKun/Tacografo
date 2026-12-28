@@ -1,0 +1,26 @@
+// Las seis esferas: solo recursos, sin codigo. Se generan con esferas/genera.py
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'es.tacografo.esfera'
+    compileSdk 35
+    defaultConfig {
+        minSdk 34
+        targetSdk 34
+        versionCode 1 // subirlo al cambiar una esfera, y tambien Caras.VERSION en la app del reloj
+        versionName "1.${versionCode}"
+    }
+    signingConfigs {
+        propia {
+            storeFile file(System.getenv('FIRMA_FILE') ?: 'sin-clave.p12'); storeType 'PKCS12'
+            storePassword System.getenv('FIRMA_PASS'); keyAlias 'app'; keyPassword System.getenv('FIRMA_PASS')
+        }
+    }
+    flavorDimensions 'esfera'
+    productFlavors { ['disco', 'gigante', 'agujas', 'cuadro', 'aros', 'digital'].each { e -> create(e) { dimension 'esfera'; applicationId "es.tacografo.esfera.$e" } } }
+    buildTypes {
+        debug { minifyEnabled true }
+        release { signingConfig signingConfigs.propia; minifyEnabled true; shrinkResources false } // minify quita el codigo vacio
+    }
+    lint { checkReleaseBuilds false }
+}

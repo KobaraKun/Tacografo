@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WatchFace width="450" height="450">
+<Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+<Metadata key="PREVIEW_TIME" value="14:47:33"/>
+<UserConfigurations>
+<ColorConfiguration id="aros" displayName="op_aros" defaultValue="0">
+<ColorOption id="0" displayName="aros_0" colors="#FF7A59 #F2C14E #6FB1FF"/>
+<ColorOption id="1" displayName="aros_1" colors="#FF5252 #FF9F2E #FFD54A"/>
+<ColorOption id="2" displayName="aros_2" colors="#3FE0D0 #4AA8FF #7C8CFF"/>
+<ColorOption id="3" displayName="aros_3" colors="#C6F04A #4CD08A #2FA58A"/>
+<ColorOption id="4" displayName="aros_4" colors="#FF4FD8 #8A6BFF #35E0FF"/>
+<ColorOption id="5" displayName="aros_5" colors="#FFFFFF #C3CAD2 #8A949E"/>
+</ColorConfiguration>
+<ColorConfiguration id="fondo" displayName="op_fondo" defaultValue="0">
+<ColorOption id="0" displayName="fondo_0" colors="#000000"/>
+<ColorOption id="1" displayName="fondo_1" colors="#1C2127"/>
+<ColorOption id="2" displayName="fondo_2" colors="#0B1A33"/>
+<ColorOption id="3" displayName="fondo_3" colors="#0C2418"/>
+<ColorOption id="4" displayName="fondo_4" colors="#2A0D16"/>
+<ColorOption id="5" displayName="fondo_5" colors="#1D1233"/>
+<ColorOption id="6" displayName="fondo_6" colors="#241910"/>
+</ColorConfiguration>
+<ListConfiguration id="letra" displayName="op_letra" defaultValue="0">
+<ListOption id="0" displayName="letra_0"/>
+<ListOption id="1" displayName="letra_1"/>
+<ListOption id="2" displayName="letra_2"/>
+<ListOption id="3" displayName="letra_3"/>
+<ListOption id="4" displayName="letra_4"/>
+<ListOption id="5" displayName="letra_5"/>
+</ListConfiguration>
+</UserConfigurations>
+<Scene backgroundColor="#000000">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Rectangle x="0" y="0" width="450" height="450">
+<Fill color="[CONFIGURATION.fondo.0]"/>
+</Rectangle>
+</PartDraw>
+<ComplicationSlot x="0" y="0" width="450" height="450" slotId="0" displayName="hueco_0" supportedTypes="RANGED_VALUE EMPTY">
+<DefaultProviderPolicy primaryProvider="es.tacografo.descansos/es.tacografo.descansos.Esfera" primaryProviderType="RANGED_VALUE" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
+<BoundingArc centerX="225" centerY="225" width="404.4" height="404.4" thickness="25.8" startAngle="0" endAngle="360"/>
+<Complication type="RANGED_VALUE">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Arc centerX="225.0" centerY="225.0" width="404.4" height="404.4" startAngle="0" endAngle="360">
+<Stroke color="#2B333B" thickness="23.8" cap="ROUND"/>
+</Arc>
+</PartDraw>
+<PartDraw x="0" y="0" width="450" height="450" >
+<Arc centerX="225.0" centerY="225.0" width="404.4" height="404.4" startAngle="0" endAngle="1">
+<Stroke color="[CONFIGURATION.aros.0]" thickness="23.8" cap="ROUND"/>
+<Transform target="endAngle" value="clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.002, 0.9999) * 360"/>
+</Arc>
+</PartDraw>
+<PartDraw x="0" y="0" width="450" height="450" >
+<Ellipse x="142.7" y="240.9" width="11.9" height="11.9">
+<Fill color="[CONFIGURATION.aros.0]"/>
+</Ellipse>
+</PartDraw>
+<PartText x="162" y="234" width="85" height="26">
+<Text align="START" ellipsis="FALSE" maxLines="1">
+<Font family="texto" size="19.8" color="#B4BCC6"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="234" y="233" width="69" height="27">
+<Text align="END" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="20.8" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+</Complication>
+</ComplicationSlot>
+<ComplicationSlot x="0" y="0" width="450" height="450" slotId="1" displayName="hueco_1" supportedTypes="RANGED_VALUE EMPTY">
+<DefaultProviderPolicy primaryProvider="es.tacografo.descansos/es.tacografo.descansos.Hoy" primaryProviderType="RANGED_VALUE" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
+<BoundingArc centerX="225" centerY="225" width="344.9" height="344.9" thickness="25.8" startAngle="0" endAngle="360"/>
+<Complication type="RANGED_VALUE">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Arc centerX="225.0" centerY="225.0" width="344.9" height="344.9" startAngle="0" endAngle="360">
+<Stroke color="#2B333B" thickness="23.8" cap="ROUND"/>
+</Arc>
+</PartDraw>
+<PartDraw x="0" y="0" width="450" height="450" >
+<Arc centerX="225.0" centerY="225.0" width="344.9" height="344.9" startAngle="0" endAngle="1">
+<Stroke color="[CONFIGURATION.aros.1]" thickness="23.8" cap="ROUND"/>
+<Transform target="endAngle" value="clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.002, 0.9999) * 360"/>
+</Arc>
+</PartDraw>
+<PartDraw x="0" y="0" width="450" height="450" >
+<Ellipse x="142.7" y="265.6" width="11.9" height="11.9">
+<Fill color="[CONFIGURATION.aros.1]"/>
+</Ellipse>
+</PartDraw>
+<PartText x="162" y="259" width="85" height="26">
+<Text align="START" ellipsis="FALSE" maxLines="1">
+<Font family="texto" size="19.8" color="#B4BCC6"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="234" y="258" width="69" height="27">
+<Text align="END" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="20.8" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+</Complication>
+</ComplicationSlot>
+<ComplicationSlot x="0" y="0" width="450" height="450" slotId="2" displayName="hueco_2" supportedTypes="RANGED_VALUE EMPTY">
+<DefaultProviderPolicy primaryProvider="es.tacografo.descansos/es.tacografo.descansos.Semana" primaryProviderType="RANGED_VALUE" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
+<BoundingArc centerX="225" centerY="225" width="285.5" height="285.5" thickness="25.8" startAngle="0" endAngle="360"/>
+<Complication type="RANGED_VALUE">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Arc centerX="225.0" centerY="225.0" width="285.5" height="285.5" startAngle="0" endAngle="360">
+<Stroke color="#2B333B" thickness="23.8" cap="ROUND"/>
+</Arc>
+</PartDraw>
+<PartDraw x="0" y="0" width="450" height="450" >
+<Arc centerX="225.0" centerY="225.0" width="285.5" height="285.5" startAngle="0" endAngle="1">
+<Stroke color="[CONFIGURATION.aros.2]" thickness="23.8" cap="ROUND"/>
+<Transform target="endAngle" value="clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.002, 0.9999) * 360"/>
+</Arc>
+</PartDraw>
+<PartDraw x="0" y="0" width="450" height="450" >
+<Ellipse x="142.7" y="290.4" width="11.9" height="11.9">
+<Fill color="[CONFIGURATION.aros.2]"/>
+</Ellipse>
+</PartDraw>
+<PartText x="162" y="283" width="85" height="26">
+<Text align="START" ellipsis="FALSE" maxLines="1">
+<Font family="texto" size="19.8" color="#B4BCC6"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="234" y="282" width="69" height="27">
+<Text align="END" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="20.8" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+</Complication>
+</ComplicationSlot>
+<PartText x="141" y="141" width="169" height="23">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="media" size="17.8" color="#B4BCC6"><Upper><Template>%s %s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/><Parameter expression="[MONTH_S]"/></Template></Upper></Font>
+</Text>
+</PartText>
+<Group name="g1" x="0" y="0" width="450" height="450">
+<ListConfiguration id="letra">
+<ListOption id="0">
+<DigitalClock x="111" y="154" width="228" height="85">
+<TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="228" height="85">
+<Font family="normal" size="65.4" color="#FFFFFF"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="1">
+<DigitalClock x="111" y="154" width="228" height="85">
+<TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="228" height="85">
+<Font family="fina" size="65.4" color="#FFFFFF"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="2">
+<DigitalClock x="111" y="155" width="228" height="83">
+<TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="228" height="83">
+<Font family="redonda" size="64.1" color="#FFFFFF"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="3">
+<DigitalClock x="111" y="156" width="228" height="81">
+<TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="228" height="81">
+<Font family="estrecha" size="62.1" color="#FFFFFF"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="4">
+<DigitalClock x="111" y="165" width="228" height="63">
+<TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="228" height="63">
+<Font family="futurista" size="48.4" color="#FFFFFF"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="5">
+<DigitalClock x="111" y="158" width="228" height="78">
+<TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="228" height="78">
+<Font family="SYNC_TO_DEVICE" size="60.2" color="#FFFFFF" weight="BOLD"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+</ListConfiguration>
+</Group>
+</Scene>
+</WatchFace>

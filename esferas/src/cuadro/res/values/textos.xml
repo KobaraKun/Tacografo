@@ -1,0 +1,33 @@
+<resources>
+    <string name="op_color">Color</string>
+    <string name="color_0">Coral</string>
+    <string name="color_1">Verde</string>
+    <string name="color_2">Azul</string>
+    <string name="color_3">Amarillo</string>
+    <string name="color_4">Naranja</string>
+    <string name="color_5">Rojo</string>
+    <string name="color_6">Rosa</string>
+    <string name="color_7">Morado</string>
+    <string name="color_8">Turquesa</string>
+    <string name="color_9">Lima</string>
+    <string name="color_10">Blanco</string>
+    <string name="op_fondo">Fondo</string>
+    <string name="fondo_0">Negro</string>
+    <string name="fondo_1">Grafito</string>
+    <string name="fondo_2">Azul noche</string>
+    <string name="fondo_3">Bosque</string>
+    <string name="fondo_4">Vino</string>
+    <string name="fondo_5">Morado</string>
+    <string name="fondo_6">Café</string>
+    <string name="op_letra">Letra</string>
+    <string name="letra_0">Normal</string>
+    <string name="letra_1">Fina</string>
+    <string name="letra_2">Redonda</string>
+    <string name="letra_3">Estrecha</string>
+    <string name="letra_4">Futurista</string>
+    <string name="letra_5">La del reloj</string>
+    <string name="hueco_0">Aguja de conducción</string>
+    <string name="hueco_1">Cuenta atrás</string>
+    <string name="hueco_2">Conducción de hoy</string>
+    <string name="nombre">Descansos · Cuadro</string>
+</resources>

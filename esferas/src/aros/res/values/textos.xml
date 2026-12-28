@@ -1,0 +1,28 @@
+<resources>
+    <string name="op_aros">Color de los aros</string>
+    <string name="aros_0">Clásico</string>
+    <string name="aros_1">Fuego</string>
+    <string name="aros_2">Mar</string>
+    <string name="aros_3">Campo</string>
+    <string name="aros_4">Neón</string>
+    <string name="aros_5">Un color</string>
+    <string name="op_fondo">Fondo</string>
+    <string name="fondo_0">Negro</string>
+    <string name="fondo_1">Grafito</string>
+    <string name="fondo_2">Azul noche</string>
+    <string name="fondo_3">Bosque</string>
+    <string name="fondo_4">Vino</string>
+    <string name="fondo_5">Morado</string>
+    <string name="fondo_6">Café</string>
+    <string name="op_letra">Letra</string>
+    <string name="letra_0">Normal</string>
+    <string name="letra_1">Fina</string>
+    <string name="letra_2">Redonda</string>
+    <string name="letra_3">Estrecha</string>
+    <string name="letra_4">Futurista</string>
+    <string name="letra_5">La del reloj</string>
+    <string name="hueco_0">Aro de fuera</string>
+    <string name="hueco_1">Aro del medio</string>
+    <string name="hueco_2">Aro de dentro</string>
+    <string name="nombre">Descansos · Aros</string>
+</resources>

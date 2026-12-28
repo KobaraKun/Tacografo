@@ -210,6 +210,8 @@ public class Alerts extends BroadcastReceiver {
         return m.areNotificationsEnabled() && m.getNotificationChannel(CH_ALERT).getImportance() >= NotificationManager.IMPORTANCE_DEFAULT;
     }
 
+    static void updated(Context c) { manager(c).cancel(ID_UPDATE); }
+
     static void update(Context c, String title, String text, Intent open) {
         Notification.Builder b = base(c, CH_NOW).setContentTitle(title).setContentText(text).setAutoCancel(true);
         if (open != null) b.setContentIntent(PendingIntent.getActivity(c, 3, open,
