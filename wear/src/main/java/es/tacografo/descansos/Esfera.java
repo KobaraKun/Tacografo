@@ -39,11 +39,12 @@ public class Esfera extends ComplicationDataSourceService {
         else if (s.complete) { t = plain("Hecho"); done = 1; }
         else {
             boolean late = now >= s.mainAt;
+            // STOPWATCH con minutos da «12:21» y «0:20»; el formato con letras no cabe en los arcos de Samsung.
             // La esfera redondea hacia arriba; en los limites la app redondea hacia abajo, para no pasarse.
             Instant at = Instant.ofEpochMilli(late || s.goal ? s.mainAt : s.mainAt - Engine.MIN + 1);
             TimeDifferenceComplicationText.Builder b = late
-                    ? new TimeDifferenceComplicationText.Builder(TimeDifferenceStyle.SHORT_DUAL_UNIT, new CountUpTimeReference(at)).setText("+^1")
-                    : new TimeDifferenceComplicationText.Builder(TimeDifferenceStyle.SHORT_DUAL_UNIT, new CountDownTimeReference(at));
+                    ? new TimeDifferenceComplicationText.Builder(TimeDifferenceStyle.STOPWATCH, new CountUpTimeReference(at)).setText("+^1")
+                    : new TimeDifferenceComplicationText.Builder(TimeDifferenceStyle.STOPWATCH, new CountDownTimeReference(at));
             t = b.setMinimumTimeUnit(TimeUnit.MINUTES).build();
             done = late || s.mainAt <= s.mainFrom ? 1 : Math.max(0, Math.min(1, (now - s.mainFrom) / (float) (s.mainAt - s.mainFrom)));
         }
@@ -53,7 +54,7 @@ public class Esfera extends ComplicationDataSourceService {
     }
 
     @Override public ComplicationData getPreviewData(ComplicationType type) {
-        return data(type, plain("1h 49m"), 0.6f, R.drawable.ic_conducir, "Cuenta atrás");
+        return data(type, plain("1:49"), 0.6f, R.drawable.ic_conducir, "Cuenta atrás");
     }
 
     private static ComplicationText plain(String s) { return new PlainComplicationText.Builder(s).build(); }
