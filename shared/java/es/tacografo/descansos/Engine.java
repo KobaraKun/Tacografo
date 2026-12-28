@@ -47,12 +47,14 @@ public final class Engine {
 
     static final class State implements Cloneable {
         final ZoneId zone;
-        long cont, contOver, dayDrive, dayStart = -1, weekRestEnd = -1, shortWeek = -1;
+        long cont, contOver, dayDrive, dayStart = -1, weekRestEnd = -1;
         // Los huecos sin registrar impiden juzgar lo que pasa a su alrededor.
         boolean first15, split, crewSeen, soloAfter, contGap, dayGap, weekGap;
         long soloDrive;
         int reduced;
-        List<Long> extended = new ArrayList<>(), fullWeeks = new ArrayList<>();
+        List<Long> extended = new ArrayList<>();
+        /** {inicio, fin}: semanales de 45 h, reducidos ya acabados y huecos largos. Y {inicio, duracion} de los que pueden compensar. */
+        List<long[]> fulls = new ArrayList<>(), shorts = new ArrayList<>(), gaps = new ArrayList<>(), rests = new ArrayList<>();
         List<Fault> faults = new ArrayList<>();
         List<Debt> debts = new ArrayList<>();
         /** Descansos que cierran una jornada, con su nombre. */
@@ -98,7 +100,7 @@ public final class Engine {
             if (type != REST) {
                 if (dayStart < 0) dayStart = s;
                 if (ev.crew) crewSeen = true;
-                if (type == UNKNOWN && d >= 15 * MIN) { contGap = dayGap = true; weekGap |= d >= 24 * H; }
+                if (type == UNKNOWN && d >= 15 * MIN) { contGap = dayGap = true; if (d >= 24 * H) { weekGap = true; gaps.add(new long[]{s, e}); } }
                 if (type == DRIVE) {
                     if (cont <= CONT && cont + d > CONT) contOver = s + CONT - cont;
                     cont += d; dayDrive += d;
@@ -128,7 +130,7 @@ public final class Engine {
                 nights.put(s, d >= 45 * H ? "Descanso semanal" : d >= 24 * H ? "Descanso semanal reducido" : name);
                 endDay();
                 if (d >= 24 * H) weekly(s, e, d, open);
-                pay(s, d);
+                rests.add(new long[]{s, d});
             } else if (d >= 7 * H && !open && e > win - 9 * H) {
                 // La Comision recomienda dar por acabada la jornada con 7 h de descanso, aunque sea insuficiente.
                 if (!dayGap) fault(s, "Descanso diario", hm(d, false) + (d >= 9 * H ? " con los 3 reducidos ya usados" : " (mínimo 9:00)"));
@@ -140,14 +142,8 @@ public final class Engine {
         private void weekly(long s, long e, long d, boolean open) {
             long limit = weekRestEnd + 144 * H;
             if (weekRestEnd >= 0 && !weekGap && s > limit) fault(limit, "Descanso semanal", "Empezó " + hm(s - limit, false) + " tarde");
-            long week = monday(s, zone, 0);
-            if (d >= 45 * H) { fullWeeks.add(week); shortWeek = -1; }
-            else if (!open) {
-                if (shortWeek >= 0 && shortWeek != week) fault(s, "Dos semanales reducidos seguidos",
-                        "Solo vale en transporte internacional, fuera del país de la empresa y con condiciones");
-                shortWeek = week;
-                debts.add(new Debt(s, 45 * H - d, monday(s, zone, 4)));
-            }
+            if (d >= 45 * H) fulls.add(new long[]{s, e});
+            else if (!open) { shorts.add(new long[]{s, e}); debts.add(new Debt(s, 45 * H - d, monday(s, zone, 4))); }
             weekRestEnd = e; reduced = 0; weekGap = false;
         }
 
@@ -266,7 +262,6 @@ public final class Engine {
         r.pauseDone = cur.type == REST && r.elapsed >= (pre.first15 ? 30 : 45) * MIN && r.elapsed < 9 * H;
         r.nights = st.nights;
         review(r, st, l, now, zone, settled);
-        r.needFull = pre.shortWeek >= 0 && st.shortWeek >= 0;
         if (cur.type == REST && r.elapsed >= 24 * H && r.elapsed < 45 * H) {
             r.wouldOwe = 45 * H - r.elapsed; r.wouldOweBy = monday(cur.start, zone, 4);
         }
@@ -281,6 +276,56 @@ public final class Engine {
         if (cur.type != REST) repeats(r, now);
         r.marks.sort((a, b) -> Long.compare(a.at, b.at));
         return r;
+    }
+
+    /** Descansos que tocan alguna semana de las que van de from a to. */
+    private static int touching(List<long[]> l, long from, long to) {
+        int n = 0;
+        for (long[] x : l) if (x[0] < to && x[1] > from) n++;
+        return n;
+    }
+
+    private static boolean needFull(State st, java.util.Set<Long> full, long ref) {
+        long prev = monday(ref, st.zone, -1);
+        return !full.contains(prev) && !full.contains(ref) && touching(st.shorts, prev, monday(ref, st.zone, 1)) > 0;
+    }
+
+    /** Art. 8.6: la semana w y la siguiente, ya acabadas, sin ningun semanal de 45 h. Con datos incompletos no se juzga. */
+    private static boolean bad(State st, java.util.Set<Long> full, long w, long first, long now, long resting) {
+        long next = monday(w, st.zone, 1), end = monday(w, st.zone, 2);
+        return first <= w && end <= now && resting >= end && !full.contains(w) && !full.contains(next)
+                && touching(st.gaps, w, end) == 0 && touching(st.shorts, w, end) > 1;
+    }
+
+    /**
+     * Semanas que tienen un semanal de 45 h. Art. 8.9: el que cae entre dos semanas cuenta en una u otra, no en las dos.
+     * Cuenta en la que empieza, salvo que pasarlo a la otra evite un problema y en la primera quede otro semanal.
+     */
+    private static java.util.Set<Long> cover(State st, long first, long now, long ref, long resting) {
+        ZoneId z = st.zone;
+        java.util.Set<Long> fixed = new java.util.HashSet<>();
+        List<Long> movable = new ArrayList<>();
+        for (long[] x : st.fulls) {
+            long a = monday(x[0], z, 0), b = monday(x[1] - 1, z, 0);
+            // Con 90 h o mas caben dos de 45: la semana en que empieza y las que tienen 45 h enteras.
+            if (x[1] - x[0] >= 90 * H) {
+                for (long w = a; w <= b; w = monday(w, z, 1))
+                    if (w == a || Math.min(x[1], monday(w, z, 1)) - w >= 45 * H) fixed.add(w);
+                continue;
+            }
+            boolean other = touching(st.fulls, a, monday(a, z, 1)) + touching(st.shorts, a, monday(a, z, 1)) > 1;
+            if (a != b && other && movable.size() < 10) movable.add(a); else fixed.add(a);
+        }
+        java.util.Set<Long> best = null;
+        long bestCost = Long.MAX_VALUE;
+        for (int m = 0; m < 1 << movable.size(); m++) {
+            java.util.Set<Long> c = new java.util.HashSet<>(fixed);
+            for (int i = 0; i < movable.size(); i++) c.add(monday(movable.get(i), z, m >> i & 1));
+            long cost = Integer.bitCount(m) + (needFull(st, c, ref) ? 100 : 0);
+            for (long w = monday(first, z, 0); w < now; w = monday(w, z, 1)) if (bad(st, c, w, first, now, resting)) cost += 1000;
+            if (cost < bestCost) { bestCost = cost; best = c; }
+        }
+        return best;
     }
 
     /** Cierra el repaso de infracciones y compensaciones con lo que sigue abierto. */
@@ -300,9 +345,23 @@ public final class Engine {
             if (before + d > 90 * H) st.fault(w, "Conducción en 2 semanas", hm(before + d, false) + " (máximo 90:00)");
             before = d;
         }
+        // El plazo del proximo semanal se mira en la semana del descanso en curso si ya es semanal; si no, en la de hoy.
+        long ref = monday(r.act == REST && r.elapsed >= 24 * H ? r.actStart : now, zone, 0);
+        java.util.Set<Long> full = cover(st, l.get(0).start, now, ref, r.act == REST ? r.actStart : Long.MAX_VALUE);
+        r.needFull = needFull(st, full, ref);
+        for (long w = monday(l.get(0).start, zone, 0); w < now; w = monday(w, zone, 1))
+            if (bad(st, full, w, l.get(0).start, now, r.act == REST ? r.actStart : Long.MAX_VALUE)) {
+                long at = w;
+                for (long[] x : st.shorts) if (x[0] < monday(w, zone, 2)) at = x[0];
+                java.time.format.DateTimeFormatter f = java.time.format.DateTimeFormatter.ofPattern("d MMM", new java.util.Locale("es"));
+                st.fault(at, "Dos semanas sin semanal normal", "Del " + f.format(Instant.ofEpochMilli(w).atZone(zone)) + " al "
+                        + f.format(Instant.ofEpochMilli(monday(w, zone, 2) - H).atZone(zone)) + " no hay ninguno de 45 h (hace falta uno)");
+            }
+        // Si esa semana hubo otro descanso de 45 h, el corto no era el semanal obligatorio y no se compensa.
+        st.debts.removeIf(x -> settled.contains(x.rest) || full.contains(monday(x.rest, zone, 0)));
+        for (long[] x : st.rests) st.pay(x[0], x[1]);
         for (Debt x : st.debts) {
-            // Si esa semana hubo otro descanso de 45 h, el corto no era el semanal obligatorio.
-            if (x.paid || settled.contains(x.rest) || st.fullWeeks.contains(monday(x.rest, zone, 0))) continue;
+            if (x.paid) continue;
             if (now >= x.by) st.fault(x.by, "Compensación semanal", hm(x.owed, true) + " sin compensar a tiempo");
             else r.debts.add(x);
         }
