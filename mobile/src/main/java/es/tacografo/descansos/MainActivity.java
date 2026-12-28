@@ -37,6 +37,8 @@ public class MainActivity extends Activity {
     private final Handler h = new Handler(Looper.getMainLooper());
     private RingView ring;
     private ScrollView scroll;
+    private final java.util.Set<Long> flipped = new java.util.HashSet<>();
+    private int blocksShown = 14;
     private TextView trialClock;
     private View stopRing, trialLink, muted, noVolume;
     private LinearLayout crew, quiet;
@@ -150,7 +152,7 @@ public class MainActivity extends Activity {
         info = column();
         main.addView(info);
         main.addView(header("Actividades"));
-        main.addView(text("Toca una para corregirla o borrarla.", 14, RingView.DIM, false));
+        main.addView(text("Toca una jornada para abrirla y una actividad para corregirla.", 14, RingView.DIM, false));
         history = column();
         main.addView(history);
         main.addView(link("+ Añadir actividad pasada", LINK, this::addPast));
@@ -451,7 +453,7 @@ public class MainActivity extends Activity {
         row("Conducción en 2 semanas", Engine.hm(s.fortDrive, false) + " de 90:00", s.fortDrive > 90 * Engine.H);
         row("Posibles infracciones", s.faults.isEmpty() ? "Ninguna" : "" + s.faults.size(), !s.faults.isEmpty(),
                 s.faults.isEmpty() ? null : () -> showFaults(s));
-        showHistory(evs, now);
+        showHistory(evs, s, now);
     }
 
     private void weeklyLine(String t, int color) {
@@ -559,27 +561,118 @@ public class MainActivity extends Activity {
         }
     }
 
-    private void showHistory(List<Engine.Ev> evs, long now) {
+    private static String fmt(String pattern, long t) {
+        return DateTimeFormatter.ofPattern(pattern, new Locale("es")).format(Instant.ofEpochMilli(t).atZone(ZoneId.systemDefault()));
+    }
+
+    private static boolean sameDay(long a, long b) { return fmt("yyyyMMdd", a).equals(fmt("yyyyMMdd", b)); }
+
+    /** Actividades por jornadas, plegadas salvo la ultima, con los descansos largos entre medias. */
+    private void showHistory(List<Engine.Ev> evs, Engine.Status s, long now) {
         history.removeAllViews();
-        String today = day(now).substring(0, day(now).length() - 5);
-        for (int i = evs.size() - 1; i >= Math.max(0, evs.size() - 80); i--) {
-            Engine.Ev e = evs.get(i);
+        List<Engine.Block> all = Engine.blocks(evs, s, now);
+        boolean latest = true;
+        for (int i = 0; i < Math.min(all.size(), blocksShown); i++) {
+            Engine.Block b = all.get(i);
+            LinearLayout.LayoutParams p = gap(8);
+            if (b.gap != null) { history.addView(separator(b), p); continue; }
+            history.addView(shift(b, latest != flipped.contains(b.from), now), p);
+            latest = false;
+        }
+        if (all.size() > blocksShown) history.addView(link("Ver anteriores", LINK, () -> { blocksShown += 14; shown = ""; refresh(); }));
+    }
+
+    private View separator(Engine.Block b) {
+        Engine.Ev e = b.evs.get(0);
+        LinearLayout l = new LinearLayout(this);
+        l.setGravity(Gravity.CENTER_VERTICAL);
+        l.setMinimumHeight(dp(58));
+        View bar = new View(this);
+        bar.setBackgroundColor(RingView.COLORS[e.type]);
+        l.addView(bar, lp(dp(4), dp(44), 0));
+        LinearLayout.LayoutParams ip = lp(dp(22), dp(22), 0);
+        ip.setMargins(dp(12), 0, dp(12), 0);
+        l.addView(icon(e.type, RingView.COLORS[e.type]), ip);
+        LinearLayout t = column();
+        t.addView(text(b.gap, 15, 0xFFFFFFFF, true));
+        t.addView(text(fmt("EEE HH:mm", b.from) + " → " + (b.open ? "ahora" : fmt("EEE HH:mm", b.to)), 14, RingView.DIM, false));
+        l.addView(t, lp(0, -2, 1));
+        TextView d = text(Engine.hm(b.to - b.from, false), 17, 0xFFFFFFFF, true);
+        d.setPadding(dp(8), 0, dp(14), 0);
+        l.addView(d);
+        l.setOnClickListener(v -> edit(e));
+        return l;
+    }
+
+    private View shift(Engine.Block b, boolean unfolded, long now) {
+        LinearLayout c = column();
+        c.setPadding(dp(14), dp(12), dp(14), dp(12));
+        c.setBackground(box(0xFF171C22));
+        LinearLayout head = new LinearLayout(this);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout t = column();
+        t.addView(text(b.open || sameDay(b.from, now) ? "Jornada de hoy"
+                : "Jornada del " + fmt(fmt("MM", b.from).equals(fmt("MM", now)) ? "EEEE d" : "EEEE d 'de' MMMM", b.from), 17, 0xFFFFFFFF, true));
+        t.addView(text(b.open ? fmt("EEE d", b.from) + ", desde las " + Engine.clock(b.from)
+                : Engine.clock(b.from) + " → " + (sameDay(b.from, b.to) ? "" : fmt("EEE", b.to) + " ") + Engine.clock(b.to), 14, RingView.DIM, false));
+        head.addView(t, lp(0, -2, 1));
+        ImageView arrow = new ImageView(this);
+        arrow.setImageResource(R.drawable.ic_flecha);
+        arrow.setRotation(unfolded ? 180 : 0);
+        arrow.setContentDescription(unfolded ? "Plegar" : "Desplegar");
+        head.addView(arrow, lp(dp(24), dp(24), 0));
+        c.addView(head);
+        LinearLayout sums = new LinearLayout(this);
+        sums.setGravity(Gravity.CENTER_VERTICAL);
+        sums.setPadding(0, dp(8), 0, 0);
+        for (int type : new int[]{Engine.DRIVE, Engine.WORK, Engine.AVAIL, Engine.REST, Engine.UNKNOWN}) {
+            if (b.total[type] == 0) continue;
+            sums.addView(icon(type, RingView.COLORS[type]), lp(dp(19), dp(19), 0));
+            TextView v = text(Engine.hm(b.total[type], false), 15.5f, 0xFFFFFFFF, true);
+            v.setPadding(dp(6), 0, dp(14), 0);
+            sums.addView(v);
+        }
+        c.addView(sums);
+        View.OnClickListener fold = v -> {
+            if (!flipped.remove(b.from)) flipped.add(b.from);
+            shown = "";
+            refresh();
+        };
+        c.setOnClickListener(fold);
+        if (!unfolded) return c;
+        View rule = new View(this);
+        rule.setBackgroundColor(0xFF2A313A);
+        LinearLayout.LayoutParams rp = lp(-1, Math.max(1, dp(1)), 0);
+        rp.setMargins(0, dp(12), 0, dp(2));
+        c.addView(rule, rp);
+        for (int i = b.evs.size() - 1; i >= 0; i--) {
+            Engine.Ev e = b.evs.get(i);
             LinearLayout l = new LinearLayout(this);
             l.setGravity(Gravity.CENTER_VERTICAL);
-            l.setMinimumHeight(dp(50));
-            l.addView(icon(e.type, RingView.COLORS[e.type]), lp(dp(22), dp(22), 0));
+            l.setMinimumHeight(dp(46));
+            TextView at = text(Engine.clock(e.start), 15, RingView.DIM, false);
+            at.setMinWidth(dp(54));
+            l.addView(at);
+            l.addView(icon(e.type, RingView.COLORS[e.type]), lp(dp(21), dp(21), 0));
             TextView n = text(Engine.NAMES[e.type] + (e.crew ? " (equipo)" : ""), 16, 0xFFFFFFFF, false);
-            n.setPadding(dp(12), 0, dp(8), 0);
-            l.addView(n, lp(0, -2, 1));
-            String at = day(e.start);
-            l.addView(text(at.startsWith(today) ? Engine.clock(e.start) : at, 15, RingView.DIM, false));
-            TextView d = text(Engine.hm((i + 1 < evs.size() ? evs.get(i + 1).start : now) - e.start, false), 16, 0xFFFFFFFF, true);
+            n.setPadding(dp(11), 0, dp(8), 0);
+            l.addView(n);
+            if (b.open && i == b.evs.size() - 1) {
+                TextView live = text("ahora", 12, DARK, true);
+                live.setPadding(dp(7), dp(2), dp(7), dp(2));
+                live.setBackground(box(RingView.COLORS[e.type]));
+                l.addView(live);
+            }
+            TextView d = text(Engine.hm(b.end(i) - e.start, false), 16, 0xFFFFFFFF, true);
             d.setGravity(Gravity.END);
-            d.setMinWidth(dp(58));
-            l.addView(d);
+            l.addView(d, lp(0, -2, 1));
             l.setOnClickListener(v -> edit(e));
-            history.addView(l);
+            c.addView(l);
+            // La lista va hacia atras: al pasar de medianoche se dice de que dia es lo que sigue.
+            if (i > 0 && !sameDay(b.evs.get(i - 1).start, e.start))
+                c.addView(text(fmt("EEEE d", b.evs.get(i - 1).start), 14, RingView.DIM, true));
         }
+        return c;
     }
 
     /** Pone el ultimo descanso con inicio y fin, sin tocar lo que ya haya fuera de ese rato. */

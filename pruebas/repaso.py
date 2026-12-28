@@ -157,6 +157,7 @@ def cuentas():
     vaciar(); actividad('Conducción'); salta('+1 h'); actividad('Descanso'); salta(*['+4 h'] * 7, '+1 h', '+1 h')
     comprueba('avisa de lo que deberas', texto_en_pantalla('Si sales ahora es reducido: deberás (15:00|14:59)'))
     actividad('Otros trabajos'); comprueba('pide 60 h', texto_en_pantalla('^60:00 h$')); comprueba('debe 15 h', texto_en_pantalla('15:00 h que debes'))
+    comprueba('jornada en la lista', texto_en_pantalla('^Jornada de hoy$')); comprueba('semanal en la lista', texto_en_pantalla('^Descanso semanal reducido$')); foto('3b-jornadas')
     comprueba('toca normal', texto_en_pantalla('Tiene que ser normal')); foto('3-semanal')
     actividad('Descanso'); salta(*['+4 h'] * 15); d = anillo(); comprueba('semanal completo', 'semanal completo' in d, d)
     comprueba('nada pendiente', texto_en_pantalla('no debes nada'))
