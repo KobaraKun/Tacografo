@@ -26,7 +26,8 @@ for n in E:
 def pon(n): return sh(C + f'set-watchface --es watchFaceId es.tacografo.esfera.{n}').strip()[-90:]
 for n in E:
     sh('logcat -c'); r = pon(n); time.sleep(9); foto(f'e-{pasada}-{n}'); print(n, r)
-    x = sh('logcat -d'); err = [l[:300] for l in x.splitlines() if re.search(r'(?i)(watchface.*(error|exception|fail|invalid)|DWF|PERMISSION.*COMPLIC)', l) and ' D ' not in l]; print('\n'.join(err[-12:]), flush=True)
+    x = sh('logcat -d'); err = [l[:300] for l in x.splitlines() if re.search(r'(?i)(watchface.*(error|exception|fail|invalid)|DWF.*(fail|wrong|unable|not |null)|PERMISSION.*COMPLIC)', l) and ' D ' not in l]; print('\n'.join(err[-6:]), flush=True)
+    if n == 'disco': print('\n'.join([l[:400] for l in x.splitlines() if 'Disco' in l or 'PHOTO' in l][-12:]))
     if 'result=1' not in r: mal = True
 if pasada == 'a':
     sh('svc power stayon false')

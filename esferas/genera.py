@@ -35,7 +35,7 @@ def texto(x, base, talla, que, color='#FFFFFF', letra='media', w=300, ali='CENTE
     dentro = f'<Template>{q(exprs[0])}' + ''.join(f'<Parameter expression="{q(p)}"/>' for p in exprs[1:]) + '</Template>' if exprs else q(que)
     if mayus: dentro = f'<Upper>{dentro}</Upper>'
     return (f'<PartText x="{e(izq)}" y="{e(arriba)}" width="{e(w)}" height="{e(alto)}">{extra}<Text align="{ali}" ellipsis="FALSE" maxLines="1">'
-            f'<Font family="{letra}" size="{n(talla)}" color="{color}">{dentro}</Font></Text></PartText>')
+            f'<Font family="{letra}" size="{e(talla)}" color="{color}">{dentro}</Font></Text></PartText>')
 TEXTO, TITULO = ('%s', '[COMPLICATION.TEXT]'), ('%s', '[COMPLICATION.TITLE]')
 FECHA = ('%s %s %s', '[DAY_OF_WEEK_S]', '[DAY]', '[MONTH_S]'); FECHA2 = ('%s %s', '[DAY_OF_WEEK_S]', '[DAY]')
 def icono(x, y, t, color): return f'<PartImage x="{e(x - t / 2)}" y="{e(y - t / 2)}" width="{e(t)}" height="{e(t)}" tintColor="{color}"><Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/></PartImage>'
@@ -58,7 +58,7 @@ def hora(x, base, talla, color='#FFFFFF', formato='hh:mm', w=420, extra=''):
     def una(f, k):
         t = talla * k; alto = t * 1.3; arriba = base - talla * .3555 - alto / 2; peso = ' weight="BOLD"' if f == 'SYNC_TO_DEVICE' else ''
         return (f'<DigitalClock x="{e(x - w / 2)}" y="{e(arriba)}" width="{e(w)}" height="{e(alto)}">{extra}<TimeText format="{formato}" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="{e(w)}" height="{e(alto)}">'
-                f'<Font family="{f}" size="{n(t)}" color="{color}"{peso}/></TimeText></DigitalClock>')
+                f'<Font family="{f}" size="{e(t)}" color="{color}"{peso}/></TimeText></DigitalClock>')
     return lista('letra', [una(f, k) for f, k, _ in LETRAS])
 
 # ---- Huecos de datos
@@ -144,9 +144,9 @@ def cuadro_camion():
     dial += ''.join(texto(punto(a(i / 4.5), 145)[0], punto(a(i / 4.5), 145)[1] + 9.5, 27, str(i), letra='normal', w=50) for i in range(5))
     aguja = f'<PartImage x="{e(215)}" y="{e(46)}" width="{e(24)}" height="{e(181)}" pivotX="0.5" pivotY="1.0" tintColor="{C0}"><Transform target="angle" value="{q("-125 + 250 * " + PARTE)}"/><Image resource="aguja_cuadro"/></PartImage>'
     barra = dibuja(caja(143, 394, 167, 9, 3, '#2B333B') + caja(143, 394, 1, 9, 3, C0, ancho=f'{PARTE} * {167 * K:.1f}') + ''.join(f'<Rectangle x="{n(143 + i * 19 - 4)}" y="{n(392)}" width="{n(4)}" height="{n(13)}"><Fill color="[CONFIGURATION.fondo.0]"/></Rectangle>' for i in range(1, 9)), '', 0, 0)
-    return color() + fondo() + LETRA(), FONDO + dial + hueco(0, 'Aguja de conducción', borde(196, 22), {'RANGED_VALUE': aguja}, ('Seguida', 'RANGED_VALUE'), NADA) + \
+    return color() + fondo() + LETRA() + AUTO(), FONDO + dial + hueco(0, 'Aguja de conducción', borde(196, 22), {'RANGED_VALUE': aguja}, ('Seguida', 'RANGED_VALUE'), NADA) + \
         dibuja(bola(227, 227, 62, '#2B333B') + bola(227, 227, 59, '#12161A')) + \
-        hueco(1, 'Cuenta atrás', ovalo(62, 62, 60), {'RANGED_VALUE': icono(62, 30, 24, C0) + texto(62, 73, 40, TEXTO, letra='normal', w=112) + texto(62, 97, 17, TITULO, DIM, w=96)}, ('Esfera', 'RANGED_VALUE'), NADA, 165, 165, 124, 124) + \
+        hueco(1, 'Cuenta atrás', ovalo(62, 62, 60), {'RANGED_VALUE': segun(lambda c: icono(62, 30, 24, c)) + texto(62, 73, 40, TEXTO, letra='normal', w=112) + texto(62, 97, 17, TITULO, DIM, w=96)}, ('Esfera', 'RANGED_VALUE'), NADA, 165, 165, 124, 124) + \
         hora(227, 347, 68, w=240) + texto(227, 378, 20, FECHA, DIM, w=200, mayus=True) + \
         hueco(2, 'Conducción de hoy', cuadro(143, 386, 168, 48), {'RANGED_VALUE': barra + texto(227, 428, 17, ('hoy %s de 9 h', '[COMPLICATION.TEXT]'), DIM, 'texto', 190)}, ('Hoy', 'RANGED_VALUE'), NADA)
 
