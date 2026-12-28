@@ -129,7 +129,7 @@ d = anillo(); comprueba('faltan 30 min', re.search(r'Pausa de 45 min: 0:(29|30)$
 salta('+15 min', '+15 min'); d = anillo(); comprueba('limite pasado', re.search(r'45 min: -0:0', d), d)
 salta('+15 min'); comprueba('sale la infraccion', texto_en_pantalla('^1  ›$')); foto('1-limite')
 actividad('Descanso'); salta('+15 min', '+15 min', '+15 min'); d = anillo(); comprueba('pausa de 45', d.startswith('Pausa hecha'), d)
-actividad('Conducción'); d = anillo(); comprueba('vuelve a 4:30', re.search(r'Pausa de 45 min: 4:(29|30)$', d), d)
+actividad('Conducción'); d = anillo(); comprueba('tras 4:45 manda el limite de 9 h', re.search(r'Límite de 9 h de conducción: 4:1[345]$', d), d)
 
 print('Pausa partida')
 vaciar(); actividad('Conducción'); salta('+1 h'); actividad('Descanso'); salta('+15 min')
