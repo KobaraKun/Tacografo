@@ -1,29 +1,82 @@
-Failure [DELETE_FAILED_INTERNAL_ERROR]
-
 Performing Streamed Install
 Success
 
-foto e-i1
-toca Instalar
-foto e-i2
-[('Descansos · Disco', 68, 93, 386, 142), ('Do you want to install this app?', 68, 174, 386, 273), ('INSTALL', 0, 325, 454, 408), ('CANCEL', 0, 408, 454, 454)]
-toca INSTALL
-foto e-i3
-[]
-package:es.tacografo.descansos
-package:es.tacografo.esfera.disco
-
-Broadcasting: Intent { act=com.google.android.wearable.app.DEBUG_SURFACE flg=0x400000 (has extras) }
+disco Performing Streamed Install
+Success
+gigante Performing Streamed Install
+Success
+agujas Performing Streamed Install
+Success
+cuadro Performing Streamed Install
+Success
+aros Performing Streamed Install
+Success
+digital Performing Streamed Install
+Success
+disco =0x400000 (has extras) }
 Broadcast completed: result=1, data="Favorite Id=[9] Runtime=[2]"
-
-foto e-i4
-Conducir
-foto e-i5
-Trabajo
-foto e-i6
-cierres False d: 159345c4eb2ad7b788d9b1eb3ceb1fbb)
-12-28 18:45:04.343  1072  1072 F DEBUG   :       #10 pc 00000000000520cc  /system/lib64/libbinder.so (android::IPCThreadState::executeCommand(int)+1660) (BuildId: 8e2442e61dce37f4776e1161b0a0ff62)
-12-28 18:45:04.343  1072  1072 F DEBUG   :       #11 pc 0000000000050ce5  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool(bool)+917) (BuildId: 8e2442e61dce37f4776e1161b0a0ff62)
-12-28 18:45:04.343  1072  1072 F DEBUG   :       #12 pc 000000000000b591  /vendor/bin/hw/android.hardware.sensors-service.multihal (main+369) (BuildId: cadfb83c32f08d5cd62183e714544f76)
-12-28 18:45:04.343  1072  1072 F DEBUG   :       #13 pc 0000000000054df2  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+114) (BuildId: 086aece9db6cefe18f63d77a1cc11dc3)
+12-28 21:02:01.360  3457  3499 I DWF:AmbientController: Can not take offload isPreviewMode: false hasTimeRelatedChange: true
+12-28 21:02:03.746  1794  1794 E RWF     : [RwfWatchFaceService] unregisterReceiver exception java.lang.IllegalArgumentException: Receiver not registered: com.google.android.wearable.watchface.common.j@f8bc68d
+12-28 21:02:03.879  1794  1794 E RWF     : [RwfWatchFaceService] unregisterReceiver exception java.lang.IllegalArgumentException: Receiver not registered: com.google.android.wearable.watchface.common.j@7b96426
+12-28 21:02:03.934  1794  1794 E RWF     : [RwfWatchFaceService] unregisterReceiver exception java.lang.IllegalArgumentException: Receiver not registered: com.google.android.wearable.watchface.common.j@83bade0
+12-28 21:02:05.721  1794  1794 E RWF     : [RwfWatchFaceService] unregisterReceiver exception java.lang.IllegalArgumentException: Receiver not registered: com.google.android.wearable.watchface.common.j@703a46d
+12-28 21:02:06.423  1794  1794 E RWF     : [RwfWatchFaceService] unregisterReceiver exception java.lang.IllegalArgumentException: Receiver not registered: com.google.android.wearable.watchface.common.j@9357d0
+12-28 21:02:00.844  3457  3499 I DWF:UserStyleRepositoryHelper: complication id : COMPLICATION.0, primaryProvider : ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.Disco}
+12-28 21:02:00.907   847  1856 D WearServices: [SynchronousComplicationSessionController]onComplicationActivated config=ComplicationConfig{id=23, watchFaceId=WatchFaceId[es.tacografo.esfera.disco,null], watchFaceSlotId=11, provider=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.Disco}, type=8, configActionPending=false, enabled=true}
+12-28 21:02:00.998   847  1856 D WearServices: [ComplicationRequester]cancelScheduledUpdates ComplicationConfig{id=23, watchFaceId=WatchFaceId[es.tacografo.esfera.disco,null], watchFaceSlotId=11, provider=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.Disco}, type=8, configActionPending=false, enabled=true}
+12-28 21:02:01.008   847  1856 D WearServices: [ComplicationRequester]requestUpdateFromProvider ComplicationConfig{id=23, watchFaceId=WatchFaceId[es.tacografo.esfera.disco,null], watchFaceSlotId=11, provider=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.Disco}, type=8, configActionPending=false, enabled=true}
+12-28 21:02:01.018   847  1856 D WearServices: [ComplicationRequester]Scheduling job for ComplicationConfig{id=23, watchFaceId=WatchFaceId[es.tacografo.esfera.disco,null], watchFaceSlotId=11, provider=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.Disco}, type=8, configActionPending=false, enabled=true} delay=600 jobId=1000005
+12-28 21:02:01.452  3457  3457 I DWF:WearComplicationProvider: [11:PHOTO_IMAGE] es.tacografo.descansos/es.tacografo.descansos.Disco
+12-28 21:02:01.503  3457  3457 I DWF:ComplicationSlotFactory: Complication Type is changed id[0] : PHOTO_IMAGE
+12-28 21:02:01.837   743   743 I SysUI   : [WFP2MgmtController]ExternalChangeListener: Handle external UPDATE for WFPFavInfo[Descansos · Disco:9:1]
+12-28 21:02:01.838   743   743 D SysUI   : [WFP2Adapter]setWatchFaces currentFace= WFPFavInfo[Descansos · Disco:9:1] currentPosition= 8
+12-28 21:02:02.302  3457  3457 I DWF:WearComplicationProvider: [11:PHOTO_IMAGE] es.tacografo.descansos/es.tacografo.descansos.Disco
+12-28 21:02:02.302  3457  3457 I DWF:ComplicationSlotFactory: Complication Type is changed id[0] : PHOTO_IMAGE
+12-28 21:02:09.639   743   743 D SysUI   : [StatusIconTrayListener]voiceInService=true, dataInService=true, hasCellHw=true, simStateReady=true, isNetworkConnected=true, mobileDataEnabled=true, connectedToWifi=false, companionDisconnected=true, signalStrength:4
+gigante 0x400000 (has extras) }
+Broadcast completed: result=1, data="Favorite Id=[10] Runtime=[2]"
+12-28 21:02:10.728  3457  3735 E DWF:ResourceManager: Path is empty or null : 
+12-28 21:02:10.747  3457  3735 E DWF:ResourceManager: Path is empty or null : 
+12-28 21:02:10.748  3457  3735 E DWF:ResourceManager: Path is empty or null : 
+12-28 21:02:10.764  3457  3735 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Esfera
+12-28 21:02:10.894  3457  3731 I DWF:AmbientController: Can not take offload isPreviewMode: true hasTimeRelatedChange: false
+12-28 21:02:10.975  3457  3735 I DWF:AmbientController: Can not take offload isPreviewMode: false hasTimeRelatedChange: false
+agujas 0x400000 (has extras) }
+Broadcast completed: result=1, data="Favorite Id=[11] Runtime=[2]"
+12-28 21:02:20.388  3457  3774 E DWF:ResourceManager: Path is empty or null : 
+12-28 21:02:20.388  3457  3774 E DWF:ResourceManager: Path is empty or null : 
+12-28 21:02:20.417  3457  3774 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Esfera
+12-28 21:02:20.417  3457  3774 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Hoy
+12-28 21:02:20.572  3457  3774 I DWF:AmbientController: Can not take offload isPreviewMode: false hasTimeRelatedChange: false
+12-28 21:02:20.582  3457  3770 I DWF:AmbientController: Can not take offload isPreviewMode: true hasTimeRelatedChange: false
+cuadro 0x400000 (has extras) }
+Broadcast completed: result=1, data="Favorite Id=[12] Runtime=[2]"
+12-28 21:02:30.402  3457  3819 E DWF:ResourceManager: Path is empty or null : 
+12-28 21:02:30.413  3457  3819 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Seguida
+12-28 21:02:30.414  3457  3819 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Esfera
+12-28 21:02:30.414  3457  3819 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Hoy
+12-28 21:02:30.518  3457  3816 I DWF:AmbientController: Can not take offload isPreviewMode: true hasTimeRelatedChange: false
+12-28 21:02:30.564  3457  3819 I DWF:AmbientController: Can not take offload isPreviewMode: false hasTimeRelatedChange: false
+aros 0x400000 (has extras) }
+Broadcast completed: result=1, data="Favorite Id=[13] Runtime=[2]"
+12-28 21:02:40.008  3457  3858 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Hoy
+12-28 21:02:40.008  3457  3858 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Semana
+12-28 21:02:40.063  3457  3855 I DWF:AmbientController: Can not take offload isPreviewMode: true hasTimeRelatedChange: false
+12-28 21:02:40.119  3457  3858 I DWF:AmbientController: Can not take offload isPreviewMode: false hasTimeRelatedChange: false
+12-28 21:02:40.127  3457  3457 E WatchFaceService: WatchFace exception observed in onDestroy (may have occurred during init)
+12-28 21:02:40.127  3457  3457 E WatchFaceService: java.lang.IllegalArgumentException: Service not registered: z1.s@dee3b35
+digital 0x400000 (has extras) }
+Broadcast completed: result=1, data="Favorite Id=[14] Runtime=[2]"
+12-28 21:02:49.647  3457  3894 E DWF:ResourceManager: Path is empty or null : 
+12-28 21:02:49.648  3457  3894 E DWF:ResourceManager: Path is empty or null : 
+12-28 21:02:49.657  3457  3894 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Esfera
+12-28 21:02:49.658  3457  3894 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Esfera
+12-28 21:02:49.859  3457  3890 I DWF:AmbientController: Can not take offload isPreviewMode: true hasTimeRelatedChange: false
+12-28 21:02:49.874  3457  3894 I DWF:AmbientController: Can not take offload isPreviewMode: false hasTimeRelatedChange: false
+cierres False k.so (aidl::android::hardware::sensors::_aidl_android_hardware_sensors_ISensors_onTransact(AIBinder*, unsigned int, AParcel const*, AParcel*)+252) (BuildId: 71c6e4a57bf13d1216d12bcbfbd33ce7)
+12-28 21:04:24.552  4382  4382 F DEBUG   :       #09 pc 00000000000102d0  /system/lib64/libbinder_ndk.so (ABBinder::onTransact(unsigned int, android::Parcel const&, android::Parcel*, unsigned int)+144) (BuildId: 159345c4eb2ad7b788d9b1eb3ceb1fbb)
+12-28 21:04:24.552  4382  4382 F DEBUG   :       #10 pc 00000000000520cc  /system/lib64/libbinder.so (android::IPCThreadState::executeCommand(int)+1660) (BuildId: 8e2442e61dce37f4776e1161b0a0ff62)
+12-28 21:04:24.552  4382  4382 F DEBUG   :       #11 pc 0000000000050ce5  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool(bool)+917) (BuildId: 8e2442e61dce37f4776e1161b0a0ff62)
+12-28 21:04:24.552  4382  4382 F DEBUG   :       #12 pc 000000000000b591  /vendor/bin/hw/android.hardware.sensors-service.multihal (main+369) (BuildId: cadfb83c32f08d5cd62183e714544f76)
+12-28 21:04:24.552  4382  4382 F DEBUG   :       #13 pc 0000000000054df2  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+114) (BuildId: 086aece9db6cefe18f63d77a1cc11dc3)
 
