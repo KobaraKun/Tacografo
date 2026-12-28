@@ -35,6 +35,9 @@ if pasada == 'a':
     sh('svc power stayon true')
 estado(*semana, (1, 10 * M), (0, 3 * H), (3, 8 * H))
 for n in ['disco', 'gigante', 'cuadro', 'digital']: pon(n); time.sleep(8); foto(f'e-{pasada}r-{n}')
+if pasada == 'a': # descanso largo, como el de casa: hoy a cero
+    estado(*semana, (1, 10 * M), (0, 3 * H), (3, 15 * H + 36 * M))
+    for n in E: pon(n); time.sleep(8); foto(f'e-c-{n}')
 if pasada == 'a': # la pagina de instalar
     sh(f'am start -W -n {P}/.MainActivity'); time.sleep(4)
     for _ in range(3): sh('input swipe 400 227 60 227 250'); time.sleep(1.5)

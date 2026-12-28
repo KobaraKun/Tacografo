@@ -38,7 +38,7 @@
 </PartDraw>
 <ComplicationSlot x="0" y="0" width="450" height="450" slotId="0" displayName="hueco_0" supportedTypes="RANGED_VALUE EMPTY">
 <DefaultProviderPolicy primaryProvider="es.tacografo.descansos/es.tacografo.descansos.Esfera" primaryProviderType="RANGED_VALUE" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
-<BoundingArc centerX="225" centerY="225" width="404.4" height="404.4" thickness="25.8" startAngle="0" endAngle="360"/>
+<BoundingOval x="0" y="0" width="450" height="450"/>
 <Complication type="RANGED_VALUE">
 <PartDraw x="0" y="0" width="450" height="450" >
 <Arc centerX="225.0" centerY="225.0" width="404.4" height="404.4" startAngle="0" endAngle="360">
@@ -46,6 +46,7 @@
 </Arc>
 </PartDraw>
 <PartDraw x="0" y="0" width="450" height="450" >
+<Transform target="alpha" value="[COMPLICATION.RANGED_VALUE_VALUE] &gt; [COMPLICATION.RANGED_VALUE_MIN] ? 255 : 0"/>
 <Arc centerX="225.0" centerY="225.0" width="404.4" height="404.4" startAngle="0" endAngle="1">
 <Stroke color="[CONFIGURATION.aros.0]" thickness="23.8" cap="ROUND"/>
 <Transform target="endAngle" value="clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.002, 0.9999) * 360"/>
@@ -70,7 +71,7 @@
 </ComplicationSlot>
 <ComplicationSlot x="0" y="0" width="450" height="450" slotId="1" displayName="hueco_1" supportedTypes="RANGED_VALUE EMPTY">
 <DefaultProviderPolicy primaryProvider="es.tacografo.descansos/es.tacografo.descansos.Hoy" primaryProviderType="RANGED_VALUE" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
-<BoundingArc centerX="225" centerY="225" width="344.9" height="344.9" thickness="25.8" startAngle="0" endAngle="360"/>
+<BoundingOval x="0" y="0" width="450" height="450"/>
 <Complication type="RANGED_VALUE">
 <PartDraw x="0" y="0" width="450" height="450" >
 <Arc centerX="225.0" centerY="225.0" width="344.9" height="344.9" startAngle="0" endAngle="360">
@@ -78,6 +79,7 @@
 </Arc>
 </PartDraw>
 <PartDraw x="0" y="0" width="450" height="450" >
+<Transform target="alpha" value="[COMPLICATION.RANGED_VALUE_VALUE] &gt; [COMPLICATION.RANGED_VALUE_MIN] ? 255 : 0"/>
 <Arc centerX="225.0" centerY="225.0" width="344.9" height="344.9" startAngle="0" endAngle="1">
 <Stroke color="[CONFIGURATION.aros.1]" thickness="23.8" cap="ROUND"/>
 <Transform target="endAngle" value="clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.002, 0.9999) * 360"/>
@@ -102,7 +104,7 @@
 </ComplicationSlot>
 <ComplicationSlot x="0" y="0" width="450" height="450" slotId="2" displayName="hueco_2" supportedTypes="RANGED_VALUE EMPTY">
 <DefaultProviderPolicy primaryProvider="es.tacografo.descansos/es.tacografo.descansos.Semana" primaryProviderType="RANGED_VALUE" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
-<BoundingArc centerX="225" centerY="225" width="285.5" height="285.5" thickness="25.8" startAngle="0" endAngle="360"/>
+<BoundingOval x="0" y="0" width="450" height="450"/>
 <Complication type="RANGED_VALUE">
 <PartDraw x="0" y="0" width="450" height="450" >
 <Arc centerX="225.0" centerY="225.0" width="285.5" height="285.5" startAngle="0" endAngle="360">
@@ -110,6 +112,7 @@
 </Arc>
 </PartDraw>
 <PartDraw x="0" y="0" width="450" height="450" >
+<Transform target="alpha" value="[COMPLICATION.RANGED_VALUE_VALUE] &gt; [COMPLICATION.RANGED_VALUE_MIN] ? 255 : 0"/>
 <Arc centerX="225.0" centerY="225.0" width="285.5" height="285.5" startAngle="0" endAngle="1">
 <Stroke color="[CONFIGURATION.aros.2]" thickness="23.8" cap="ROUND"/>
 <Transform target="endAngle" value="clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.002, 0.9999) * 360"/>

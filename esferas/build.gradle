@@ -7,7 +7,7 @@ android {
     defaultConfig {
         minSdk 34
         targetSdk 34
-        versionCode 1 // subirlo al cambiar una esfera, y tambien Caras.VERSION en la app del reloj
+        versionCode 2 // subirlo al cambiar una esfera, y tambien Caras.VERSION en la app del reloj
         versionName "1.${versionCode}"
     }
     signingConfigs {

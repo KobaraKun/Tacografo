@@ -113,7 +113,7 @@
 </PartText>
 <ComplicationSlot x="0" y="0" width="450" height="450" slotId="0" displayName="hueco_0" supportedTypes="RANGED_VALUE EMPTY">
 <DefaultProviderPolicy primaryProvider="es.tacografo.descansos/es.tacografo.descansos.Seguida" primaryProviderType="RANGED_VALUE" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
-<BoundingArc centerX="225" centerY="225" width="388.5" height="388.5" thickness="21.8" startAngle="0" endAngle="360"/>
+<BoundingOval x="0" y="0" width="450" height="450"/>
 <Complication type="RANGED_VALUE">
 <PartImage x="213" y="46" width="24" height="179" pivotX="0.5" pivotY="1.0" tintColor="[CONFIGURATION.color.0]">
 <Transform target="angle" value="-125 + 250 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.002, 0.9999)"/>
