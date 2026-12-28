@@ -42,7 +42,7 @@ public class MainActivity extends Activity {
     private LinearLayout crew;
     private TextView crewText;
     private Switch crewSwitch;
-    private LinearLayout trialBox, welcome, main, cards, info, history;
+    private LinearLayout trialBox, weekly, welcome, main, cards, info, history;
     private final LinearLayout[] buttons = new LinearLayout[4];
     private String shown = "";
     private final Runnable tick = new Runnable() {
@@ -137,6 +137,10 @@ public class MainActivity extends Activity {
         crew.addView(crewSwitch);
         crew.setOnClickListener(v -> askCrew());
         main.addView(crew, gap(8));
+        weekly = column();
+        weekly.setPadding(dp(14), dp(13), dp(14), dp(14));
+        weekly.setBackground(box(0xFF171C22));
+        main.addView(weekly, gap(8));
         main.addView(header("Semana"));
         info = column();
         main.addView(info);
@@ -366,22 +370,56 @@ public class MainActivity extends Activity {
         crewSwitch.setChecked(s.crewNow);
         crewText.setText(s.crewDay ? "Descanso dentro de 30 h" : s.crewNow ? "Esta jornada no cumple como equipo"
                 : "Con otro conductor a bordo");
+        showWeekly(s, now);
         info.removeAllViews();
         row("Días de 10 h", s.extendedUsed + " de 2", s.extendedUsed > 2);
         row("Descansos reducidos", s.reducedUsed + " de 3", false);
-        row("Descanso semanal", s.weeklyBy < 0 ? "Añade el último" : day(s.weeklyBy),
-                s.weeklyBy >= 0 && now > s.weeklyBy && s.act != Engine.REST, s.weeklyBy < 0 ? this::lastRest : null);
-        if (s.debts.isEmpty()) row("Compensación pendiente", "Ninguna", false);
-        else {
-            Engine.Debt d = s.debts.get(0);
-            row("Compensación pendiente", s.debts.size() > 1 ? s.debts.size() + " descansos" : Engine.hm(d.owed, true) + " h", false, () -> showDebts(s));
-        }
         row("Conducción esta semana", Engine.hm(s.weekDrive, false) + " de 56:00", s.weekDrive > 56 * Engine.H);
         row("Conducción en 2 semanas", Engine.hm(s.fortDrive, false) + " de 90:00", s.fortDrive > 90 * Engine.H);
         row("Posibles infracciones", s.faults.isEmpty() ? "Ninguna" : "" + s.faults.size(), !s.faults.isEmpty(),
                 s.faults.isEmpty() ? null : () -> showFaults(s));
         showHistory(evs, now);
     }
+
+    private void weeklyLine(String t, int color) {
+        TextView v = text(t, 15, color, false);
+        v.setPadding(0, dp(5), 0, 0);
+        weekly.addView(v);
+    }
+
+    /** Cuanto tiene que durar el proximo descanso semanal, con lo que se debe de los reducidos. */
+    private void showWeekly(Engine.Status s, long now) {
+        weekly.removeAllViews();
+        int white = 0xFFFFFFFF, amber = RingView.COLORS[Engine.WORK];
+        long owed = s.owed(), total = 45 * Engine.H + owed;
+        boolean resting = s.act == Engine.REST, inWeekly = resting && s.elapsed >= 24 * Engine.H;
+        weekly.addView(text(inWeekly ? "Descanso semanal en curso" : "Próximo descanso semanal", 14, RingView.DIM, false));
+        weekly.addView(text(Engine.hm(inWeekly ? s.elapsed : total, false) + " h", 26, white, true));
+        if (owed > 0) weeklyLine((inWeekly ? "Para saldar: " : "") + "45 h + " + Engine.hm(owed, true) + " h que debes"
+                + (inWeekly ? " = " + Engine.hm(total, true) + " h" : ""), white);
+        if (s.wouldOwe > 0) {
+            weeklyLine("Si sales ahora es reducido: deberás " + Engine.hm(s.wouldOwe, true) + " h antes del " + dayOnly(s.wouldOweBy), amber);
+            if (s.needFull) weeklyLine("El anterior ya fue reducido: este debería llegar a 45 h", RingView.ALERT);
+        } else if (!inWeekly) {
+            if (s.needFull) weeklyLine("Tiene que ser normal. El siguiente ya podrá ser reducido.", amber);
+            else if (s.weeklyBy >= 0) weeklyLine("O reducido desde 24 h: deberías lo que falte hasta 45 h.", RingView.DIM);
+        }
+        if (resting) {
+            StringBuilder b = new StringBuilder();
+            for (long t : new long[]{24 * Engine.H, 45 * Engine.H, total})
+                if (t > s.elapsed && (t != total || owed > 0)) b.append(b.length() > 0 ? "\n" : "")
+                        .append(Engine.hm(t, true)).append(" h: ").append(day(s.actStart + t));
+            if (b.length() > 0) weeklyLine(b.toString(), RingView.DIM);
+        }
+        if (!resting && s.weeklyBy >= 0) weeklyLine("Empiézalo antes del " + day(s.weeklyBy), now > s.weeklyBy ? RingView.ALERT : RingView.DIM);
+        if (owed > 0) weeklyLine("Compensa" + (s.debts.size() > 1 ? " la primera" : "") + " antes del " + dayOnly(s.debts.get(0).by) + "  ›", LINK);
+        else if (s.weeklyBy < 0 && !inWeekly) weeklyLine("Añade tu último descanso semanal  ›", LINK);
+        weekly.setOnClickListener(owed > 0 ? v -> showDebts(s) : s.weeklyBy < 0 ? v -> lastRest() : null);
+        weekly.setClickable(owed > 0 || s.weeklyBy < 0);
+    }
+
+    /** Los plazos acaban a las 0:00 del lunes: se dice ese lunes, que ya no cuenta. */
+    private static String dayOnly(long t) { String d = day(t); return d.substring(0, d.length() - 7); }
 
     private void showFaults(Engine.Status s) {
         StringBuilder b = new StringBuilder();
@@ -394,7 +432,7 @@ public class MainActivity extends Activity {
         String[] n = new String[s.debts.size()];
         for (int i = 0; i < n.length; i++) {
             Engine.Debt d = s.debts.get(i);
-            n[i] = Engine.hm(d.owed, true) + " h del descanso del " + day(d.rest) + "\nHasta el " + day(d.by - Engine.MIN);
+            n[i] = Engine.hm(d.owed, true) + " h del descanso del " + day(d.rest) + "\nAntes del " + dayOnly(d.by);
         }
         new AlertDialog.Builder(this).setTitle("Compensación pendiente").setItems(n, (d, i) ->
                 new AlertDialog.Builder(this).setTitle("¿Ya la has compensado?")

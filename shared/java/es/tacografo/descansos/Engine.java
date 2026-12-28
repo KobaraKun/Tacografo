@@ -171,6 +171,11 @@ public final class Engine {
         /** Posibles infracciones, de la mas reciente a la mas antigua, y compensaciones pendientes. */
         public List<Fault> faults = new ArrayList<>();
         public List<Debt> debts = new ArrayList<>();
+        /** El ultimo semanal fue reducido: el proximo tiene que ser de 45 h. */
+        public boolean needFull;
+        /** Horas que se deberian si el descanso en curso (24-45 h) acabara ahora, y hasta cuando. */
+        public long wouldOwe, wouldOweBy;
+        public long owed() { long t = 0; for (Debt d : debts) t += d.owed; return t; }
         public int reducedUsed, extendedUsed;
         /** Hora limite para empezar el descanso diario; -1 si no hay jornada abierta. */
         public long restNormalBy = -1, restReducedBy = -1;
@@ -248,6 +253,10 @@ public final class Engine {
         r.marks.sort((a, b) -> Long.compare(a.at, b.at));
         r.pauseDone = cur.type == REST && r.elapsed >= (pre.first15 ? 30 : 45) * MIN && r.elapsed < 9 * H;
         review(r, st, l, now, zone, settled);
+        r.needFull = pre.shortWeek >= 0 && st.shortWeek >= 0;
+        if (cur.type == REST && r.elapsed >= 24 * H && r.elapsed < 45 * H) {
+            r.wouldOwe = 45 * H - r.elapsed; r.wouldOweBy = monday(cur.start, zone, 4);
+        }
         if (cur.type == REST && !r.debts.isEmpty()) {
             long owed = r.debts.get(0).owed;
             if (owed < 13 * H) r.marks.add(new Mark(cur.start + 11 * H + owed, "Compensación hecha", "11 h + " + hm(owed, true)));
