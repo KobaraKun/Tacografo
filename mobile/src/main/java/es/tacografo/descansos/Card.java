@@ -90,7 +90,7 @@ final class Card {
                 int[] map = {Engine.REST, Engine.AVAIL, Engine.WORK, Engine.DRIVE};
                 if (!out && c) d.crew = true;
                 // Sin tarjeta insertada solo vale lo anotado a mano por el conductor.
-                d.changes.add(new Engine.Ev(out && !c ? Engine.UNKNOWN : map[v >> 11 & 3], date + min * Engine.MIN));
+                d.changes.add(new Engine.Ev(out && !c ? Engine.UNKNOWN : map[v >> 11 & 3], date + min * Engine.MIN, c && !out));
             }
             Day old = days.get(date);
             if (old == null || d.changes.size() > old.changes.size()) days.put(date, d);
@@ -144,7 +144,7 @@ final class Card {
         }
         if (tail.type == Engine.UNKNOWN && atEnd != null) {
             l.remove(tail);
-            l.add(new Engine.Ev(atEnd.type, tail.start));
+            l.add(new Engine.Ev(atEnd.type, tail.start, atEnd.crew));
         }
         return Engine.normalize(l);
     }

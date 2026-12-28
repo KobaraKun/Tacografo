@@ -123,6 +123,10 @@ public class CardTest {
             for (Engine.Ev x : Card.gapsAsRest(m)) eq("sin huecos", x.type == Engine.UNKNOWN, false);
             eq("sin app queda hueco", Card.merge(r, new ArrayList<>()).get(Card.merge(r, new ArrayList<>()).size() - 1).type, Engine.UNKNOWN);
         }
+        SimCard cw = new SimCard();
+        cw.act[0] = file(1000, 0, new long[]{D0}, new int[][]{{ch(false, false, 0, 0), ch(true, false, 1, 300), ch(true, false, 3, 400), ch(true, true, 2, 600)}});
+        Card.Result cr = read(cw, 0x10000, false);
+        eq("equipo en tarjeta", cr.crew, true); eq("disp. equipo", cr.events.get(1).crew, true); eq("cond. equipo", cr.events.get(2).crew, true); eq("manual no", cr.events.get(3).crew, false);
         SimCard s = new SimCard(); eq("otra tarjeta", error(s, false), "No parece una tarjeta de tacógrafo");
         eq("sin tarjeta", error(s, true).startsWith("El lector no detecta"), true);
         s.act[0] = file(1000, 0, dates, c); s.type = 4; eq("empresa", error(s, false), "Esta tarjeta no es de conductor");

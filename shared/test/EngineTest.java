@@ -56,6 +56,23 @@ public class EngineTest {
         eq("basura", Engine.decode("x;9:1;0:a;").size(), 0);
         eq("vacio", Engine.compute(new ArrayList<>(), T0, Z).empty, true);
         eq("descanso arriba", Engine.hm(61_000, true), "0:02"); eq("conduccion abajo", Engine.hm(119_000, false), "0:01");
+        // equipo
+        long h = Engine.H, mn = Engine.MIN; Status q;
+        List<Ev> t = new ArrayList<>(List.of(new Ev(D, T0, true)));
+        q = Engine.compute(t, T0 + 4 * h, Z); eq("equipo", q.crewDay, true);
+        eq("19h", q.restNormalBy, T0 + 19 * h); eq("21h", q.restReducedBy, T0 + 21 * h);
+        t.add(new Ev(P, T0 + 4 * h, true));
+        q = Engine.compute(t, T0 + 4 * h + 20 * mn, Z); eq("cuenta pausa", q.mainAt, T0 + 4 * h + 45 * mn); eq("es meta", q.goal, true); eq("sigue", m(q.cont), 240L);
+        eq("aviso pausa", Engine.nextAlert(q, T0 + 4 * h + 20 * mn).title, "Pausa completa");
+        q = Engine.compute(t, T0 + 4 * h + 45 * mn, Z); eq("acompañante 45", q.cont, 0L); eq("ya limite", q.goal, false);
+        q = Engine.compute(List.of(new Ev(D, T0), new Ev(P, T0 + 4 * h)), T0 + 6 * h, Z); eq("solo no vale", m(q.cont), 240L); eq("solo", q.crewDay, false);
+        q = Engine.compute(List.of(new Ev(D, T0), new Ev(D, T0 + h, true)), T0 + 3 * h, Z); eq("primera hora solo", q.crewDay, true); eq("cont une", m(q.cont), 180L);
+        q = Engine.compute(List.of(new Ev(D, T0), new Ev(D, T0 + h + mn, true)), T0 + 3 * h, Z); eq("mas de 1 h solo", q.crewDay, false); eq("15h", q.restReducedBy, T0 + 15 * h);
+        q = Engine.compute(List.of(new Ev(D, T0, true), new Ev(D, T0 + h)), T0 + h + mn, Z); eq("solo despues", q.crewDay, false);
+        q = Engine.compute(List.of(new Ev(D, T0, true), new Ev(R, T0 + h)), T0 + 2 * h, Z); eq("en pausa sigue equipo", q.crewNow, true);
+        q = Engine.compute(List.of(new Ev(D, T0, true), new Ev(R, T0 + h)), T0 + 12 * h, Z); eq("se quita tras descanso", q.crewNow, false);
+        q = Engine.compute(List.of(new Ev(D, T0, true), new Ev(R, T0 + 20 * h)), T0 + 29 * h, Z); eq("9 h cuenta reducido", q.reducedUsed, 1);
+        t = List.of(new Ev(D, T0, true), new Ev(R, T0 + h, true)); eq("codifica", Engine.encode(Engine.decode(Engine.encode(t))), "0e:" + T0 + ";3:" + (T0 + h) + ";");
         System.out.println(n + " comprobaciones correctas");
     }
 }

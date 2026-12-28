@@ -13,13 +13,16 @@ Y
 guardado(){ echo "$1: $(adb shell run-as $P cat shared_prefs/estado.xml | tr -d '\n')" >> prueba/pasos.txt; }
 abajo(){ adb shell input swipe 700 2700 700 300 200; adb shell input swipe 700 2700 700 300 200; sleep 1; }
 rm -f prueba/pasos.txt
-echo "<?xml version='1.0' encoding='utf-8'?><map><string name=\"s\">3:$((NOW-60*H));0:$((NOW-10*H));3:$((NOW-6*H));0:$((NOW-5*H));3:$((NOW-50*M));</string><long name=\"v\" value=\"$NOW\" /></map>" > /tmp/e.xml
+adb shell appops set $P REQUEST_INSTALL_PACKAGES allow
+A=$((NOW-70*M))
+echo "<?xml version='1.0' encoding='utf-8'?><map><string name=\"s\">3:$((A-60*H));0:$A;</string><long name=\"v\" value=\"$NOW\" /></map>" > /tmp/e.xml
+sed -i "s/;0:$A;/;1:$A;/" /tmp/e.xml
 adb push /tmp/e.xml /data/local/tmp/e.xml; adb shell chmod 644 /data/local/tmp/e.xml; adb shell "run-as $P mkdir -p shared_prefs"; adb shell "run-as $P cp /data/local/tmp/e.xml shared_prefs/estado.xml"
-adb shell am start -W -n $P/.MainActivity; sleep 5; cap 1-descanso; guardado antes
-abajo; cap 2-abajo; tap "Modo prueba"; tap Entrar; cap 3-prueba-vacia
-tap "Conducción"; tap "+4 h"; cap 4-prueba-4h; tap "Descanso"; tap "+1 h"; cap 5-prueba-pausa; guardado durante
-adb shell dumpsys notification --noredact | grep -E "android.title=|android.text=" >> prueba/pasos.txt
-adb shell am force-stop $P; adb shell am start -W -n $P/.MainActivity; sleep 3; tap Salir; cap 6-salir; guardado despues
-abajo; tap "Borrar todo y empezar de cero"; tap Borrar; cap 7-borrado; guardado borrado
-adb shell settings put system font_scale 1.3; sleep 3; tap "Conducción"; cap 8-letra-grande
+adb shell am start -W -n $P/.MainActivity; sleep 6; cap 1-oferta; tap Actualizar; sleep 6; cap 2-instalador
+adb shell dumpsys activity activities | grep -m3 -iE "topResumed|mResumed" >> prueba/pasos.txt
+adb shell input keyevent BACK; sleep 3; tap "Ahora no"; cap 3-solo
+tap "En equipo"; cap 4-pregunta; tap "Toda la jornada"; cap 5-equipo; guardado equipo
+tap "Conducción"; tap "Disponibilidad"; cap 6-acompanante; guardado fin
+adb shell input swipe 700 2700 700 300 200; cap 7-abajo
+tap "Modo prueba"; tap Entrar; tap "Conducción"; tap "+4 h"; tap "En equipo"; tap "Toda la jornada"; tap "Disponibilidad"; tap "+15 min"; sleep 7; cap 8-prueba-equipo
 adb logcat -d -b crash > prueba/fallos.txt

@@ -18,6 +18,7 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
+import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 import java.time.Instant;
@@ -37,6 +38,9 @@ public class MainActivity extends Activity {
     private ScrollView scroll;
     private TextView trialClock;
     private View trialLink;
+    private LinearLayout crew;
+    private TextView crewText;
+    private Switch crewSwitch;
     private LinearLayout trialBox, welcome, main, cards, info, history;
     private final LinearLayout[] buttons = new LinearLayout[4];
     private String shown = "";
@@ -103,6 +107,21 @@ public class MainActivity extends Activity {
         main.addView(grid(buttons));
         cards = new LinearLayout(this);
         main.addView(cards, gap(8));
+        crew = new LinearLayout(this);
+        crew.setGravity(Gravity.CENTER_VERTICAL);
+        crew.setPadding(dp(14), dp(8), dp(14), dp(8));
+        crew.setMinimumHeight(dp(56));
+        crew.setBackground(box(0xFF171C22));
+        LinearLayout ct = column();
+        ct.addView(text("En equipo", 16, 0xFFFFFFFF, true));
+        crewText = text("", 14, RingView.DIM, false);
+        ct.addView(crewText);
+        crew.addView(ct, lp(0, -2, 1));
+        crewSwitch = new Switch(this);
+        crewSwitch.setClickable(false);
+        crew.addView(crewSwitch);
+        crew.setOnClickListener(v -> askCrew());
+        main.addView(crew, gap(8));
         main.addView(header("Semana"));
         info = column();
         main.addView(info);
@@ -127,10 +146,10 @@ public class MainActivity extends Activity {
                 .setPositiveButton("Borrar", (d, w) -> { Store.save(this, new java.util.ArrayList<>()); refresh(); })
                 .setNegativeButton("Cancelar", null).show()));
         page.addView(link("Información y avisos legales", LINK, () -> message("Información",
-                "Ayuda orientativa para conductor en solitario (Reglamento CE 561/2006).\n\n"
+                "Ayuda orientativa para conductor solo o en equipo (Reglamento CE 561/2006).\n\n"
                 + "Lo que vale es lo que registra el tacógrafo.\n\n"
                 + "La tarjeta solo se lee, no se escribe: no sustituye a la descarga legal.\n\n"
-                + "No calcula compensaciones de descansos semanales, conducción en equipo, ferry ni tren.\n\n"
+                + "No calcula compensaciones de descansos semanales, ferry ni tren.\n\n"
                 + "Cambia de actividad con el vehículo parado.")));
         page.addView(link("Versión 1." + Update.current(this) + " · Buscar actualización", RingView.DIM, () -> {
             toast("Buscando…");
@@ -264,7 +283,7 @@ public class MainActivity extends Activity {
         c.addView(text(title, 14, RingView.DIM, false));
         c.addView(text(value, 26, bad ? RingView.ALERT : 0xFFFFFFFF, true));
         TextView s = text(sub, 14, RingView.DIM, false);
-        s.setLines(2);
+        s.setMinLines(2);
         c.addView(s);
         LinearLayout bar = new LinearLayout(this);
         bar.setBackground(box(0xFF2A313A));
@@ -318,6 +337,10 @@ public class MainActivity extends Activity {
             ((TextView) buttons[i].getChildAt(1)).setTextColor(on ? DARK : 0xFFFFFFFF);
         }
         showCards(s, now);
+        crew.setVisibility(s.dayStart >= 0 ? View.VISIBLE : View.GONE);
+        crewSwitch.setChecked(s.crewNow);
+        crewText.setText(s.crewDay ? "Descanso dentro de 30 h" : s.crewNow ? "Esta jornada no cumple como equipo"
+                : "Con otro conductor a bordo");
         info.removeAllViews();
         row("Días de 10 h", s.extendedUsed + " de 2", s.extendedUsed > 2);
         row("Descansos reducidos", s.reducedUsed + " de 3", false);
@@ -326,6 +349,20 @@ public class MainActivity extends Activity {
         row("Conducción esta semana", Engine.hm(s.weekDrive, false) + " de 56:00", s.weekDrive > 56 * Engine.H);
         row("Conducción en 2 semanas", Engine.hm(s.fortDrive, false) + " de 90:00", s.fortDrive > 90 * Engine.H);
         showHistory(evs, now);
+    }
+
+    private void askCrew() {
+        Engine.Status s = Engine.compute(Store.load(this), Store.now(this), ZoneId.systemDefault());
+        boolean on = !s.crewNow;
+        AlertDialog.Builder b = new AlertDialog.Builder(this).setTitle(on ? "Conducir en equipo" : "Volver a conductor solo")
+                .setMessage(on ? "Márcalo si lleváis los dos la tarjeta en el tacógrafo. El otro conductor solo puede faltar "
+                        + "en la primera hora de conducción.\n\nMientras conduce él, marca Disponibilidad: 45 min seguidos sin "
+                        + "ayudarle valen como pausa.\n\nSe quita solo al acabar el descanso diario."
+                        : "Los límites vuelven a ser los de un conductor solo.")
+                .setPositiveButton("Toda la jornada", (d, w) -> { Store.setCrew(this, on, true); refresh(); })
+                .setNegativeButton("Cancelar", null);
+        if (s.act != Engine.REST) b.setNeutralButton("Desde ahora", (d, w) -> { Store.setCrew(this, on, false); refresh(); });
+        b.show();
     }
 
     private void showCards(Engine.Status s, long now) {
@@ -362,7 +399,7 @@ public class MainActivity extends Activity {
             l.setGravity(Gravity.CENTER_VERTICAL);
             l.setMinimumHeight(dp(50));
             l.addView(icon(e.type, RingView.COLORS[e.type]), lp(dp(22), dp(22), 0));
-            TextView n = text(Engine.NAMES[e.type], 16, 0xFFFFFFFF, false);
+            TextView n = text(Engine.NAMES[e.type] + (e.crew ? " (equipo)" : ""), 16, 0xFFFFFFFF, false);
             n.setPadding(dp(12), 0, dp(8), 0);
             l.addView(n, lp(0, -2, 1));
             String at = day(e.start);
@@ -400,8 +437,8 @@ public class MainActivity extends Activity {
     private void edit(Engine.Ev e) {
         new AlertDialog.Builder(this).setTitle(Engine.NAMES[e.type] + ", " + day(e.start))
                 .setItems(new String[]{"Cambiar hora de inicio", "Cambiar actividad", "Borrar"}, (d, w) -> {
-                    if (w == 0) pick(e.start, t -> replace(e, new Engine.Ev(e.type, t)));
-                    else if (w == 1) chooseType(t -> replace(e, new Engine.Ev(t, e.start)));
+                    if (w == 0) pick(e.start, t -> replace(e, new Engine.Ev(e.type, t, e.crew)));
+                    else if (w == 1) chooseType(t -> replace(e, new Engine.Ev(t, e.start, e.crew)));
                     else replace(e, null);
                 }).setNegativeButton("Cancelar", null).show();
     }
@@ -487,7 +524,7 @@ public class MainActivity extends Activity {
     private void confirm(Card.Result r) {
         List<Engine.Ev> l = Card.merge(r, Store.load(this));
         StringBuilder b = new StringBuilder("Días con registro: " + r.days + "\nÚltimo dato de la tarjeta: " + day(r.end));
-        if (r.crew) b.append("\n\nHay conducción en equipo. La app calcula como conductor solo.");
+        if (r.crew) b.append("\n\nHay jornadas en equipo. Quedan marcadas así.");
         int gaps = 0;
         StringBuilder g = new StringBuilder();
         for (int i = l.size() - 1; i >= 0; i--) {

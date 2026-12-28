@@ -19,7 +19,7 @@ final class RingView extends View {
     void set(Engine.Status s, long now) {
         this.s = s; this.now = now;
         setContentDescription(s.empty ? "Sin actividad" : Engine.NAMES[s.act] + ". " + s.mainLabel + ": "
-                + Engine.hm(s.mainAt - now, s.act == Engine.REST));
+                + Engine.hm(s.mainAt - now, s.goal));
         invalidate();
     }
 
@@ -44,8 +44,8 @@ final class RingView extends View {
         float f = s.mainAt <= s.mainFrom ? 1 : (now - s.mainFrom) / (float) (s.mainAt - s.mainFrom);
         p.setColor(col);
         g.drawArc(cx - r, cy - r, cx + r, cy + r, -90, 360 * Math.max(0.002f, Math.min(1, f)), false, p);
-        boolean rest = s.act == Engine.REST;
-        text(g, Engine.NAMES[s.act] + " " + Engine.hm(s.elapsed, false), cx, cy - d * .21f, d * .068f, d * .62f, col, true);
+        boolean rest = s.goal;
+        text(g, Engine.NAMES[s.act] + (s.crewNow && s.act != Engine.REST ? " en equipo " : " ") + Engine.hm(s.elapsed, false), cx, cy - d * .21f, d * .068f, d * .62f, col, true);
         text(g, Engine.hm(s.mainAt - now, rest), cx, cy + d * .055f, d * .25f, d * .76f, 0xFFFFFFFF, true);
         text(g, s.mainLabel, cx, cy + d * .16f, d * .062f, d * .78f, 0xFFFFFFFF, false);
         text(g, (rest ? "a las " : "antes de las ") + Engine.clock(s.mainAt), cx, cy + d * .25f, d * .062f, d * .65f, DIM, false);
