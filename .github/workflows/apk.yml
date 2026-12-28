@@ -59,11 +59,12 @@ jobs:
           echo "FIRMA_PASS=$PASS" >> "$GITHUB_ENV"
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
-      - run: gradle :mobile:assembleRelease :wear:assembleRelease --stacktrace
+      - run: gradle :mobile:assembleRelease :wear:assembleRelease :esferas:assembleRelease --stacktrace
       - name: Publicar
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           cp mobile/build/outputs/apk/release/mobile-release.apk descansos-movil.apk
           cp wear/build/outputs/apk/release/wear-release.apk descansos-reloj.apk
+          for e in disco gigante agujas cuadro aros digital; do cp esferas/build/outputs/apk/$e/release/*.apk esfera-$e.apk; done
           echo "$GITHUB_RUN_NUMBER" > version.txt
-          gh release create "v1.$GITHUB_RUN_NUMBER" descansos-movil.apk descansos-reloj.apk version.txt --latest --target "$GITHUB_SHA" --title "Descansos 1.$GITHUB_RUN_NUMBER" --notes "descansos-movil.apk va en el teléfono y descansos-reloj.apk en el reloj."
+          gh release create "v1.$GITHUB_RUN_NUMBER" descansos-movil.apk descansos-reloj.apk esfera-*.apk version.txt --latest --target "$GITHUB_SHA" --title "Descansos 1.$GITHUB_RUN_NUMBER" --notes "descansos-movil.apk va en el teléfono y descansos-reloj.apk en el reloj. Las esferas se instalan desde la app del reloj."

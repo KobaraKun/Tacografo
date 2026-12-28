@@ -314,13 +314,13 @@
 </Group>
 </Complication>
 </ComplicationSlot>
-<ComplicationSlot x="101" y="275" width="248" height="26" slotId="2" displayName="hueco_2" supportedTypes="LONG_TEXT EMPTY">
+<ComplicationSlot x="76" y="274" width="297" height="26" slotId="2" displayName="hueco_2" supportedTypes="LONG_TEXT EMPTY">
 <DefaultProviderPolicy primaryProvider="es.tacografo.descansos/es.tacografo.descansos.Esfera" primaryProviderType="LONG_TEXT" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
-<BoundingBox x="0" y="0" width="248" height="26"/>
+<BoundingBox x="0" y="0" width="297" height="26"/>
 <Complication type="LONG_TEXT">
-<PartText x="0" y="-1" width="248" height="26">
+<PartText x="0" y="0" width="297" height="24">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="texto" size="20" color="#B4BCC6"><Template>%s %s<Parameter expression="[COMPLICATION.TITLE]"/><Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+<Font family="texto" size="19" color="#B4BCC6"><Template>%s %s<Parameter expression="[COMPLICATION.TITLE]"/><Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
 </Text>
 </PartText>
 </Complication>

@@ -110,7 +110,7 @@ def disco():
         hueco(0, 'Disco de 24 horas', borde(205, 30), {'PHOTO_IMAGE': foto}, ('Disco', 'PHOTO_IMAGE'), NADA, extra=amb(150)) + dibuja(marcas, amb(90)) + nums + ahora + \
         texto(227, 128, 20, FECHA, DIM, w=200, mayus=True) + hora(227, 212, 88, w=290) + \
         hueco(1, 'Cuenta atrás', cuadro(140, 224, 174, 46), {'RANGED_VALUE': segun(lambda c: icono(172, 247, 34, c) + texto(196, 262, 42, TEXTO, c, 'normal', 130, 'START'))}, ('Esfera', 'RANGED_VALUE'), NADA) + \
-        apoyo(2, 227, 296, 250)(False) + chico(3, 'Dato izquierda', 190, 338, PULSO, 31) + chico(4, 'Dato derecha', 264, 338, PILA, 31)
+        apoyo(2, 227, 295, 300, talla=19)(False) + chico(3, 'Dato izquierda', 190, 338, PULSO, 31) + chico(4, 'Dato derecha', 264, 338, PILA, 31)
 
 def gigante():
     aro = lambda c: dibuja(arco(215, 0, 360, '#2B333B', 10) + arco(215, 0, 1, c, 10, fin=f'{PARTE} * 360'))
