@@ -1,11 +1,17 @@
-== 15 min bloqueado
-NotificationRecord(0x0677f944: pkg=es.tacografo.descansos user=UserHandle{0} id=2 tag=null importance=4 key=0|es.tacografo.descansos|2|null|10192: Notification(channel=alarma2 shortcut=null contentView=null vib
-NotificationRecord(0x089d65b0: pkg=es.tacografo.descansos user=UserHandle{0} id=1 tag=null importance=2 key=0|es.tacografo.descansos|1|null|10192: Notification(channel=actual shortcut=null contentView=null vibr
-    createTime: 12-28 03:02:09.112, startTime: 12-28 03:02:09.118, endTime: 12-28 03:02:13.019, durationMs: 3907, status: finished, effect: Mono{mEffect=Composed{segments=[Step{amplitude=0.0, frequencyHz=0.0, duration=0}, Step{amplitude=1.0, frequencyHz=0.0, duration=600}, Step{amplitude=0.0, freque
-== 15 min
-12-28 03:02:09:101 requestAudioFocus() from uid/pid 10192/3051 AA=USAGE_ALARM/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@adb374f callingPack=es.tacografo.descansos req=3 flags=0x0 sdk=34
-Ringer mode: 
-- mode (internal) = NORMAL
-- mode (external) = NORMAL
-12-28 03:02:09:026 player piid:119 new AudioAttributes:AudioAttributes: usage=USAGE_ALARM content=CONTENT_TYPE_SONIFICATION flags=0x800 tags= bundle=null
-12-28 03:02:09:104 player piid:119 event:started
+== antes 03:15:26: servicio=0 sonando=0 repite=0 notis=1 
+== suena bloqueado 03:16:00: servicio=1 sonando=1 repite=0 notis=1 5 
+== acabo a los 15 s 03:16:19: servicio=0 sonando=0 repite=1 notis=1 6 
+== repite al minuto 03:17:09: servicio=1 sonando=1 repite=0 notis=1 5 
+toca Posponer 1 min: 1 1
+== pospuesta 03:17:20: servicio=1 sonando=1 repite=0 notis=1 5 
+== vuelve tras posponer 03:18:20: servicio=0 sonando=0 repite=1 notis=1 6 
+toca PARAR: 1 1
+== parada 03:18:27: servicio=1 sonando=1 repite=0 notis=1 5 
+== no vuelve 03:19:33: servicio=0 sonando=0 repite=1 notis=1 6 
+toca Ajustes de la alarma: 720 2311
+toca Duración:: 1 1
+toca Hasta que la pare: 1 1
+toca Probar: 250 1944
+== sigue a los 20 s 03:20:28: servicio=0 sonando=0 repite=1 notis=1 6 
+toca Parar la alarma: 1 1
+== parada desde la app 03:20:42: servicio=0 sonando=0 repite=1 notis=1 6 
