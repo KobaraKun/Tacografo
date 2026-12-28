@@ -38,7 +38,7 @@ public class MainActivity extends Activity {
     private RingView ring;
     private ScrollView scroll;
     private TextView trialClock;
-    private View trialLink, muted;
+    private View trialLink, muted, noVolume;
     private LinearLayout crew, quiet;
     private TextView crewText;
     private Switch crewSwitch, quietSwitch;
@@ -94,6 +94,13 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams mb = gap(0);
         mb.bottomMargin = dp(16);
         page.addView(muted, mb);
+        noVolume = option("El volumen de alarma está a cero", "Los avisos solo vibrarán. Toca para subirlo.", false, () ->
+                getSystemService(android.media.AudioManager.class).adjustStreamVolume(android.media.AudioManager.STREAM_ALARM,
+                        android.media.AudioManager.ADJUST_RAISE, android.media.AudioManager.FLAG_SHOW_UI));
+        noVolume.setBackground(box(0xFF5A2323));
+        LinearLayout.LayoutParams vb = gap(0);
+        vb.bottomMargin = dp(16);
+        page.addView(noVolume, vb);
         welcome = column();
         TextView hi = text("Empecemos", 28, 0xFFFFFFFF, true);
         hi.setPadding(0, dp(14), 0, dp(8));
@@ -194,7 +201,10 @@ public class MainActivity extends Activity {
         a.addView(chip("+15 min", () -> jump(15 * Engine.MIN)), chipSize());
         a.addView(chip("+1 h", () -> jump(Engine.H)), chipSize());
         a.addView(chip("+4 h", () -> jump(4 * Engine.H)), chipSize());
-        b.addView(chip("Probar aviso", () -> Alerts.test(this, "Pausa completa", "Así te avisará la app", true)), chipSize());
+        b.addView(chip("Probar aviso", () -> {
+            Alerts.test(this, "Pausa completa", "Así te avisará la app", true);
+            if (Alerts.alarmMuted(this)) toast("El volumen de alarma está a cero: súbelo para que suene");
+        }), chipSize());
         b.addView(chip("Salir", () -> mode(false)), chipSize());
         trialBox.addView(a);
         trialBox.addView(b);
@@ -367,6 +377,7 @@ public class MainActivity extends Activity {
         List<Engine.Ev> evs = Store.load(this);
         Engine.Status s = Engine.compute(evs, now, ZoneId.systemDefault(), Store.settled(this, Store.testing(this)));
         muted.setVisibility(Alerts.enabled(this) ? View.GONE : View.VISIBLE);
+        noVolume.setVisibility(Alerts.alarmMuted(this) ? View.VISIBLE : View.GONE);
         boolean trial = Store.testing(this);
         trialBox.setVisibility(trial ? View.VISIBLE : View.GONE);
         trialClock.setVisibility(trial ? View.VISIBLE : View.GONE);
