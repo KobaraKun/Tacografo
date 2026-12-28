@@ -1,17 +1,4 @@
-tap Actualizar: 1154 1735
-    topResumedActivity=ActivityRecord{4a56f5a u0 com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity t9}
-tap Ahora no: 863 1735
-tap En equipo: 637 1985
-tap Toda la jornada: 1094 1991
-equipo: <?xml version='1.0' encoding='utf-8' standalone='yes' ?><map>    <string name="s">3:1798196615000;1e:1798412615000;</string>    <long name="v" value="1798416865234" /></map>
-tap Conducción: 451 1053
+tap Conducción: 451 1393
+tap Descanso: 1129 1053
+tap Otros trabajos: 451 1298
 tap Disponibilidad: 1129 1298
-fin: <?xml version='1.0' encoding='utf-8' standalone='yes' ?><map>    <string name="s">3:1798196615000;1e:1798412615000;2e:1798416872593;</string>    <long name="v" value="1798416877149" /></map>
-tap Modo prueba: 720 2446
-tap Entrar: 1193 1887
-tap Conducción: 451 2015
-tap +4 h: 1125 419
-tap En equipo: 637 2607
-tap Toda la jornada: 1094 1991
-tap Disponibilidad: 1129 1920
-tap +15 min: 314 419
