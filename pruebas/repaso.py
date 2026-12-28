@@ -169,7 +169,8 @@ def avisos():
     sh('input keyevent BACK'); time.sleep(1)
 
     print('Posponer y parar')
-    toca('Ajustes de la alarma'); toca('Probar', False); time.sleep(8)
+    actividad('Conducción'); time.sleep(1)
+    toca('Ajustes de la alarma'); toca('Probar', False); time.sleep(8); foto('6-sonando')
     comprueba('hasta que la pare', suena()); sh('input tap 780 564'); time.sleep(2)
     if suena(): sh('cmd statusbar expand-notifications'); time.sleep(2); foto('posponer'); falla('posponer', 'sigue sonando')
     comprueba('pospuesta', 'REPETIR' in sh('dumpsys alarm')); time.sleep(62)
@@ -177,7 +178,7 @@ def avisos():
     comprueba('no se repite', 'tag=*walarm*:es.tacografo.descansos.REPETIR' not in sh('dumpsys alarm | grep -B1 -A3 "Alarm{.*es.tacografo"'))
 
     print('Botones de la notificacion y cambio de actividad')
-    actividad('Conducción'); comprueba('icono de cuenta atras', 'id=1 ' in sh(f'dumpsys notification --noredact | grep "pkg={P}"'))
+    actividad('Descanso'); comprueba('icono de cuenta atras', 'id=1 ' in sh(f'dumpsys notification --noredact | grep "pkg={P}"'))
     vaciar(); comprueba('borrado', texto_en_pantalla('^Empecemos$', 1))
 
 
