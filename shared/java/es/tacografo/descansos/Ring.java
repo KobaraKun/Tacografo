@@ -47,7 +47,11 @@ public class Ring extends Service {
         return START_NOT_STICKY;
     }
 
+    /** El reloj solo vibra; el que suena es el movil. */
+    static boolean watch(Context c) { return c.getPackageManager().hasSystemFeature(android.content.pm.PackageManager.FEATURE_WATCH); }
+
     private void play() {
+        if (watch(this)) return;
         AudioManager am = getSystemService(AudioManager.class);
         if (am.getMode() != AudioManager.MODE_NORMAL) return; // en una llamada, solo vibra
         try { player = MediaPlayer.create(getApplicationContext(), R.raw.aviso, ALARM, am.generateAudioSessionId()); }
@@ -74,7 +78,7 @@ public class Ring extends Service {
         static final int[] SECONDS = {5, 10, 15, 30, 60, 0}, MINUTES = {0, 1, 3, 5, 10, 15, 30}, TIMES = {1, 2, 3, 5, 10, 0};
 
         private static int get(Context c, String k, int def) { return c.getSharedPreferences("alarma", MODE_PRIVATE).getInt(k, def); }
-        static void set(Context c, String k, int v) { c.getSharedPreferences("alarma", MODE_PRIVATE).edit().putInt(k, v).commit(); }
+        static void set(Context c, String k, int v) { c.getSharedPreferences("alarma", MODE_PRIVATE).edit().putInt(k, v).commit(); Sync.settings(c); }
         /** 0 = hasta que la pare. */
         static int seconds(Context c) { return get(c, "segundos", 15); }
         /** 0 = no repetir. */

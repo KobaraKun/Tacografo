@@ -60,8 +60,14 @@ public class Alerts extends BroadcastReceiver {
             ring(c, "Revisión del móvil", "Párala y vuelve a la app para ver el resultado", 0);
             return;
         }
-        if (HUSH.equals(i.getAction())) { hush(c); return; }
-        if (SNOOZE.equals(i.getAction())) { snooze(c, i.getStringExtra("t"), i.getStringExtra("x"), i.getIntExtra("n", 0)); return; }
+        if (HUSH.equals(i.getAction())) { PendingResult r = goAsync(); hush(c); Sync.stop(c, r::finish); return; }
+        if (SNOOZE.equals(i.getAction())) {
+            PendingResult r = goAsync();
+            String t = i.getStringExtra("t"), x = i.getStringExtra("x");
+            snooze(c, t, x, i.getIntExtra("n", 0));
+            Sync.snooze(c, t, x, i.getIntExtra("n", 0), r::finish);
+            return;
+        }
         if (REPEAT.equals(i.getAction())) { ring(c, i.getStringExtra("t"), i.getStringExtra("x"), i.getIntExtra("n", 0)); return; }
         if (SWITCH.equals(i.getAction())) {
             int type = i.getIntExtra("a", -1);
@@ -117,7 +123,10 @@ public class Alerts extends BroadcastReceiver {
         }
     }
 
-    /** La para del todo, tambien las repeticiones. */
+    /** El usuario la para: se calla aqui y en el otro dispositivo. */
+    static void stop(Context c) { hush(c); Sync.stop(c, () -> { }); }
+
+    /** La para del todo en este dispositivo, tambien las repeticiones. */
     static void hush(Context c) {
         repeatAlarm(c, null, null, 0);
         c.stopService(new Intent(c, Ring.class));
@@ -204,6 +213,7 @@ public class Alerts extends BroadcastReceiver {
         long now = System.currentTimeMillis();
         Engine.Status s = Engine.compute(Store.real(c), now, ZoneId.systemDefault(), Store.settled(c, false));
         showNow(c, s);
+        Esfera.update(c);
         AlarmManager am = c.getSystemService(AlarmManager.class);
         int flags = PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE;
         Intent i = new Intent(c, Alerts.class).setAction(FIRE);

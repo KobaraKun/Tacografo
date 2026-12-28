@@ -2,86 +2,113 @@ package es.tacografo.descansos;
 
 import android.Manifest;
 import android.app.Activity;
+import android.content.pm.PackageManager;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.InputDevice;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.time.ZoneId;
 
-/** Reloj: anillo a pantalla completa; al tocarlo salen las cuatro actividades. */
+/** Reloj: tres paginas que se pasan deslizando o con el bisel; al tocar la primera salen las cuatro actividades. */
 public class MainActivity extends Activity {
     private static final String[] SHORT = {"Conducir", "Trabajo", "Dispon.", "Descanso"};
+    private static final int[] ORDER = {Engine.DRIVE, Engine.REST, Engine.WORK, Engine.AVAIL};
     private final Handler h = new Handler(Looper.getMainLooper());
-    private RingView ring;
-    private LinearLayout menu;
+    private final PageView[] pages = new PageView[PageView.PAGES];
+    private final LinearLayout[] buttons = new LinearLayout[4];
+    private Pager pager;
+    private FrameLayout menu;
+    private long turned;
     private final Runnable tick = new Runnable() {
         @Override public void run() { refresh(); h.postDelayed(this, 1000); }
     };
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        int width = getResources().getDisplayMetrics().widthPixels;
+        float k = width / 454f;
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(0xFF000000);
-        ring = new RingView(this);
-        ring.setOnClickListener(v -> menu.setVisibility(View.VISIBLE));
-        root.addView(ring, new FrameLayout.LayoutParams(-1, -1));
+        pager = new Pager(this, width);
+        for (int i = 0; i < pages.length; i++) pager.add(pages[i] = new PageView(this, i));
+        pages[0].setOnClickListener(v -> menu.setVisibility(View.VISIBLE));
+        root.addView(pager, new FrameLayout.LayoutParams(-1, -1));
 
-        menu = new LinearLayout(this);
-        menu.setOrientation(LinearLayout.VERTICAL);
+        menu = new FrameLayout(this);
         menu.setBackgroundColor(0xFF000000);
         menu.setClickable(true);
-        int pad = Math.round(getResources().getDisplayMetrics().widthPixels * 0.10f);
-        menu.setPadding(pad, pad, pad, 0);
-        int[] order = {Engine.DRIVE, Engine.REST, Engine.WORK, Engine.AVAIL};
-        for (int row = 0; row < 2; row++) {
-            LinearLayout line = new LinearLayout(this);
-            for (int k = 0; k < 2; k++) line.addView(button(order[row * 2 + k]), cell(0, -1));
-            menu.addView(line, new LinearLayout.LayoutParams(-1, 0, 1));
+        for (int i = 0; i < 4; i++) {
+            FrameLayout.LayoutParams p = new FrameLayout.LayoutParams(Math.round(165 * k), Math.round(165 * k));
+            p.leftMargin = Math.round((i % 2 == 0 ? 58 : 231) * k);
+            p.topMargin = Math.round((i < 2 ? 58 : 231) * k);
+            menu.addView(button(ORDER[i], k), p);
         }
         TextView ver = new TextView(this);
-        ver.setText("v1." + Update.current(this)); ver.setTextSize(11); ver.setTextColor(RingView.DIM);
+        ver.setText("v1." + Update.current(this)); ver.setTextSize(TypedValue.COMPLEX_UNIT_PX, 20 * k); ver.setTextColor(RingView.DIM);
         ver.setGravity(Gravity.CENTER);
-        menu.addView(ver, new LinearLayout.LayoutParams(-1, pad));
+        menu.addView(ver, new FrameLayout.LayoutParams(-1, Math.round(44 * k), Gravity.BOTTOM));
         menu.setVisibility(View.GONE);
         root.addView(menu, new FrameLayout.LayoutParams(-1, -1));
         setContentView(root);
-        if (Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
     }
 
-    private LinearLayout.LayoutParams cell(int w, int height) {
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(w, height, 1);
-        int m = Math.round(3 * getResources().getDisplayMetrics().density);
-        p.setMargins(m, m, m, m);
-        return p;
-    }
-
-    private View button(int type) {
+    private View button(int type, float k) {
+        LinearLayout l = new LinearLayout(this);
+        l.setOrientation(LinearLayout.VERTICAL);
+        l.setGravity(Gravity.CENTER);
+        ImageView i = new ImageView(this);
+        i.setImageResource(Alerts.ICONS[type]);
+        l.addView(i, new LinearLayout.LayoutParams(Math.round(58 * k), Math.round(58 * k)));
         TextView t = new TextView(this);
-        t.setText(SHORT[type]); t.setTextSize(15); t.setTextColor(0xFF101418); t.setGravity(Gravity.CENTER);
+        t.setText(SHORT[type]); t.setTextSize(TypedValue.COMPLEX_UNIT_PX, 27 * k); t.setGravity(Gravity.CENTER);
         t.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         t.setSingleLine(true);
+        l.addView(t);
         GradientDrawable g = new GradientDrawable();
-        g.setColor(RingView.COLORS[type]);
-        g.setCornerRadius(22 * getResources().getDisplayMetrics().density);
-        t.setBackground(g);
-        t.setOnClickListener(v -> {
+        g.setCornerRadius(46 * k);
+        l.setBackground(g);
+        l.setOnClickListener(v -> {
             Store.switchTo(this, type);
             v.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);
             menu.setVisibility(View.GONE);
             refresh();
         });
-        return t;
+        return buttons[type] = l;
     }
 
     private void refresh() {
         long now = System.currentTimeMillis();
-        ring.set(Engine.compute(Store.load(this), now, ZoneId.systemDefault()), now);
+        Engine.Status s = Engine.compute(Store.load(this), now, ZoneId.systemDefault(), Store.settled(this, false));
+        for (PageView p : pages) p.set(s, now);
+        for (int i = 0; i < 4; i++) {
+            boolean on = !s.empty && s.act == i;
+            ((GradientDrawable) buttons[i].getBackground()).setColor(on ? RingView.COLORS[i] : 0xFF1E242B);
+            ((ImageView) buttons[i].getChildAt(0)).setColorFilter(on ? 0xFF101418 : RingView.COLORS[i]);
+            ((TextView) buttons[i].getChildAt(1)).setTextColor(on ? 0xFF101418 : 0xFFFFFFFF);
+        }
+    }
+
+    /** Bisel o corona: un giro, una pagina. */
+    @Override public boolean onGenericMotionEvent(MotionEvent e) {
+        if (e.getAction() != MotionEvent.ACTION_SCROLL || !e.isFromSource(InputDevice.SOURCE_ROTARY_ENCODER)) return super.onGenericMotionEvent(e);
+        float v = -e.getAxisValue(MotionEvent.AXIS_SCROLL);
+        if (v != 0 && e.getEventTime() - turned > 350 && menu.getVisibility() != View.VISIBLE) {
+            turned = e.getEventTime();
+            pager.step(v > 0 ? 1 : -1);
+        }
+        return true;
     }
 
     private boolean offered;
@@ -110,5 +137,5 @@ public class MainActivity extends Activity {
 
     @Override public void onRequestPermissionsResult(int c, String[] p, int[] r) { Alerts.schedule(this); }
     @Override protected void onResume() { super.onResume(); Sync.pull(this); autoUpdate(); Alerts.schedule(this); h.post(tick); }
-    @Override protected void onPause() { h.removeCallbacks(tick); menu.setVisibility(View.GONE); super.onPause(); }
+    @Override protected void onPause() { h.removeCallbacks(tick); menu.setVisibility(View.GONE); pager.go(0, false); super.onPause(); }
 }
