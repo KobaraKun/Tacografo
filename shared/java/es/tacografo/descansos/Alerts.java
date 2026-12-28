@@ -12,13 +12,15 @@ import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.Icon;
 import android.os.Build;
 import java.time.ZoneId;
 import java.util.List;
 
 /** Programa el siguiente aviso y mantiene la notificacion con la cuenta atras. */
 public class Alerts extends BroadcastReceiver {
-    static final String FIRE = "es.tacografo.descansos.AVISO";
+    static final String FIRE = "es.tacografo.descansos.AVISO", SWITCH = "es.tacografo.descansos.CAMBIAR",
+            TICK = "es.tacografo.descansos.REFRESCO", GONE = "es.tacografo.descansos.QUITADA";
     private static final String CH_ALERT = "avisos", CH_NOW = "actual";
     private static final int ID_NOW = 1, ID_ALERT = 2, ID_UPDATE = 3, ID_TEST = 4;
 
@@ -49,6 +51,12 @@ public class Alerts extends BroadcastReceiver {
                     .setCategory(Notification.CATEGORY_ALARM).setAutoCancel(true);
             manager(c).notify(ID_ALERT, icon(c, b, Store.real(c), System.currentTimeMillis()).build());
         }
+        if (SWITCH.equals(i.getAction())) {
+            int type = i.getIntExtra("a", -1);
+            if (type >= 0 && type < Engine.UNKNOWN) Store.switchReal(c, type);
+        }
+        // Si el usuario quita la notificacion, no vuelve hasta que cambie de actividad.
+        if (GONE.equals(i.getAction())) Store.prefs(c).edit().putLong("quitada", Store.version(c)).apply();
         if (Intent.ACTION_MY_PACKAGE_REPLACED.equals(i.getAction())) manager(c).cancel(ID_UPDATE);
         Update.plan(c);
         schedule(c); // tambien tras reiniciar, actualizar o cambiar la hora
@@ -84,14 +92,32 @@ public class Alerts extends BroadcastReceiver {
         else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, m.at, p);
     }
 
+    private static PendingIntent self(Context c, String action, int code, int type) {
+        return PendingIntent.getBroadcast(c, code, new Intent(c, Alerts.class).setAction(action).putExtra("a", type),
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    }
+
     private static void showNow(Context c, Engine.Status s) {
-        if (s.empty) { manager(c).cancel(ID_NOW); return; }
+        AlarmManager am = c.getSystemService(AlarmManager.class);
+        PendingIntent tick = self(c, TICK, 20, -1);
+        if (s.empty || Store.prefs(c).getLong("quitada", -1) == Store.version(c)) {
+            am.cancel(tick);
+            manager(c).cancel(ID_NOW);
+            return;
+        }
+        // Mueve la barra cada 5 min, sin despertar el movil si esta dormido.
+        am.set(AlarmManager.RTC, System.currentTimeMillis() + 5 * Engine.MIN, tick);
         Notification.Builder b = base(c, CH_NOW)
                 .setContentTitle(Engine.NAMES[s.act])
                 .setContentText(s.mainLabel.replace("Empezar descanso", "Descanso")
                         + (s.over ? " · era a las " : s.goal || s.mainLabel.startsWith("Límite") ? " a las " : " antes de las ")
                         + Engine.clock(s.mainAt))
-                .setOngoing(true).setOnlyAlertOnce(true);
+                .setOngoing(true).setOnlyAlertOnce(true).setDeleteIntent(self(c, GONE, 21, -1));
+        long total = s.mainAt - s.mainFrom, done = System.currentTimeMillis() - s.mainFrom;
+        b.setProgress(1000, total <= 0 ? 1000 : (int) Math.max(0, Math.min(1000, done * 1000 / total)), false);
+        for (int type : new int[]{Engine.DRIVE, Engine.REST, Engine.WORK, Engine.AVAIL})
+            if (type != s.act) b.addAction(new Notification.Action.Builder(Icon.createWithResource(c, ICONS[type]),
+                    Engine.NAMES[type], self(c, SWITCH, 10 + type, type)).build());
         if (s.mainAt > System.currentTimeMillis())
             b.setWhen(s.mainAt).setShowWhen(true).setUsesChronometer(true).setChronometerCountDown(true);
         manager(c).notify(ID_NOW, icon(c, b, Store.real(c), System.currentTimeMillis()).build());
