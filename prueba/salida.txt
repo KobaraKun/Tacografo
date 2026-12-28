@@ -1,7 +1,7 @@
 Physical size: 454x454
 Physical density: 320
 14
-Mon Dec 28 15:19:44 UTC 2026
+Mon Dec 28 15:26:21 UTC 2026
 
 Performing Streamed Install
 Success
@@ -11,8 +11,8 @@ Starting: Intent { cmp=es.tacografo.descansos/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: es.tacografo.descansos/.MainActivity
-TotalTime: 648
-WaitTime: 651
+TotalTime: 705
+WaitTime: 707
 Complete
 
 BIEN cuenta 
@@ -28,8 +28,8 @@ Starting: Intent { cmp=es.tacografo.descansos/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: es.tacografo.descansos/.MainActivity
-TotalTime: 596
-WaitTime: 597
+TotalTime: 631
+WaitTime: 639
 Complete
 
 foto r-06descanso
@@ -39,8 +39,8 @@ Starting: Intent { cmp=es.tacografo.descansos/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: es.tacografo.descansos/.MainActivity
-TotalTime: 541
-WaitTime: 542
+TotalTime: 529
+WaitTime: 532
 Complete
 
 foto r-09en-curso
@@ -48,8 +48,8 @@ Starting: Intent { cmp=es.tacografo.descansos/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: es.tacografo.descansos/.MainActivity
-TotalTime: 528
-WaitTime: 530
+TotalTime: 537
+WaitTime: 542
 Complete
 
 BIEN vibra con la app abierta 
@@ -57,62 +57,32 @@ foto r-10a
 foto r-10b
 foto r-10c
 foto r-10d
-topResumedActivity=ActivityRecord{c0c7763 u0 es.tacografo.descansos/.MainActivity t10} [('Pausa hecha 0:45. 2:15. 3 h de descanso. a las 17:36. ', '[0,0][454,454]')]
+topResumedActivity=ActivityRecord{91c5d19 u0 es.tacografo.descansos/.RingActivity t11} [('Parar la alarma', '[0,52][454,452]'), ('15:28', '[77,28][377,93]'), ('Pausa completa', '[42,126][412,194]'), ('Desliza para parar', '[77,324][377,368]'), ('Posponer 5 min', '[120,372][334,414]')]
   mWakefulness=Awake
   mHoldingDisplaySuspendBlocker=true
 
-    NotificationRecord(0x009974ca: pkg=es.tacografo.descansos user=UserHandle{0} id=5 tag=null importance=4 key=0|es.tacografo.descansos|5|null|10115: Notification(channel=alarma2 shortcut=null conten
-    NotificationRecord(0x012fff6e: pkg=es.tacografo.descansos user=UserHandle{0} id=1 tag=null importance=2 key=0|es.tacografo.descansos|1|null|10115: Notification(channel=actual shortcut=null content
+    NotificationRecord(0x0bbab405: pkg=es.tacografo.descansos user=UserHandle{0} id=5 tag=null importance=4 key=0|es.tacografo.descansos|5|null|10115: Notification(channel=alarma2 shortcut=null conten
+    NotificationRecord(0x0f2929b9: pkg=es.tacografo.descansos user=UserHandle{0} id=1 tag=null importance=2 key=0|es.tacografo.descansos|1|null|10115: Notification(channel=actual shortcut=null content
 
-12-28 15:21:13.854   517  2006 I AppsFilter: interaction: PackageSetting{f21a945 es.tacografo.descansos/10115} -> PackageSetting{d5e3039 com.google.android.apps.wearable.retailattractloop/10065} BLOCKED
-12-28 15:21:13.854   517  2006 I AppsFilter: interaction: PackageSetting{f21a945 es.tacografo.descansos/10115} -> PackageSetting{8e2167e com.google.android.clockwork.font.sandbox.impl/10070} BLOCKED
-12-28 15:21:13.854   517  2006 I AppsFilter: interaction: PackageSetting{f21a945 es.tacografo.descansos/10115} -> PackageSetting{10d4b76 com.google.android.healthconnect.controller/10102} BLOCKED
-12-28 15:21:13.854   517  2006 I AppsFilter: interaction: PackageSetting{f21a945 es.tacografo.descansos/10115} -> PackageSetting{e9227df com.android.internal.emulation.pixel_2_xl/10029} BLOCKED
-12-28 15:21:13.854   517  2006 I AppsFilter: interaction: PackageSetting{f21a945 es.tacografo.descansos/10115} -> PackageSetting{1db1c2c com.android.internal.emulation.pixel_3_xl/10006} BLOCKED
-12-28 15:21:13.854   517  2006 I AppsFilter: interaction: PackageSetting{f21a945 es.tacografo.descansos/10115} -> PackageSetting{2e896f5 com.android.internal.emulation.pixel_4_xl/10022} BLOCKED
-12-28 15:21:13.854   517  2006 I AppsFilter: interaction: PackageSetting{f21a945 es.tacografo.descansos/10115} -> PackageSetting{1851c8a com.android.internal.emulation.pixel_fold/10009} BLOCKED
-12-28 15:21:13.854   517  2006 I AppsFilter: interaction: PackageSetting{f21a945 es.tacografo.descansos/10115} -> PackageSetting{11b62fb com.android.systemui.emulation.pixel_3a/10011} BLOCKED
-12-28 15:21:13.854   517  2006 I AppsFilter: interaction: PackageSetting{f21a945 es.tacografo.descansos/10115} -> PackageSetting{9f3cf18 com.android.systemui.emulation.pixel_4a/10013} BLOCKED
-12-28 15:21:13.854   517  2006 I AppsFilter: interaction: PackageSetting{f21a945 es.tacografo.descansos/10115} -> PackageSetting{a78ad71 com.android.systemui.emulation.pixel_6a/10001} BLOCKED
-12-28 15:21:13.854   517  2006 I AppsFilter: interaction: PackageSetting{f21a945 es.tacografo.descansos/10115} -> PackageSetting{a07756 com.android.systemui.emulation.pixel_7a/10030} BLOCKED
-12-28 15:21:13.854   517  2006 I AppsFilter: interaction: PackageSetting{f21a945 es.tacografo.descansos/10115} -> PackageSetting{b3333d7 com.google.android.uwb.resources/10098} BLOCKED
-12-28 15:21:13.854   517  2006 I AppsFilter: interaction: PackageSetting{f21a945 es.tacografo.descansos/10115} -> PackageSetting{629de01 com.android.cts.ctsshim/10097} BLOCKED
-12-28 15:21:13.854   517  2006 I AppsFilter: interaction: PackageSetting{f21a945 es.tacografo.descansos/10115} -> PackageSetting{de2c4c4 com.google.android.wifi.resources/10109} BLOCKED
-12-28 15:21:13.854   517  2006 I AppsFilter: interaction: PackageSetting{f21a945 es.tacografo.descansos/10115} -> PackageSetting{519afad com.google.android.wearable.sysui.overlay.emulator.all/10033} BLOCKED
-12-28 15:21:13.854   517  2006 I AppsFilter: interaction: PackageSetting{f21a945 es.tacografo.descansos/10115} -> PackageSetting{c44b2e2 com.google.android.wifi.dialog/10111} BLOCKED
-12-28 15:21:13.854   517  2006 I AppsFilter: interaction: PackageSetting{f21a945 es.tacografo.descansos/10115} -> PackageSetting{48d3673 com.android.connectivity.resources.goldfish.overlay/10045} BLOCKED
-12-28 15:21:13.854   517  2006 I AppsFilter: interaction: PackageSetting{f21a945 es.tacografo.descansos/10115} -> PackageSetting{6a96930 com.google.android.cellbroadcastreceiver/10101} BLOCKED
-12-28 15:21:13.854   517  2006 I AppsFilter: interaction: PackageSetting{f21a945 es.tacografo.descansos/10115} -> PackageSetting{f4e99a9 com.google.wear.watchface.runtime/10057} BLOCKED
-12-28 15:21:13.854   517  2006 I AppsFilter: interaction: PackageSetting{f21a945 es.tacografo.descansos/10115} -> PackageSetting{8ff1b2e com.google.android.inputmethod.latin/10052} BLOCKED
-12-28 15:21:13.882  3854  3854 D nativeloader: Configuring clns-7 for other apk /data/app/~~CX0PULeNyQcJNhZBZCTYmA==/es.tacografo.descansos-GWMNFyAQZ3ehe3bvsNIQcw==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~CX0PULeNyQcJNhZBZCTY
-12-28 15:21:13.892   746  1458 W SysUI   : [RecentTasksLauncherRepo]getRecentApps matched with a Launcher Activity in the task TaskInfo{userId=0 taskId=10 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=es.tacografo.descansos/.MainActivity } 
-12-28 15:21:13.894   746  1458 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_LOAD_RECENT_TASKS_TIME took 3 ms
-12-28 15:21:13.923   746  1464 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_MERGE_ONGOING_ACTIVITIES_TIME took 0 ms
-12-28 15:21:13.980   517  1960 D CoreBackPreview: Window{87daa2 u0 es.tacografo.descansos/es.tacografo.descansos.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ac7d21c, mPriority=-1, mI
-12-28 15:21:14.275   517   537 W ziparchive: Unable to open '/data/app/~~CX0PULeNyQcJNhZBZCTYmA==/es.tacografo.descansos-GWMNFyAQZ3ehe3bvsNIQcw==/base.dm': No such file or directory
-12-28 15:21:14.276   517   537 I ActivityTaskManager: Displayed es.tacografo.descansos/.MainActivity for user 0: +528ms
-12-28 15:21:14.282   844   844 D WearServices: [StreamTimeline]Add NFN_LISTENER_NOTIFICATION_POSTED es.tacografo.descansos
-12-28 15:21:14.282   844   844 D WearServices: [NotificationCollector]onNotificationPosted StatusBarNotification(pkg=es.tacografo.descansos user=UserHandle{0} id=1 tag=null key=0|es.tacografo.descansos|1|null|10115: Notification(channel=actual shortcut=null co
-12-28 15:21:14.286   844   901 D WearServices: [StreamManagerCollectorListener]onNotificationPosted: StatusBarNotification(pkg=es.tacografo.descansos user=UserHandle{0} id=1 tag=null key=0|es.tacografo.descansos|1|null|10115: Notification(channel=actual shortc
-12-28 15:21:14.292   844   901 D WearServices: [StreamManagerCollectorListener]Posting local notification: AutoValue_StreamItemData{hidden=0, isFullSync=false, localPackageName=es.tacografo.descansos, tag=null, lastDiffedTime=1798471274286, lastPostedAsInterru
-12-28 15:21:14.292   844  2283 D WearServices: [StreamTimeline]Add STREAM_POST StreamItemId{notificationKey=0|es.tacografo.descansos|1|null|10115, packageName=es.tacografo.descansos, tag=null, id=1} null
-12-28 15:21:14.292   844  2283 D WearServices: [WatchStreamManager]Promised set @ r#17 for (es.tacografo.descansos,tag=null,id=1)
-12-28 15:21:14.292   844  1592 D WearServices: [MutedApps]NotificationTimeTracker - updateLastNotificationTime: {packageName: es.tacografo.descansos, time: 1798471273963}
-12-28 15:21:14.292   844  1592 D WearServices: [NotificationStatsWriter]writeAtom WS_NOTIFICATION_UPDATED: NotificationUpdateAtom{packageName=es.tacografo.descansos, updateAction=1, sourceDevice=3, importance=4, transportChannel=0, alertingEffect=3, groupAlert
-12-28 15:21:14.299   844   894 D WearServices: [ListenableDataApiWriter]Writing data items with uri=wear:/friendlyappnames/es.tacografo.descansos
-12-28 15:21:14.300   746  1464 D SysUI   : [UnreadItemsTracker]updateItem(): itemId = StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|1|null|10115, packageName=es.tacografo.descansos, id=1, revision=17, originalRevision=17, updateCount=0}, unreadCoun
-12-28 15:21:14.300   746  1464 D SysUI   : [UnreadItemsTracker]removeItem(): itemId = StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|1|null|10115, packageName=es.tacografo.descansos, id=1, revision=17, originalRevision=17, updateCount=0}, unreadCoun
-12-28 15:21:14.301   746  1464 D SysUI   : [WearSdkAlertingProcessor]Not alerting: Device is off-body, item id: StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|1|null|10115, packageName=es.tacografo.descansos, id=1, revision=17, originalRevision=17, 
-12-28 15:21:14.301   746  1464 D SysUI   : [NotificationTrayViewAdapterListener]onStreamChange WearSdkNotificationChangeEvent(modifiedItem=StreamItem(StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|1|null|10115, packageName=es.tacografo.descansos, id
-Segmentation fault 
-
-FALLO pantalla de alarma con la app abierta 
+12-28 15:28:19.143   510  1790 I ActivityTaskManager: START u0 {flg=0x14000000 cmp=es.tacografo.descansos/.RingActivity (has extras)} with LAUNCH_SINGLE_INSTANCE from uid 10115 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-28 15:28:19.143   889   965 V WindowManagerShell: Transition requested (#12): android.os.BinderProxy@f7ec6fc TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x14800000 cmp=es.tacografo.descansos/.RingActivity } baseActivity=ComponentInfo{es.taco
+12-28 15:28:19.144   738   738 D SysUI   : [TaskStackChangeHelperV19]onTaskMovedToFront: topActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.RingActivity}
+12-28 15:28:19.174   510   529 V WindowManager: Sent Transition (#12) createdAt=12-28 15:28:19.140 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x14800000 cmp=es.tacografo.descansos/.RingActivity } baseActivity=ComponentInfo{es.tacog
+12-28 15:28:19.175   510  1790 D CoreBackPreview: Window{9220e8e u0 es.tacografo.descansos/es.tacografo.descansos.RingActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7c56166, mPriority=0, mIsAnimationCallback=false}
+12-28 15:28:19.264   738   777 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_LOAD_RECENT_TASKS_TIME took 8 ms
+12-28 15:28:19.266   738  1329 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_MERGE_ONGOING_ACTIVITIES_TIME took 0 ms
+12-28 15:28:19.504   510   529 I ActivityTaskManager: Displayed es.tacografo.descansos/.RingActivity for user 0: +365ms
+12-28 15:28:19.513   837  2137 D WearServices: [NotificationStatsWriter]writeAtom WS_NOTIFICATION_UPDATED: NotificationUpdateAtom{packageName=es.tacografo.descansos, updateAction=1, sourceDevice=3, importance=4, transportChannel=0, alertingEffect=3, groupAlertBehavior=1, alertOnlyOnce=3, groupType=3, style=1, hiddenReason=1, cat
+12-28 15:28:19.515   738  1329 D SysUI   : [WearSdkAlertingProcessor]Not alerting: Device is off-body, item id: StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|1|null|10115, packageName=es.tacografo.descansos, id=1, revision=18, originalRevision=17, updateCount=1}
+12-28 15:28:19.516   837  2137 D WearServices: [NotificationStatsWriter]writeAtom WS_NOTIFICATION_UPDATED: NotificationUpdateAtom{packageName=es.tacografo.descansos, updateAction=1, sourceDevice=3, importance=6, transportChannel=0, alertingEffect=1, groupAlertBehavior=1, alertOnlyOnce=1, groupType=3, style=1, hiddenReason=1, cat
+12-28 15:28:19.517   738  1329 D SysUI   : [WearSdkAlertingProcessor]Not alerting: Device is off-body, item id: StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|5|null|10115, packageName=es.tacografo.descansos, id=5, revision=19, originalRevision=19, updateCount=0}
+BIEN pantalla de alarma con la app abierta 
 Starting: Intent { cmp=es.tacografo.descansos/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: es.tacografo.descansos/.MainActivity
-TotalTime: 488
-WaitTime: 491
+TotalTime: 504
+WaitTime: 505
 Complete
 
 BIEN vibra en la esfera 
@@ -120,62 +90,32 @@ foto r-11a
 foto r-11b
 foto r-11c
 foto r-11d
-topResumedActivity=ActivityRecord{ec4c7fa u0 com.google.android.wearable.sysui/.mainui.activity.SysUiActivity t4} [('Watch face&#10;3:22\u202fPM&#10;unread notifications&#10;Charging', '[0,0][454,454]'), ('unread notifications. Swipe up to open', '[191,409][227,451]'), ('Charging', '[227,409][263,451]')]
+topResumedActivity=ActivityRecord{7101420 u0 es.tacografo.descansos/.RingActivity t13} [('Parar la alarma', '[0,52][454,452]'), ('15:29', '[77,28][377,93]'), ('Pausa completa', '[42,126][412,194]'), ('Desliza para parar', '[77,324][377,368]'), ('Posponer 5 min', '[120,372][334,414]')]
   mWakefulness=Awake
   mHoldingDisplaySuspendBlocker=true
 
-    NotificationRecord(0x0f0f7bb7: pkg=es.tacografo.descansos user=UserHandle{0} id=5 tag=null importance=4 key=0|es.tacografo.descansos|5|null|10115: Notification(channel=alarma2 shortcut=null conten
-    NotificationRecord(0x08fa228e: pkg=es.tacografo.descansos user=UserHandle{0} id=1 tag=null importance=2 key=0|es.tacografo.descansos|1|null|10115: Notification(channel=actual shortcut=null content
+    NotificationRecord(0x0e78cf0e: pkg=es.tacografo.descansos user=UserHandle{0} id=5 tag=null importance=4 key=0|es.tacografo.descansos|5|null|10115: Notification(channel=alarma2 shortcut=null conten
+    NotificationRecord(0x0a10f841: pkg=es.tacografo.descansos user=UserHandle{0} id=1 tag=null importance=2 key=0|es.tacografo.descansos|1|null|10115: Notification(channel=actual shortcut=null content
 
-12-28 15:21:52.583   517  2006 I AppsFilter: interaction: PackageSetting{fbdb078 es.tacografo.descansos/10115} -> PackageSetting{e9227df com.android.internal.emulation.pixel_2_xl/10029} BLOCKED
-12-28 15:21:52.583   517  2006 I AppsFilter: interaction: PackageSetting{fbdb078 es.tacografo.descansos/10115} -> PackageSetting{1db1c2c com.android.internal.emulation.pixel_3_xl/10006} BLOCKED
-12-28 15:21:52.583   517  2006 I AppsFilter: interaction: PackageSetting{fbdb078 es.tacografo.descansos/10115} -> PackageSetting{2e896f5 com.android.internal.emulation.pixel_4_xl/10022} BLOCKED
-12-28 15:21:52.583   517  2006 I AppsFilter: interaction: PackageSetting{fbdb078 es.tacografo.descansos/10115} -> PackageSetting{1851c8a com.android.internal.emulation.pixel_fold/10009} BLOCKED
-12-28 15:21:52.583   517  2006 I AppsFilter: interaction: PackageSetting{fbdb078 es.tacografo.descansos/10115} -> PackageSetting{11b62fb com.android.systemui.emulation.pixel_3a/10011} BLOCKED
-12-28 15:21:52.583   517  2006 I AppsFilter: interaction: PackageSetting{fbdb078 es.tacografo.descansos/10115} -> PackageSetting{9f3cf18 com.android.systemui.emulation.pixel_4a/10013} BLOCKED
-12-28 15:21:52.583   517  2006 I AppsFilter: interaction: PackageSetting{fbdb078 es.tacografo.descansos/10115} -> PackageSetting{a78ad71 com.android.systemui.emulation.pixel_6a/10001} BLOCKED
-12-28 15:21:52.583   517  2006 I AppsFilter: interaction: PackageSetting{fbdb078 es.tacografo.descansos/10115} -> PackageSetting{a07756 com.android.systemui.emulation.pixel_7a/10030} BLOCKED
-12-28 15:21:52.583   517  2006 I AppsFilter: interaction: PackageSetting{fbdb078 es.tacografo.descansos/10115} -> PackageSetting{b3333d7 com.google.android.uwb.resources/10098} BLOCKED
-12-28 15:21:52.583   517  2006 I AppsFilter: interaction: PackageSetting{fbdb078 es.tacografo.descansos/10115} -> PackageSetting{629de01 com.android.cts.ctsshim/10097} BLOCKED
-12-28 15:21:52.583   517  2006 I AppsFilter: interaction: PackageSetting{fbdb078 es.tacografo.descansos/10115} -> PackageSetting{de2c4c4 com.google.android.wifi.resources/10109} BLOCKED
-12-28 15:21:52.583   517  2006 I AppsFilter: interaction: PackageSetting{fbdb078 es.tacografo.descansos/10115} -> PackageSetting{519afad com.google.android.wearable.sysui.overlay.emulator.all/10033} BLOCKED
-12-28 15:21:52.583   517  2006 I AppsFilter: interaction: PackageSetting{fbdb078 es.tacografo.descansos/10115} -> PackageSetting{c44b2e2 com.google.android.wifi.dialog/10111} BLOCKED
-12-28 15:21:52.583   517  2006 I AppsFilter: interaction: PackageSetting{fbdb078 es.tacografo.descansos/10115} -> PackageSetting{48d3673 com.android.connectivity.resources.goldfish.overlay/10045} BLOCKED
-12-28 15:21:52.583   517  2006 I AppsFilter: interaction: PackageSetting{fbdb078 es.tacografo.descansos/10115} -> PackageSetting{6a96930 com.google.android.cellbroadcastreceiver/10101} BLOCKED
-12-28 15:21:52.583   517  2006 I AppsFilter: interaction: PackageSetting{fbdb078 es.tacografo.descansos/10115} -> PackageSetting{f4e99a9 com.google.wear.watchface.runtime/10057} BLOCKED
-12-28 15:21:52.583   517  2006 I AppsFilter: interaction: PackageSetting{fbdb078 es.tacografo.descansos/10115} -> PackageSetting{8ff1b2e com.google.android.inputmethod.latin/10052} BLOCKED
-12-28 15:21:52.585   746  1458 W SysUI   : [RecentTasksLauncherRepo]getRecentApps matched with a Launcher Activity in the task TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=es.tacografo.descansos/.MainActivity } 
-12-28 15:21:52.585   746  1458 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_LOAD_RECENT_TASKS_TIME took 1 ms
-12-28 15:21:52.603  4056  4056 D nativeloader: Configuring clns-7 for other apk /data/app/~~CX0PULeNyQcJNhZBZCTYmA==/es.tacografo.descansos-GWMNFyAQZ3ehe3bvsNIQcw==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~CX0PULeNyQcJNhZBZCTY
-12-28 15:21:52.605   746  4049 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_MERGE_ONGOING_ACTIVITIES_TIME took 19 ms
-12-28 15:21:52.694   517   534 D CoreBackPreview: Window{ab188f9 u0 es.tacografo.descansos/es.tacografo.descansos.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f55f5bb, mPriority=-1, m
-12-28 15:21:52.938   844   844 D WearServices: [StreamTimeline]Add NFN_LISTENER_NOTIFICATION_POSTED es.tacografo.descansos
-12-28 15:21:52.940   844   844 D WearServices: [NotificationCollector]onNotificationPosted StatusBarNotification(pkg=es.tacografo.descansos user=UserHandle{0} id=1 tag=null key=0|es.tacografo.descansos|1|null|10115: Notification(channel=actual shortcut=null co
-12-28 15:21:52.942   844   901 D WearServices: [StreamManagerCollectorListener]onNotificationPosted: StatusBarNotification(pkg=es.tacografo.descansos user=UserHandle{0} id=1 tag=null key=0|es.tacografo.descansos|1|null|10115: Notification(channel=actual shortc
-12-28 15:21:52.952   517   537 W ziparchive: Unable to open '/data/app/~~CX0PULeNyQcJNhZBZCTYmA==/es.tacografo.descansos-GWMNFyAQZ3ehe3bvsNIQcw==/base.dm': No such file or directory
-12-28 15:21:52.953   517   537 I ActivityTaskManager: Displayed es.tacografo.descansos/.MainActivity for user 0: +488ms
-12-28 15:21:52.968   517   534 W InputManager-JNI: Input channel object 'cbf1792 Splash Screen es.tacografo.descansos (client)' was disposed without first being removed with the input manager!
-12-28 15:21:52.978   844   901 D WearServices: [StreamManagerCollectorListener]Posting local notification: AutoValue_StreamItemData{hidden=0, isFullSync=false, localPackageName=es.tacografo.descansos, tag=null, lastDiffedTime=1798471312942, lastPostedAsInterru
-12-28 15:21:52.978   844  4048 D WearServices: [StreamTimeline]Add STREAM_POST StreamItemId{notificationKey=0|es.tacografo.descansos|1|null|10115, packageName=es.tacografo.descansos, tag=null, id=1} null
-12-28 15:21:52.978   844  4048 D WearServices: [WatchStreamManager]Promised set @ r#22 for (es.tacografo.descansos,tag=null,id=1)
-12-28 15:21:52.979   844  1592 D WearServices: [MutedApps]NotificationTimeTracker - updateLastNotificationTime: {packageName: es.tacografo.descansos, time: 1798471312668}
-12-28 15:21:52.979   517  1960 I ImeTracker: es.tacografo.descansos:b7bf01c9: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
-12-28 15:21:52.982   517  1960 I ImeTracker: es.tacografo.descansos:b7bf01c9: onCancelled at PHASE_SERVER_SHOULD_HIDE
-12-28 15:21:52.983   844  1592 D WearServices: [NotificationStatsWriter]writeAtom WS_NOTIFICATION_UPDATED: NotificationUpdateAtom{packageName=es.tacografo.descansos, updateAction=1, sourceDevice=3, importance=4, transportChannel=0, alertingEffect=3, groupAlert
-12-28 15:21:52.984   746  4049 D SysUI   : [UnreadItemsTracker]updateItem(): itemId = StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|1|null|10115, packageName=es.tacografo.descansos, id=1, revision=22, originalRevision=22, updateCount=0}, unreadCoun
-12-28 15:21:52.984   746  4049 D SysUI   : [UnreadItemsTracker]removeItem(): itemId = StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|1|null|10115, packageName=es.tacografo.descansos, id=1, revision=22, originalRevision=22, updateCount=0}, unreadCoun
-12-28 15:21:52.984   844  2283 D WearServices: [ListenableDataApiWriter]Writing data items with uri=wear:/friendlyappnames/es.tacografo.descansos
-12-28 15:21:52.984   746  4049 D SysUI   : [WearSdkAlertingProcessor]Not alerting: Device is off-body, item id: StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|1|null|10115, packageName=es.tacografo.descansos, id=1, revision=22, originalRevision=22, 
-12-28 15:21:52.984   746  4049 D SysUI   : [NotificationTrayViewAdapterListener]onStreamChange WearSdkNotificationChangeEvent(modifiedItem=StreamItem(StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|1|null|10115, packageName=es.tacografo.descansos, id
-Segmentation fault 
-
-FALLO pantalla de alarma en la esfera 
+12-28 15:28:57.514   510  1701 I ActivityTaskManager: START u0 {flg=0x14000000 cmp=es.tacografo.descansos/.RingActivity (has extras)} with LAUNCH_SINGLE_INSTANCE from uid 10115 (BAL_ALLOW_SAW_PERMISSION) result code=0
+12-28 15:28:57.514   889   965 V WindowManagerShell: Transition requested (#16): android.os.BinderProxy@800395a TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=13 displayId=0 isRunning=true baseIntent=Intent { flg=0x14800000 cmp=es.tacografo.descansos/.RingActivity } baseActivity=ComponentInfo{es.taco
+12-28 15:28:57.520   738   738 D SysUI   : [TaskStackChangeHelperV19]onTaskMovedToFront: topActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.RingActivity}
+12-28 15:28:57.554   510   529 V WindowManager: Sent Transition (#16) createdAt=12-28 15:28:57.512 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=13 displayId=0 isRunning=true baseIntent=Intent { flg=0x14800000 cmp=es.tacografo.descansos/.RingActivity } baseActivity=ComponentInfo{es.tacog
+12-28 15:28:57.561   510  1817 D CoreBackPreview: Window{fb29349 u0 es.tacografo.descansos/es.tacografo.descansos.RingActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e576f26, mPriority=0, mIsAnimationCallback=false}
+12-28 15:28:57.920   738   777 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_LOAD_RECENT_TASKS_TIME took 217 ms
+12-28 15:28:57.927   510   529 I ActivityTaskManager: Displayed es.tacografo.descansos/.RingActivity for user 0: +407ms
+12-28 15:28:57.932   738  1329 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_MERGE_ONGOING_ACTIVITIES_TIME took 1 ms
+12-28 15:28:57.935   837  3769 D WearServices: [NotificationStatsWriter]writeAtom WS_NOTIFICATION_UPDATED: NotificationUpdateAtom{packageName=es.tacografo.descansos, updateAction=1, sourceDevice=3, importance=4, transportChannel=0, alertingEffect=3, groupAlertBehavior=1, alertOnlyOnce=3, groupType=3, style=1, hiddenReason=1, cat
+12-28 15:28:57.937   738  1329 D SysUI   : [WearSdkAlertingProcessor]Not alerting: Device is off-body, item id: StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|1|null|10115, packageName=es.tacografo.descansos, id=1, revision=23, originalRevision=22, updateCount=1}
+12-28 15:28:57.944   837  3769 D WearServices: [NotificationStatsWriter]writeAtom WS_NOTIFICATION_UPDATED: NotificationUpdateAtom{packageName=es.tacografo.descansos, updateAction=1, sourceDevice=3, importance=6, transportChannel=0, alertingEffect=1, groupAlertBehavior=1, alertOnlyOnce=1, groupType=3, style=1, hiddenReason=1, cat
+12-28 15:28:57.947   738  1329 D SysUI   : [WearSdkAlertingProcessor]Not alerting: Device is off-body, item id: StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|5|null|10115, packageName=es.tacografo.descansos, id=5, revision=24, originalRevision=24, updateCount=0}
+BIEN pantalla de alarma en la esfera 
 Starting: Intent { cmp=es.tacografo.descansos/.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: es.tacografo.descansos/.MainActivity
-TotalTime: 563
-WaitTime: 568
+TotalTime: 558
+WaitTime: 559
 Complete
 
 BIEN vibra con la pantalla apagada 
@@ -183,186 +123,53 @@ foto r-12a
 foto r-12b
 foto r-12c
 foto r-12d
-topResumedActivity=ActivityRecord{ec4c7fa u0 com.google.android.wearable.sysui/.mainui.activity.SysUiActivity t4} [('Watch face&#10;3:23\u202fPM&#10;unread notifications&#10;Charging', '[0,0][454,454]'), ('unread notifications. Swipe up to open', '[191,409][227,451]'), ('Charging', '[227,409][263,451]')]
-  mWakefulness=Dozing
-  mHoldingDisplaySuspendBlocker=false
+topResumedActivity=ActivityRecord{ec8fb70 u0 es.tacografo.descansos/.RingActivity t15} [('Parar la alarma', '[0,52][454,452]'), ('15:29', '[77,28][377,93]'), ('Pausa completa', '[42,126][412,194]'), ('Desliza para parar', '[77,324][377,368]'), ('Posponer 5 min', '[120,372][334,414]')]
+  mWakefulness=Awake
+  mHoldingDisplaySuspendBlocker=true
 
-    NotificationRecord(0x0af71344: pkg=es.tacografo.descansos user=UserHandle{0} id=5 tag=null importance=4 key=0|es.tacografo.descansos|5|null|10115: Notification(channel=alarma2 shortcut=null conten
-    NotificationRecord(0x09d3cf4f: pkg=es.tacografo.descansos user=UserHandle{0} id=1 tag=null importance=2 key=0|es.tacografo.descansos|1|null|10115: Notification(channel=actual shortcut=null content
+    NotificationRecord(0x0435ffa8: pkg=es.tacografo.descansos user=UserHandle{0} id=5 tag=null importance=4 key=0|es.tacografo.descansos|5|null|10115: Notification(channel=alarma2 shortcut=null conten
+    NotificationRecord(0x0b66d943: pkg=es.tacografo.descansos user=UserHandle{0} id=1 tag=null importance=2 key=0|es.tacografo.descansos|1|null|10115: Notification(channel=actual shortcut=null content
 
-12-28 15:22:32.927   517  1605 I AppsFilter: interaction: PackageSetting{9efef81 es.tacografo.descansos/10115} -> PackageSetting{4348e94 com.android.systemui.emulation.pixel_8_pro/10020} BLOCKED
-12-28 15:22:32.927   517  1605 I AppsFilter: interaction: PackageSetting{9efef81 es.tacografo.descansos/10115} -> PackageSetting{849fd3d com.google.android.wearable.debug.setupwizard.libs.overlay/10028} BLOCKED
-12-28 15:22:32.927   517  1605 I AppsFilter: interaction: PackageSetting{9efef81 es.tacografo.descansos/10115} -> PackageSetting{cd79932 com.android.devicediagnostics/10063} BLOCKED
-12-28 15:22:32.927   517  1605 I AppsFilter: interaction: PackageSetting{9efef81 es.tacografo.descansos/10115} -> PackageSetting{725a683 com.google.android.wearable.watchface.rwf/10068} BLOCKED
-12-28 15:22:32.927   517  1605 I AppsFilter: interaction: PackageSetting{9efef81 es.tacografo.descansos/10115} -> PackageSetting{160000 com.google.android.wearable.healthservices/10067} BLOCKED
-12-28 15:22:32.927   517  1605 I AppsFilter: interaction: PackageSetting{9efef81 es.tacografo.descansos/10115} -> PackageSetting{d5e3039 com.google.android.apps.wearable.retailattractloop/10065} BLOCKED
-12-28 15:22:32.927   517  1605 I AppsFilter: interaction: PackageSetting{9efef81 es.tacografo.descansos/10115} -> PackageSetting{8e2167e com.google.android.clockwork.font.sandbox.impl/10070} BLOCKED
-12-28 15:22:32.927   517  1605 I AppsFilter: interaction: PackageSetting{9efef81 es.tacografo.descansos/10115} -> PackageSetting{10d4b76 com.google.android.healthconnect.controller/10102} BLOCKED
-12-28 15:22:32.927   517  1605 I AppsFilter: interaction: PackageSetting{9efef81 es.tacografo.descansos/10115} -> PackageSetting{e9227df com.android.internal.emulation.pixel_2_xl/10029} BLOCKED
-12-28 15:22:32.927   517  1605 I AppsFilter: interaction: PackageSetting{9efef81 es.tacografo.descansos/10115} -> PackageSetting{1db1c2c com.android.internal.emulation.pixel_3_xl/10006} BLOCKED
-12-28 15:22:32.927   517  1605 I AppsFilter: interaction: PackageSetting{9efef81 es.tacografo.descansos/10115} -> PackageSetting{2e896f5 com.android.internal.emulation.pixel_4_xl/10022} BLOCKED
-12-28 15:22:32.927   517  1605 I AppsFilter: interaction: PackageSetting{9efef81 es.tacografo.descansos/10115} -> PackageSetting{1851c8a com.android.internal.emulation.pixel_fold/10009} BLOCKED
-12-28 15:22:32.927   517  1605 I AppsFilter: interaction: PackageSetting{9efef81 es.tacografo.descansos/10115} -> PackageSetting{11b62fb com.android.systemui.emulation.pixel_3a/10011} BLOCKED
-12-28 15:22:32.927   517  1605 I AppsFilter: interaction: PackageSetting{9efef81 es.tacografo.descansos/10115} -> PackageSetting{9f3cf18 com.android.systemui.emulation.pixel_4a/10013} BLOCKED
-12-28 15:22:32.927   517  1605 I AppsFilter: interaction: PackageSetting{9efef81 es.tacografo.descansos/10115} -> PackageSetting{a78ad71 com.android.systemui.emulation.pixel_6a/10001} BLOCKED
-12-28 15:22:32.927   517  1605 I AppsFilter: interaction: PackageSetting{9efef81 es.tacografo.descansos/10115} -> PackageSetting{a07756 com.android.systemui.emulation.pixel_7a/10030} BLOCKED
-12-28 15:22:32.927   517  1605 I AppsFilter: interaction: PackageSetting{9efef81 es.tacografo.descansos/10115} -> PackageSetting{b3333d7 com.google.android.uwb.resources/10098} BLOCKED
-12-28 15:22:32.927   517  1605 I AppsFilter: interaction: PackageSetting{9efef81 es.tacografo.descansos/10115} -> PackageSetting{629de01 com.android.cts.ctsshim/10097} BLOCKED
-12-28 15:22:32.927   517  1605 I AppsFilter: interaction: PackageSetting{9efef81 es.tacografo.descansos/10115} -> PackageSetting{de2c4c4 com.google.android.wifi.resources/10109} BLOCKED
-12-28 15:22:32.927   517  1605 I AppsFilter: interaction: PackageSetting{9efef81 es.tacografo.descansos/10115} -> PackageSetting{519afad com.google.android.wearable.sysui.overlay.emulator.all/10033} BLOCKED
-12-28 15:22:32.927   517  1605 I AppsFilter: interaction: PackageSetting{9efef81 es.tacografo.descansos/10115} -> PackageSetting{c44b2e2 com.google.android.wifi.dialog/10111} BLOCKED
-12-28 15:22:32.927   517  1605 I AppsFilter: interaction: PackageSetting{9efef81 es.tacografo.descansos/10115} -> PackageSetting{48d3673 com.android.connectivity.resources.goldfish.overlay/10045} BLOCKED
-12-28 15:22:32.927   517  1605 I AppsFilter: interaction: PackageSetting{9efef81 es.tacografo.descansos/10115} -> PackageSetting{6a96930 com.google.android.cellbroadcastreceiver/10101} BLOCKED
-12-28 15:22:32.927   517  1605 I AppsFilter: interaction: PackageSetting{9efef81 es.tacografo.descansos/10115} -> PackageSetting{f4e99a9 com.google.wear.watchface.runtime/10057} BLOCKED
-12-28 15:22:32.927   517  1605 I AppsFilter: interaction: PackageSetting{9efef81 es.tacografo.descansos/10115} -> PackageSetting{8ff1b2e com.google.android.inputmethod.latin/10052} BLOCKED
-12-28 15:22:32.953  4300  4300 D nativeloader: Configuring clns-7 for other apk /data/app/~~CX0PULeNyQcJNhZBZCTYmA==/es.tacografo.descansos-GWMNFyAQZ3ehe3bvsNIQcw==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~CX0PULeNyQcJNhZBZCTY
-12-28 15:22:33.061   517  1605 D CoreBackPreview: Window{4e1004f u0 es.tacografo.descansos/es.tacografo.descansos.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@504a39d, mPriority=-1, m
-12-28 15:22:33.226   844   844 D WearServices: [StreamTimeline]Add NFN_LISTENER_NOTIFICATION_POSTED es.tacografo.descansos
-12-28 15:22:33.226   844   844 D WearServices: [NotificationCollector]onNotificationPosted StatusBarNotification(pkg=es.tacografo.descansos user=UserHandle{0} id=1 tag=null key=0|es.tacografo.descansos|1|null|10115: Notification(channel=actual shortcut=null co
-12-28 15:22:33.226   844   901 D WearServices: [StreamManagerCollectorListener]onNotificationPosted: StatusBarNotification(pkg=es.tacografo.descansos user=UserHandle{0} id=1 tag=null key=0|es.tacografo.descansos|1|null|10115: Notification(channel=actual shortc
-12-28 15:22:33.229   844   901 D WearServices: [StreamManagerCollectorListener]Posting local notification: AutoValue_StreamItemData{hidden=0, isFullSync=false, localPackageName=es.tacografo.descansos, tag=null, lastDiffedTime=1798471353226, lastPostedAsInterru
-12-28 15:22:33.229   844  4289 D WearServices: [StreamTimeline]Add STREAM_POST StreamItemId{notificationKey=0|es.tacografo.descansos|1|null|10115, packageName=es.tacografo.descansos, tag=null, id=1} null
-12-28 15:22:33.229   844  4289 D WearServices: [WatchStreamManager]Promised set @ r#27 for (es.tacografo.descansos,tag=null,id=1)
-12-28 15:22:33.242   844  4170 D WearServices: [MutedApps]NotificationTimeTracker - updateLastNotificationTime: {packageName: es.tacografo.descansos, time: 1798471353019}
-12-28 15:22:33.242   844  4170 D WearServices: [NotificationStatsWriter]writeAtom WS_NOTIFICATION_UPDATED: NotificationUpdateAtom{packageName=es.tacografo.descansos, updateAction=1, sourceDevice=3, importance=4, transportChannel=0, alertingEffect=3, groupAlert
-12-28 15:22:33.277   844  1592 D WearServices: [ListenableDataApiWriter]Writing data items with uri=wear:/friendlyappnames/es.tacografo.descansos
-12-28 15:22:33.337   746  4049 D SysUI   : [UnreadItemsTracker]updateItem(): itemId = StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|1|null|10115, packageName=es.tacografo.descansos, id=1, revision=27, originalRevision=27, updateCount=0}, unreadCoun
-12-28 15:22:33.337   746  4049 D SysUI   : [UnreadItemsTracker]removeItem(): itemId = StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|1|null|10115, packageName=es.tacografo.descansos, id=1, revision=27, originalRevision=27, updateCount=0}, unreadCoun
-12-28 15:22:33.337   746  4049 D SysUI   : [WearSdkAlertingProcessor]Not alerting: Device is off-body, item id: StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|1|null|10115, packageName=es.tacografo.descansos, id=1, revision=27, originalRevision=27, 
-12-28 15:22:33.337   746  4049 D SysUI   : [NotificationTrayViewAdapterListener]onStreamChange WearSdkNotificationChangeEvent(modifiedItem=StreamItem(StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|1|null|10115, packageName=es.tacografo.descansos, id
-Segmentation fault 
-
-FALLO pantalla de alarma con la pantalla apagada 
+12-28 15:29:46.878   510  1794 I ActivityTaskManager: START u0 {flg=0x14000000 cmp=es.tacografo.descansos/.RingActivity (has extras)} with LAUNCH_SINGLE_INSTANCE from uid 10115 (BAL_ALLOW_SAW_PERMISSION) result code=0
+12-28 15:29:46.878   889   965 V WindowManagerShell: Transition requested (#20): android.os.BinderProxy@4df270b TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=15 displayId=0 isRunning=true baseIntent=Intent { flg=0x14800000 cmp=es.tacografo.descansos/.RingActivity } baseActivity=ComponentInfo{es.taco
+12-28 15:29:46.882   738   738 D SysUI   : [TaskStackChangeHelperV19]onTaskMovedToFront: topActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.RingActivity}
+12-28 15:29:46.912   510  1274 D CoreBackPreview: Window{ac2b8ff u0 es.tacografo.descansos/es.tacografo.descansos.RingActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e87b591, mPriority=0, mIsAnimationCallback=false}
+12-28 15:29:47.300   510   529 I ActivityTaskManager: Displayed es.tacografo.descansos/.RingActivity for user 0: +410ms
+12-28 15:29:47.300   510   529 V WindowManager: Sent Transition (#20) createdAt=12-28 15:29:46.876 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=15 displayId=0 isRunning=true baseIntent=Intent { flg=0x14800000 cmp=es.tacografo.descansos/.RingActivity } baseActivity=ComponentInfo{es.tacog
+12-28 15:29:47.319   837  2137 D WearServices: [NotificationStatsWriter]writeAtom WS_NOTIFICATION_UPDATED: NotificationUpdateAtom{packageName=es.tacografo.descansos, updateAction=1, sourceDevice=3, importance=4, transportChannel=0, alertingEffect=3, groupAlertBehavior=1, alertOnlyOnce=3, groupType=3, style=1, hiddenReason=1, cat
+12-28 15:29:47.320   837  2137 D WearServices: [NotificationStatsWriter]writeAtom WS_NOTIFICATION_UPDATED: NotificationUpdateAtom{packageName=es.tacografo.descansos, updateAction=1, sourceDevice=3, importance=6, transportChannel=0, alertingEffect=1, groupAlertBehavior=1, alertOnlyOnce=1, groupType=3, style=1, hiddenReason=1, cat
+12-28 15:29:47.334   738  1338 D SysUI   : [WearSdkAlertingProcessor]Not alerting: Device is off-body, item id: StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|1|null|10115, packageName=es.tacografo.descansos, id=1, revision=28, originalRevision=27, updateCount=1}
+12-28 15:29:47.335   738  1338 D SysUI   : [WearSdkAlertingProcessor]Not alerting: Device is off-body, item id: StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|5|null|10115, packageName=es.tacografo.descansos, id=5, revision=29, originalRevision=29, updateCount=0}
+12-28 15:29:47.416   738   777 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_LOAD_RECENT_TASKS_TIME took 1 ms
+12-28 15:29:47.418   738  1338 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_MERGE_ONGOING_ACTIVITIES_TIME took 0 ms
+BIEN pantalla de alarma con la pantalla apagada 
 BIEN deslizar poco no la para 
-FALLO deslizar la para 
+BIEN deslizar la para 
 foto r-13parada
-mDefaultWallpaperComponent=ComponentInfo{com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.defaultwatchface.DefaultWatchFace}
-mImageWallpaper=ComponentInfo{com.google.android.apps.wearable.systemui/com.android.systemui.wallpapers.ImageWallpaper}
-  mWallpaperComponent=ComponentInfo{com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.orbita.OrbitaWatchFaceService}
-    mInfo.component=ComponentInfo{com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.orbita.OrbitaWatchFaceService}
-  mWallpaperComponent=ComponentInfo{com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.defaultwatchface.DefaultWatchFace}
-    mInfo.component=ComponentInfo{com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.defaultwatchface.DefaultWatchFace}
+Broadcasting: Intent { act=com.google.android.wearable.app.DEBUG_SURFACE flg=0x400000 (has extras) }
+Broadcast completed: result=1, data="Favorite Id=[9] Runtime=[2]"
 
-27 services found:
-  Service #0:
-    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
-    com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.defaultwatchface.DefaultWatchFace
-  Service #1:
-    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
-    com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.abstract.AbstractWatchFaceService
-  Service #2:
-    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
-    com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.accessible.AccessibleWatchFaceService
-  Service #3:
-    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
-    com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.adventure.AdventureWatchFaceService
-  Service #4:
-    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
-    com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.analogarc.AnalogArcWatchFaceService
-  Service #5:
-    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
-    com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.analogbold.AnalogBoldWatchFaceService
-  Service #6:
-    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
-    com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.analogclassic.AnalogClassicWatchFaceService
-  Service #7:
-    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
-    com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.artist.ArtistWatchFaceService
-  Service #8:
-    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
-    com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.athletica.AthleticaWatchFaceService
-  Service #9:
-    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
-    com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.bigtime.BigTimeWatchFaceService
-  Service #10:
-    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
-    com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.bolddigital.BoldDigitalWatchFaceService
-  Service #11:
-    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
-    com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.classica.ClassicaWatchFaceService
-  Service #12:
-    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
-    com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.maniinvolo.ManiInVoloWatchFaceService
-  Service #13:
-    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
-    com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.numerique.NumeriqueWatchFaceService
-  Service #14:
-    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
-    com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.orbita.OrbitaWatchFaceService
-  Service #15:
-    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
-    com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.pacific.PacificWatchFaceService
-  Service #16:
-    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
-    com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.pilot.PilotWatchFaceService
-  Service #17:
-    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
-    com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.pilotbold.PilotBoldWatchFaceService
-  Service #18:
-    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
-    com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.rotation.RotationWatchFaceService
-  Service #19:
-    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
-    com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.shapes.ShapesWatchFaceService
-  Service #20:
-    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
-    com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.soloring.SoloRingWatchFaceService
-  Service #21:
-    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
-    com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.tidalpool.TidalPoolWatchFaceService
-  Service #22:
-    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
-    com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.timeintime.TimeInTimeWatchFaceService
-  Service #23:
-    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
-    com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.utilita.UtilitaWatchFaceService
-  Service #24:
-    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
-    com.google.android.wearable.watchface.rwf/com.google.android.wearable.watchface.wordclock.WordClockWatchFaceService
-  Service #25:
-    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
-    com.google.wear.watchface.runtime/.DeclarativeWatchFaceRuntime0
-  Service #26:
-    priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=false
-    com.google.wear.watchface.runtime/.DeclarativeWatchFaceRuntime1
+foto r-14esfera
+Starting: Intent { cmp=es.tacografo.descansos/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: es.tacografo.descansos/.MainActivity
+TotalTime: 550
+WaitTime: 553
+Complete
 
-      12-28 15:19:42.975 Finished  Q:     9 E:     1 ComplicationsUpdateReceiverInitializer#getUnreadNotifCountComponentName
-      12-28 15:19:43.187 Finished  Q:     4 E:     6 ComplicationUpdateRequester#getSystemProviderMapping
-      12-28 15:19:52.657 Finished  Q:     0 E:    22 ComplicationsUpdateReceiverInitializer#getUnreadNotifCountComponentName
-      12-28 15:19:54.694 Finished  Q:     1 E:   145 ComplicationUpdateRequester#getSystemProviderMapping
-      12-28 15:20:32.982 Finished  Q:     1 E:     2 ComplicationsUpdateReceiverInitializer#getUnreadNotifCountComponentName
-      12-28 15:20:55.453 Finished  Q:     0 E:     9 ComplicationsUpdateReceiverInitializer#getUnreadNotifCountComponentName
-      12-28 15:20:56.174 Finished  Q:     1 E:     1 ComplicationsUpdateReceiverInitializer#getUnreadNotifCountComponentName
-      12-28 15:21:04.685 Finished  Q:     0 E:     0 ComplicationsUpdateReceiverInitializer#getUnreadNotifCountComponentName
-      12-28 15:21:05.320 Finished  Q:     1 E:    17 ComplicationsUpdateReceiverInitializer#getUnreadNotifCountComponentName
-      12-28 15:21:13.698 Finished  Q:     1 E:     1 ComplicationsUpdateReceiverInitializer#getUnreadNotifCountComponentName
-      12-28 15:21:14.302 Finished  Q:     6 E:    11 ComplicationsUpdateReceiverInitializer#getUnreadNotifCountComponentName
-      12-28 15:21:44.281 Finished  Q:     1 E:     2 ComplicationsUpdateReceiverInitializer#getUnreadNotifCountComponentName
-      12-28 15:21:52.400 Finished  Q:     3 E:     1 ComplicationsUpdateReceiverInitializer#getUnreadNotifCountComponentName
-      12-28 15:21:52.404 Finished  Q:     1 E:     2 ComplicationsUpdateReceiverInitializer#getUnreadNotifCountComponentName
-      12-28 15:21:52.985 Finished  Q:     0 E:     4 ComplicationsUpdateReceiverInitializer#getUnreadNotifCountComponentName
-      12-28 15:22:23.104 Finished  Q:     0 E:     0 ComplicationsUpdateReceiverInitializer#getUnreadNotifCountComponentName
-      12-28 15:22:32.700 Finished  Q:     0 E:     1 ComplicationsUpdateReceiverInitializer#getUnreadNotifCountComponentName
-      12-28 15:22:32.700 Finished  Q:     1 E:     4 ComplicationsUpdateReceiverInitializer#getUnreadNotifCountComponentName
-      12-28 15:22:33.345 Finished  Q:     1 E:     2 ComplicationsUpdateReceiverInitializer#getUnreadNotifCountComponentName
-      12-28 15:23:13.203 Finished  Q:     0 E:     1 ComplicationsUpdateReceiverInitializer#getUnreadNotifCountComponentName
-Failed to write while dumping service activity: Broken pipe
-
-12-28 15:22:32.812   844  4289 D WearServices: [SynchronousComplicationSessionController]onWatchFaceStateChanged isWfInteractive=false
-12-28 15:22:32.926   517  1605 I AppsFilter: interaction: PackageSetting{9efef81 es.tacografo.descansos/10115} -> PackageSetting{829291 com.google.android.clockwork.emulator.complication.datasource/10069} BLOCKED
-12-28 15:22:33.250   844   891 D WearServices: [UpdateRequestReceiver]UpdateRequestReceiver received an update intent: Intent { act=android.support.wearable.complications.ACTION_REQUEST_UPDATE_ALL flg=0x10 pkg=com.google.wear.services (has extras) }
-12-28 15:22:33.251   844   891 D WearServices: [UpdateRequestReceiver]UpdateRequestReceiver received an update intent: Intent { act=android.support.wearable.complications.ACTION_REQUEST_UPDATE_ALL flg=0x10 pkg=com.google.wear.services (has extras) }
-12-28 15:22:33.251   844   891 D WearServices: [UpdateRequestReceiver]UpdateRequestReceiver received an update intent: Intent { act=android.support.wearable.complications.ACTION_REQUEST_UPDATE_ALL flg=0x10 pkg=com.google.wear.services (has extras) }
-Segmentation fault 
-
-FALLO sin cierres uildId: 086aece9db6cefe18f63d77a1cc11dc3)
-12-28 15:23:28.365  4684  4684 F DEBUG   :       #01 pc 00000000000b3c36  /apex/com.android.runtime/lib64/bionic/libc.so (mwalk+1414) (BuildId: 086aece9db6cefe18f63d77a1cc11dc3)
-12-28 15:23:28.365  4684  4684 F DEBUG   :       #02 pc 00000000000b2df8  /apex/com.android.runtime/lib64/bionic/libc.so (regexec+2152) (BuildId: 086aece9db6cefe18f63d77a1cc11dc3)
-12-28 15:23:28.365  4684  4684 F DEBUG   :       #03 pc 0000000000037499  /system/bin/toybox (regexec0+61) (BuildId: ba15fb0ae8f41f3c7d983e9565e4db0f)
-12-28 15:23:28.365  4684  4684 F DEBUG   :       #04 pc 000000000004b400  /system/bin/toybox (do_grep+1180) (BuildId: ba15fb0ae8f41f3c7d983e9565e4db0f)
-12-28 15:23:28.365  4684  4684 F DEBUG   :       #05 pc 000000000004aea7  /system/bin/toybox (grep_main+1525) (BuildId: ba15fb0ae8f41f3c7d983e9565e4db0f)
-12-28 15:23:28.365  4684  4684 F DEBUG   :       #06 pc 000000000003b7f1  /system/bin/toybox (toy_exec_which+158) (BuildId: ba15fb0ae8f41f3c7d983e9565e4db0f)
-12-28 15:23:28.365  4684  4684 F DEBUG   :       #07 pc 000000000003b0ab  /system/bin/toybox (toybox_main+122) (BuildId: ba15fb0ae8f41f3c7d983e9565e4db0f)
-12-28 15:23:28.365  4684  4684 F DEBUG   :       #08 pc 000000000003b855  /system/bin/toybox (main+94) (BuildId: ba15fb0ae8f41f3c7d983e9565e4db0f)
-12-28 15:23:28.365  4684  4684 F DEBUG   :       #09 pc 0000000000054df2  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+114) (BuildId: 086aece9db6cefe18f63d77a1cc11dc3)
-
+0 5 d.wearable.app.DEBUG_SURFACE flg=0x400000 (has extras) }
+Broadcast completed: result=1, data="Favorite Id=[9]"
+1 5 d.wearable.app.DEBUG_SURFACE flg=0x400000 (has extras) }
+Broadcast completed: result=1, data="Favorite Id=[9]"
+2 5 d.wearable.app.DEBUG_SURFACE flg=0x400000 (has extras) }
+Broadcast completed: result=1, data="Favorite Id=[9]"
+3 5 d.wearable.app.DEBUG_SURFACE flg=0x400000 (has extras) }
+Broadcast completed: result=1, data="Favorite Id=[9]"
+4 5 d.wearable.app.DEBUG_SURFACE flg=0x400000 (has extras) }
+Broadcast completed: result=1, data="Favorite Id=[9]"
+5 5 ult=2, data="set-complication failed. java.lang.IndexOutOfBoundsException: Complication slot is out of range."
+5 3 ult=2, data="set-complication failed. java.lang.IndexOutOfBoundsException: Complication slot is out of range."
+foto r-15esfera
+[('Watch face&#10;3:30\u202fPM&#10;unread notification&#10;Charging', '[0,0][454,454]'), ('unread notification. Swipe up to open', '[191,409][227,451]'), ('Charging', '[227,409][263,451]')]
+BIEN sin cierres 
