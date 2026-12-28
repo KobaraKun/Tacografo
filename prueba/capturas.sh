@@ -28,3 +28,4 @@ adb shell input keyevent SLEEP; sleep 45; est "15 min bloqueado"; sonido "15 min
 adb shell input keyevent WAKEUP; adb shell wm dismiss-keyguard; sleep 2; adb shell cmd statusbar expand-notifications; sleep 2; cap 2-separadas; adb shell cmd statusbar collapse
 adb shell media volume --stream 4 --set 0 >/dev/null; sleep 2; adb shell am start -W -n $P/.MainActivity; sleep 3; cap 3-volumen-cero
 adb logcat -d -b crash | grep -A15 "es.tacografo" > prueba/fallos.txt
+true
