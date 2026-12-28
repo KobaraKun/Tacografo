@@ -15,7 +15,7 @@ import java.time.ZoneId;
 public class Alerts extends BroadcastReceiver {
     static final String FIRE = "es.tacografo.descansos.AVISO";
     private static final String CH_ALERT = "avisos", CH_NOW = "actual";
-    private static final int ID_NOW = 1, ID_ALERT = 2, ID_UPDATE = 3;
+    private static final int ID_NOW = 1, ID_ALERT = 2, ID_UPDATE = 3, ID_TEST = 4;
 
     @Override public void onReceive(Context c, Intent i) {
         if (FIRE.equals(i.getAction())) {
@@ -29,6 +29,12 @@ public class Alerts extends BroadcastReceiver {
         schedule(c); // tambien tras reiniciar, actualizar o cambiar la hora
     }
 
+    /** Aviso del modo prueba: suena y vibra igual que uno real. */
+    static void test(Context c, String title, String text) {
+        manager(c).notify(ID_TEST, base(c, CH_ALERT).setContentTitle("PRUEBA: " + title).setContentText(text)
+                .setCategory(Notification.CATEGORY_ALARM).setAutoCancel(true).build());
+    }
+
     static void update(Context c, String title, String text, Intent open) {
         Notification.Builder b = base(c, CH_NOW).setContentTitle(title).setContentText(text).setAutoCancel(true);
         if (open != null) b.setContentIntent(PendingIntent.getActivity(c, 3, open,
@@ -38,7 +44,7 @@ public class Alerts extends BroadcastReceiver {
 
     static void schedule(Context c) {
         long now = System.currentTimeMillis();
-        Engine.Status s = Engine.compute(Store.load(c), now, ZoneId.systemDefault());
+        Engine.Status s = Engine.compute(Store.real(c), now, ZoneId.systemDefault());
         showNow(c, s);
         AlarmManager am = c.getSystemService(AlarmManager.class);
         int flags = PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE;

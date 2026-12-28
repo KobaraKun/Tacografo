@@ -12,9 +12,25 @@ final class Store {
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("estado", Context.MODE_PRIVATE); }
     static long version(Context c) { return prefs(c).getLong("v", 0); }
     static String raw(Context c) { return prefs(c).getString("s", ""); }
-    static List<Engine.Ev> load(Context c) { return Engine.decode(raw(c)); }
+    /** Datos reales: avisos, reloj y actualizaciones usan siempre estos. */
+    static List<Engine.Ev> real(Context c) { return Engine.decode(raw(c)); }
+
+    // Modo prueba: otra lista y un reloj que se puede adelantar. Nunca toca los datos reales.
+    private static SharedPreferences trial(Context c) { return c.getSharedPreferences("prueba", Context.MODE_PRIVATE); }
+    static boolean testing(Context c) { return trial(c).getBoolean("on", false); }
+    static void setTesting(Context c, boolean on) { trial(c).edit().clear().putBoolean("on", on).commit(); }
+    static void advance(Context c, long ms) { trial(c).edit().putLong("off", trial(c).getLong("off", 0) + ms).commit(); }
+
+    /** Lo que se ve en pantalla: datos y hora de prueba o reales. */
+    static long now(Context c) { return System.currentTimeMillis() + (testing(c) ? trial(c).getLong("off", 0) : 0); }
+    static List<Engine.Ev> load(Context c) { return testing(c) ? Engine.decode(trial(c).getString("s", "")) : real(c); }
+    static String stamp(Context c) { return testing(c) ? "p" + trial(c).getLong("v", 0) : "r" + version(c); }
 
     static synchronized void save(Context c, List<Engine.Ev> list) {
+        if (testing(c)) {
+            trial(c).edit().putString("s", Engine.encode(Engine.normalize(list))).putLong("v", trial(c).getLong("v", 0) + 1).commit();
+            return;
+        }
         List<Engine.Ev> l = Engine.normalize(list), kept = new ArrayList<>();
         long cut = System.currentTimeMillis() - KEEP;
         for (int i = 0; i < l.size(); i++)
@@ -34,7 +50,7 @@ final class Store {
     /** Cambia de actividad ahora. Si el cambio anterior fue hace menos de 1 min, lo corrige. */
     static void switchTo(Context c, int type) {
         List<Engine.Ev> l = load(c);
-        long now = System.currentTimeMillis();
+        long now = now(c);
         if (!l.isEmpty()) {
             Engine.Ev last = l.get(l.size() - 1);
             if (last.type == type) return;
