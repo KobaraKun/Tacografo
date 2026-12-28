@@ -1,1 +1,1 @@
-python3 -u pruebas/instalar.py
+python3 -u pruebas/esferas.py a
