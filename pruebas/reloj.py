@@ -25,6 +25,11 @@ def avisa(que, ok, vi=''):
     global mal
     print('BIEN' if ok else 'FALLO', que, vi, flush=True); mal = mal or not ok
 mal = False
+def sale(t):
+    for _ in range(4): # el reloj virtual a veces va lento y aun no ha acabado de pintar
+        if any(t in x for x, _ in textos()): return True
+        time.sleep(1.5)
+    return False
 H = 3600; M = 60
 print(sh('wm size; wm density; getprop ro.build.version.release; date'))
 print(adb('install', '-r', 'wear/build/outputs/apk/debug/wear-debug.apk', t=300))
@@ -32,8 +37,8 @@ sh(f'appops set {P} SYSTEM_ALERT_WINDOW allow; pm grant {P} android.permission.P
 time.sleep(20); sh(f'am start -W -n {P}/.MainActivity'); time.sleep(20); foto('r-00vacio')
 semana = (3, 50 * H), (1, 30 * M), (0, 4 * H), (3, 45 * M), (0, 3 * H), (3, 30 * H)
 estado(*semana, (1, 10 * M), (0, 2 * H + 40 * M)); avisa('cuenta', any('1:4' in t for t, _ in textos())); foto('r-01conduciendo')
-pasa(360, 90); foto('r-02hoy'); avisa('hoy', any('Hoy' in t for t, _ in textos()))
-pasa(360, 90); foto('r-03semanal'); avisa('semanal', any('semanal' in t for t, _ in textos()))
+pasa(360, 90); foto('r-02hoy'); avisa('hoy', sale('Hoy'))
+pasa(360, 90); foto('r-03semanal'); avisa('semanal', sale('semanal'))
 pasa(90, 360); pasa(90, 360); toca(227, 227); foto('r-04menu')
 toca(314, 140); foto('r-05cambio'); avisa('cambia a descanso', any('Descanso' in t for t, _ in textos()))
 estado(*semana, (1, 10 * M), (0, 3 * H), (3, 8 * H)); foto('r-06descanso'); pasa(360, 90); foto('r-07hoy'); pasa(360, 90); foto('r-08semanal')
@@ -65,6 +70,6 @@ for hueco in range(6):
         o = sh(f"am broadcast -a com.google.android.wearable.app.DEBUG_SURFACE --es operation set-complication --ecn component '{P}/.Esfera' --ecn watchface '{W}' --ei slot {hueco} --ei type {tipo}"); time.sleep(1.5)
         print(hueco, tipo, o.strip()[-110:])
         if 'fail' not in o: break
-time.sleep(5); foto('r-15esfera'); print(textos())
+time.sleep(5); foto('r-15esfera')
 c = adb('logcat', '-d', '-b', 'crash'); avisa('sin cierres', P not in c, c[-1500:] if P in c else '')
-raise SystemExit(mal)
+raise SystemExit(1 if mal else 0)

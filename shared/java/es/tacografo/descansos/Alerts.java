@@ -146,12 +146,19 @@ public class Alerts extends BroadcastReceiver {
         manager(c).notify(ID_WAIT, ringing(c, title, text, left, false, left != 0));
     }
 
+    /** Suena enseguida, con una alarma de verdad: asi Android deja abrirla aunque la app este cerrada. */
+    static void soon(Context c, String title, String text, int left) { repeatAlarm(c, title, text, left, 500); }
+
     private static void repeatAlarm(Context c, String title, String text, int left) {
+        repeatAlarm(c, title, text, left, Math.max(1, Ring.Settings.every(c)) * Engine.MIN);
+    }
+
+    private static void repeatAlarm(Context c, String title, String text, int left, long in) {
         AlarmManager am = c.getSystemService(AlarmManager.class);
         PendingIntent p = PendingIntent.getBroadcast(c, 22, new Intent(c, Alerts.class).setAction(REPEAT)
                 .putExtra("t", title).putExtra("x", text).putExtra("n", left), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         if (title == null) { am.cancel(p); return; }
-        long at = System.currentTimeMillis() + Math.max(1, Ring.Settings.every(c)) * Engine.MIN;
+        long at = System.currentTimeMillis() + in;
         if (Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, p);
         else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, p);
     }
@@ -163,6 +170,7 @@ public class Alerts extends BroadcastReceiver {
         hush(c);
         c.startForegroundService(new Intent(c, Ring.class).putExtra("t", t).putExtra("x", x).putExtra("n", left).putExtra("s", true));
         c.startActivity(new Intent(c, RingActivity.class).putExtra("t", t).putExtra("x", x).putExtra("n", left));
+        Sync.test(c, t, x, left);
     }
 
     static Notification ringing(Context c, String title, String text, int left, boolean now, boolean again) {

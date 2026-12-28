@@ -14,7 +14,7 @@ import com.google.android.gms.wearable.WearableListenerService;
 
 /** Sincroniza movil y reloj por la capa de datos de Wear OS. Sin conexion, cada uno sigue solo. */
 public class Sync extends WearableListenerService {
-    static final String PATH = "/estado", SETTINGS = "/estado/ajustes", STOP = "/estado/parar", SNOOZE = "/estado/posponer";
+    static final String PATH = "/estado", SETTINGS = "/estado/ajustes", STOP = "/estado/parar", SNOOZE = "/estado/posponer", TEST = "/estado/probar";
 
     static void push(Context c) {
         if (Store.version(c) == 0) return;
@@ -54,6 +54,9 @@ public class Sync extends WearableListenerService {
     static void stop(Context c, Runnable end) { tell(c, STOP, "", end); }
     static void snooze(Context c, String t, String x, int left, Runnable end) { tell(c, SNOOZE, left + "\n" + t + "\n" + x, end); }
 
+    /** Al probar la alarma en el movil, vibra tambien el reloj. */
+    static void test(Context c, String t, String x, int left) { tell(c, TEST, left + "\n" + t + "\n" + x, () -> { }); }
+
     private static void tell(Context ctx, String path, String text, Runnable end) {
         Context c = ctx.getApplicationContext();
         byte[] b = text.getBytes(java.nio.charset.StandardCharsets.UTF_8);
@@ -65,9 +68,11 @@ public class Sync extends WearableListenerService {
 
     @Override public void onMessageReceived(MessageEvent e) {
         if (STOP.equals(e.getPath())) Alerts.hush(this);
-        if (SNOOZE.equals(e.getPath()) && Ring.on) {
+        boolean test = TEST.equals(e.getPath()) && Ring.watch(this);
+        if (SNOOZE.equals(e.getPath()) && Ring.on || test) {
             String[] p = new String(e.getData(), java.nio.charset.StandardCharsets.UTF_8).split("\n", 3);
-            if (p.length == 3) Alerts.snooze(this, p[1], p[2], Integer.parseInt(p[0]));
+            if (p.length == 3 && test) Alerts.soon(this, p[1], p[2], Integer.parseInt(p[0]));
+            else if (p.length == 3) Alerts.snooze(this, p[1], p[2], Integer.parseInt(p[0]));
         }
     }
 
