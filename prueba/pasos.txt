@@ -1,17 +1,14 @@
-== antes 03:15:26: servicio=0 sonando=0 repite=0 notis=1 
-== suena bloqueado 03:16:00: servicio=1 sonando=1 repite=0 notis=1 5 
-== acabo a los 15 s 03:16:19: servicio=0 sonando=0 repite=1 notis=1 6 
-== repite al minuto 03:17:09: servicio=1 sonando=1 repite=0 notis=1 5 
-toca Posponer 1 min: 1 1
-== pospuesta 03:17:20: servicio=1 sonando=1 repite=0 notis=1 5 
-== vuelve tras posponer 03:18:20: servicio=0 sonando=0 repite=1 notis=1 6 
-toca PARAR: 1 1
-== parada 03:18:27: servicio=1 sonando=1 repite=0 notis=1 5 
-== no vuelve 03:19:33: servicio=0 sonando=0 repite=1 notis=1 6 
 toca Ajustes de la alarma: 720 2311
-toca Duración:: 1 1
-toca Hasta que la pare: 1 1
-toca Probar: 250 1944
-== sigue a los 20 s 03:20:28: servicio=0 sonando=0 repite=1 notis=1 6 
-toca Parar la alarma: 1 1
-== parada desde la app 03:20:42: servicio=0 sonando=0 repite=1 notis=1 6 
+toca Duración: 15: 720 1416
+toca Hasta que la pare: 720 2004
+tap Probar: 250 1944
+== probar, hasta que la pare 03:24:27: servicio=1 sonando=1 repite=0 notis=1 5 
+== sigue a los 18 s 03:24:44: servicio=1 sonando=1 repite=0 notis=1 5 
+== tras Posponer 03:24:46: servicio=0 sonando=0 repite=1 notis=1 6 
+== vuelve al minuto 03:25:51: servicio=1 sonando=1 repite=0 notis=1 5 
+== tras PARAR 03:25:53: servicio=0 sonando=0 repite=0 notis=1 
+== no vuelve 03:26:56: servicio=0 sonando=0 repite=0 notis=1 
+toca Ajustes de la alarma: 720 2311
+tap Probar: 250 1944
+== bloqueado suena 03:27:47: servicio=1 sonando=1 repite=0 notis=1 5 
+== PARAR en pantalla de bloqueo 03:27:49: servicio=0 sonando=0 repite=0 notis=1 
