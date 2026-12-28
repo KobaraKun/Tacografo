@@ -66,7 +66,7 @@ public class EngineTest {
         s = run(T0, D, 200); eq("limite suena", Engine.nextAlert(s, end).loud, true);
         // pausa hecha, avisos repetidos, insertar descanso
         s = run(T0, D, 60, R, 44); eq("aun no", s.pauseDone, false); s = run(T0, D, 60, R, 50); eq("pausa hecha", s.pauseDone, true);
-        s = run(T0, D, 275); eq("repite", Engine.nextAlert(s, end).title, "Para a hacer la pausa"); eq("a los 15", m(Engine.nextAlert(s, end).at - end), 10L);
+        s = run(T0, D, 275); eq("repite", Engine.nextAlert(s, end).title, "Para a hacer la pausa"); eq("a los 15", m(Engine.nextAlert(s, end).at - end), 10L); eq("insiste callado", Engine.nextAlert(s, end).loud, false);
         List<Ev> q = Engine.insertRest(List.of(new Ev(D, T0)), T0 - 50 * h, T0 - 2 * h, W);
         eq("inserta antes", Engine.encode(q), "3:" + (T0 - 50 * h) + ";1:" + (T0 - 2 * h) + ";0:" + T0 + ";");
         q = Engine.insertRest(List.of(new Ev(D, T0), new Ev(W, T0 + h)), T0 + 2 * h, T0 + 3 * h, D);

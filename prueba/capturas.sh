@@ -20,12 +20,14 @@ D=$((24*H)); N=$NOW
 baja(){ adb shell input swipe 700 1900 700 1000 700; sleep 1; }
 toca(){ adb shell uiautomator dump /sdcard/u.xml >/dev/null; adb pull /sdcard/u.xml /tmp/u.xml >/dev/null; XY=$(python3 prueba/xy.py "$1"); echo "toca $1: $XY" >> prueba/pasos.txt; adb shell input tap $XY; sleep 2; }
 est(){ echo "== $1" >> prueba/pasos.txt; adb shell dumpsys notification --noredact | grep -E "NotificationRecord\(|channel=NotificationChannel" | grep -A0 "es.tacografo" | sed "s/ *//" | cut -c1-210 >> prueba/pasos.txt; adb shell dumpsys vibrator_manager 2>/dev/null | grep -iE "es.tacografo" | tail -2 | cut -c1-300 >> prueba/pasos.txt; }
-sonido(){ echo "== $1" >> prueba/pasos.txt; adb shell dumpsys package es.tacografo.descansos | grep -m1 "userId=" >> prueba/pasos.txt; adb shell dumpsys audio | grep -E "^- mode|Ringer mode|mode \(external\)|USAGE_ALARM.*(event|player)|player piid.*ALARM|requestAudioFocus.*ALARM|event:(started|released)" | tail -8 | cut -c1-230 >> prueba/pasos.txt; }
-adb shell cmd notification set_dnd off; adb shell media volume --stream 4 --set 5 >/dev/null
-adb shell cmd audio set-ringer-mode SILENT >> prueba/pasos.txt 2>&1
-AHORA=$(($(date +%s)*1000)); poner "0:$((AHORA-3*H));3:$((AHORA-14*M-20000));"; cap 1-descanso
-adb shell input keyevent SLEEP; sleep 45; est "15 min bloqueado"; sonido "15 min"
-adb shell input keyevent WAKEUP; adb shell wm dismiss-keyguard; sleep 2; adb shell cmd statusbar expand-notifications; sleep 2; cap 2-separadas; adb shell cmd statusbar collapse
-adb shell media volume --stream 4 --set 0 >/dev/null; sleep 2; adb shell am start -W -n $P/.MainActivity; sleep 3; cap 3-volumen-cero
+ring(){ echo "== $1 $(adb shell date +%T): servicio=$(adb shell dumpsys activity services es.tacografo.descansos | grep -c 'ServiceRecord.*Ring') sonando=$(adb shell dumpsys audio | grep 'USAGE_ALARM' | grep -c 'state:started') repite=$(adb shell dumpsys alarm | grep -c 'tag=.*REPETIR') notis=$(adb shell dumpsys notification --noredact | grep -oE 'pkg=es.tacografo.descansos user=[^ ]* id=[0-9]+' | grep -oE '[0-9]+$' | sort -u | tr '\n' ' ')" >> prueba/pasos.txt; }
+ajustes(){ echo "<?xml version='1.0' encoding='utf-8'?><map><int name=\"segundos\" value=\"$1\" /><int name=\"cada\" value=\"$2\" /><int name=\"veces\" value=\"$3\" /></map>" > /tmp/a.xml; adb push /tmp/a.xml /data/local/tmp/a.xml; adb shell chmod 644 /data/local/tmp/a.xml; adb shell "run-as $P mkdir -p shared_prefs"; adb shell "run-as $P cp /data/local/tmp/a.xml shared_prefs/alarma.xml"; }
+adb shell am force-stop $P; ajustes 15 1 3
+AHORA=$(($(date +%s)*1000)); poner "0:$((AHORA-3*H));3:$((AHORA-14*M-25000));"; ring antes
+adb shell input keyevent SLEEP; sleep 32; ring "suena bloqueado"; cap 1-bloqueado; sleep 16; ring "acabo a los 15 s"
+sleep 50; ring "repite al minuto"; cap 2-repite; toca "Posponer 1 min"; sleep 1; ring "pospuesta"
+sleep 60; ring "vuelve tras posponer"; toca "PARAR"; sleep 1; ring "parada"; sleep 65; ring "no vuelve"
+adb shell wm dismiss-keyguard; sleep 1; adb shell am start -W -n $P/.MainActivity; sleep 2; abajo; toca "Ajustes de la alarma"; cap 3-ajustes; toca "Duración:"; cap 4-duracion; toca "Hasta que la pare"; cap 5-elegida
+toca "Probar"; sleep 1; cap 6-pantalla-encendida; sleep 20; ring "sigue a los 20 s"; adb shell input swipe 700 1000 700 2700 200;adb shell input swipe 700 1000 700 2700 200; sleep 6; cap 7-en-app; toca "Parar la alarma"; ring "parada desde la app"
 adb logcat -d -b crash | grep -A15 "es.tacografo" > prueba/fallos.txt
 true

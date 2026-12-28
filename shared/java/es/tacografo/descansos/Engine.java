@@ -302,7 +302,7 @@ public final class Engine {
         r.faults.sort((a, b) -> Long.compare(b.at, a.at));
     }
 
-    /** Pasado un limite, insiste cada 15 min durante 2 h. */
+    /** Pasado un limite, insiste cada 15 min durante 2 h, sin sonido: de repetir la alarma se encarga Alerts. */
     private static void repeats(Status r, long now) {
         if (r.act == DRIVE) {
             again(r, now + CONT - r.cont, now, "Para a hacer la pausa");
@@ -312,7 +312,7 @@ public final class Engine {
     }
     private static void again(Status r, long at, long now, String title) {
         if (at > now) return;
-        for (int k = 1; k <= 8; k++) r.marks.add(new Mark(at + k * 15 * MIN, title, "Límite pasado a las " + clock(at)));
+        for (int k = 1; k <= 8; k++) r.marks.add(new Mark(at + k * 15 * MIN, title, "Límite pasado a las " + clock(at), false));
     }
 
     /** Mete un descanso ya terminado y conserva lo que se hizo al acabarlo; next solo se usa si no se sabe. */

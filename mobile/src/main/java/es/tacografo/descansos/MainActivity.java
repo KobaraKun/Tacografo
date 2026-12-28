@@ -38,7 +38,7 @@ public class MainActivity extends Activity {
     private RingView ring;
     private ScrollView scroll;
     private TextView trialClock;
-    private View trialLink, muted, noVolume;
+    private View stopRing, trialLink, muted, noVolume;
     private LinearLayout crew, quiet;
     private TextView crewText;
     private Switch crewSwitch, quietSwitch;
@@ -78,6 +78,7 @@ public class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        if (b == null && getIntent().getBooleanExtra("parar", false)) Alerts.hush(this);
         LinearLayout page = column();
         page.setPadding(dp(16), dp(10), dp(16), dp(32));
 
@@ -94,6 +95,11 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams mb = gap(0);
         mb.bottomMargin = dp(16);
         page.addView(muted, mb);
+        stopRing = option("Parar la alarma", "Está sonando", false, () -> { Alerts.hush(this); refresh(); });
+        stopRing.setBackground(box(0xFFB3261E));
+        LinearLayout.LayoutParams sb = gap(0);
+        sb.bottomMargin = dp(16);
+        page.addView(stopRing, 0, sb);
         noVolume = option("El volumen de alarma está a cero", "Los avisos solo vibrarán. Toca para subirlo.", false, () ->
                 getSystemService(android.media.AudioManager.class).adjustStreamVolume(android.media.AudioManager.STREAM_ALARM,
                         android.media.AudioManager.ADJUST_RAISE, android.media.AudioManager.FLAG_SHOW_UI));
@@ -157,6 +163,7 @@ public class MainActivity extends Activity {
                         + "Lo que marques en pruebas no cuenta: sal antes de trabajar.")
                 .setPositiveButton("Entrar", (d, w) -> mode(true)).setNegativeButton("Cancelar", null).show());
         page.addView(trialLink);
+        page.addView(link("Ajustes de la alarma", LINK, this::alarmSettings));
         page.addView(link("Borrar todo y empezar de cero", RingView.ALERT, () -> new AlertDialog.Builder(this)
                 .setTitle(Store.testing(this) ? "¿Borrar la prueba?" : "¿Borrar todas tus actividades?")
                 .setMessage(Store.testing(this) ? "Solo se borra lo que has marcado en pruebas."
@@ -189,6 +196,34 @@ public class MainActivity extends Activity {
         root.addView(sv, lp(-1, 0, 1));
         setContentView(root);
         if (Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
+    }
+
+    private void alarmSettings() {
+        String[] rows = {"Duración: " + Ring.Settings.seconds(Ring.Settings.seconds(this)),
+                "Repetir: " + Ring.Settings.every(Ring.Settings.every(this)),
+                "Veces: " + (Ring.Settings.every(this) == 0 ? "no se repite" : Ring.Settings.times(Math.max(0, Ring.Settings.repeats(this))))};
+        new AlertDialog.Builder(this).setTitle("Alarma de pausas y límites").setItems(rows, (d, i) -> {
+            if (i == 0) choose("¿Cuánto suena?", "segundos", Ring.Settings.SECONDS, Ring.Settings.seconds(this), Ring.Settings::seconds);
+            else if (i == 1) choose("Si no la paras", "cada", Ring.Settings.MINUTES, Ring.Settings.every(this), Ring.Settings::every);
+            else if (Ring.Settings.every(this) == 0) { toast("Elige antes cada cuánto se repite"); alarmSettings(); }
+            else choose("¿Cuántas veces se repite?", "veces", Ring.Settings.TIMES, Math.max(0, Ring.Settings.repeats(this)), Ring.Settings::times);
+        }).setPositiveButton("Listo", null).setNeutralButton("Probar", (d, w) -> Alerts.test(this, "Pausa completa", "Así te avisará la app", true)).show();
+    }
+
+    private void choose(String title, String key, int[] values, int now, java.util.function.IntFunction<String> name) {
+        String[] n = new String[values.length];
+        int at = -1;
+        for (int i = 0; i < n.length; i++) { n[i] = name.apply(values[i]); if (values[i] == now) at = i; }
+        new AlertDialog.Builder(this).setTitle(title).setSingleChoiceItems(n, at, (d, i) -> {
+            Ring.Settings.set(this, key, values[i]);
+            d.dismiss();
+            alarmSettings();
+        }).setNegativeButton("Cancelar", (d, w) -> alarmSettings()).show();
+    }
+
+    @Override protected void onNewIntent(android.content.Intent i) {
+        super.onNewIntent(i);
+        if (i.getBooleanExtra("parar", false)) Alerts.hush(this);
     }
 
     /** Franja del modo prueba, siempre arriba para no confundirlo con el real. */
@@ -377,6 +412,7 @@ public class MainActivity extends Activity {
         List<Engine.Ev> evs = Store.load(this);
         Engine.Status s = Engine.compute(evs, now, ZoneId.systemDefault(), Store.settled(this, Store.testing(this)));
         muted.setVisibility(Alerts.enabled(this) ? View.GONE : View.VISIBLE);
+        stopRing.setVisibility(Ring.on ? View.VISIBLE : View.GONE);
         noVolume.setVisibility(Alerts.alarmMuted(this) ? View.VISIBLE : View.GONE);
         boolean trial = Store.testing(this);
         trialBox.setVisibility(trial ? View.VISIBLE : View.GONE);
