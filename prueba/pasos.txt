@@ -1,4 +1,4 @@
-tap Modo prueba: NO Modo prueba
-tap Entrar: NO Entrar
-toca Descanso: 1 1
-toca +4 h: 1 1
+tap Modo prueba: 720 2311
+tap Entrar: 1193 1928
+toca Descanso: 1129 2199
+toca +4 h: 1125 547
