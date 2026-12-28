@@ -164,6 +164,8 @@ public class MainActivity extends Activity {
                 .setPositiveButton("Entrar", (d, w) -> mode(true)).setNegativeButton("Cancelar", null).show());
         page.addView(trialLink);
         page.addView(link("Ajustes de la alarma", LINK, this::alarmSettings));
+        page.addView(link("Revisar que los avisos funcionan", LINK,
+                () -> startActivity(new android.content.Intent(this, CheckActivity.class))));
         page.addView(link("Borrar todo y empezar de cero", RingView.ALERT, () -> new AlertDialog.Builder(this)
                 .setTitle(Store.testing(this) ? "¿Borrar la prueba?" : "¿Borrar todas tus actividades?")
                 .setMessage(Store.testing(this) ? "Solo se borra lo que has marcado en pruebas."
@@ -465,7 +467,7 @@ public class MainActivity extends Activity {
         long owed = s.owed(), total = 45 * Engine.H + owed;
         boolean resting = s.act == Engine.REST, inWeekly = resting && s.elapsed >= 24 * Engine.H;
         weekly.addView(text(inWeekly ? "Descanso semanal en curso" : "Próximo descanso semanal", 14, RingView.DIM, false));
-        weekly.addView(text(Engine.hm(inWeekly ? s.elapsed : total, false) + " h", 26, white, true));
+        weekly.addView(text(Engine.hm(inWeekly ? s.elapsed : total, !inWeekly) + " h", 26, white, true));
         if (owed > 0) weeklyLine((inWeekly ? "Para saldar: " : "") + "45 h + " + Engine.hm(owed, true) + " h que debes"
                 + (inWeekly ? " = " + Engine.hm(total, true) + " h" : ""), white);
         if (inWeekly && s.elapsed >= 45 * Engine.H)

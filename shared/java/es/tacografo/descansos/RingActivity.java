@@ -23,6 +23,7 @@ public class RingActivity extends Activity {
 
     @Override @SuppressWarnings("deprecation") protected void onCreate(Bundle b) {
         super.onCreate(b);
+        Alerts.note(this, "pantalla", 1);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON
                 | WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         boolean small = getResources().getConfiguration().smallestScreenWidthDp < 300;

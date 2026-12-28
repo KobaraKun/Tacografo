@@ -22,6 +22,7 @@
             <intent-filter><action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"/></intent-filter>
             <meta-data android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" android:resource="@xml/lector"/>
         </activity>
+        <activity android:name=".CheckActivity" android:exported="false"/>
         <receiver android:name=".Alerts" android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>
