@@ -18,11 +18,11 @@ echo "<?xml version='1.0' encoding='utf-8'?><map><string name=\"s\">3:$((A-60*H)
 adb push /tmp/e.xml /data/local/tmp/e.xml; adb shell chmod 644 /data/local/tmp/e.xml; adb shell "run-as $P mkdir -p shared_prefs"; adb shell "run-as $P cp /data/local/tmp/e.xml shared_prefs/estado.xml"
 adb shell am start -W -n $P/.MainActivity; sleep 5
 abajo; tap "Modo prueba"; tap Entrar; tap "Conducción"; adb shell input keyevent HOME; sleep 1
-adb shell cmd statusbar expand-notifications; sleep 2; cap 1-conduciendo; tap "Descanso"; cap 2-tras-descanso; guardado real-tras-boton
-tap "Otros trabajos"; cap 3-otros; guardado real-correccion
+adb shell cmd statusbar expand-notifications; sleep 2; cap 1-conduciendo; adb shell input tap 344 1461; sleep 2; cap 2-tras-descanso; guardado real-tras-boton
+sleep 62; adb shell input tap 344 1461; cap 3-otros; guardado real-correccion
 adb shell run-as $P cat shared_prefs/prueba.xml >> prueba/pasos.txt
 adb shell dumpsys alarm | grep -A3 "REFRESCO" | head -5 >> prueba/pasos.txt
-adb shell input swipe 300 1080 1300 1080 200; sleep 2; cap 4-quitada
-adb shell cmd statusbar collapse; adb shell am start -W -n $P/.MainActivity; sleep 3; cap 5-app
+adb shell input swipe 250 1200 1420 1200 90; sleep 2; cap 4-quitada
+adb shell cmd statusbar collapse; sleep 1; adb shell run-as $P cat shared_prefs/estado.xml >> prueba/pasos.txt; adb shell am start -W -n $P/.MainActivity; sleep 3; cap 5-app
 adb shell run-as $P cat shared_prefs/estado.xml >> prueba/pasos.txt
 adb logcat -d -b crash > prueba/fallos.txt
