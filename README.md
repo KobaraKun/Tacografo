@@ -22,3 +22,5 @@ Al empezar, añade en el móvil tu último descanso semanal y las actividades de
 
 **Actualizaciones:** la app mira cada 6 h (y al abrirla) `version.txt` en la última release y avisa si hay una nueva.
 Solo la descarga e instala cuando tú lo confirmas. Con Conducción marcada no lo ofrece sola, pero puedes pedirlo tú.
+
+**Antes de publicar** se comprueban los cálculos y `pruebas/repaso.py` recorre la app en un Android virtual. Si algo falla, no sale versión.

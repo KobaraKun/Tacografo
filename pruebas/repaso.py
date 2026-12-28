@@ -114,6 +114,7 @@ def ajustes(seg, cada, veces):
 def vaciar(): toca('Borrar todo y empezar de cero'); toca('Borrar', False); subir()
 
 
+adb('uninstall', P)
 print(adb('install', '-r', '-g', 'mobile/build/outputs/apk/debug/mobile-debug.apk', t=180))
 sh('settings put global hide_error_dialogs 1; wm size 1440x3120; wm density 560; svc power stayon true; media volume --stream 4 --set 5')
 adb('logcat', '-b', 'crash', '-c')
@@ -169,7 +170,8 @@ def avisos():
     sh('input keyevent BACK'); time.sleep(1)
 
     print('Posponer y parar')
-    toca('Ajustes de la alarma'); toca('Probar', False); time.sleep(8)
+    actividad('Conducción'); time.sleep(1)
+    toca('Ajustes de la alarma'); toca('Probar', False); time.sleep(8); foto('6-sonando')
     comprueba('hasta que la pare', suena()); sh('input tap 780 564'); time.sleep(2)
     if suena(): sh('cmd statusbar expand-notifications'); time.sleep(2); foto('posponer'); falla('posponer', 'sigue sonando')
     comprueba('pospuesta', 'REPETIR' in sh('dumpsys alarm')); time.sleep(62)
@@ -177,12 +179,12 @@ def avisos():
     comprueba('no se repite', 'tag=*walarm*:es.tacografo.descansos.REPETIR' not in sh('dumpsys alarm | grep -B1 -A3 "Alarm{.*es.tacografo"'))
 
     print('Botones de la notificacion y cambio de actividad')
-    actividad('Conducción'); comprueba('icono de cuenta atras', 'id=1 ' in sh(f'dumpsys notification --noredact | grep "pkg={P}"'))
+    actividad('Descanso'); comprueba('icono de cuenta atras', 'id=1 ' in sh(f'dumpsys notification --noredact | grep "pkg={P}"'))
     vaciar(); comprueba('borrado', texto_en_pantalla('^Empecemos$', 1))
 
 
 if 'avisos' not in sys.argv: cuentas()
-avisos()
+if 'cuentas' not in sys.argv: avisos()
 c = adb('logcat', '-d', '-b', 'crash')
 comprueba('sin cierres', P not in c, c[-1500:])
 print(f'REPASO CORRECTO: {hechas} comprobaciones')
