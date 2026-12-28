@@ -23,11 +23,11 @@ est(){ echo "== $1" >> prueba/pasos.txt; adb shell dumpsys notification --noreda
 ring(){ echo "== $1 $(adb shell date +%T): servicio=$(adb shell dumpsys activity services es.tacografo.descansos | grep -c 'ServiceRecord.*Ring') sonando=$(adb shell dumpsys audio | grep 'USAGE_ALARM' | grep -c 'state:started') repite=$(adb shell dumpsys alarm | grep -c 'tag=.*REPETIR') notis=$(adb shell dumpsys notification --noredact | grep -oE 'pkg=es.tacografo.descansos user=[^ ]* id=[0-9]+' | grep -oE '[0-9]+$' | sort -u | tr '\n' ' ')" >> prueba/pasos.txt; }
 ajustes(){ echo "<?xml version='1.0' encoding='utf-8'?><map><int name=\"segundos\" value=\"$1\" /><int name=\"cada\" value=\"$2\" /><int name=\"veces\" value=\"$3\" /></map>" > /tmp/a.xml; adb push /tmp/a.xml /data/local/tmp/a.xml; adb shell chmod 644 /data/local/tmp/a.xml; adb shell "run-as $P mkdir -p shared_prefs"; adb shell "run-as $P cp /data/local/tmp/a.xml shared_prefs/alarma.xml"; }
 adb shell am force-stop $P; ajustes 15 1 3
-AHORA=$(($(date +%s)*1000)); poner "0:$((AHORA-3*H));3:$((AHORA-14*M-25000));"; ring antes
-adb shell input keyevent SLEEP; sleep 32; ring "suena bloqueado"; cap 1-bloqueado; sleep 16; ring "acabo a los 15 s"
-sleep 50; ring "repite al minuto"; cap 2-repite; toca "Posponer 1 min"; sleep 1; ring "pospuesta"
-sleep 60; ring "vuelve tras posponer"; toca "PARAR"; sleep 1; ring "parada"; sleep 65; ring "no vuelve"
-adb shell wm dismiss-keyguard; sleep 1; adb shell am start -W -n $P/.MainActivity; sleep 2; abajo; toca "Ajustes de la alarma"; cap 3-ajustes; toca "Duración:"; cap 4-duracion; toca "Hasta que la pare"; cap 5-elegida
-toca "Probar"; sleep 1; cap 6-pantalla-encendida; sleep 20; ring "sigue a los 20 s"; adb shell input swipe 700 1000 700 2700 200;adb shell input swipe 700 1000 700 2700 200; sleep 6; cap 7-en-app; toca "Parar la alarma"; ring "parada desde la app"
+poner "0:$(($(date +%s)*1000-3*H));"; adb shell input keyevent WAKEUP
+abajo; toca "Ajustes de la alarma"; toca "Duración: 15"; cap 1-duracion; toca "Hasta que la pare"; cap 2-elegida; tap Probar; sleep 1; ring "probar, hasta que la pare"; sleep 17; ring "sigue a los 18 s"
+adb shell input tap 780 564; sleep 2; ring "tras Posponer"; adb shell cmd statusbar expand-notifications; sleep 1; cap 3-pospuesta; adb shell cmd statusbar collapse
+sleep 60; ring "vuelve al minuto"; adb shell input tap 377 564; sleep 2; ring "tras PARAR"; sleep 63; ring "no vuelve"
+abajo; toca "Ajustes de la alarma"; tap Probar; sleep 7; adb shell cmd statusbar collapse; adb shell input swipe 700 1000 700 2700 200; adb shell input swipe 700 1000 700 2700 200; adb shell input swipe 700 1000 700 2700 200; sleep 2; cap 4-en-app
+adb shell am force-stop $P; AHORA=$(($(date +%s)*1000)); poner "0:$((AHORA-3*H));3:$((AHORA-14*M-40000));"; adb shell input keyevent SLEEP; sleep 20; ring "bloqueado suena"; adb shell input tap 720 1600; sleep 2; ring "PARAR en pantalla de bloqueo"; cap 5-tras-parar
 adb logcat -d -b crash | grep -A15 "es.tacografo" > prueba/fallos.txt
 true
