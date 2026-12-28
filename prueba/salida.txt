@@ -1,0 +1,11 @@
+Performing Streamed Install
+Success
+
+Modo prueba
+  bien: tira del modo prueba
+Pasarse de las 4:30
+  bien: faltan 30 min
+  bien: limite pasado
+  bien: sale la infraccion
+  bien: pausa de 45
+FALLO en vuelve a 4:30: Conducción. Límite de 9 h de conducción: 4:14
