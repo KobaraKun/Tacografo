@@ -28,7 +28,10 @@ public final class Engine {
     /** Un momento concreto en el que se cumple algo si se sigue en la actividad actual. */
     public static final class Mark {
         public final long at; public final String title, text;
-        Mark(long at, String title, String text) { this.at = at; this.title = title; this.text = text; }
+        /** Suena como alarma. Los descansos largos no: pueden pillar durmiendo. */
+        public final boolean loud;
+        Mark(long at, String title, String text) { this(at, title, text, true); }
+        Mark(long at, String title, String text, boolean loud) { this.at = at; this.title = title; this.text = text; this.loud = loud; }
     }
 
     public static final class Fault {
@@ -261,12 +264,12 @@ public final class Engine {
         }
         if (cur.type == REST && !r.debts.isEmpty()) {
             long owed = r.debts.get(0).owed;
-            if (owed < 13 * H) r.marks.add(new Mark(cur.start + 11 * H + owed, "Compensación hecha", "11 h + " + hm(owed, true)));
-            r.marks.add(new Mark(cur.start + 45 * H + owed, "Semanal y compensación", "45 h + " + hm(owed, true)));
+            if (owed < 13 * H) r.marks.add(new Mark(cur.start + 11 * H + owed, "Compensación hecha", "11 h + " + hm(owed, true), false));
+            r.marks.add(new Mark(cur.start + 45 * H + owed, "Semanal y compensación", "45 h + " + hm(owed, true), false));
         }
         r.marks.sort((a, b) -> Long.compare(a.at, b.at));
         chooseMain(r, now, riding);
-        for (Debt x : r.debts) r.marks.add(new Mark(x.by - 7 * 24 * H, "Compensación pendiente", hm(x.owed, true) + " en menos de 7 días"));
+        for (Debt x : r.debts) r.marks.add(new Mark(x.by - 7 * 24 * H, "Compensación pendiente", hm(x.owed, true) + " en menos de 7 días", false));
         if (cur.type != REST) repeats(r, now);
         r.marks.sort((a, b) -> Long.compare(a.at, b.at));
         return r;
@@ -332,16 +335,16 @@ public final class Engine {
             r.marks.add(new Mark(s + 15 * MIN, "Primera parte de la pausa", "Llevas 15 min. Luego faltarían 30"));
             r.marks.add(new Mark(s + 45 * MIN, "Pausa completa", "45 min hechos"));
         }
-        if (pre.split) r.marks.add(new Mark(s + 9 * H, "Descanso diario completo", "Partido 3 h + 9 h"));
+        if (pre.split) r.marks.add(new Mark(s + 9 * H, "Descanso diario completo", "Partido 3 h + 9 h", false));
         else {
             r.marks.add(new Mark(s + 3 * H, "3 h de descanso", "Hechas. Si sales ahora, hoy te falta otro de 9 h. Si sigues, "
-                    + (pre.reduced < 3 ? "a las 9 h será reducido y " : "") + "a las 11 h completo"));
+                    + (pre.reduced < 3 ? "a las 9 h será reducido y " : "") + "a las 11 h completo", false));
             if (pre.reduced < 3) r.marks.add(new Mark(s + 9 * H, "Descanso diario reducido",
-                    "9 h hechas. Gasta el " + (pre.reduced + 1) + "º de 3"));
-            r.marks.add(new Mark(s + 11 * H, "Descanso diario completo", "11 h hechas"));
+                    "9 h hechas. Gasta el " + (pre.reduced + 1) + "º de 3", false));
+            r.marks.add(new Mark(s + 11 * H, "Descanso diario completo", "11 h hechas", false));
         }
-        r.marks.add(new Mark(s + 24 * H, "Descanso semanal reducido", "24 h hechas"));
-        r.marks.add(new Mark(s + 45 * H, "Descanso semanal completo", "45 h hechas"));
+        r.marks.add(new Mark(s + 24 * H, "Descanso semanal reducido", "24 h hechas", false));
+        r.marks.add(new Mark(s + 45 * H, "Descanso semanal completo", "45 h hechas", false));
     }
 
     private static void warn(Status r, long at, String title, int... before) {
@@ -410,13 +413,15 @@ public final class Engine {
 
     /** Proximo aviso posterior a t, juntando los que caen en el mismo minuto. */
     public static Mark nextAlert(Status r, long t) {
-        Mark first = null; StringBuilder title = new StringBuilder(); String text = "";
+        Mark first = null; boolean loud = false; StringBuilder title = new StringBuilder(); String text = "";
         for (Mark m : r.marks) {
             if (m.at <= t) continue;
             if (first == null) { first = m; title.append(m.title); text = m.text; }
             else if (m.at - first.at < MIN) title.append(" · ").append(m.title);
+            else break;
+            loud |= m.loud;
         }
-        return first == null ? null : new Mark(first.at, title.toString(), text);
+        return first == null ? null : new Mark(first.at, title.toString(), text, loud);
     }
 
     public static String clock(long t) {

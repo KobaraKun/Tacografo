@@ -13,7 +13,11 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.Icon;
+import android.media.AudioAttributes;
+import android.net.Uri;
 import android.os.Build;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
 import java.time.ZoneId;
 import java.util.List;
 
@@ -21,7 +25,9 @@ import java.util.List;
 public class Alerts extends BroadcastReceiver {
     static final String FIRE = "es.tacografo.descansos.AVISO", SWITCH = "es.tacografo.descansos.CAMBIAR",
             TICK = "es.tacografo.descansos.REFRESCO", GONE = "es.tacografo.descansos.QUITADA";
-    private static final String CH_ALERT = "avisos", CH_NOW = "actual";
+    private static final String CH_ALERT = "alarma", CH_QUIET = "descansos", CH_NOW = "actual";
+    private static final AudioAttributes ALARM = new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM)
+            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build();
     private static final int ID_NOW = 1, ID_ALERT = 2, ID_UPDATE = 3, ID_TEST = 4;
 
     /** Simbolos del tacografo, en el orden de Engine. */
@@ -46,11 +52,9 @@ public class Alerts extends BroadcastReceiver {
 
     @Override public void onReceive(Context c, Intent i) {
         if (FIRE.equals(i.getAction())) {
-            Notification.Builder b = base(c, CH_ALERT)
-                    .setContentTitle(i.getStringExtra("t")).setContentText(i.getStringExtra("x"))
-                    .setStyle(new Notification.BigTextStyle().bigText(i.getStringExtra("x")))
-                    .setCategory(Notification.CATEGORY_ALARM).setAutoCancel(true);
-            manager(c).notify(ID_ALERT, icon(c, b, Store.real(c), System.currentTimeMillis()).build());
+            Store.prefs(c).edit().remove("quitada").commit(); // con cada aviso vuelve la cuenta atras
+            fire(c, ID_ALERT, i.getStringExtra("t"), i.getStringExtra("x"), i.getBooleanExtra("l", true),
+                    Store.real(c), System.currentTimeMillis());
         }
         if (SWITCH.equals(i.getAction())) {
             int type = i.getIntExtra("a", -1);
@@ -64,11 +68,19 @@ public class Alerts extends BroadcastReceiver {
     }
 
     /** Aviso del modo prueba: suena y vibra igual que uno real. */
-    static void test(Context c, String title, String text) {
-        Notification.Builder b = base(c, CH_ALERT).setContentTitle("PRUEBA: " + title).setContentText(text)
+    static void test(Context c, String title, String text, boolean loud) {
+        fire(c, ID_TEST, "PRUEBA: " + title, text, loud, Store.load(c), Store.now(c));
+    }
+
+    private static void fire(Context c, int id, String title, String text, boolean loud, List<Engine.Ev> l, long now) {
+        NotificationManager m = manager(c);
+        m.cancel(id);
+        m.notify(id, icon(c, base(c, loud ? CH_ALERT : CH_QUIET).setContentTitle(title).setContentText(text)
                 .setStyle(new Notification.BigTextStyle().bigText(text))
-                .setCategory(Notification.CATEGORY_ALARM).setAutoCancel(true);
-        manager(c).notify(ID_TEST, icon(c, b, Store.load(c), Store.now(c)).build());
+                .setCategory(loud ? Notification.CATEGORY_ALARM : Notification.CATEGORY_STATUS).setAutoCancel(true), l, now).build());
+        // La vibracion va aparte: con el movil en silencio, la del canal no funcionaria.
+        if (loud && enabled(c)) c.getSystemService(Vibrator.class).vibrate(VibrationEffect.createWaveform(
+                new long[]{0, 600, 250, 600, 250, 900, 400, 900}, -1), ALARM);
     }
 
     /** Si Android deja que los avisos suenen: ni la app ni el canal estan apagados. */
@@ -93,7 +105,8 @@ public class Alerts extends BroadcastReceiver {
         Intent i = new Intent(c, Alerts.class).setAction(FIRE);
         Engine.Mark m = s.empty ? null : Engine.nextAlert(s, now);
         if (m == null) { am.cancel(PendingIntent.getBroadcast(c, 0, i, flags)); return; }
-        i.putExtra("t", m.title).putExtra("x", m.text);
+        i.putExtra("t", m.title).putExtra("x", m.text)
+                .putExtra("l", m.loud && !(s.act == Engine.REST && Store.quiet(c, s.actStart, false)));
         PendingIntent p = PendingIntent.getBroadcast(c, 0, i, flags);
         if (Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms())
             am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, m.at, p);
@@ -133,11 +146,13 @@ public class Alerts extends BroadcastReceiver {
 
     private static NotificationManager manager(Context c) {
         NotificationManager nm = c.getSystemService(NotificationManager.class);
-        NotificationChannel a = new NotificationChannel(CH_ALERT, "Avisos de límites y descansos",
-                NotificationManager.IMPORTANCE_HIGH);
-        a.enableVibration(true);
-        a.setVibrationPattern(new long[]{0, 500, 200, 500, 200, 800});
+        nm.deleteNotificationChannel("avisos"); // el de versiones anteriores
+        NotificationChannel a = new NotificationChannel(CH_ALERT, "Alarma de pausas y límites", NotificationManager.IMPORTANCE_HIGH);
+        a.setSound(Uri.parse("android.resource://" + c.getPackageName() + "/" + R.raw.aviso), ALARM);
+        a.enableVibration(false);
         nm.createNotificationChannel(a);
+        nm.createNotificationChannel(new NotificationChannel(CH_QUIET, "Descansos largos, sin sonido",
+                NotificationManager.IMPORTANCE_LOW));
         nm.createNotificationChannel(new NotificationChannel(CH_NOW, "Cuenta atrás actual",
                 NotificationManager.IMPORTANCE_LOW));
         return nm;
