@@ -26,8 +26,10 @@ final class Store {
     static List<Engine.Ev> load(Context c) { return testing(c) ? Engine.decode(trial(c).getString("s", "")) : real(c); }
     static String stamp(Context c) { return testing(c) ? "p" + trial(c).getLong("v", 0) : "r" + version(c); }
 
-    static synchronized void save(Context c, List<Engine.Ev> list) {
-        if (testing(c)) {
+    static void save(Context c, List<Engine.Ev> list) { save(c, list, testing(c)); }
+
+    private static synchronized void save(Context c, List<Engine.Ev> list, boolean trial) {
+        if (trial) {
             trial(c).edit().putString("s", Engine.encode(Engine.normalize(list))).putLong("v", trial(c).getLong("v", 0) + 1).commit();
             return;
         }
@@ -48,9 +50,12 @@ final class Store {
     }
 
     /** Cambia de actividad ahora. Si el cambio anterior fue hace menos de 1 min, lo corrige. */
-    static void switchTo(Context c, int type) {
-        List<Engine.Ev> l = load(c);
-        long now = now(c);
+    static void switchTo(Context c, int type) { switchTo(c, type, load(c), now(c), testing(c)); }
+
+    /** Desde la notificacion: siempre sobre los datos reales, aunque la pantalla este en modo prueba. */
+    static void switchReal(Context c, int type) { switchTo(c, type, real(c), System.currentTimeMillis(), false); }
+
+    private static void switchTo(Context c, int type, List<Engine.Ev> l, long now, boolean trial) {
         if (!l.isEmpty()) {
             Engine.Ev last = l.get(l.size() - 1);
             if (last.type == type) return;
@@ -58,7 +63,7 @@ final class Store {
         }
         // El modo en equipo dura la jornada: tras el descanso diario se vuelve solo a conductor solo.
         l.add(new Engine.Ev(type, now, Engine.compute(l, now, java.time.ZoneId.systemDefault()).crewNow));
-        save(c, l);
+        save(c, l, trial);
     }
 
     /** Pone o quita el modo en equipo en toda la jornada abierta o solo desde ahora. */

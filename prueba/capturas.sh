@@ -13,6 +13,16 @@ Y
 guardado(){ echo "$1: $(adb shell run-as $P cat shared_prefs/estado.xml | tr -d '\n')" >> prueba/pasos.txt; }
 abajo(){ adb shell input swipe 700 2700 700 300 200; adb shell input swipe 700 2700 700 300 200; sleep 1; }
 rm -f prueba/pasos.txt
-adb shell am start -W -n $P/.MainActivity; sleep 5; tap "Conducción"; adb shell cmd statusbar expand-notifications; cap 1-conduccion; adb shell cmd statusbar collapse; cap 1b-barra
-for a in Descanso "Otros trabajos" Disponibilidad; do tap "$a"; adb shell cmd statusbar expand-notifications; sleep 1; cap "2-$(echo $a | tr -d ' ')"; adb shell cmd statusbar collapse; sleep 1; done
+A=$((NOW-130*M))
+echo "<?xml version='1.0' encoding='utf-8'?><map><string name=\"s\">3:$((A-60*H));0:$A;</string><long name=\"v\" value=\"$((NOW-130*M))\" /></map>" > /tmp/e.xml
+adb push /tmp/e.xml /data/local/tmp/e.xml; adb shell chmod 644 /data/local/tmp/e.xml; adb shell "run-as $P mkdir -p shared_prefs"; adb shell "run-as $P cp /data/local/tmp/e.xml shared_prefs/estado.xml"
+adb shell am start -W -n $P/.MainActivity; sleep 5
+abajo; tap "Modo prueba"; tap Entrar; tap "Conducción"; adb shell input keyevent HOME; sleep 1
+adb shell cmd statusbar expand-notifications; sleep 2; cap 1-conduciendo; tap "Descanso"; cap 2-tras-descanso; guardado real-tras-boton
+tap "Otros trabajos"; cap 3-otros; guardado real-correccion
+adb shell run-as $P cat shared_prefs/prueba.xml >> prueba/pasos.txt
+adb shell dumpsys alarm | grep -A3 "REFRESCO" | head -5 >> prueba/pasos.txt
+adb shell input swipe 300 1080 1300 1080 200; sleep 2; cap 4-quitada
+adb shell cmd statusbar collapse; adb shell am start -W -n $P/.MainActivity; sleep 3; cap 5-app
+adb shell run-as $P cat shared_prefs/estado.xml >> prueba/pasos.txt
 adb logcat -d -b crash > prueba/fallos.txt
