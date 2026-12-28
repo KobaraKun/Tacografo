@@ -1,4 +1,18 @@
-tap Conducción: 451 1393
-tap Descanso: 1129 1053
-tap Otros trabajos: 451 1298
-tap Disponibilidad: 1129 1298
+tap Modo prueba: 720 2311
+tap Entrar: 1193 1928
+tap Conducción: 451 2153
+tap Descanso: 1129 2153
+real-tras-boton: <?xml version='1.0' encoding='utf-8'?><map><string name="s">3:1798196354000;0:1798412354000;</string><long name="v" value="1798412354000" /></map>
+tap Otros trabajos: 451 2398
+real-correccion: <?xml version='1.0' encoding='utf-8'?><map><string name="s">3:1798196354000;0:1798412354000;</string><long name="v" value="1798412354000" /></map>
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="s">0:1798420180845;</string>
+    <long name="v" value="1" />
+    <boolean name="on" value="true" />
+</map>
+      tag=*alarm*:es.tacografo.descansos.REFRESCO
+      type=RTC origWhen=2026-12-28 01:14:23.744 window=+3m45s0ms repeatInterval=0 count=0 flags=0x0
+      policyWhenElapsed: requester=+4m1s681ms app_standby=-52s936ms device_idle=-- battery_saver=-58s319ms tare=-58s319ms
+      whenElapsed=+4m1s681ms maxWhenElapsed=+7m46s681ms
+<?xml version='1.0' encoding='utf-8'?><map><string name="s">3:1798196354000;0:1798412354000;</string><long name="v" value="1798412354000" /></map>
