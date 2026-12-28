@@ -18,7 +18,7 @@ final class Store {
     // Modo prueba: otra lista y un reloj que se puede adelantar. Nunca toca los datos reales.
     private static SharedPreferences trial(Context c) { return c.getSharedPreferences("prueba", Context.MODE_PRIVATE); }
     static boolean testing(Context c) { return trial(c).getBoolean("on", false); }
-    static void setTesting(Context c, boolean on) { trial(c).edit().clear().putBoolean("on", on).commit(); }
+    static void setTesting(Context c, boolean on) { Alerts.hush(c); trial(c).edit().clear().putBoolean("on", on).commit(); }
     static void advance(Context c, long ms) { trial(c).edit().putLong("off", trial(c).getLong("off", 0) + ms).commit(); }
 
     /** Lo que se ve en pantalla: datos y hora de prueba o reales. */
@@ -31,6 +31,7 @@ final class Store {
     static boolean quiet(Context c, long rest, boolean trial) { return (trial ? trial(c) : prefs(c)).getLong("callado", -1) == rest; }
     static void setQuiet(Context c, long rest) {
         (testing(c) ? trial(c) : prefs(c)).edit().putLong("callado", rest).commit();
+        Alerts.hush(c);
         Alerts.schedule(c);
     }
 
@@ -53,6 +54,7 @@ final class Store {
     static void save(Context c, List<Engine.Ev> list) { save(c, list, testing(c)); }
 
     private static synchronized void save(Context c, List<Engine.Ev> list, boolean trial) {
+        Alerts.hush(c); // al cambiar de actividad, la alarma ya no hace falta
         if (trial) {
             trial(c).edit().putString("s", Engine.encode(Engine.normalize(list))).putLong("v", trial(c).getLong("v", 0) + 1).commit();
             return;
@@ -69,6 +71,7 @@ final class Store {
 
     static synchronized void acceptRemote(Context c, String s, long v) {
         if (s == null || v <= version(c)) return;
+        Alerts.hush(c);
         prefs(c).edit().putString("s", s).putLong("v", v).commit();
         Alerts.schedule(c);
     }
