@@ -62,7 +62,7 @@ final class PageView extends View {
         if (s == null) return;
         g = c; k = getWidth() / 454f; said = new StringBuilder();
         if (page == 0) main(); else if (page == 1) today(); else weekly();
-        setContentDescription(said);
+        if (!said.toString().contentEquals(getContentDescription() == null ? "" : getContentDescription())) setContentDescription(said.toString());
     }
 
     private void main() {
