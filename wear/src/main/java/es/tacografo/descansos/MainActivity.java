@@ -88,11 +88,11 @@ public class MainActivity extends Activity {
 
     private void autoUpdate() {
         Update.plan(this);
-        Update.run(this, false, r -> {
+        Update.run(this, false, false, r -> {
             if (r != Update.AVAILABLE || offered || isFinishing() || isDestroyed()) return;
             offered = true;
             new android.app.AlertDialog.Builder(this).setMessage("Hay una versión nueva. ¿Actualizar?")
-                    .setPositiveButton("Sí", (d, w) -> { toast("Descargando…"); Update.run(this, true, this::updated); })
+                    .setPositiveButton("Sí", (d, w) -> { toast("Descargando…"); Update.run(this, true, true, this::updated); })
                     .setNegativeButton("No", null).show();
         });
     }

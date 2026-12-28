@@ -31,7 +31,7 @@ public class Update extends JobService {
     static final int NONE = 0, STARTED = 1, NEEDS_PERMISSION = 2, WAIT_DRIVING = 3, FAILED = 4, AVAILABLE = 5;
 
     @Override public boolean onStartJob(JobParameters p) {
-        run(this, false, r -> {
+        run(this, false, false, r -> {
             if (r == AVAILABLE) Alerts.update(this, "Hay una versión nueva", "Toca para actualizar Descansos", null);
             jobFinished(p, false);
         });
@@ -52,25 +52,25 @@ public class Update extends JobService {
     }
 
     /** Comprueba si hay version nueva; con install la descarga y pide a Android que la instale. El resultado llega en el hilo principal. */
-    static void run(Context ctx, boolean install, Consumer<Integer> done) {
+    static void run(Context ctx, boolean install, boolean asked, Consumer<Integer> done) {
         Context c = ctx.getApplicationContext();
         Handler h = new Handler(Looper.getMainLooper());
         if (busy) { h.post(() -> done.accept(install ? STARTED : NONE)); return; }
         busy = true;
         new Thread(() -> {
             int r;
-            try { r = work(c, install); } catch (Exception e) { r = FAILED; }
+            try { r = work(c, install, asked); } catch (Exception e) { r = FAILED; }
             busy = false;
             int res = r;
             h.post(() -> done.accept(res));
         }).start();
     }
 
-    private static int work(Context c, boolean install) throws IOException {
+    private static int work(Context c, boolean install, boolean asked) throws IOException {
         if (latest() <= current(c)) return NONE;
-        // Instalar cierra la app un momento: nunca mientras se conduce.
+        // Conduciendo no se ofrece sola; si lo pide el usuario, si.
         Engine.Status s = Engine.compute(Store.real(c), System.currentTimeMillis(), ZoneId.systemDefault());
-        if (!s.empty && s.act == Engine.DRIVE) return WAIT_DRIVING;
+        if (!asked && !s.empty && s.act == Engine.DRIVE) return WAIT_DRIVING;
         if (!install) return AVAILABLE;
         if (!c.getPackageManager().canRequestPackageInstalls()) return NEEDS_PERMISSION;
         Installer.install(c);
