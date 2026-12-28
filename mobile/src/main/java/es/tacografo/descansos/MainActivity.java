@@ -5,6 +5,7 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
+import android.content.res.ColorStateList;
 import android.graphics.Typeface;
 import android.hardware.usb.UsbDevice;
 import android.graphics.drawable.GradientDrawable;
@@ -74,15 +75,15 @@ public class MainActivity extends Activity {
     }
 
     private static final int CARD = 0xFF1E242B, LINK = RingView.COLORS[Engine.AVAIL], DARK = 0xFF101418;
-    private static final int[] ICONS = {R.drawable.ic_conducir, R.drawable.ic_trabajo, R.drawable.ic_disponible,
-            R.drawable.ic_descanso, R.drawable.ic_hueco};
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         LinearLayout page = column();
         page.setPadding(dp(16), dp(10), dp(16), dp(32));
 
-        page.addView(banner());
+        LinearLayout.LayoutParams tb = gap(0);
+        tb.bottomMargin = dp(16);
+        page.addView(banner(), tb);
         welcome = column();
         TextView hi = text("Empecemos", 28, 0xFFFFFFFF, true);
         hi.setPadding(0, dp(14), 0, dp(8));
@@ -119,6 +120,10 @@ public class MainActivity extends Activity {
         crew.addView(ct, lp(0, -2, 1));
         crewSwitch = new Switch(this);
         crewSwitch.setClickable(false);
+        // Colores fijos: con el tema de Samsung, encendido no se veia.
+        int[][] st = {{android.R.attr.state_checked}, {}};
+        crewSwitch.setThumbTintList(new ColorStateList(st, new int[]{0xFFFFFFFF, RingView.DIM}));
+        crewSwitch.setTrackTintList(new ColorStateList(st, new int[]{RingView.COLORS[Engine.REST], 0xFF4A535E}));
         crew.addView(crewSwitch);
         crew.setOnClickListener(v -> askCrew());
         main.addView(crew, gap(8));
@@ -153,7 +158,7 @@ public class MainActivity extends Activity {
                 + "Cambia de actividad con el vehículo parado.")));
         page.addView(link("Versión 1." + Update.current(this) + " · Buscar actualización", RingView.DIM, () -> {
             toast("Buscando…");
-            Update.run(this, false, r -> updated(r, true));
+            Update.run(this, false, true, r -> updated(r, true));
         }));
         ScrollView sv = scroll = new ScrollView(this);
         sv.setBackgroundColor(0xFF0F1317);
@@ -240,7 +245,7 @@ public class MainActivity extends Activity {
 
     private ImageView icon(int type, int color) {
         ImageView v = new ImageView(this);
-        v.setImageResource(ICONS[type]);
+        v.setImageResource(Alerts.ICONS[type]);
         v.setColorFilter(color);
         return v;
     }
@@ -547,7 +552,7 @@ public class MainActivity extends Activity {
 
     private void store(List<Engine.Ev> l) { Store.save(this, l); refresh(); toast("Tarjeta importada"); }
 
-    private void autoUpdate() { Update.plan(this); Update.run(this, false, r -> updated(r, false)); }
+    private void autoUpdate() { Update.plan(this); Update.run(this, false, false, r -> updated(r, false)); }
 
     private void updated(int r, boolean asked) {
         if (isFinishing() || isDestroyed()) return;
@@ -555,10 +560,10 @@ public class MainActivity extends Activity {
             if (!asked && offered) return;
             offered = true;
             new AlertDialog.Builder(this).setTitle("Hay una versión nueva")
-                    .setMessage("Se descarga de GitHub y Android te pedirá confirmación.")
+                    .setMessage("Se descarga de GitHub y Android te pedirá confirmación. La app se cierra un momento, pero no pierdes nada y la cuenta sigue.")
                     .setPositiveButton("Actualizar", (d, w) -> {
                         toast("Descargando…");
-                        Update.run(this, true, x -> updated(x, true));
+                        Update.run(this, true, true, x -> updated(x, true));
                     }).setNegativeButton("Ahora no", null).show();
         } else if (r == Update.NEEDS_PERMISSION) {
             new AlertDialog.Builder(this).setTitle("Falta un permiso")
@@ -566,8 +571,7 @@ public class MainActivity extends Activity {
                     .setPositiveButton("Permitir", (d, w) -> { if (!Update.askPermission(this)) toast("No se puede abrir ese ajuste"); })
                     .setNegativeButton("Ahora no", null).show();
         } else if (r == Update.STARTED) offered = false;
-        else if (asked) toast(r == Update.NONE ? "Ya tienes la última versión"
-                : r == Update.WAIT_DRIVING ? "Hay versión nueva. Actualiza cuando no estés conduciendo" : "No se ha podido comprobar");
+        else if (asked) toast(r == Update.NONE ? "Ya tienes la última versión" : "No se ha podido comprobar");
     }
 
     private boolean offered;

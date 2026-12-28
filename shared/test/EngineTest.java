@@ -56,6 +56,10 @@ public class EngineTest {
         eq("basura", Engine.decode("x;9:1;0:a;").size(), 0);
         eq("vacio", Engine.compute(new ArrayList<>(), T0, Z).empty, true);
         eq("descanso arriba", Engine.hm(61_000, true), "0:02"); eq("conduccion abajo", Engine.hm(119_000, false), "0:01");
+        s = run(T0, W, 60); eq("anillo 11 h", s.mainAt, T0 + 13 * Engine.H); eq("etiqueta 11 h", s.mainLabel, "Empezar descanso de 11 h");
+        s = run(T0, W, 14 * 60); eq("anillo 9 h", s.mainAt, T0 + 15 * Engine.H); eq("etiqueta 9 h", s.mainLabel, "Empezar descanso de 9 h"); eq("no pasado", s.over, false);
+        s = run(T0, W, 16 * 60); eq("pasado de 9 h", s.over, true);
+        s = run(T0, W, 60, R, 180, W, 10); eq("partido 9 h", s.mainLabel, "Empezar descanso de 9 h"); eq("partido hora", s.mainAt, T0 + 15 * Engine.H);
         // equipo
         long h = Engine.H, mn = Engine.MIN; Status q;
         List<Ev> t = new ArrayList<>(List.of(new Ev(D, T0, true)));

@@ -13,16 +13,6 @@ Y
 guardado(){ echo "$1: $(adb shell run-as $P cat shared_prefs/estado.xml | tr -d '\n')" >> prueba/pasos.txt; }
 abajo(){ adb shell input swipe 700 2700 700 300 200; adb shell input swipe 700 2700 700 300 200; sleep 1; }
 rm -f prueba/pasos.txt
-adb shell appops set $P REQUEST_INSTALL_PACKAGES allow
-A=$((NOW-70*M))
-echo "<?xml version='1.0' encoding='utf-8'?><map><string name=\"s\">3:$((A-60*H));0:$A;</string><long name=\"v\" value=\"$NOW\" /></map>" > /tmp/e.xml
-sed -i "s/;0:$A;/;1:$A;/" /tmp/e.xml
-adb push /tmp/e.xml /data/local/tmp/e.xml; adb shell chmod 644 /data/local/tmp/e.xml; adb shell "run-as $P mkdir -p shared_prefs"; adb shell "run-as $P cp /data/local/tmp/e.xml shared_prefs/estado.xml"
-adb shell am start -W -n $P/.MainActivity; sleep 6; cap 1-oferta; tap Actualizar; sleep 6; cap 2-instalador
-adb shell dumpsys activity activities | grep -m3 -iE "topResumed|mResumed" >> prueba/pasos.txt
-adb shell input keyevent BACK; sleep 3; tap "Ahora no"; cap 3-solo
-tap "En equipo"; cap 4-pregunta; tap "Toda la jornada"; cap 5-equipo; guardado equipo
-tap "Conducción"; tap "Disponibilidad"; cap 6-acompanante; guardado fin
-adb shell input swipe 700 2700 700 300 200; cap 7-abajo
-tap "Modo prueba"; tap Entrar; tap "Conducción"; tap "+4 h"; tap "En equipo"; tap "Toda la jornada"; tap "Disponibilidad"; tap "+15 min"; sleep 7; cap 8-prueba-equipo
+adb shell am start -W -n $P/.MainActivity; sleep 5; tap "Conducción"; adb shell cmd statusbar expand-notifications; cap 1-conduccion; adb shell cmd statusbar collapse; cap 1b-barra
+for a in Descanso "Otros trabajos" Disponibilidad; do tap "$a"; adb shell cmd statusbar expand-notifications; sleep 1; cap "2-$(echo $a | tr -d ' ')"; adb shell cmd statusbar collapse; sleep 1; done
 adb logcat -d -b crash > prueba/fallos.txt

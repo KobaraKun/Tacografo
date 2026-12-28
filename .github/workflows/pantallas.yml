@@ -11,7 +11,7 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
-      - run: sed -i 's/^        versionCode(.*/        versionCode 1/' mobile/build.gradle && gradle :mobile:assembleDebug
+      - run: sed -i 's/^        versionCode(.*/        versionCode 999/' mobile/build.gradle && gradle :mobile:assembleDebug
       - run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
