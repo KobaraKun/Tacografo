@@ -24,7 +24,7 @@ import java.util.List;
 public class Alerts extends BroadcastReceiver {
     static final String FIRE = "es.tacografo.descansos.AVISO", SWITCH = "es.tacografo.descansos.CAMBIAR",
             TICK = "es.tacografo.descansos.REFRESCO", GONE = "es.tacografo.descansos.QUITADA",
-            HUSH = "es.tacografo.descansos.PARAR", SNOOZE = "es.tacografo.descansos.POSPONER", REPEAT = "es.tacografo.descansos.REPETIR";
+            HUSH = "es.tacografo.descansos.PARAR", SNOOZE = "es.tacografo.descansos.POSPONER", REPEAT = "es.tacografo.descansos.REPETIR", CHECK = "es.tacografo.descansos.REVISAR";
     private static final String CH_ALERT = "alarma2", CH_QUIET = "descansos", CH_NOW = "actual";
     private static final int ID_NOW = 1, ID_ALERT = 2, ID_UPDATE = 3, ID_TEST = 4;
     static final int ID_RING = 5, ID_WAIT = 6;
@@ -55,6 +55,11 @@ public class Alerts extends BroadcastReceiver {
             fire(c, ID_ALERT, i.getStringExtra("t"), i.getStringExtra("x"), i.getBooleanExtra("l", true),
                     Store.real(c), System.currentTimeMillis());
         }
+        if (CHECK.equals(i.getAction())) {
+            note(c, "retraso", (int) Math.min(100_000, System.currentTimeMillis() - i.getLongExtra("at", 0)));
+            ring(c, "Revisión del móvil", "Pulsa PARAR y vuelve a la app para ver el resultado", 0);
+            return;
+        }
         if (HUSH.equals(i.getAction())) { hush(c); return; }
         if (SNOOZE.equals(i.getAction())) { snooze(c, i.getStringExtra("t"), i.getStringExtra("x"), i.getIntExtra("n", 0)); return; }
         if (REPEAT.equals(i.getAction())) { ring(c, i.getStringExtra("t"), i.getStringExtra("x"), i.getIntExtra("n", 0)); return; }
@@ -75,6 +80,28 @@ public class Alerts extends BroadcastReceiver {
     }
 
     static boolean alarmMuted(Context c) { return c.getSystemService(AudioManager.class).getStreamVolume(AudioManager.STREAM_ALARM) == 0; }
+
+    // ---- Revision: una alarma de verdad dentro de 20 s, para ver si llega con el movil bloqueado.
+
+    static final int CHECK_SECONDS = 20;
+
+    static android.content.SharedPreferences check(Context c) { return c.getSharedPreferences("revision", Context.MODE_PRIVATE); }
+
+    /** Apunta un resultado, solo si hay una revision en marcha. */
+    static void note(Context c, String key, int value) {
+        if (System.currentTimeMillis() - check(c).getLong("inicio", 0) < 3 * Engine.MIN) check(c).edit().putInt(key, value).commit();
+    }
+
+    static void startCheck(Context c) {
+        hush(c);
+        long at = System.currentTimeMillis() + CHECK_SECONDS * 1000L;
+        check(c).edit().clear().putLong("inicio", System.currentTimeMillis()).commit();
+        AlarmManager am = c.getSystemService(AlarmManager.class);
+        PendingIntent p = PendingIntent.getBroadcast(c, 40, new Intent(c, Alerts.class).setAction(CHECK).putExtra("at", at),
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        if (Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, p);
+        else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, p);
+    }
 
     // ---- Alarma: suena en Ring, se para, se pospone o se repite.
 

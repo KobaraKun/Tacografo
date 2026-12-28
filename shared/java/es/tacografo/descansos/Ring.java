@@ -57,6 +57,7 @@ public class Ring extends Service {
         am.requestAudioFocus(focus);
         player.setLooping(true);
         player.start();
+        Alerts.note(this, "sono", am.getStreamVolume(AudioManager.STREAM_ALARM) > 0 ? 1 : 0);
     }
 
     private void silence() {

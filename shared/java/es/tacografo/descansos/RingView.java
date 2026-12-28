@@ -18,7 +18,7 @@ final class RingView extends View {
 
     void set(Engine.Status s, long now) {
         this.s = s; this.now = now;
-        setContentDescription(s.empty ? "Sin actividad" : Engine.NAMES[s.act] + ". " + s.mainLabel + (s.complete ? "" : ": "
+        setContentDescription(s.empty ? "Sin actividad" : (s.pauseDone ? "Pausa hecha" : Engine.NAMES[s.act]) + ". " + s.mainLabel + (s.complete ? "" : ": "
                 + Engine.hm(s.mainAt - now, s.goal)));
         invalidate();
     }
