@@ -53,7 +53,31 @@ public class EngineTest {
         s = run(T0, R, 1800, W, 60, R, 2700, W, 5); eq("otro de 45 esa semana", s.debts.size(), 0);
         long later = ZonedDateTime.of(2026, 12, 14, 1, 0, 0, 0, Z).toInstant().toEpochMilli();
         run(T0, R, 1800, 4, 60); eq("vencida", names(Engine.compute(evs, later, Z)).contains("Compensación semanal;"), true);
-        s = run(T0, R, 1500, 4, 7 * 1440, R, 1500, W, 5); eq("dos reducidos", names(s), "Dos semanales reducidos seguidos;"); eq("dos deudas", s.debts.size(), 2);
+        String two = "Dos semanas sin semanal normal;"; long thu = T0 - 4 * 24 * h; int D1 = 1440;
+        // De lunes a viernes, 13 h y 11 de descanso; el del viernes a las 19:00 es el semanal, y trabajo hasta el lunes a las 6:00.
+        java.util.function.Function<int[], Status> wk = rest -> {
+            List<Integer> l = new ArrayList<>(List.of(R, 7 * D1));
+            for (int r : rest) {
+                for (int i = 0; i < 4; i++) l.addAll(List.of(W, 780, R, 660));
+                l.addAll(List.of(W, 780, R, r, W, 59 * 60 - r));
+            }
+            return run(T0 - 7L * D1 * Engine.MIN, l.stream().mapToInt(i -> i).toArray());
+        };
+        s = wk.apply(new int[]{1500, 1500}); eq("dos reducidos", names(s).contains(two), true); eq("dos deudas", s.debts.size(), 2);
+        s = wk.apply(new int[]{1500, 2800}); eq("reducido y normal", names(s).contains(two), false); eq("vale reducido", s.needFull, false);
+        s = wk.apply(new int[]{2800, 1500}); eq("normal y reducido", names(s).contains(two), false);
+        s = wk.apply(new int[]{1500}); eq("un reducido", s.needFull, true); eq("un reducido, sin falta", names(s).contains(two), false);
+        // Normal entre semana y dos cortos de mas: ni se deben ni obligan al siguiente.
+        s = run(T0, W, 480, R, 63 * 60, W, 380, R, 44 * 60, W, 280, R, 40 * 60, W, 240, R, 300);
+        eq("cortos de mas, no se deben", s.debts.size(), 0); eq("cortos de mas, no obligan", s.needFull, false); eq("cortos de mas, sin faltas", names(s), "");
+        // El corto de mas no se lleva la compensacion del que si se debe.
+        s = run(sat, R, 1800, W, 780, R, 45 * 60, W, 380, R, 40 * 60, W, 280, R, 26 * 60, W, 60); eq("solo debe el primero", s.debts.size(), 1); eq("solo debe 15", s.owed(), 15 * h);
+        // Un hueco largo sin registrar puede tapar un semanal: no se juzga.
+        s = run(thu, W, 60, R, 30 * 60, W, 60, 4, 7 * D1, R, 1500, W, 60, 4, 7 * D1, R, 1500, W, 60); eq("con huecos no se juzga", names(s).contains(two), false);
+        // Art. 8.9: el normal que cae entre dos semanas puede contar en la segunda si en la primera hay otro.
+        s = run(T0 - 7 * 24 * h, W, 60, R, 50 * 60, W, 60, R, 11 * 60, W, 60, R, 11 * 60, W, 60, R, 11 * 60, W, 60, R, 11 * 60, W, 60, R, 11 * 60, W, 8 * 60, R, 60 * 60,
+                W, 60, R, 11 * 60, W, 60, R, 11 * 60, W, 60, R, 11 * 60, W, 60, R, 11 * 60, W, 60, R, 30 * 60, W, 60, R, 11 * 60, W, 60, R, 11 * 60, W, 60, R, 11 * 60, W, 60, R, 11 * 60, W, 60, R, 11 * 60, W, 60);
+        eq("a caballo de dos semanas", names(s).contains(two), false); eq("a caballo, puede ser reducido", s.needFull, false);
         s = run(sat, R, 1800, W, 780); eq("toca normal", s.needFull, true); eq("total", 45 * h + s.owed(), 60 * h);
         s = run(sat, R, 1800, W, 780, R, 600); eq("sigue tocando", s.needFull, true);
         s = run(sat, R, 1800, W, 780, R, 2700, W, 60); eq("ya puede ser reducido", s.needFull, false); eq("aun debe 15", s.owed(), 15 * h);
