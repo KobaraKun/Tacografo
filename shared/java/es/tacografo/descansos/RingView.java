@@ -18,8 +18,8 @@ final class RingView extends View {
 
     void set(Engine.Status s, long now) {
         this.s = s; this.now = now;
-        setContentDescription(s.empty ? "Sin actividad" : Engine.NAMES[s.act] + ". " + s.mainLabel + ": "
-                + Engine.hm(s.mainAt - now, s.goal));
+        setContentDescription(s.empty ? "Sin actividad" : Engine.NAMES[s.act] + ". " + s.mainLabel + (s.complete ? "" : ": "
+                + Engine.hm(s.mainAt - now, s.goal)));
         invalidate();
     }
 
@@ -46,8 +46,8 @@ final class RingView extends View {
         g.drawArc(cx - r, cy - r, cx + r, cy + r, -90, 360 * Math.max(0.002f, Math.min(1, f)), false, p);
         boolean rest = s.goal;
         text(g, (s.pauseDone ? "Pausa hecha" : Engine.NAMES[s.act]) + " " + Engine.hm(s.elapsed, false), cx, cy - d * .21f, d * .068f, d * .62f, col, true);
-        text(g, Engine.hm(s.mainAt - now, rest), cx, cy + d * .055f, d * .25f, d * .76f, 0xFFFFFFFF, true);
+        text(g, s.complete ? "Completo" : Engine.hm(s.mainAt - now, rest), cx, cy + d * .055f, d * .25f, d * .76f, 0xFFFFFFFF, true);
         text(g, s.mainLabel, cx, cy + d * .16f, d * .062f, d * .78f, 0xFFFFFFFF, false);
-        text(g, (rest ? "a las " : "antes de las ") + Engine.clock(s.mainAt), cx, cy + d * .25f, d * .062f, d * .65f, DIM, false);
+        text(g, (s.complete ? "desde las " : rest ? "a las " : "antes de las ") + Engine.clock(s.mainAt), cx, cy + d * .25f, d * .062f, d * .65f, DIM, false);
     }
 }

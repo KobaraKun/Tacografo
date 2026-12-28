@@ -168,6 +168,8 @@ public final class Engine {
         public boolean goal;
         /** Descansando con la pausa ya completa. */
         public boolean pauseDone;
+        /** Descansando y sin nada mas que completar; mainAt es desde cuando. */
+        public boolean complete;
         /** Posibles infracciones, de la mas reciente a la mas antigua, y compensaciones pendientes. */
         public List<Fault> faults = new ArrayList<>();
         public List<Debt> debts = new ArrayList<>();
@@ -332,7 +334,8 @@ public final class Engine {
         }
         if (pre.split) r.marks.add(new Mark(s + 9 * H, "Descanso diario completo", "Partido 3 h + 9 h"));
         else {
-            r.marks.add(new Mark(s + 3 * H, "Primera parte del descanso", "3 h hechas. Luego faltarían 9 h"));
+            r.marks.add(new Mark(s + 3 * H, "3 h de descanso", "Hechas. Si sales ahora, hoy te falta otro de 9 h. Si sigues, "
+                    + (pre.reduced < 3 ? "a las 9 h será reducido y " : "") + "a las 11 h completo"));
             if (pre.reduced < 3) r.marks.add(new Mark(s + 9 * H, "Descanso diario reducido",
                     "9 h hechas. Gasta el " + (pre.reduced + 1) + "º de 3"));
             r.marks.add(new Mark(s + 11 * H, "Descanso diario completo", "11 h hechas"));
@@ -378,7 +381,8 @@ public final class Engine {
         }
         if (r.act == REST) {
             for (Mark m : r.marks) if (m.at > now) { r.mainAt = m.at; r.mainLabel = m.title; return; }
-            r.mainAt = now; r.mainLabel = "Descanso semanal completo";
+            r.complete = true; r.mainLabel = "Descanso semanal completo";
+            r.mainAt = r.actStart + 45 * H;
             return;
         }
         long at = Long.MAX_VALUE; String label = "";

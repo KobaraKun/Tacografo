@@ -59,6 +59,8 @@ public class EngineTest {
         s = run(sat, R, 1800, W, 780, R, 2700, W, 60); eq("ya puede ser reducido", s.needFull, false); eq("aun debe 15", s.owed(), 15 * h);
         s = run(sat, R, 1800, W, 780, R, 3600, W, 60); eq("todo saldado", s.needFull || s.owed() > 0, false);
         s = run(sat, W, 60, R, 30 * 60); eq("debera", s.wouldOwe, 15 * h); eq("nada fijo aun", s.owed(), 0L); eq("no obliga", s.needFull, false);
+        s = run(sat, R, 1800, W, 780, R, 3600); eq("completo", s.complete, true); eq("desde las 45", s.mainAt, s.actStart + 45 * h); eq("no pasado", s.over, false);
+        s = run(sat, R, 1800, W, 780, R, 2800); eq("falta compensar", s.complete, false); eq("a las 60", s.mainAt, s.actStart + 60 * h);
         // pausa hecha, avisos repetidos, insertar descanso
         s = run(T0, D, 60, R, 44); eq("aun no", s.pauseDone, false); s = run(T0, D, 60, R, 50); eq("pausa hecha", s.pauseDone, true);
         s = run(T0, D, 275); eq("repite", Engine.nextAlert(s, end).title, "Para a hacer la pausa"); eq("a los 15", m(Engine.nextAlert(s, end).at - end), 10L);
