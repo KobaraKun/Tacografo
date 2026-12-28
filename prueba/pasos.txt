@@ -1,4 +1,4 @@
-toca Compensa antes: 720 1964
-toca h del descanso: 720 1584
-tap Todavía no: 756 1829
-toca Posibles infracciones: 681 1344
+tap Modo prueba: NO Modo prueba
+tap Entrar: NO Entrar
+toca Descanso: 1 1
+toca +4 h: 1 1
