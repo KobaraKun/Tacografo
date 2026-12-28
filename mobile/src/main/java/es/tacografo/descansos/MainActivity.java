@@ -264,7 +264,7 @@ public class MainActivity extends Activity {
         c.addView(text(title, 14, RingView.DIM, false));
         c.addView(text(value, 26, bad ? RingView.ALERT : 0xFFFFFFFF, true));
         TextView s = text(sub, 14, RingView.DIM, false);
-        s.setLines(2);
+        s.setMinLines(2);
         c.addView(s);
         LinearLayout bar = new LinearLayout(this);
         bar.setBackground(box(0xFF2A313A));
