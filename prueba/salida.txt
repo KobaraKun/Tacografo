@@ -1,174 +1,209 @@
-Physical size: 454x454
-Physical density: 320
-14
-Mon Dec 28 17:15:33 UTC 2026
-
 Performing Streamed Install
 Success
 
-foto r-00vacio
-Starting: Intent { cmp=es.tacografo.descansos/.MainActivity }
-Status: ok
-LaunchState: COLD
-Activity: es.tacografo.descansos/.MainActivity
-TotalTime: 994
-WaitTime: 998
-Complete
-
-BIEN cuenta 
-foto r-01conduciendo
-foto r-02hoy
-BIEN hoy 
-foto r-03semanal
-BIEN semanal 
-foto r-04menu
-foto r-05cambio
-BIEN cambia a descanso 
-Starting: Intent { cmp=es.tacografo.descansos/.MainActivity }
-Status: ok
-LaunchState: COLD
-Activity: es.tacografo.descansos/.MainActivity
-TotalTime: 1321
-WaitTime: 1340
-Complete
-
-foto r-06descanso
-foto r-07hoy
-foto r-08semanal
-Starting: Intent { cmp=es.tacografo.descansos/.MainActivity }
-Status: ok
-LaunchState: COLD
-Activity: es.tacografo.descansos/.MainActivity
-TotalTime: 846
-WaitTime: 860
-Complete
-
-foto r-09en-curso
-Starting: Intent { cmp=es.tacografo.descansos/.MainActivity }
-Status: ok
-LaunchState: COLD
-Activity: es.tacografo.descansos/.MainActivity
-TotalTime: 765
-WaitTime: 769
-Complete
-
-BIEN vibra con la app abierta 
-foto r-10a
-foto r-10b
-foto r-10c
-foto r-10d
-topResumedActivity=ActivityRecord{d1bb97c u0 es.tacografo.descansos/.RingActivity t11} [('Parar la alarma', '[0,52][454,452]'), ('17:17', '[77,28][377,93]'), ('Pausa completa', '[42,126][412,194]'), ('Desliza para parar', '[77,324][377,368]'), ('Posponer 5 min', '[120,372][334,414]')]
-  mWakefulness=Awake
-  mHoldingDisplaySuspendBlocker=true
-
-    NotificationRecord(0x0d1a4d7e: pkg=es.tacografo.descansos user=UserHandle{0} id=5 tag=null importance=4 key=0|es.tacografo.descansos|5|null|10115: Notification(channel=alarma2 shortcut=null conten
-    NotificationRecord(0x0a5739e2: pkg=es.tacografo.descansos user=UserHandle{0} id=1 tag=null importance=2 key=0|es.tacografo.descansos|1|null|10115: Notification(channel=actual shortcut=null content
-
-12-28 17:17:39.029   520   844 I ActivityTaskManager: START u0 {flg=0x14000000 cmp=es.tacografo.descansos/.RingActivity (has extras)} with LAUNCH_SINGLE_INSTANCE from uid 10115 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
-12-28 17:17:39.030   952  1021 V WindowManagerShell: Transition requested (#13): android.os.BinderProxy@a79d6b2 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x14800000 cmp=es.tacografo.descansos/.RingActivity } baseActivity=ComponentInfo{es.taco
-12-28 17:17:39.031   745   745 D SysUI   : [TaskStackChangeHelperV19]onTaskMovedToFront: topActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.RingActivity}
-12-28 17:17:39.059   520   539 V WindowManager: Sent Transition (#13) createdAt=12-28 17:17:39.024 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x14800000 cmp=es.tacografo.descansos/.RingActivity } baseActivity=ComponentInfo{es.tacog
-12-28 17:17:39.067   520  1481 D CoreBackPreview: Window{c2f8498 u0 es.tacografo.descansos/es.tacografo.descansos.RingActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2f64eb0, mPriority=0, mIsAnimationCallback=false}
-12-28 17:17:39.463   848  1603 D WearServices: [NotificationStatsWriter]writeAtom WS_NOTIFICATION_UPDATED: NotificationUpdateAtom{packageName=es.tacografo.descansos, updateAction=1, sourceDevice=3, importance=4, transportChannel=0, alertingEffect=3, groupAlertBehavior=1, alertOnlyOnce=3, groupType=3, style=1, hiddenReason=1, cat
-12-28 17:17:39.469   848  4051 D WearServices: [NotificationStatsWriter]writeAtom WS_NOTIFICATION_UPDATED: NotificationUpdateAtom{packageName=es.tacografo.descansos, updateAction=1, sourceDevice=3, importance=6, transportChannel=0, alertingEffect=1, groupAlertBehavior=1, alertOnlyOnce=1, groupType=3, style=1, hiddenReason=1, cat
-12-28 17:17:39.481   745  3837 D SysUI   : [WearSdkAlertingProcessor]Not alerting: Device is off-body, item id: StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|1|null|10115, packageName=es.tacografo.descansos, id=1, revision=17, originalRevision=16, updateCount=1}
-12-28 17:17:39.484   745  3837 D SysUI   : [WearSdkAlertingProcessor]Not alerting: Device is off-body, item id: StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|5|null|10115, packageName=es.tacografo.descansos, id=5, revision=18, originalRevision=18, updateCount=0}
-12-28 17:17:39.618   520   539 I ActivityTaskManager: Displayed es.tacografo.descansos/.RingActivity for user 0: +593ms
-12-28 17:17:39.620   745   784 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_LOAD_RECENT_TASKS_TIME took 305 ms
-12-28 17:17:39.645   745  3837 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_MERGE_ONGOING_ACTIVITIES_TIME took 0 ms
-BIEN pantalla de alarma con la app abierta 
-Starting: Intent { cmp=es.tacografo.descansos/.MainActivity }
-Status: ok
-LaunchState: COLD
-Activity: es.tacografo.descansos/.MainActivity
-TotalTime: 782
-WaitTime: 783
-Complete
-
-BIEN vibra en la esfera 
-foto r-11a
-foto r-11b
-foto r-11c
-foto r-11d
-topResumedActivity=ActivityRecord{d8f1003 u0 es.tacografo.descansos/.RingActivity t13} [('Parar la alarma', '[0,52][454,452]'), ('17:18', '[77,28][377,93]'), ('Pausa completa', '[42,126][412,194]'), ('Desliza para parar', '[77,324][377,368]'), ('Posponer 5 min', '[120,372][334,414]')]
-  mWakefulness=Awake
-  mHoldingDisplaySuspendBlocker=true
-
-    NotificationRecord(0x0078786c: pkg=es.tacografo.descansos user=UserHandle{0} id=5 tag=null importance=4 key=0|es.tacografo.descansos|5|null|10115: Notification(channel=alarma2 shortcut=null conten
-    NotificationRecord(0x026ec117: pkg=es.tacografo.descansos user=UserHandle{0} id=1 tag=null importance=2 key=0|es.tacografo.descansos|1|null|10115: Notification(channel=actual shortcut=null content
-
-12-28 17:18:17.267   952  1021 V WindowManagerShell: Transition requested (#17): android.os.BinderProxy@ca35df5 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=13 displayId=0 isRunning=true baseIntent=Intent { flg=0x14800000 cmp=es.tacografo.descansos/.RingActivity } baseActivity=ComponentInfo{es.taco
-12-28 17:18:17.268   520   637 I ActivityTaskManager: START u0 {flg=0x14000000 cmp=es.tacografo.descansos/.RingActivity (has extras)} with LAUNCH_SINGLE_INSTANCE from uid 10115 (BAL_ALLOW_SAW_PERMISSION) result code=0
-12-28 17:18:17.297   745   745 D SysUI   : [TaskStackChangeHelperV19]onTaskMovedToFront: topActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.RingActivity}
-12-28 17:18:17.320   520   539 V WindowManager: Sent Transition (#17) createdAt=12-28 17:18:17.261 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=13 displayId=0 isRunning=true baseIntent=Intent { flg=0x14800000 cmp=es.tacografo.descansos/.RingActivity } baseActivity=ComponentInfo{es.tacog
-12-28 17:18:17.336   520  1454 D CoreBackPreview: Window{ecdebdc u0 es.tacografo.descansos/es.tacografo.descansos.RingActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f6c2bba, mPriority=0, mIsAnimationCallback=false}
-12-28 17:18:17.821   520   539 I ActivityTaskManager: Displayed es.tacografo.descansos/.RingActivity for user 0: +540ms
-12-28 17:18:17.836   745   784 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_LOAD_RECENT_TASKS_TIME took 33 ms
-12-28 17:18:17.874   848  4278 D WearServices: [NotificationStatsWriter]writeAtom WS_NOTIFICATION_UPDATED: NotificationUpdateAtom{packageName=es.tacografo.descansos, updateAction=1, sourceDevice=3, importance=4, transportChannel=0, alertingEffect=3, groupAlertBehavior=1, alertOnlyOnce=3, groupType=3, style=1, hiddenReason=1, cat
-12-28 17:18:17.874   745  1469 D SysUI   : [WearSdkAlertingProcessor]Not alerting: Device is off-body, item id: StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|1|null|10115, packageName=es.tacografo.descansos, id=1, revision=22, originalRevision=21, updateCount=1}
-12-28 17:18:17.875   848  4278 D WearServices: [NotificationStatsWriter]writeAtom WS_NOTIFICATION_UPDATED: NotificationUpdateAtom{packageName=es.tacografo.descansos, updateAction=1, sourceDevice=3, importance=6, transportChannel=0, alertingEffect=1, groupAlertBehavior=1, alertOnlyOnce=1, groupType=3, style=1, hiddenReason=1, cat
-12-28 17:18:17.879   745  1469 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_MERGE_ONGOING_ACTIVITIES_TIME took 0 ms
-12-28 17:18:17.885   745  1469 D SysUI   : [WearSdkAlertingProcessor]Not alerting: Device is off-body, item id: StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|5|null|10115, packageName=es.tacografo.descansos, id=5, revision=23, originalRevision=23, updateCount=0}
-BIEN pantalla de alarma en la esfera 
-Starting: Intent { cmp=es.tacografo.descansos/.MainActivity }
-Status: ok
-LaunchState: COLD
-Activity: es.tacografo.descansos/.MainActivity
-TotalTime: 885
-WaitTime: 887
-Complete
-
-BIEN vibra con la pantalla apagada 
-foto r-12a
-foto r-12b
-foto r-12c
-foto r-12d
-topResumedActivity=ActivityRecord{d74a05c u0 es.tacografo.descansos/.RingActivity t15} [('Parar la alarma', '[0,52][454,452]'), ('17:19', '[77,28][377,93]'), ('Pausa completa', '[42,126][412,194]'), ('Desliza para parar', '[77,324][377,368]'), ('Posponer 5 min', '[120,372][334,414]')]
-  mWakefulness=Awake
-  mHoldingDisplaySuspendBlocker=true
-
-    NotificationRecord(0x0a3e588b: pkg=es.tacografo.descansos user=UserHandle{0} id=5 tag=null importance=4 key=0|es.tacografo.descansos|5|null|10115: Notification(channel=alarma2 shortcut=null conten
-    NotificationRecord(0x06612eb2: pkg=es.tacografo.descansos user=UserHandle{0} id=1 tag=null importance=2 key=0|es.tacografo.descansos|1|null|10115: Notification(channel=actual shortcut=null content
-
-12-28 17:19:06.638   520  1454 I ActivityTaskManager: START u0 {flg=0x14000000 cmp=es.tacografo.descansos/.RingActivity (has extras)} with LAUNCH_SINGLE_INSTANCE from uid 10115 (BAL_ALLOW_SAW_PERMISSION) result code=0
-12-28 17:19:06.642   952  1021 V WindowManagerShell: Transition requested (#21): android.os.BinderProxy@49911b2 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=15 displayId=0 isRunning=true baseIntent=Intent { flg=0x14800000 cmp=es.tacografo.descansos/.RingActivity } baseActivity=ComponentInfo{es.taco
-12-28 17:19:06.652   745   745 D SysUI   : [TaskStackChangeHelperV19]onTaskMovedToFront: topActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.RingActivity}
-12-28 17:19:06.670   520  1454 D CoreBackPreview: Window{d64b660 u0 es.tacografo.descansos/es.tacografo.descansos.RingActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a0a3de, mPriority=0, mIsAnimationCallback=false}
-12-28 17:19:07.249   848  4550 D WearServices: [NotificationStatsWriter]writeAtom WS_NOTIFICATION_UPDATED: NotificationUpdateAtom{packageName=es.tacografo.descansos, updateAction=1, sourceDevice=3, importance=4, transportChannel=0, alertingEffect=3, groupAlertBehavior=1, alertOnlyOnce=3, groupType=3, style=1, hiddenReason=1, cat
-12-28 17:19:07.256   745  3837 D SysUI   : [WearSdkAlertingProcessor]Not alerting: Device is off-body, item id: StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|1|null|10115, packageName=es.tacografo.descansos, id=1, revision=27, originalRevision=26, updateCount=1}
-12-28 17:19:07.263   520   539 I ActivityTaskManager: Displayed es.tacografo.descansos/.RingActivity for user 0: +585ms
-12-28 17:19:07.264   520   539 V WindowManager: Sent Transition (#21) createdAt=12-28 17:19:06.634 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=15 displayId=0 isRunning=true baseIntent=Intent { flg=0x14800000 cmp=es.tacografo.descansos/.RingActivity } baseActivity=ComponentInfo{es.tacog
-12-28 17:19:07.356   848  4051 D WearServices: [NotificationStatsWriter]writeAtom WS_NOTIFICATION_UPDATED: NotificationUpdateAtom{packageName=es.tacografo.descansos, updateAction=1, sourceDevice=3, importance=6, transportChannel=0, alertingEffect=1, groupAlertBehavior=1, alertOnlyOnce=1, groupType=3, style=1, hiddenReason=1, cat
-12-28 17:19:07.358   745  3837 D SysUI   : [WearSdkAlertingProcessor]Not alerting: Device is off-body, item id: StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|5|null|10115, packageName=es.tacografo.descansos, id=5, revision=28, originalRevision=28, updateCount=0}
-12-28 17:19:07.493   745   784 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_LOAD_RECENT_TASKS_TIME took 1 ms
-12-28 17:19:07.495   745  4383 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_MERGE_ONGOING_ACTIVITIES_TIME took 0 ms
-BIEN pantalla de alarma con la pantalla apagada 
-BIEN deslizar poco no la para 
-BIEN deslizar la para 
-foto r-13parada
-Broadcasting: Intent { act=com.google.android.wearable.app.DEBUG_SURFACE flg=0x400000 (has extras) }
+disco Performing Streamed Install
+Success
+gigante Performing Streamed Install
+Success
+agujas Performing Streamed Install
+Success
+cuadro Performing Streamed Install
+Success
+aros Performing Streamed Install
+Success
+digital Performing Streamed Install
+Success
+disco =0x400000 (has extras) }
 Broadcast completed: result=1, data="Favorite Id=[9] Runtime=[2]"
+12-28 18:10:59.664  3340  3340 I DWF:WearComplicationProvider: [15:TEXT] "/EMPTY/"
+12-28 18:10:59.664  3340  3340 I DWF:WearComplicationProvider: [15:TITLE] "/EMPTY/"
+12-28 18:10:59.664  3340  3340 I DWF:ComplicationSlotFactory: Complication Type is changed id[4] : EMPTY
+12-28 18:10:59.664  3340  3340 I DWF:ComplicationSlotNode: [] Change touchable : false
+12-28 18:10:59.667  3340  3340 I DWF:WatchFaceRenderer: WatchFaceRenderer onDestroy: headless(true), renderer: x2.x@6f1f837
+12-28 18:10:59.667  3340  3340 I DWF:WatchFaceTimer: stopTimer
+12-28 18:10:59.667  3340  3340 I DWF:WatchFaceViewer: [5597115] destroy
+12-28 18:10:59.689  3340  3340 W DWF:FrameTimerVsync: FrameTimer is reset
+12-28 18:11:00.076  3340  3340 I DWF:WearComplicationProvider: [COMPLICATION.1.TEXT] "1:49" (next update: 2026-12-28T18:12:00.001Z[Etc/UTC])
+12-28 18:11:01.361  1686  1686 E RWF     : [RwfWatchFaceService] unregisterReceiver exception java.lang.IllegalArgumentException: Receiver not registered: com.google.android.wearable.watchface.common.j@9677700
+12-28 18:11:01.823  1686  1686 E RWF     : [RwfWatchFaceService] unregisterReceiver exception java.lang.IllegalArgumentException: Receiver not registered: com.google.android.wearable.watchface.common.j@fac9330
+12-28 18:11:03.194  1686  1686 E RWF     : [RwfWatchFaceService] unregisterReceiver exception java.lang.IllegalArgumentException: Receiver not registered: com.google.android.wearable.watchface.common.j@7aca9b
+gigante 0x400000 (has extras) }
+Broadcast completed: result=1, data="Favorite Id=[10] Runtime=[2]"
+12-28 18:11:08.268  3340  3340 I DWF:DeclarativeWatchFaceRuntime: CanvasComplication loadData for: es.tacografo.esfera.gigante
+12-28 18:11:08.268  3340  3340 I DWF:WearComplicationProvider: [11:RANGED_VALUE] es.tacografo.descansos/es.tacografo.descansos.Esfera
+12-28 18:11:08.268  3340  3340 I DWF:WearComplicationProvider: [11:TEXT] "1:49" (next update: 2026-12-28T18:12:00.001Z[Etc/UTC])
+12-28 18:11:08.268  3340  3340 I DWF:WearComplicationProvider: [11:TITLE] "pausa"
+12-28 18:11:08.268  3340  3340 I DWF:ComplicationSlotFactory: Complication Type is changed id[0] : RANGED_VALUE
+12-28 18:11:08.268  3340  3340 I DWF:ComplicationSlotNode: [] Change touchable : true
+12-28 18:11:08.269  3340  3340 I DWF:DeclarativeWatchFaceRuntime: CanvasComplication loadData for: es.tacografo.esfera.gigante
+12-28 18:11:08.269  3340  3340 I DWF:WearComplicationProvider: [12:SHORT_TEXT] com.google.android.clockwork.emulator.complication.datasource/com.google.android.clockwork.emulator.complication.datasource.PlaceholderHeartRateProviderService NoTapAction
+12-28 18:11:08.269  3340  3340 I DWF:WearComplicationProvider: [12:TEXT] "106"
+12-28 18:11:08.269  3340  3340 I DWF:WearComplicationProvider: [12:TITLE] "BPM"
+12-28 18:11:08.269  3340  3340 I DWF:ComplicationSlotFactory: Complication Type is changed id[1] : SHORT_TEXT
+12-28 18:11:08.269  3340  3340 I DWF:ComplicationSlotNode: [] Change touchable : true
+agujas 0x400000 (has extras) }
+Broadcast completed: result=1, data="Favorite Id=[11] Runtime=[2]"
+12-28 18:11:17.925  3340  3340 I DWF:ComplicationSlotNode: [] Change touchable : true
+12-28 18:11:17.925  3340  3340 I DWF:DeclarativeWatchFaceRuntime: CanvasComplication loadData for: es.tacografo.esfera.agujas
+12-28 18:11:17.925  3340  3340 I DWF:WearComplicationProvider: [12:RANGED_VALUE] es.tacografo.descansos/es.tacografo.descansos.Hoy
+12-28 18:11:17.925  3340  3340 I DWF:WearComplicationProvider: [12:TEXT] "4:50"
+12-28 18:11:17.925  3340  3340 I DWF:WearComplicationProvider: [12:TITLE] "Hoy"
+12-28 18:11:17.938  3340  3340 I DWF:ComplicationSlotFactory: Complication Type is changed id[1] : RANGED_VALUE
+12-28 18:11:17.938  3340  3340 I DWF:ComplicationSlotNode: [] Change touchable : true
+12-28 18:11:17.940  3340  3340 I DWF:WatchFaceRenderer: WatchFaceRenderer onDestroy: headless(true), renderer: x2.x@66b9a66
+12-28 18:11:17.940  3340  3340 I DWF:WatchFaceTimer: stopTimer
+12-28 18:11:17.940  3340  3340 I DWF:WatchFaceViewer: [67097721] destroy
+12-28 18:11:17.941  3340  3340 W DWF:FrameTimerVsync: FrameTimer is reset
+12-28 18:11:24.300  1683  1796 I Finsky  : [43] jgr.f(248): ItemStore: Not cached: com.google.android.wearable.dwf.weather
+cuadro 0x400000 (has extras) }
+Broadcast completed: result=1, data="Favorite Id=[12] Runtime=[2]"
+12-28 18:11:27.606  3340  3340 I DWF:DeclarativeWatchFaceRuntime: CanvasComplication loadData for: es.tacografo.esfera.cuadro
+12-28 18:11:27.606  3340  3340 I DWF:WearComplicationProvider: [12:RANGED_VALUE] es.tacografo.descansos/es.tacografo.descansos.Esfera
+12-28 18:11:27.606  3340  3340 I DWF:WearComplicationProvider: [12:TEXT] "1:49" (next update: 2026-12-28T18:12:00.001Z[Etc/UTC])
+12-28 18:11:27.606  3340  3340 I DWF:WearComplicationProvider: [12:TITLE] "pausa"
+12-28 18:11:27.606  3340  3340 I DWF:ComplicationSlotFactory: Complication Type is changed id[1] : RANGED_VALUE
+12-28 18:11:27.606  3340  3340 I DWF:ComplicationSlotNode: [] Change touchable : true
+12-28 18:11:27.607  3340  3340 I DWF:DeclarativeWatchFaceRuntime: CanvasComplication loadData for: es.tacografo.esfera.cuadro
+12-28 18:11:27.607  3340  3340 I DWF:WearComplicationProvider: [13:RANGED_VALUE] es.tacografo.descansos/es.tacografo.descansos.Hoy
+12-28 18:11:27.607  3340  3340 I DWF:WearComplicationProvider: [13:TEXT] "4:50"
+12-28 18:11:27.607  3340  3340 I DWF:WearComplicationProvider: [13:TITLE] "Hoy"
+12-28 18:11:27.607  3340  3340 I DWF:ComplicationSlotFactory: Complication Type is changed id[2] : RANGED_VALUE
+12-28 18:11:27.607  3340  3340 I DWF:ComplicationSlotNode: [] Change touchable : true
+aros 0x400000 (has extras) }
+Broadcast completed: result=1, data="Favorite Id=[13] Runtime=[2]"
+12-28 18:11:37.015  3340  3340 I DWF:DeclarativeWatchFaceRuntime: CanvasComplication loadData for: es.tacografo.esfera.aros
+12-28 18:11:37.015  3340  3340 I DWF:WearComplicationProvider: [12:RANGED_VALUE] es.tacografo.descansos/es.tacografo.descansos.Hoy
+12-28 18:11:37.015  3340  3340 I DWF:WearComplicationProvider: [12:TEXT] "4:50"
+12-28 18:11:37.015  3340  3340 I DWF:WearComplicationProvider: [12:TITLE] "Hoy"
+12-28 18:11:37.015  3340  3340 I DWF:ComplicationSlotFactory: Complication Type is changed id[1] : RANGED_VALUE
+12-28 18:11:37.015  3340  3340 I DWF:ComplicationSlotNode: [] Change touchable : true
+12-28 18:11:37.015  3340  3340 I DWF:DeclarativeWatchFaceRuntime: CanvasComplication loadData for: es.tacografo.esfera.aros
+12-28 18:11:37.015  3340  3340 I DWF:WearComplicationProvider: [13:RANGED_VALUE] es.tacografo.descansos/es.tacografo.descansos.Semana
+12-28 18:11:37.015  3340  3340 I DWF:WearComplicationProvider: [13:TEXT] "4:50"
+12-28 18:11:37.016  3340  3340 I DWF:WearComplicationProvider: [13:TITLE] "Semana"
+12-28 18:11:37.032  3340  3340 I DWF:ComplicationSlotFactory: Complication Type is changed id[2] : RANGED_VALUE
+12-28 18:11:37.032  3340  3340 I DWF:ComplicationSlotNode: [] Change touchable : true
+digital 0x400000 (has extras) }
+Broadcast completed: result=1, data="Favorite Id=[14] Runtime=[2]"
+12-28 18:11:47.152  3340  3340 I DWF:DeclarativeWatchFaceRuntime: CanvasComplication loadData for: es.tacografo.esfera.digital
+12-28 18:11:47.152  3340  3340 I DWF:WearComplicationProvider: [14:SHORT_TEXT] com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.complications.providers.BatteryProviderService
+12-28 18:11:47.152  3340  3340 I DWF:WearComplicationProvider: [14:TEXT] "100"
+12-28 18:11:47.152  3340  3340 I DWF:WearComplicationProvider: [14:TITLE] "/EMPTY/"
+12-28 18:11:47.153  3340  3340 I DWF:ComplicationSlotFactory: Complication Type is changed id[3] : SHORT_TEXT
+12-28 18:11:47.153  3340  3340 I DWF:ComplicationSlotNode: [] Change touchable : true
+12-28 18:11:47.153  3340  3340 I DWF:DeclarativeWatchFaceRuntime: CanvasComplication loadData for: es.tacografo.esfera.digital
+12-28 18:11:47.153  3340  3340 I DWF:WearComplicationProvider: [15:SHORT_TEXT] com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.complications.providers.StepsProviderService
+12-28 18:11:47.153  3340  3340 I DWF:WearComplicationProvider: [15:TEXT] "0"
+12-28 18:11:47.153  3340  3340 I DWF:WearComplicationProvider: [15:TITLE] "Steps"
+12-28 18:11:47.153  3340  3340 I DWF:ComplicationSlotFactory: Complication Type is changed id[4] : SHORT_TEXT
+12-28 18:11:47.153  3340  3340 I DWF:ComplicationSlotNode: [] Change touchable : true
+cierres False k.so (aidl::android::hardware::sensors::_aidl_android_hardware_sensors_ISensors_onTransact(AIBinder*, unsigned int, AParcel const*, AParcel*)+252) (BuildId: 71c6e4a57bf13d1216d12bcbfbd33ce7)
+12-28 18:13:21.339  4258  4258 F DEBUG   :       #09 pc 00000000000102d0  /system/lib64/libbinder_ndk.so (ABBinder::onTransact(unsigned int, android::Parcel const&, android::Parcel*, unsigned int)+144) (BuildId: 159345c4eb2ad7b788d9b1eb3ceb1fbb)
+12-28 18:13:21.339  4258  4258 F DEBUG   :       #10 pc 00000000000520cc  /system/lib64/libbinder.so (android::IPCThreadState::executeCommand(int)+1660) (BuildId: 8e2442e61dce37f4776e1161b0a0ff62)
+12-28 18:13:21.339  4258  4258 F DEBUG   :       #11 pc 0000000000050ce5  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool(bool)+917) (BuildId: 8e2442e61dce37f4776e1161b0a0ff62)
+12-28 18:13:21.339  4258  4258 F DEBUG   :       #12 pc 000000000000b591  /vendor/bin/hw/android.hardware.sensors-service.multihal (main+369) (BuildId: cadfb83c32f08d5cd62183e714544f76)
+12-28 18:13:21.339  4258  4258 F DEBUG   :       #13 pc 0000000000054df2  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+114) (BuildId: 086aece9db6cefe18f63d77a1cc11dc3)
 
-foto r-14esfera
-Starting: Intent { cmp=es.tacografo.descansos/.MainActivity }
-Status: ok
-LaunchState: COLD
-Activity: es.tacografo.descansos/.MainActivity
-TotalTime: 859
-WaitTime: 862
-Complete
-
-0 5 d.wearable.app.DEBUG_SURFACE flg=0x400000 (has extras) }
-Broadcast completed: result=1, data="Favorite Id=[9]"
-1 5 d.wearable.app.DEBUG_SURFACE flg=0x400000 (has extras) }
-Broadcast completed: result=1, data="Favorite Id=[9]"
-2 5 d.wearable.app.DEBUG_SURFACE flg=0x400000 (has extras) }
-Broadcast completed: result=1, data="Favorite Id=[9]"
-3 5 d.wearable.app.DEBUG_SURFACE flg=0x400000 (has extras) }
-Broadcast completed: result=1, data="Favorite Id=[9]"
-4 5 d.wearable.app.DEBUG_SURFACE flg=0x400000 (has extras) }
-Broadcast completed: result=1, data="Favorite Id=[9]"
-5 5 ult=2, data="set-complication failed. java.lang.IndexOutOfBoundsException: Complication slot is out of range."
-5 3 ult=2, data="set-complication failed. java.lang.IndexOutOfBoundsException: Complication slot is out of range."
-foto r-15esfera
-BIEN sin cierres 
+Success
+Success
+Success
+Success
+Success
+Success
+disco Performing Streamed Install
+Success
+gigante Performing Streamed Install
+Success
+agujas Performing Streamed Install
+Success
+cuadro Performing Streamed Install
+Success
+aros Performing Streamed Install
+Success
+digital Performing Streamed Install
+Success
+disco 0x400000 (has extras) }
+Broadcast completed: result=1, data="Favorite Id=[15] Runtime=[2]"
+12-28 18:14:34.851  3340  3340 I DWF:DeclarativeWatchFaceRuntime: CanvasComplication loadData for: es.tacografo.esfera.disco
+12-28 18:14:34.851  3340  3340 I DWF:WearComplicationProvider: [14:SHORT_TEXT] com.google.android.clockwork.emulator.complication.datasource/com.google.android.clockwork.emulator.complication.datasource.PlaceholderHeartRateProviderService NoTapAction
+12-28 18:14:34.851  3340  3340 I DWF:WearComplicationProvider: [14:TEXT] "111"
+12-28 18:14:34.851  3340  3340 I DWF:WearComplicationProvider: [14:TITLE] "BPM"
+12-28 18:14:34.851  3340  3340 I DWF:ComplicationSlotFactory: Complication Type is changed id[3] : SHORT_TEXT
+12-28 18:14:34.851  3340  3340 I DWF:ComplicationSlotNode: [] Change touchable : true
+12-28 18:14:34.852  3340  3340 I DWF:DeclarativeWatchFaceRuntime: CanvasComplication loadData for: es.tacografo.esfera.disco
+12-28 18:14:34.852  3340  3340 I DWF:WearComplicationProvider: [15:SHORT_TEXT] com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.complications.providers.BatteryProviderService
+12-28 18:14:34.852  3340  3340 I DWF:WearComplicationProvider: [15:TEXT] "100"
+12-28 18:14:34.852  3340  3340 I DWF:WearComplicationProvider: [15:TITLE] "/EMPTY/"
+12-28 18:14:34.852  3340  3340 I DWF:ComplicationSlotFactory: Complication Type is changed id[4] : SHORT_TEXT
+12-28 18:14:34.852  3340  3340 I DWF:ComplicationSlotNode: [] Change touchable : true
+gigante 0x400000 (has extras) }
+Broadcast completed: result=1, data="Favorite Id=[16] Runtime=[2]"
+12-28 18:14:43.710  3340  3340 I DWF:ComplicationSlotFactory: Complication Type is changed id[0] : EMPTY
+12-28 18:14:43.710  3340  3340 I DWF:ComplicationSlotNode: [] Change touchable : false
+12-28 18:14:43.710  3340  3340 I DWF:DeclarativeWatchFaceRuntime: CanvasComplication loadData for: es.tacografo.esfera.gigante
+12-28 18:14:43.710  3340  3340 I DWF:WearComplicationProvider: [12:EMPTY] NoDataSource NoTapAction
+12-28 18:14:43.710  3340  3340 I DWF:WearComplicationProvider: [12:TEXT] "/EMPTY/"
+12-28 18:14:43.710  3340  3340 I DWF:WearComplicationProvider: [12:TITLE] "/EMPTY/"
+12-28 18:14:43.710  3340  3340 I DWF:ComplicationSlotFactory: Complication Type is changed id[1] : EMPTY
+12-28 18:14:43.710  3340  3340 I DWF:ComplicationSlotNode: [] Change touchable : false
+12-28 18:14:43.727  3340  3340 I DWF:WatchFaceRenderer: WatchFaceRenderer onDestroy: headless(true), renderer: x2.x@a616920
+12-28 18:14:43.727  3340  3340 I DWF:WatchFaceTimer: stopTimer
+12-28 18:14:43.727  3340  3340 I DWF:WatchFaceViewer: [214780252] destroy
+12-28 18:14:43.727  3340  3340 W DWF:FrameTimerVsync: FrameTimer is reset
+agujas 0x400000 (has extras) }
+Broadcast completed: result=1, data="Favorite Id=[17] Runtime=[2]"
+12-28 18:14:53.319  3340  3340 W DWF:Attribute: fail to parseInt: 31.7
+12-28 18:14:53.319  3340  3340 W DWF:Attribute: fail to parseInt: 31.7
+12-28 18:14:53.320  3340  3340 W DWF:Attribute: fail to parseInt: 31.7
+12-28 18:14:53.321  3340  3340 I DWF:Model: disconnect: HOUR_0_23_MINUTE
+12-28 18:14:53.321  3340  3340 I DWF:Model: disconnect: MINUTE_SECOND
+12-28 18:14:53.321  3340  3340 I DWF:Model: connect: HOUR_0_23_MINUTE
+12-28 18:14:53.321  3340  3340 I DWF:Model: connect: MINUTE_SECOND
+12-28 18:14:53.330  3340  3340 I DWF:WatchFaceRenderer: WatchFaceRenderer onDestroy: headless(true), renderer: x2.x@ef9345f
+12-28 18:14:53.330  3340  3340 I DWF:WatchFaceTimer: stopTimer
+12-28 18:14:53.330  3340  3340 I DWF:WatchFaceViewer: [245040026] destroy
+12-28 18:14:53.335  3340  3340 W DWF:FrameTimerVsync: FrameTimer is reset
+12-28 18:15:00.028  3340  3340 I DWF:WearComplicationProvider: [COMPLICATION.0.TEXT] "1:49" (next update: 2026-12-28T18:16:00.001Z[Etc/UTC])
+cuadro 0x400000 (has extras) }
+Broadcast completed: result=1, data="Favorite Id=[18] Runtime=[2]"
+12-28 18:15:03.959  3340  3340 I DWF:DeclarativeWatchFaceRuntime: CanvasComplication loadData for: es.tacografo.esfera.cuadro
+12-28 18:15:03.959  3340  3340 I DWF:WearComplicationProvider: [12:RANGED_VALUE] es.tacografo.descansos/es.tacografo.descansos.Esfera
+12-28 18:15:03.959  3340  3340 I DWF:WearComplicationProvider: [12:TEXT] "1:49" (next update: 2026-12-28T18:16:00.001Z[Etc/UTC])
+12-28 18:15:03.959  3340  3340 I DWF:WearComplicationProvider: [12:TITLE] "pausa"
+12-28 18:15:03.959  3340  3340 I DWF:ComplicationSlotFactory: Complication Type is changed id[1] : RANGED_VALUE
+12-28 18:15:03.959  3340  3340 I DWF:ComplicationSlotNode: [] Change touchable : true
+12-28 18:15:03.960  3340  3340 I DWF:DeclarativeWatchFaceRuntime: CanvasComplication loadData for: es.tacografo.esfera.cuadro
+12-28 18:15:03.960  3340  3340 I DWF:WearComplicationProvider: [13:RANGED_VALUE] es.tacografo.descansos/es.tacografo.descansos.Hoy
+12-28 18:15:03.960  3340  3340 I DWF:WearComplicationProvider: [13:TEXT] "4:50"
+12-28 18:15:03.960  3340  3340 I DWF:WearComplicationProvider: [13:TITLE] "Hoy"
+12-28 18:15:03.960  3340  3340 I DWF:ComplicationSlotFactory: Complication Type is changed id[2] : RANGED_VALUE
+12-28 18:15:03.960  3340  3340 I DWF:ComplicationSlotNode: [] Change touchable : true
+aros 0x400000 (has extras) }
+Broadcast completed: result=1, data="Favorite Id=[19] Runtime=[2]"
+12-28 18:15:12.664  3340  3340 I DWF:DeclarativeWatchFaceRuntime: CanvasComplication loadData for: es.tacografo.esfera.aros
+12-28 18:15:12.664  3340  3340 I DWF:WearComplicationProvider: [12:RANGED_VALUE] es.tacografo.descansos/es.tacografo.descansos.Hoy
+12-28 18:15:12.664  3340  3340 I DWF:WearComplicationProvider: [12:TEXT] "4:50"
+12-28 18:15:12.664  3340  3340 I DWF:WearComplicationProvider: [12:TITLE] "Hoy"
+12-28 18:15:12.664  3340  3340 I DWF:ComplicationSlotFactory: Complication Type is changed id[1] : RANGED_VALUE
+12-28 18:15:12.664  3340  3340 I DWF:ComplicationSlotNode: [] Change touchable : true
+12-28 18:15:12.664  3340  3340 I DWF:DeclarativeWatchFaceRuntime: CanvasComplication loadData for: es.tacografo.esfera.aros
+12-28 18:15:12.664  3340  3340 I DWF:WearComplicationProvider: [13:RANGED_VALUE] es.tacografo.descansos/es.tacografo.descansos.Semana
+12-28 18:15:12.664  3340  3340 I DWF:WearComplicationProvider: [13:TEXT] "4:50"
+12-28 18:15:12.664  3340  3340 I DWF:WearComplicationProvider: [13:TITLE] "Semana"
+12-28 18:15:12.664  3340  3340 I DWF:ComplicationSlotFactory: Complication Type is changed id[2] : RANGED_VALUE
+12-28 18:15:12.664  3340  3340 I DWF:ComplicationSlotNode: [] Change touchable : true
+digital 0x400000 (has extras) }
+Broadcast completed: result=1, data="Favorite Id=[20] Runtime=[2]"
+12-28 18:15:22.384  3340  3340 I DWF:DeclarativeWatchFaceRuntime: CanvasComplication loadData for: es.tacografo.esfera.digital
+12-28 18:15:22.384  3340  3340 I DWF:WearComplicationProvider: [14:SHORT_TEXT] com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.complications.providers.BatteryProviderService
+12-28 18:15:22.384  3340  3340 I DWF:WearComplicationProvider: [14:TEXT] "100"
+12-28 18:15:22.384  3340  3340 I DWF:WearComplicationProvider: [14:TITLE] "/EMPTY/"
+12-28 18:15:22.384  3340  3340 I DWF:ComplicationSlotFactory: Complication Type is changed id[3] : SHORT_TEXT
+12-28 18:15:22.384  3340  3340 I DWF:ComplicationSlotNode: [] Change touchable : true
+12-28 18:15:22.384  3340  3340 I DWF:DeclarativeWatchFaceRuntime: CanvasComplication loadData for: es.tacografo.esfera.digital
+12-28 18:15:22.384  3340  3340 I DWF:WearComplicationProvider: [15:SHORT_TEXT] com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.complications.providers.StepsProviderService
+12-28 18:15:22.384  3340  3340 I DWF:WearComplicationProvider: [15:TEXT] "90"
+12-28 18:15:22.384  3340  3340 I DWF:WearComplicationProvider: [15:TITLE] "Steps"
+12-28 18:15:22.384  3340  3340 I DWF:ComplicationSlotFactory: Complication Type is changed id[4] : SHORT_TEXT
+12-28 18:15:22.384  3340  3340 I DWF:ComplicationSlotNode: [] Change touchable : true
+cierres False 
