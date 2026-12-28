@@ -32,6 +32,6 @@
             </intent-filter>
         </service>
         <service android:name=".Update" android:exported="true" android:permission="android.permission.BIND_JOB_SERVICE"/>
-        <receiver android:name=".Update$Result" android:exported="false"/>
+        <receiver android:name=".Installer$Result" android:exported="false"/>
     </application>
 </manifest>

@@ -10,10 +10,10 @@ Solo lee actividades (ni nombre ni número) y no escribe nada: no sustituye a la
 
 **Firma:** la clave está en el secret `FIRMA` del repositorio. Nunca se sube al código.
 
-**Qué calcula** (Reglamento CE 561/2006, conductor en solitario): pausa de 45 o 15 + 30, conducción diaria 9/10 h,
+**Qué calcula** (Reglamento CE 561/2006, conductor solo o en equipo): pausa de 45 o 15 + 30, conducción diaria 9/10 h,
 descanso diario 11 h, 9 h o 3 + 9 h, 56 h semanales, 90 h bisemanales y descanso semanal de 24/45 h.
 
-**Qué no calcula:** compensaciones de descansos semanales reducidos, conducción en equipo, ferry o tren,
+**Qué no calcula:** compensaciones de descansos semanales reducidos, ferry o tren,
 ni la excepción de 12 días de autocares.
 
 Al empezar, añade en el móvil tu último descanso semanal y las actividades desde entonces para que los límites cuadren.

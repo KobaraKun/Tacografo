@@ -56,8 +56,20 @@ final class Store {
             if (last.type == type) return;
             if (now - last.start < Engine.MIN) { l.remove(l.size() - 1); now = last.start; }
         }
-        l.add(new Engine.Ev(type, now));
+        // El modo en equipo dura la jornada: tras el descanso diario se vuelve solo a conductor solo.
+        l.add(new Engine.Ev(type, now, Engine.compute(l, now, java.time.ZoneId.systemDefault()).crewNow));
         save(c, l);
+    }
+
+    /** Pone o quita el modo en equipo en toda la jornada abierta o solo desde ahora. */
+    static void setCrew(Context c, boolean on, boolean wholeDay) {
+        long now = now(c);
+        List<Engine.Ev> l = load(c), out = new ArrayList<>();
+        Engine.Status s = Engine.compute(l, now, java.time.ZoneId.systemDefault());
+        if (s.empty || s.dayStart < 0) return;
+        for (Engine.Ev e : l) out.add(wholeDay && e.start >= s.dayStart ? new Engine.Ev(e.type, e.start, on) : e);
+        if (!wholeDay) out.add(new Engine.Ev(s.act, now, on));
+        save(c, out);
     }
 
     private Store() { }

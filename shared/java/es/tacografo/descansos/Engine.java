@@ -7,7 +7,7 @@ import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Calculos del Reglamento (CE) 561/2006, conductor en solitario. Java puro, sin Android. */
+/** Calculos del Reglamento (CE) 561/2006, conductor solo o en equipo. Java puro, sin Android. */
 public final class Engine {
     public static final int DRIVE = 0, WORK = 1, AVAIL = 2, REST = 3, UNKNOWN = 4;
     public static final String[] NAMES = {"Conducción", "Otros trabajos", "Disponibilidad", "Descanso", "Sin registrar"};
@@ -17,7 +17,12 @@ public final class Engine {
 
     public static final class Ev {
         public final int type; public final long start;
-        public Ev(int type, long start) { this.type = type; this.start = start; }
+        /** En equipo: hay otro conductor a bordo. No aplica a descansos ni huecos. */
+        public final boolean crew;
+        public Ev(int type, long start) { this(type, start, false); }
+        public Ev(int type, long start, boolean crew) {
+            this.type = type; this.start = start; this.crew = crew && type < REST;
+        }
     }
 
     /** Un momento concreto en el que se cumple algo si se sigue en la actividad actual. */
@@ -28,7 +33,8 @@ public final class Engine {
 
     static final class State implements Cloneable {
         long cont, dayDrive, dayStart = -1, weekRestEnd = -1;
-        boolean first15, split;
+        boolean first15, split, crewSeen, soloAfter;
+        long soloDrive;
         int reduced;
         List<Long> extended = new ArrayList<>();
 
@@ -40,13 +46,23 @@ public final class Engine {
         void endDay() {
             if (dayDrive > 9 * H) extended.add(dayStart);
             dayDrive = 0; dayStart = -1; split = false;
+            crewSeen = soloAfter = false; soloDrive = 0;
         }
 
-        void apply(int type, long s, long e) {
-            long d = e - s;
+        /** Jornada en equipo: solo la primera hora de conduccion puede ser sin el otro conductor. */
+        boolean crewDay() { return crewSeen && !soloAfter && soloDrive <= H; }
+
+        void apply(Ev ev, long e) {
+            int type = ev.type; long s = ev.start, d = e - s;
             if (type != REST) {
                 if (dayStart < 0) dayStart = s;
-                if (type == DRIVE) { cont += d; dayDrive += d; }
+                if (ev.crew) crewSeen = true;
+                if (type == DRIVE) {
+                    cont += d; dayDrive += d;
+                    if (!ev.crew) { if (crewSeen) soloAfter = true; else soloDrive += d; }
+                }
+                // Art. 7: en equipo, 45 min seguidos de acompañante valen como pausa (no el 15 + 30).
+                if (type == AVAIL && ev.crew && d >= 45 * MIN) { cont = 0; first15 = false; }
                 return;
             }
             if (d >= 45 * MIN || (first15 && d >= 30 * MIN)) { cont = 0; first15 = false; }
@@ -64,6 +80,10 @@ public final class Engine {
         public int act; public long actStart, elapsed;
         public long cont, dayDrive, dayLimit, dayStart, weekDrive, fortDrive;
         public boolean first15, split;
+        /** crewDay: la jornada cumple como equipo. crewNow: lo que se marca ahora va en equipo. */
+        public boolean crewDay, crewNow;
+        /** La cuenta principal es algo que se completa (descanso), no un limite. */
+        public boolean goal;
         public int reducedUsed, extendedUsed;
         /** Hora limite para empezar el descanso diario; -1 si no hay jornada abierta. */
         public long restNormalBy = -1, restReducedBy = -1;
@@ -82,7 +102,7 @@ public final class Engine {
         List<Ev> out = new ArrayList<>();
         for (Ev e : l) {
             if (!out.isEmpty() && out.get(out.size() - 1).start == e.start) out.remove(out.size() - 1);
-            if (out.isEmpty() || out.get(out.size() - 1).type != e.type) out.add(e);
+            if (out.isEmpty() || out.get(out.size() - 1).type != e.type || out.get(out.size() - 1).crew != e.crew) out.add(e);
         }
         return out;
     }
@@ -108,7 +128,7 @@ public final class Engine {
         for (int i = 0; i < l.size(); i++) {
             boolean last = i == l.size() - 1;
             if (last) pre = st.copy();
-            st.apply(l.get(i).type, l.get(i).start, last ? now : l.get(i + 1).start);
+            st.apply(l.get(i), last ? now : l.get(i + 1).start);
         }
         Ev cur = l.get(l.size() - 1);
         r.act = cur.type; r.actStart = cur.start; r.elapsed = now - cur.start;
@@ -126,13 +146,18 @@ public final class Engine {
         r.dayLimit = r.extendedUsed < 2 ? 10 * H : 9 * H;
         if (st.weekRestEnd >= 0) r.weeklyBy = st.weekRestEnd + 144 * H;
         if (st.dayStart >= 0) {
-            // El descanso debe quedar terminado dentro de las 24 h desde el inicio de la jornada.
-            r.restReducedBy = st.dayStart + (st.split || st.reduced < 3 ? 15 : 13) * H;
-            r.restNormalBy = st.split ? r.restReducedBy : st.dayStart + 13 * H;
+            // El descanso debe quedar terminado en 24 h desde el inicio de la jornada; en equipo, en 30 h.
+            r.crewDay = st.crewDay();
+            r.crewNow = crewOn(l, st.dayStart);
+            int more = r.crewDay ? 6 : 0;
+            r.restReducedBy = st.dayStart + ((st.split || st.reduced < 3 ? 15 : 13) + more) * H;
+            r.restNormalBy = st.split ? r.restReducedBy : st.dayStart + (13 + more) * H;
         }
         if (cur.type == REST) restMarks(r, pre); else workMarks(r, now);
+        boolean riding = cur.type == AVAIL && cur.crew && pre.cont > 0;
+        if (riding) r.marks.add(new Mark(cur.start + 45 * MIN, "Pausa completa", "45 min de acompañante hechos"));
         r.marks.sort((a, b) -> Long.compare(a.at, b.at));
-        chooseMain(r, now);
+        chooseMain(r, now, riding);
         return r;
     }
 
@@ -176,8 +201,19 @@ public final class Engine {
         if (r.weeklyBy >= 0) warn(r, r.weeklyBy, "Descanso semanal", 180, 0);
     }
 
-    private static void chooseMain(Status r, long now) {
+    /** Si la ultima actividad de la jornada (sin contar descansos) iba en equipo. */
+    private static boolean crewOn(List<Ev> l, long dayStart) {
+        for (int i = l.size() - 1; i >= 0 && l.get(i).start >= dayStart; i--) if (l.get(i).type < REST) return l.get(i).crew;
+        return false;
+    }
+
+    private static void chooseMain(Status r, long now, boolean riding) {
         r.mainFrom = r.actStart;
+        r.goal = r.act == REST;
+        if (riding && r.elapsed < 45 * MIN) {
+            r.goal = true; r.mainAt = r.actStart + 45 * MIN; r.mainLabel = "Pausa completa";
+            return;
+        }
         if (r.act == REST) {
             for (Mark m : r.marks) if (m.at > now) { r.mainAt = m.at; r.mainLabel = m.title; return; }
             r.mainAt = now; r.mainLabel = "Descanso semanal completo";
@@ -225,7 +261,7 @@ public final class Engine {
 
     public static String encode(List<Ev> l) {
         StringBuilder b = new StringBuilder();
-        for (Ev e : l) b.append(e.type).append(':').append(e.start).append(';');
+        for (Ev e : l) b.append(e.type).append(e.crew ? "e" : "").append(':').append(e.start).append(';');
         return b.toString();
     }
 
@@ -235,8 +271,9 @@ public final class Engine {
             String[] a = p.split(":");
             if (a.length != 2) continue;
             try {
-                int t = Integer.parseInt(a[0]);
-                if (t >= 0 && t <= 4) l.add(new Ev(t, Long.parseLong(a[1])));
+                boolean crew = a[0].endsWith("e");
+                int t = Integer.parseInt(crew ? a[0].substring(0, a[0].length() - 1) : a[0]);
+                if (t >= 0 && t <= 4) l.add(new Ev(t, Long.parseLong(a[1]), crew));
             } catch (NumberFormatException ignored) { }
         }
         return normalize(l);
