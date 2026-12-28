@@ -16,10 +16,12 @@ rm -f prueba/pasos.txt
 poner(){ adb shell am force-stop $P; echo "<?xml version='1.0' encoding='utf-8'?><map><string name=\"s\">$1</string><long name=\"v\" value=\"$(($(date +%s)*1000))\" /></map>" > /tmp/e.xml
  adb push /tmp/e.xml /data/local/tmp/e.xml; adb shell chmod 644 /data/local/tmp/e.xml; adb shell "run-as $P mkdir -p shared_prefs"; adb shell "run-as $P cp /data/local/tmp/e.xml shared_prefs/estado.xml"; adb shell am start -W -n $P/.MainActivity; sleep 5; }
 D=$((24*H)); N=$NOW
-poner "3:$((N-9*D-30*H));0:$((N-9*D));3:$((N-9*D+310*M));0:$((N-8*D));3:$((N-8*D+4*H));1:$((N-7*D));3:$((N-7*D+16*H));0:$((N-6*D));3:$((N-6*D+4*H));0:$((N-3*H));3:$((N-50*M));"
-cap 1-pausa-hecha; abajo; cap 2-semana; tap "Posibles infracciones"; cap 3-infracciones; tap Vale
-tap "Compensación pendiente"; cap 4-compensacion; T=$(python3 -c "
-import re;t=open('/tmp/u.xml').read()");adb shell uiautomator dump /sdcard/u.xml; adb pull /sdcard/u.xml /tmp/u.xml; adb shell input tap $(python3 -c "
-import re;t=open('/tmp/u.xml').read();m=re.search(r'text=\"[^\"]*del descanso del[^>]*?bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]',t);print((int(m[1])+int(m[3]))//2,(int(m[2])+int(m[4]))//2)"); sleep 2; cap 5-marcar; tap "Ya está hecha"; cap 6-marcada
-poner "0:$((N-2*H));"; adb shell pm revoke $P android.permission.POST_NOTIFICATIONS; sleep 2; adb shell am start -W -n $P/.MainActivity; sleep 4; adb shell input keyevent BACK; adb shell am start -W -n $P/.MainActivity; sleep 3; cap 7-avisos-apagados
+baja(){ adb shell input swipe 700 1900 700 1000 700; sleep 1; }
+toca(){ adb shell uiautomator dump /sdcard/u.xml >/dev/null; adb pull /sdcard/u.xml /tmp/u.xml >/dev/null; XY=$(python3 prueba/xy.py "$1"); echo "toca $1: $XY" >> prueba/pasos.txt; adb shell input tap $XY; sleep 2; }
+poner "3:$((N-60*H));0:$((N-30*H));3:$((N-26*H));0:$((N-14*H));3:$((N-10*H-50*M));0:$((N-10*H));"
+baja; cap 1-debe15; toca "Compensa antes"; cap 2-lista; toca "h del descanso"; cap 3-marcar; tap "Todavía no"
+adb shell input keyevent BACK; sleep 1; adb shell am start -W -n $P/.MainActivity; sleep 2; abajo; adb shell input swipe 700 900 700 1700 600; sleep 1; toca "Posibles infracciones"; cap 4-infracciones
+poner "0:$((N-34*H));3:$((N-30*H));"; baja; cap 5-reducido-en-curso
+poner "3:$((N-9*D));0:$((N-9*D+30*H));3:$((N-9*D+34*H));0:$((N-9*D+46*H));3:$((N-5*H));"; baja; cap 6-descansando-con-deuda
+poner "0:$((N-2*H));"; baja; cap 7-sin-datos
 adb logcat -d -b crash > prueba/fallos.txt
