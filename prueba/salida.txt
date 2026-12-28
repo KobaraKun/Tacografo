@@ -10,4 +10,12 @@ Revision con el movil bloqueado
   bien: resultado pantalla
 Posponer y parar
   bien: hasta que la pare
-FALLO en pospuesta: 
+  bien: pospuesta
+  bien: vuelve a sonar
+  bien: parada
+  bien: no se repite
+Botones de la notificacion y cambio de actividad
+  bien: icono de cuenta atras
+  bien: borrado
+  bien: sin cierres
+REPASO CORRECTO: 14 comprobaciones
