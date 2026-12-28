@@ -55,6 +55,8 @@ public final class Engine {
         List<Long> extended = new ArrayList<>(), fullWeeks = new ArrayList<>();
         List<Fault> faults = new ArrayList<>();
         List<Debt> debts = new ArrayList<>();
+        /** Descansos que cierran una jornada, con su nombre. */
+        java.util.Map<Long, String> nights = new java.util.HashMap<>();
 
         State(ZoneId zone) { this.zone = zone; }
 
@@ -113,20 +115,24 @@ public final class Engine {
             if (d >= 11 * H || (d >= 9 * H && (split || reduced < 3))) {
                 // Art. 8.2: cuenta la parte del descanso que cae dentro de las 24 h (30 en equipo).
                 long in = Math.max(0, Math.min(e, win) - s);
+                String name = split && d < 11 * H ? "Descanso diario partido, 3 + 9 h" : "Descanso diario";
                 if (in < 11 * H && !(split && in >= 9 * H)) {
-                    if (in >= 9 * H && reduced < 3) reduced++;
+                    if (in >= 9 * H && reduced < 3) { reduced++; name = "Descanso diario reducido"; }
                     else {
+                        name = "Descanso diario insuficiente";
                         if (!dayGap) fault(s, "Descanso diario", in >= 9 * H ? hm(in, false) + " dentro del plazo, sin reducidos libres"
                                 : in == 0 ? "Empezó fuera de plazo" : "Solo " + hm(in, false) + " dentro del plazo");
                         if (d < 11 * H && !split) reduced++;
                     }
                 }
+                nights.put(s, d >= 45 * H ? "Descanso semanal" : d >= 24 * H ? "Descanso semanal reducido" : name);
                 endDay();
                 if (d >= 24 * H) weekly(s, e, d, open);
                 pay(s, d);
             } else if (d >= 7 * H && !open && e > win - 9 * H) {
                 // La Comision recomienda dar por acabada la jornada con 7 h de descanso, aunque sea insuficiente.
                 if (!dayGap) fault(s, "Descanso diario", hm(d, false) + (d >= 9 * H ? " con los 3 reducidos ya usados" : " (mínimo 9:00)"));
+                nights.put(s, "Descanso diario insuficiente");
                 endDay();
             } else if (d >= 3 * H) split = true;
         }
@@ -176,6 +182,7 @@ public final class Engine {
         /** Posibles infracciones, de la mas reciente a la mas antigua, y compensaciones pendientes. */
         public List<Fault> faults = new ArrayList<>();
         public List<Debt> debts = new ArrayList<>();
+        java.util.Map<Long, String> nights = new java.util.HashMap<>();
         /** El ultimo semanal fue reducido: el proximo tiene que ser de 45 h. */
         public boolean needFull;
         /** Horas que se deberian si el descanso en curso (24-45 h) acabara ahora, y hasta cuando. */
@@ -257,6 +264,7 @@ public final class Engine {
         if (riding) r.marks.add(new Mark(cur.start + 45 * MIN, "Pausa completa", "45 min de acompañante hechos"));
         r.marks.sort((a, b) -> Long.compare(a.at, b.at));
         r.pauseDone = cur.type == REST && r.elapsed >= (pre.first15 ? 30 : 45) * MIN && r.elapsed < 9 * H;
+        r.nights = st.nights;
         review(r, st, l, now, zone, settled);
         r.needFull = pre.shortWeek >= 0 && st.shortWeek >= 0;
         if (cur.type == REST && r.elapsed >= 24 * H && r.elapsed < 45 * H) {
@@ -313,6 +321,40 @@ public final class Engine {
     private static void again(Status r, long at, long now, String title) {
         if (at > now) return;
         for (int k = 1; k <= 8; k++) r.marks.add(new Mark(at + k * 15 * MIN, title, "Límite pasado a las " + clock(at), false));
+    }
+
+    /** Una jornada, o el descanso (o hueco largo) que la separa de la siguiente. */
+    public static final class Block {
+        public final long from; public long to;
+        /** Nombre si es un separador; null si es una jornada. */
+        public final String gap;
+        public boolean open;
+        public final List<Ev> evs = new ArrayList<>();
+        public final long[] total = new long[5];
+        Block(long from, String gap) { this.from = from; this.gap = gap; }
+        public long end(int i) { return i + 1 < evs.size() ? evs.get(i + 1).start : to; }
+    }
+
+    /** Actividades agrupadas de descanso a descanso, de la mas reciente a la mas antigua. */
+    public static List<Block> blocks(List<Ev> events, Status s, long now) {
+        List<Block> out = new ArrayList<>();
+        List<Ev> l = new ArrayList<>();
+        for (Ev e : normalize(events)) if (e.start <= now) l.add(e);
+        Block day = null;
+        for (int i = 0; i < l.size(); i++) {
+            Ev e = l.get(i);
+            long end = i + 1 < l.size() ? l.get(i + 1).start : now;
+            String gap = e.type == REST ? s.nights.get(e.start) : e.type == UNKNOWN && end - e.start >= 7 * H ? NAMES[UNKNOWN] : null;
+            Block b = day;
+            if (gap != null || day == null) { b = new Block(e.start, gap); out.add(b); }
+            day = gap != null ? null : b;
+            b.evs.add(e);
+            b.total[e.type] += end - e.start;
+            b.to = end;
+            b.open = i == l.size() - 1;
+        }
+        java.util.Collections.reverse(out);
+        return out;
     }
 
     /** Mete un descanso ya terminado y conserva lo que se hizo al acabarlo; next solo se usa si no se sabe. */

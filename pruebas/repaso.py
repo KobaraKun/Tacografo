@@ -157,6 +157,7 @@ def cuentas():
     vaciar(); actividad('Conducción'); salta('+1 h'); actividad('Descanso'); salta(*['+4 h'] * 7, '+1 h', '+1 h')
     comprueba('avisa de lo que deberas', texto_en_pantalla('Si sales ahora es reducido: deberás (15:00|14:59)'))
     actividad('Otros trabajos'); comprueba('pide 60 h', texto_en_pantalla('^60:00 h$')); comprueba('debe 15 h', texto_en_pantalla('15:00 h que debes'))
+    comprueba('jornada en la lista', texto_en_pantalla('^Jornada de hoy$')); comprueba('semanal en la lista', texto_en_pantalla('^Descanso semanal reducido$')); foto('3b-jornadas')
     comprueba('toca normal', texto_en_pantalla('Tiene que ser normal')); foto('3-semanal')
     actividad('Descanso'); salta(*['+4 h'] * 15); d = anillo(); comprueba('semanal completo', 'semanal completo' in d, d)
     comprueba('nada pendiente', texto_en_pantalla('no debes nada'))
@@ -193,9 +194,18 @@ def avisos():
     vaciar(); comprueba('borrado', texto_en_pantalla('^Empecemos$', 1))
 
 
-ajustes(0, 5, 3); actividad('Descanso'); toca('Ajustes de la alarma'); toca('Probar', False); time.sleep(5); foto('n-1quieto'); b = boton()
-subprocess.Popen(['adb', 'shell', f'input swipe {b[0]} {b[1]} {b[0]+235} {b[1]-90} 4500']); time.sleep(4); foto('n-2medio'); time.sleep(2); desliza(430); print('para', not suena())
-raise SystemExit
+# datos inventados
+H = 3600; M = 60; ahora = int(time.time()) // 60 * 60
+def ev(fin, *p):
+    t = fin - sum(m for _, m in p) * M; o = []
+    for ty, m in p: o.append(f'{ty}:{t * 1000};'); t += m * M
+    return ''.join(o)
+s = ev(ahora, (3, 2800), (1, 10), (0, 200), (3, 50), (0, 150), (1, 25), (3, 660), (1, 12), (0, 240), (3, 45), (0, 130), (1, 8), (3, 1980), (1, 5), (0, 90), (3, 47), (0, 35), (1, 11), (0, 120), (3, 20), (0, 9), (3, 95))
+open('/tmp/e.xml', 'w').write(f'<?xml version="1.0" encoding="utf-8"?><map><string name="s">{s}</string><long name="v" value="{int(time.time()*1000)}"/></map>')
+adb('push', '/tmp/e.xml', '/data/local/tmp/e.xml'); sh(f'am force-stop {P}; chmod 644 /data/local/tmp/e.xml; run-as {P} mkdir -p shared_prefs; run-as {P} cp /data/local/tmp/e.xml shared_prefs/estado.xml; am start -W -n {P}/.MainActivity'); time.sleep(4)
+print(texto_en_pantalla('^Actividades$')); bajar(); foto('j-1'); bajar(); foto('j-2')
+toca('Jornada del …'); time.sleep(1); foto('j-3'); bajar(); foto('j-4')
+print('cierres', P in adb('logcat', '-d', '-b', 'crash')); raise SystemExit
 if 'avisos' not in sys.argv: cuentas()
 if 'cuentas' not in sys.argv: avisos()
 c = adb('logcat', '-d', '-b', 'crash')

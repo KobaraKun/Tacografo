@@ -64,6 +64,17 @@ public class EngineTest {
         s = run(T0, D, 60, R, 20); eq("45 suena", Engine.nextAlert(s, end).loud, true);
         s = run(T0, D, 60, R, 50); eq("3 h callado", Engine.nextAlert(s, end).loud, false); s = run(T0, D, 60, R, 200); eq("9 h callado", Engine.nextAlert(s, end).loud, false);
         s = run(T0, D, 200); eq("limite suena", Engine.nextAlert(s, end).loud, true);
+        // agrupar por jornadas
+        s = run(sat, R, 33 * 60 + 20, W, 60, D, 200, R, 60, D, 60, R, 540, W, 30, R, 20);
+        List<Engine.Block> bl = Engine.blocks(evs, s, end); eq("bloques", bl.size(), 4);
+        eq("abierta", bl.get(0).open && bl.get(0).gap == null, true); eq("pausa dentro", bl.get(0).evs.size(), 2);
+        eq("noche", bl.get(1).gap, "Descanso diario reducido"); eq("noche dura", m(bl.get(1).to - bl.get(1).from), 540L);
+        eq("conduccion", m(bl.get(2).total[D]), 260L); eq("descanso", m(bl.get(2).total[R]), 60L); eq("fin", bl.get(2).to, bl.get(1).from);
+        eq("semanal", bl.get(3).gap, "Descanso semanal reducido");
+        s = run(T0, W, 60, R, 11 * 60, W, 60, 4, 600, W, 5); bl = Engine.blocks(evs, s, end);
+        eq("con hueco", bl.size(), 5); eq("hueco", bl.get(1).gap, "Sin registrar"); eq("diario", bl.get(3).gap, "Descanso diario");
+        s = run(T0, W, 14 * 60, R, 8 * 60, W, 10); eq("insuficiente", Engine.blocks(evs, s, end).get(1).gap, "Descanso diario insuficiente");
+        s = run(T0, W, 120, R, 200, W, 60, R, 540); bl = Engine.blocks(evs, s, end); eq("partido", bl.get(0).gap.contains("partido"), true); eq("en curso", bl.get(0).open, true); eq("3 h dentro", bl.get(1).evs.size(), 3);
         // pausa hecha, avisos repetidos, insertar descanso
         s = run(T0, D, 60, R, 44); eq("aun no", s.pauseDone, false); s = run(T0, D, 60, R, 50); eq("pausa hecha", s.pauseDone, true);
         s = run(T0, D, 275); eq("repite", Engine.nextAlert(s, end).title, "Para a hacer la pausa"); eq("a los 15", m(Engine.nextAlert(s, end).at - end), 10L); eq("insiste callado", Engine.nextAlert(s, end).loud, false);
