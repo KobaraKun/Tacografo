@@ -39,7 +39,8 @@ public class Esfera extends ComplicationDataSourceService {
         else if (s.complete) { t = plain("Hecho"); done = 1; }
         else {
             boolean late = now >= s.mainAt;
-            Instant at = Instant.ofEpochMilli(s.mainAt);
+            // La esfera redondea hacia arriba; en los limites la app redondea hacia abajo, para no pasarse.
+            Instant at = Instant.ofEpochMilli(late || s.goal ? s.mainAt : s.mainAt - Engine.MIN + 1);
             TimeDifferenceComplicationText.Builder b = late
                     ? new TimeDifferenceComplicationText.Builder(TimeDifferenceStyle.SHORT_DUAL_UNIT, new CountUpTimeReference(at)).setText("+^1")
                     : new TimeDifferenceComplicationText.Builder(TimeDifferenceStyle.SHORT_DUAL_UNIT, new CountDownTimeReference(at));

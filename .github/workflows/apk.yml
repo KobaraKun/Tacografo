@@ -8,14 +8,20 @@ jobs:
   repaso:
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    strategy: { fail-fast: false, matrix: { parte: [cuentas, avisos] } }
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { parte: cuentas, modulo: mobile, sistema: google_apis, aparato: pixel_6, guion: repaso.py cuentas }
+          - { parte: avisos, modulo: mobile, sistema: google_apis, aparato: pixel_6, guion: repaso.py avisos }
+          - { parte: reloj, modulo: wear, sistema: android-wear, aparato: wearos_large_round, guion: reloj.py }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
-      - run: sed -i 's/^        versionCode(.*/        versionCode 999/' mobile/build.gradle && gradle :mobile:assembleDebug
+      - run: sed -i 's/^        versionCode(.*/        versionCode 999/' ${{ matrix.modulo }}/build.gradle && gradle :${{ matrix.modulo }}:assembleDebug
       - run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
@@ -23,9 +29,9 @@ jobs:
         with:
           api-level: 34
           arch: x86_64
-          target: google_apis
-          profile: pixel_6
-          script: python3 -u pruebas/repaso.py ${{ matrix.parte }} || python3 -u pruebas/repaso.py ${{ matrix.parte }}
+          target: ${{ matrix.sistema }}
+          profile: ${{ matrix.aparato }}
+          script: python3 -u pruebas/${{ matrix.guion }} || python3 -u pruebas/${{ matrix.guion }}
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'capturas-${{ matrix.parte }}', path: capturas, retention-days: 7 }

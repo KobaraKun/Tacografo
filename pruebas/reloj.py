@@ -65,6 +65,6 @@ for hueco in range(6):
         o = sh(f"am broadcast -a com.google.android.wearable.app.DEBUG_SURFACE --es operation set-complication --ecn component '{P}/.Esfera' --ecn watchface '{W}' --ei slot {hueco} --ei type {tipo}"); time.sleep(1.5)
         print(hueco, tipo, o.strip()[-110:])
         if 'fail' not in o: break
-time.sleep(5); foto('r-15esfera'); print(textos())
+time.sleep(5); foto('r-15esfera')
 c = adb('logcat', '-d', '-b', 'crash'); avisa('sin cierres', P not in c, c[-1500:] if P in c else '')
-raise SystemExit(mal)
+raise SystemExit(1 if mal else 0)
