@@ -1,0 +1,6 @@
+<resources>
+    <!-- Sin salir al deslizar: ese gesto es el de parar la alarma -->
+    <style name="Alarma" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowSwipeToDismiss">false</item>
+    </style>
+</resources>

@@ -33,6 +33,7 @@ final class Store {
         (testing(c) ? trial(c) : prefs(c)).edit().putLong("callado", rest).commit();
         Alerts.hush(c);
         Alerts.schedule(c);
+        Sync.settings(c);
     }
 
     /** Descansos reducidos que el conductor da por compensados (hora de inicio). */
@@ -49,6 +50,7 @@ final class Store {
         for (long x : r) b.append(x).append(',');
         (testing(c) ? trial(c) : prefs(c)).edit().putString("compensados", b.toString()).commit();
         Alerts.schedule(c);
+        Sync.settings(c);
     }
 
     static void save(Context c, List<Engine.Ev> list) { save(c, list, testing(c)); }

@@ -31,12 +31,19 @@
         <service android:name=".Sync" android:exported="true">
             <intent-filter>
                 <action android:name="com.google.android.gms.wearable.DATA_CHANGED"/>
+                <action android:name="com.google.android.gms.wearable.MESSAGE_RECEIVED"/>
                 <data android:scheme="wear" android:host="*" android:pathPrefix="/estado"/>
             </intent-filter>
+        </service>
+        <service android:name=".Esfera" android:exported="true" android:label="Descansos: cuenta atrás" android:icon="@drawable/ic_reloj"
+            android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+            <intent-filter><action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST"/></intent-filter>
+            <meta-data android:name="android.support.wearable.complications.SUPPORTED_TYPES" android:value="RANGED_VALUE,SHORT_TEXT"/>
+            <meta-data android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS" android:value="600"/>
         </service>
         <service android:name=".Update" android:exported="true" android:permission="android.permission.BIND_JOB_SERVICE"/>
         <receiver android:name=".Installer$Result" android:exported="false"/>
         <service android:name=".Ring" android:exported="false" android:foregroundServiceType="systemExempted"/>
-        <activity android:name=".RingActivity" android:exported="false" android:launchMode="singleInstance" android:excludeFromRecents="true" android:taskAffinity=""/>
+        <activity android:name=".RingActivity" android:exported="false" android:theme="@style/Alarma" android:launchMode="singleInstance" android:excludeFromRecents="true" android:taskAffinity=""/>
     </application>
 </manifest>

@@ -80,7 +80,7 @@ public class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        if (b == null && getIntent().getBooleanExtra("parar", false)) Alerts.hush(this);
+        if (b == null && getIntent().getBooleanExtra("parar", false)) Alerts.stop(this);
         LinearLayout page = column();
         page.setPadding(dp(16), dp(10), dp(16), dp(32));
 
@@ -97,7 +97,7 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams mb = gap(0);
         mb.bottomMargin = dp(16);
         page.addView(muted, mb);
-        stopRing = option("Parar la alarma", "Está sonando", false, () -> { Alerts.hush(this); refresh(); });
+        stopRing = option("Parar la alarma", "Está sonando", false, () -> { Alerts.stop(this); refresh(); });
         stopRing.setBackground(box(0xFFB3261E));
         LinearLayout.LayoutParams sb = gap(0);
         sb.bottomMargin = dp(16);
@@ -227,7 +227,7 @@ public class MainActivity extends Activity {
 
     @Override protected void onNewIntent(android.content.Intent i) {
         super.onNewIntent(i);
-        if (i.getBooleanExtra("parar", false)) Alerts.hush(this);
+        if (i.getBooleanExtra("parar", false)) Alerts.stop(this);
     }
 
     /** Franja del modo prueba, siempre arriba para no confundirlo con el real. */

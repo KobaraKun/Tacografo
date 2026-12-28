@@ -34,25 +34,77 @@ public class RingActivity extends Activity {
         Alerts.note(this, "pantalla", 1);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON
                 | WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        boolean small = getResources().getConfiguration().smallestScreenWidthDp < 300;
+        if (Ring.watch(this)) { watch(); return; }
         LinearLayout l = new LinearLayout(this);
         l.setOrientation(LinearLayout.VERTICAL);
         l.setGravity(Gravity.CENTER);
         l.setBackgroundColor(0xFF0F1317);
-        int pad = dp(small ? 26 : 24);
-        l.setPadding(pad, pad, pad, pad);
-        if (!small) { phone(l); setContentView(l); return; }
-        l.addView(line(getIntent().getStringExtra("t"), 15, 0xFFFFFFFF, true));
-        l.addView(button("PARAR", RingView.ALERT, 0xFFFFFFFF, 52, 18, () -> Alerts.hush(this)));
-        int every = Ring.Settings.every(this);
-        if (every > 0) l.addView(button("Posponer " + every + " min", 0xFF262C34, 0xFFFFFFFF, 36, 13,
-                () -> Alerts.snooze(this, getIntent().getStringExtra("t"), getIntent().getStringExtra("x"), getIntent().getIntExtra("n", 0))));
+        phone(l);
         setContentView(l);
     }
 
     private void snooze() {
-        Alerts.snooze(this, getIntent().getStringExtra("t"), getIntent().getStringExtra("x"), getIntent().getIntExtra("n", 0));
+        String t = getIntent().getStringExtra("t"), x = getIntent().getStringExtra("x");
+        int n = getIntent().getIntExtra("n", 0);
+        Alerts.snooze(this, t, x, n);
+        Sync.snooze(this, t, x, n, () -> { });
         finish();
+    }
+
+    /** Reloj: aro del color de la actividad, hora, simbolo, titulo y el mismo boton blanco. Medidas sobre 454 de ancho. */
+    private void watch() {
+        Engine.Status s = Engine.compute(Store.load(this), Store.now(this), java.time.ZoneId.systemDefault());
+        int color = RingView.COLORS[s.empty ? Engine.AVAIL : s.act];
+        float k = getResources().getDisplayMetrics().widthPixels / 454f;
+        android.widget.FrameLayout f = new android.widget.FrameLayout(this);
+        f.addView(new android.view.View(this) {
+            final android.graphics.Paint p = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            @Override protected void onDraw(android.graphics.Canvas g) {
+                float c = getWidth() / 2f, y = getHeight() / 2f;
+                g.drawColor(0xFF000000);
+                p.setStyle(android.graphics.Paint.Style.FILL);
+                p.setShader(new android.graphics.RadialGradient(c, y, c * 0.95f, color & 0xFFFFFF | 0x38000000, color & 0xFFFFFF, android.graphics.Shader.TileMode.CLAMP));
+                g.drawCircle(c, y, c, p);
+                p.setShader(null);
+                p.setStyle(android.graphics.Paint.Style.STROKE); p.setStrokeWidth(10 * k); p.setColor(color);
+                g.drawCircle(c, y, c - 11 * k, p);
+            }
+        }, new android.widget.FrameLayout.LayoutParams(-1, -1));
+        clock = at(f, Engine.clock(System.currentTimeMillis()), 34, 60, 300, RingView.DIM, false, k);
+        android.widget.ImageView icon = new android.widget.ImageView(this);
+        icon.setImageResource(s.empty ? R.drawable.ic_reloj : Alerts.ICONS[s.act]);
+        icon.setColorFilter(color);
+        put(f, icon, 46, 46, 107, k);
+        at(f, getIntent().getStringExtra("t"), 36, 160, 370, 0xFFFFFFFF, true, k);
+        TextView hint = at(f, "Desliza para parar", 23, 346, 300, 0xFFFFFFFF, true, k);
+        int every = Ring.Settings.every(this);
+        if (every > 0) {
+            TextView b = at(f, "Posponer " + every + " min", 22, 393, 214, 0xFFFFFFFF, true, k);
+            GradientDrawable g = new GradientDrawable();
+            g.setColor(0xFF262C34); g.setCornerRadius(30 * k);
+            b.setBackground(g);
+            b.setOnClickListener(v -> snooze());
+        }
+        SlideView v = new SlideView(this, color, () -> { Alerts.stop(this); finish(); },
+                full -> hint.setText(full ? "Suelta para parar" : "Desliza para parar"), true);
+        put(f, v, 454, 400, 252, k);
+        setContentView(f);
+    }
+
+    /** Coloca una vista centrada a lo ancho y con su centro a la altura y. */
+    private void put(android.widget.FrameLayout f, android.view.View v, float w, float h, float y, float k) {
+        android.widget.FrameLayout.LayoutParams p = new android.widget.FrameLayout.LayoutParams(Math.round(w * k), Math.round(h * k), Gravity.TOP | Gravity.CENTER_HORIZONTAL);
+        p.topMargin = Math.round((y - h / 2) * k);
+        f.addView(v, p);
+    }
+
+    private TextView at(android.widget.FrameLayout f, String s, float size, float y, float w, int color, boolean bold, float k) {
+        TextView t = new TextView(this);
+        t.setText(s); t.setTextColor(color); t.setGravity(Gravity.CENTER); t.setMaxLines(1); t.setIncludeFontPadding(false);
+        t.setAutoSizeTextTypeUniformWithConfiguration(Math.round(size * k * 0.55f), Math.round(size * k), 1, TypedValue.COMPLEX_UNIT_PX);
+        if (bold) t.setTypeface(Typeface.DEFAULT_BOLD);
+        put(f, t, w, size * 1.9f, y, k);
+        return t;
     }
 
     /** Movil: hora grande, anillo con el simbolo de la actividad y boton de deslizar. */
@@ -85,7 +137,7 @@ public class RingActivity extends Activity {
         l.addView(line(getIntent().getStringExtra("x"), 18, RingView.DIM, false));
         space(l);
         TextView hint = line("Desliza para parar", 16, 0xFFDDE1E6, true);
-        l.addView(new SlideView(this, color, () -> { Alerts.hush(this); finish(); },
+        l.addView(new SlideView(this, color, () -> { Alerts.stop(this); finish(); },
                 full -> hint.setText(full ? "Suelta para parar" : "Desliza para parar")), new LinearLayout.LayoutParams(-1, dp(212)));
         hint.setPadding(0, dp(8), 0, dp(4));
         l.addView(hint);
