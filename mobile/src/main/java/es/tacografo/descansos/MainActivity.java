@@ -5,6 +5,7 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
+import android.content.res.ColorStateList;
 import android.graphics.Typeface;
 import android.hardware.usb.UsbDevice;
 import android.graphics.drawable.GradientDrawable;
@@ -82,7 +83,9 @@ public class MainActivity extends Activity {
         LinearLayout page = column();
         page.setPadding(dp(16), dp(10), dp(16), dp(32));
 
-        page.addView(banner());
+        LinearLayout.LayoutParams tb = gap(0);
+        tb.bottomMargin = dp(16);
+        page.addView(banner(), tb);
         welcome = column();
         TextView hi = text("Empecemos", 28, 0xFFFFFFFF, true);
         hi.setPadding(0, dp(14), 0, dp(8));
@@ -119,6 +122,10 @@ public class MainActivity extends Activity {
         crew.addView(ct, lp(0, -2, 1));
         crewSwitch = new Switch(this);
         crewSwitch.setClickable(false);
+        // Colores fijos: con el tema de Samsung, encendido no se veia.
+        int[][] st = {{android.R.attr.state_checked}, {}};
+        crewSwitch.setThumbTintList(new ColorStateList(st, new int[]{0xFFFFFFFF, RingView.DIM}));
+        crewSwitch.setTrackTintList(new ColorStateList(st, new int[]{RingView.COLORS[Engine.REST], 0xFF4A535E}));
         crew.addView(crewSwitch);
         crew.setOnClickListener(v -> askCrew());
         main.addView(crew, gap(8));

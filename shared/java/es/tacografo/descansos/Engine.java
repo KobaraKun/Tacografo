@@ -220,7 +220,13 @@ public final class Engine {
             return;
         }
         long at = Long.MAX_VALUE; String label = "";
-        if (r.restReducedBy >= 0) { at = r.restReducedBy; label = "Empezar descanso diario"; r.mainFrom = r.dayStart; }
+        if (r.restReducedBy >= 0) {
+            // Como en la tarjeta: primero la hora para hacer 11 h; si ya paso, la de 9 h.
+            boolean full = now <= r.restNormalBy;
+            at = full ? r.restNormalBy : r.restReducedBy;
+            label = "Empezar descanso de " + (r.split || (!full && r.restReducedBy > r.restNormalBy) ? "9 h" : "11 h");
+            r.mainFrom = r.dayStart;
+        }
         if (r.weeklyBy >= 0 && r.weeklyBy < at) { at = r.weeklyBy; label = "Empezar descanso semanal"; r.mainFrom = at - 144 * H; }
         if (r.act == DRIVE) {
             boolean ext = r.dayLimit > 9 * H && r.dayDrive >= 9 * H;
