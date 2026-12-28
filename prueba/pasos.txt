@@ -1,0 +1,22 @@
+antes: <?xml version='1.0' encoding='utf-8'?><map><string name="s">3:1798200172000;0:1798380172000;3:1798394572000;0:1798398172000;3:1798413172000;</string><long name="v" value="1798416172000" /></map>
+tap Modo prueba: 720 2311
+tap Entrar: 1193 1928
+tap Conducción: 451 2097
+tap +4 h: 1125 501
+tap Descanso: 1129 1757
+tap +1 h: 719 501
+durante: <?xml version='1.0' encoding='utf-8'?><map><string name="s">3:1798200172000;0:1798380172000;3:1798394572000;0:1798398172000;3:1798413172000;</string><long name="v" value="1798416172000" /></map>
+                android.title=String (PRUEBA: Pausa completa)
+                android.text=String (45 min hechos)
+                android.title=String (Descanso)
+                android.text=String (Primera parte del descanso · 02:12)
+                android.title=String (Serial console enabled)
+                android.text=String (Performance is impacted. To disable, check bootloader.)
+                android.title=String (Configure AT Translated Set 2 keyboard)
+                android.text=String (Tap to select language and layout)
+tap Salir: 1024 697
+despues: <?xml version='1.0' encoding='utf-8'?><map><string name="s">3:1798200172000;0:1798380172000;3:1798394572000;0:1798398172000;3:1798413172000;</string><long name="v" value="1798416172000" /></map>
+tap Borrar todo y empezar de cero: 720 2486
+tap Borrar: 1193 1772
+borrado: <?xml version='1.0' encoding='utf-8' standalone='yes' ?><map>    <string name="s"></string>    <long name="v" value="1798416248542" /></map>
+tap Conducción: 451 1693
