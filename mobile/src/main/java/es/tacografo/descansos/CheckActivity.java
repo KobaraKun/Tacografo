@@ -29,6 +29,7 @@ public class CheckActivity extends Activity {
     private final Handler h = new Handler(Looper.getMainLooper());
     private LinearLayout list;
     private int worst;
+    private String shown = "";
     private final Runnable tick = new Runnable() {
         @Override public void run() { show(); h.postDelayed(this, 1000); }
     };
@@ -59,7 +60,7 @@ public class CheckActivity extends Activity {
         setContentView(s);
     }
 
-    @Override protected void onResume() { super.onResume(); h.post(tick); }
+    @Override protected void onResume() { super.onResume(); shown = ""; h.post(tick); }
     @Override protected void onPause() { h.removeCallbacks(tick); super.onPause(); }
 
     private void row(int state, String title, String detail, Intent fix) {
@@ -84,7 +85,20 @@ public class CheckActivity extends Activity {
         list.addView(l, p);
     }
 
+    /** Lo que cambia la pantalla; si no cambia nada, no se redibuja. */
+    private String state() {
+        SharedPreferences c = Alerts.check(this);
+        long start = c.getLong("inicio", 0), left = Alerts.CHECK_SECONDS - (System.currentTimeMillis() - start) / 1000;
+        NotificationManager nm = getSystemService(NotificationManager.class);
+        return Alerts.enabled(this) + "/" + getSystemService(AudioManager.class).getStreamVolume(AudioManager.STREAM_ALARM) + "/"
+                + nm.getCurrentInterruptionFilter() + "/" + c.getAll() + "/"
+                + (start > 0 && !c.contains("retraso") ? Math.max(-16, left) : 0);
+    }
+
     private void show() {
+        String now = state();
+        if (now.equals(shown)) return;
+        shown = now;
         list.removeAllViews();
         worst = GOOD;
         TextView head = text("", 24, 0xFFFFFFFF, true);
