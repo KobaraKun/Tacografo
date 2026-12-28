@@ -406,8 +406,8 @@ public class MainActivity extends Activity {
         }
         if (resting) {
             StringBuilder b = new StringBuilder();
-            for (long t : new long[]{24 * Engine.H, 45 * Engine.H, total})
-                if (t > s.elapsed && (t != total || owed > 0)) b.append(b.length() > 0 ? "\n" : "")
+            for (long t : owed > 0 ? new long[]{24 * Engine.H, 45 * Engine.H, total} : new long[]{24 * Engine.H, 45 * Engine.H})
+                if (t > s.elapsed) b.append(b.length() > 0 ? "\n" : "")
                         .append(Engine.hm(t, true)).append(" h: ").append(day(s.actStart + t));
             if (b.length() > 0) weeklyLine(b.toString(), RingView.DIM);
         }
