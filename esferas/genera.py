@@ -1,0 +1,207 @@
+"""Genera las seis esferas (Watch Face Format 2). Medidas sobre un ancho de 454, como los diseños. Uso: python3 esferas/genera.py"""
+import math, os, shutil
+from xml.sax.saxutils import escape
+AQUI = os.path.dirname(os.path.abspath(__file__)); K = 450 / 454
+O, W, B, R, ROJO, DIM = '#FF7A59', '#F2C14E', '#6FB1FF', '#4CD08A', '#FF4D4D', '#B4BCC6'
+APP = 'es.tacografo.descansos/es.tacografo.descansos.'
+C0, C1 = '[CONFIGURATION.color.0]', '[CONFIGURATION.color.1]'
+V, MAX, MIN = '[COMPLICATION.RANGED_VALUE_VALUE]', '[COMPLICATION.RANGED_VALUE_MAX]', '[COMPLICATION.RANGED_VALUE_MIN]'
+PARTE = f'clamp(({V} - {MIN}) / ({MAX} - {MIN}), 0.002, 0.9999)'
+n = lambda v: f'{v * K:.1f}'
+e = lambda v: str(round(v * K))
+q = lambda s: escape(s, {'"': '&quot;'})
+textos = {}
+def res(clave, texto): textos[clave] = texto; return clave
+
+# ---- Piezas
+def amb(v): return f'<Variant mode="AMBIENT" target="alpha" value="{v}"/>'
+def dibuja(cuerpo, extra='', x=0, y=0, w=454, h=454, attr=''):
+    return f'<PartDraw x="{e(x)}" y="{e(y)}" width="{e(w)}" height="{e(h)}" {attr}>{extra}{cuerpo}</PartDraw>'
+def arco(r, a, b, color, g, cx=227, cy=227, fin=None, cap='ROUND', ini=None):
+    t = (f'<Transform target="endAngle" value="{q(fin)}"/>' if fin else '') + (f'<Transform target="startAngle" value="{q(ini)}"/>' if ini else '')
+    return f'<Arc centerX="{n(cx)}" centerY="{n(cy)}" width="{n(2 * r)}" height="{n(2 * r)}" startAngle="{a}" endAngle="{b}"><Stroke color="{color}" thickness="{n(g)}" cap="{cap}"/>{t}</Arc>'
+def linea(x1, y1, x2, y2, color, g): return f'<Line startX="{n(x1)}" startY="{n(y1)}" endX="{n(x2)}" endY="{n(y2)}"><Stroke color="{color}" thickness="{n(g)}" cap="ROUND"/></Line>'
+def bola(x, y, r, color): return f'<Ellipse x="{n(x - r)}" y="{n(y - r)}" width="{n(2 * r)}" height="{n(2 * r)}"><Fill color="{color}"/></Ellipse>'
+def caja(x, y, w, h, r, color, ancho=None):
+    t = f'<Transform target="width" value="{q(ancho)}"/>' if ancho else ''
+    return f'<RoundRectangle x="{n(x)}" y="{n(y)}" width="{n(w)}" height="{n(h)}" cornerRadiusX="{n(r)}" cornerRadiusY="{n(r)}"><Fill color="{color}"/>{t}</RoundRectangle>'
+def punto(a, r): return 227 + r * math.sin(math.radians(a)), 227 - r * math.cos(math.radians(a))
+def raya(a, r1, r2, color, g): return linea(*punto(a, r1), *punto(a, r2), color, g)
+def texto(x, base, talla, que, color='#FFFFFF', letra='media', w=300, ali='CENTER', extra='', mayus=False):
+    """base: linea de base; las letras van ajustadas para que el centro de la linea sea el de las cifras."""
+    izq = x - w / 2 if ali == 'CENTER' else x if ali == 'START' else x - w
+    alto = talla * 1.3; arriba = base - talla * .3555 - alto / 2
+    exprs = que if isinstance(que, tuple) else None
+    dentro = f'<Template>{q(exprs[0])}' + ''.join(f'<Parameter expression="{q(p)}"/>' for p in exprs[1:]) + '</Template>' if exprs else q(que)
+    if mayus: dentro = f'<Upper>{dentro}</Upper>'
+    return (f'<PartText x="{e(izq)}" y="{e(arriba)}" width="{e(w)}" height="{e(alto)}">{extra}<Text align="{ali}" ellipsis="FALSE" maxLines="1">'
+            f'<Font family="{letra}" size="{n(talla)}" color="{color}">{dentro}</Font></Text></PartText>')
+TEXTO, TITULO = ('%s', '[COMPLICATION.TEXT]'), ('%s', '[COMPLICATION.TITLE]')
+FECHA = ('%s %s %s', '[DAY_OF_WEEK_S]', '[DAY]', '[MONTH_S]'); FECHA2 = ('%s %s', '[DAY_OF_WEEK_S]', '[DAY]')
+def icono(x, y, t, color): return f'<PartImage x="{e(x - t / 2)}" y="{e(y - t / 2)}" width="{e(t)}" height="{e(t)}" tintColor="{color}"><Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/></PartImage>'
+cuenta = [0]
+def grupo(cuerpo, extra=''):
+    cuenta[0] += 1
+    return f'<Group name="g{cuenta[0]}" x="0" y="0" width="450" height="450">{extra}{cuerpo}</Group>'
+def si(casos, otro):
+    ex = ''.join(f'<Expression name="c{i}">{q(c)}</Expression>' for i, (c, _) in enumerate(casos))
+    return f'<Condition><Expressions>{ex}</Expressions>' + ''.join(f'<Compare expression="c{i}">{p}</Compare>' for i, (_, p) in enumerate(casos)) + f'<Default>{otro}</Default></Condition>'
+def segun(hace):
+    """Lo mismo en el color de la actividad (viaja en el maximo del dato: 1000 + actividad) o en el elegido."""
+    auto = si([(f'{MAX} == {1000 + i}', grupo(hace(c))) for i, c in ((0, O), (1, W), (2, B), (3, R), (5, ROJO))], grupo(hace(DIM)))
+    return grupo(f'<BooleanConfiguration id="auto"><BooleanOption id="TRUE">{auto}</BooleanOption><BooleanOption id="FALSE">{grupo(hace(C0))}</BooleanOption></BooleanConfiguration>')
+def lista(id_, casos): return grupo(f'<ListConfiguration id="{id_}">' + ''.join(f'<ListOption id="{i}">{c}</ListOption>' for i, c in enumerate(casos)) + '</ListConfiguration>')
+def logico(id_, cuerpo): return grupo(f'<BooleanConfiguration id="{id_}"><BooleanOption id="TRUE">{grupo(cuerpo)}</BooleanOption></BooleanConfiguration>')
+
+LETRAS = [('normal', 1, 'Normal'), ('fina', 1, 'Fina'), ('redonda', .98, 'Redonda'), ('estrecha', .95, 'Estrecha'), ('futurista', .74, 'Futurista'), ('SYNC_TO_DEVICE', .92, 'La del reloj')]
+def hora(x, base, talla, color='#FFFFFF', formato='hh:mm', w=420, extra=''):
+    def una(f, k):
+        t = talla * k; alto = t * 1.3; arriba = base - talla * .3555 - alto / 2; peso = ' weight="BOLD"' if f == 'SYNC_TO_DEVICE' else ''
+        return (f'<DigitalClock x="{e(x - w / 2)}" y="{e(arriba)}" width="{e(w)}" height="{e(alto)}">{extra}<TimeText format="{formato}" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="{e(w)}" height="{e(alto)}">'
+                f'<Font family="{f}" size="{n(t)}" color="{color}"{peso}/></TimeText></DigitalClock>')
+    return lista('letra', [una(f, k) for f, k, _ in LETRAS])
+
+# ---- Huecos de datos
+def hueco(id_, nombre, forma, tipos, fuente, sistema, x=0, y=0, w=454, h=454, extra=''):
+    """tipos: {tipo: dibujo}. fuente: (clase de la app, tipo) o None."""
+    prim = f'primaryProvider="{APP}{fuente[0]}" primaryProviderType="{fuente[1]}" ' if fuente else ''
+    c = ''.join(f'<Complication type="{t}">{d}</Complication>' for t, d in tipos.items())
+    return (f'<ComplicationSlot x="{e(x)}" y="{e(y)}" width="{e(w)}" height="{e(h)}" slotId="{id_}" displayName="{res(f"hueco_{id_}", nombre)}" supportedTypes="{" ".join(tipos)} EMPTY">'
+            f'<DefaultProviderPolicy {prim}defaultSystemProvider="{sistema[0]}" defaultSystemProviderType="{sistema[1]}"/>{forma}{extra}{c}</ComplicationSlot>')
+def ovalo(x, y, r): return f'<BoundingOval x="{e(x - r)}" y="{e(y - r)}" width="{e(2 * r)}" height="{e(2 * r)}"/>'
+def borde(r, g): return f'<BoundingArc centerX="225" centerY="225" width="{n(2 * r)}" height="{n(2 * r)}" thickness="{n(g)}" startAngle="0" endAngle="360"/>'
+def cuadro(x, y, w, h): return f'<BoundingBox x="{e(x)}" y="{e(y)}" width="{e(w)}" height="{e(h)}"/>'
+NADA = ('EMPTY', 'EMPTY')
+def chico(id_, nombre, x, y, sistema, r=36, fondo=True):
+    d = 2 * r; f = dibuja(bola(r, r, r, '#1A2026'), amb(0), 0, 0, d, d) if fondo else ''
+    conicono = icono(r, r - 13, 26, C1) + texto(r, r + 21, 22, TEXTO, letra='media', w=d - 4)
+    corto = f + si([('[COMPLICATION.MONOCHROMATIC_IMAGE] != null', grupo(conicono)), ('[COMPLICATION.TITLE] != null', grupo(texto(r, r - 6, 17, TITULO, C1, w=d - 10) + texto(r, r + 21, 22, TEXTO, w=d - 4)))], grupo(texto(r, r + 8, 24, TEXTO, w=d - 4)))
+    return hueco(id_, nombre, ovalo(r, r, r), {
+        'SHORT_TEXT': corto,
+        'RANGED_VALUE': f + dibuja(arco(r - 4, 0, 360, '#2B333B', 5, r, r) + arco(r - 4, 0, 1, C0, 5, r, r, fin=f'{PARTE} * 360'), '', 0, 0, d, d) + si([('[COMPLICATION.MONOCHROMATIC_IMAGE] != null', grupo(icono(r, r - 11, 22, C1) + texto(r, r + 19, 20, TEXTO, w=d - 14)))], grupo(texto(r, r + 8, 22, TEXTO, w=d - 14))),
+        'MONOCHROMATIC_IMAGE': f + icono(r, r, r, C1),
+        'SMALL_IMAGE': f + f'<PartImage x="{e(r * .35)}" y="{e(r * .35)}" width="{e(r * 1.3)}" height="{e(r * 1.3)}"><Image resource="[COMPLICATION.SMALL_IMAGE]"/></PartImage>',
+    }, None, sistema, x - r, y - r, d, d)
+PULSO, PILA, PASOS = ('HEART_RATE', 'SHORT_TEXT'), ('WATCH_BATTERY', 'SHORT_TEXT'), ('STEP_COUNT', 'SHORT_TEXT')
+def apoyo(id_, x, base, w=260, ali='CENTER', talla=20):
+    """La linea «para la pausa / antes de 16:37»."""
+    return lambda dos: hueco(id_, 'Texto de la cuenta atrás', cuadro(0, 0, w, 48 if dos else 26), {'LONG_TEXT':
+        (texto(0 if ali == 'START' else w / 2, 17, talla, TITULO, letra='texto', w=w, ali=ali) + texto(0 if ali == 'START' else w / 2, 41, talla, TEXTO, DIM, 'texto', w, ali)) if dos
+        else texto(w / 2, 19, talla, ('%s %s', '[COMPLICATION.TITLE]', '[COMPLICATION.TEXT]'), DIM, 'texto', w)}, ('Esfera', 'LONG_TEXT'), NADA, x if ali == 'START' else x - w / 2, base - (17 if dos else 19), w, 48 if dos else 26)
+
+# ---- Opciones de «Personalizar»
+COLORES = [('Coral', O), ('Verde', R), ('Azul', B), ('Amarillo', W), ('Naranja', '#FF9F2E'), ('Rojo', '#FF5252'), ('Rosa', '#FF7EB6'), ('Morado', '#B69CFF'), ('Turquesa', '#3FE0D0'), ('Lima', '#C6F04A'), ('Blanco', '#FFFFFF')]
+FONDOS = [('Negro', '#000000'), ('Grafito', '#1C2127'), ('Azul noche', '#0B1A33'), ('Bosque', '#0C2418'), ('Vino', '#2A0D16'), ('Morado', '#1D1233'), ('Café', '#241910')]
+def color(): return f'<ColorConfiguration id="color" displayName="{res("op_color", "Color")}" defaultValue="0">' + ''.join(f'<ColorOption id="{i}" displayName="{res(f"color_{i}", t)}" colors="{c} {"#FFFFFF" if c == "#FFFFFF" else c}"/>' for i, (t, c) in enumerate(COLORES)) + '</ColorConfiguration>'
+def fondo(): return f'<ColorConfiguration id="fondo" displayName="{res("op_fondo", "Fondo")}" defaultValue="0">' + ''.join(f'<ColorOption id="{i}" displayName="{res(f"fondo_{i}", t)}" colors="{c}"/>' for i, (t, c) in enumerate(FONDOS)) + '</ColorConfiguration>'
+def opciones(id_, nombre, casos, defecto=0): return f'<ListConfiguration id="{id_}" displayName="{res("op_" + id_, nombre)}" defaultValue="{defecto}">' + ''.join(f'<ListOption id="{i}" displayName="{res(f"{id_}_{i}", t)}"/>' for i, t in enumerate(casos)) + '</ListConfiguration>'
+def interruptor(id_, nombre, si_=True): return f'<BooleanConfiguration id="{id_}" displayName="{res("op_" + id_, nombre)}" defaultValue="{"TRUE" if si_ else "FALSE"}"/>'
+AUTO = lambda: interruptor('auto', 'Color según la actividad')
+LETRA = lambda: opciones('letra', 'Letra', [t for _, _, t in LETRAS])
+FONDO = dibuja('<Rectangle x="0" y="0" width="450" height="450"><Fill color="[CONFIGURATION.fondo.0]"/></Rectangle>', amb(0))
+TODO = ovalo(227, 227, 227)
+
+def disco():
+    marcas = ''.join(raya(h * 15, 184, 170 if h % 6 == 0 else 178, '#7B858F', 3 if h % 6 == 0 else 2) for h in range(24))
+    nums = ''.join(texto(punto(h * 15, 152)[0], punto(h * 15, 152)[1] + 8, 22, str(h), DIM, w=50) for h in (0, 6, 12, 18))
+    ahora = dibuja(caja(223, 5, 8, 40, 4, '#FFFFFF'), '<Transform target="angle" value="[HOUR_0_23] * 15 + [MINUTE] * 0.25"/>', attr='pivotX="0.5" pivotY="0.5"')
+    foto = '<PartImage x="0" y="0" width="450" height="450"><Image resource="[COMPLICATION.PHOTO_IMAGE]"/></PartImage>'
+    return color() + fondo() + LETRA() + AUTO(), FONDO + dibuja(arco(205, 0, 360, '#232A31', 28, cap='BUTT')) + \
+        hueco(0, 'Disco de 24 horas', borde(205, 30), {'PHOTO_IMAGE': foto}, ('Disco', 'PHOTO_IMAGE'), NADA, extra=amb(150)) + dibuja(marcas, amb(90)) + nums + ahora + \
+        texto(227, 128, 20, FECHA, DIM, w=200, mayus=True) + hora(227, 212, 88, w=290) + \
+        hueco(1, 'Cuenta atrás', cuadro(140, 224, 174, 46), {'RANGED_VALUE': segun(lambda c: icono(172, 247, 34, c) + texto(196, 262, 42, TEXTO, c, 'normal', 130, 'START'))}, ('Esfera', 'RANGED_VALUE'), NADA) + \
+        apoyo(2, 227, 296, 250)(False) + chico(3, 'Dato izquierda', 190, 338, PULSO, 31) + chico(4, 'Dato derecha', 264, 338, PILA, 31)
+
+def gigante():
+    aro = lambda c: dibuja(arco(215, 0, 360, '#2B333B', 10) + arco(215, 0, 1, c, 10, fin=f'{PARTE} * 360'))
+    pinta = lambda c: aro(c) + hora(186, 364, 190, c, 'mm', 290) + icono(352, 150, 38, c) + texto(352, 196, 36, TEXTO, letra='normal', w=110) + texto(352, 222, 18, TITULO, DIM, w=96)
+    return color() + fondo() + LETRA() + AUTO(), FONDO + hueco(0, 'Cuenta atrás', TODO, {'RANGED_VALUE': segun(pinta), 'EMPTY': hora(186, 364, 190, C0, 'mm', 290)}, ('Esfera', 'RANGED_VALUE'), NADA).replace(' EMPTY EMPTY"', ' EMPTY"') + \
+        hora(186, 216, 190, formato='hh', w=290) + texto(352, 262, 22, FECHA2, DIM, w=110, mayus=True) + chico(1, 'Dato', 350, 308, PULSO, 32)
+
+MANILLAS = [('hueca', 'Huecas'), ('llena', 'Llenas'), ('fina', 'Finas'), ('punta', 'Afiladas')]
+def agujas():
+    marcas = ''.join(raya(i * 6, 218, 200 if i % 5 == 0 else 210, C0 if i % 15 == 0 else '#FFFFFF' if i % 5 == 0 else '#6A747E', 6 if i % 5 == 0 else 2) for i in range(60))
+    num = lambda horas, t, r: ''.join(texto(punto(h * 30, r)[0], punto(h * 30, r)[1] + t * .3555, t, str(h), letra='normal', w=80) for h in horas)
+    reloj = lambda x, y, col, dentro: dibuja(bola(x, y, 56, '#12161A'), amb(0)) + dibuja(arco(47, 0, 360, '#2B333B', 8, x, y) + arco(47, 0, 1, col, 8, x, y, fin=f'{PARTE} * 360')) + dentro
+    def manecillas(k):
+        h, m = f'hora_{k}', f'minuto_{k}'
+        return (f'<AnalogClock x="0" y="0" width="450" height="450"><HourHand resource="{h}" x="209" y="95" width="32" height="146" pivotX="0.5" pivotY="0.8904" tintColor="#FFFFFF"/>'
+                f'<MinuteHand resource="{m}" x="209" y="33" width="32" height="208" pivotX="0.5" pivotY="0.9231" tintColor="#FFFFFF"/></AnalogClock>')
+    seg = f'<AnalogClock x="0" y="0" width="450" height="450">{amb(0)}<SecondHand resource="segundo" x="215" y="35" width="20" height="230" pivotX="0.5" pivotY="0.8261" tintColor="{C0}"><Sweep frequency="SYNC_TO_DEVICE"/></SecondHand></AnalogClock>'
+    return color() + fondo() + opciones('agujas', 'Agujas', [t for _, t in MANILLAS]) + opciones('numeros', 'Números', ['Cuatro', 'Los doce', 'Sin números']) + interruptor('segundos', 'Segundero') + AUTO(), \
+        FONDO + dibuja(marcas) + lista('numeros', [grupo(num((12, 3, 6, 9), 48, 172)), grupo(num(range(1, 13), 32, 178)), grupo(dibuja(bola(227, 227, 1, '#000000')))]) + \
+        texto(227, 150, 22, FECHA2, DIM, w=160, mayus=True) + \
+        hueco(0, 'Cuenta atrás', ovalo(56, 56, 56), {'RANGED_VALUE': segun(lambda c: grupo_en(reloj(56, 56, c, icono(56, 39, 28, c) + texto(56, 78, 27, TEXTO, letra='normal', w=84))))}, ('Esfera', 'RANGED_VALUE'), NADA, 97, 236, 112, 112) + \
+        hueco(1, 'Conducción de hoy', ovalo(56, 56, 56), {'RANGED_VALUE': reloj(56, 56, W, si([(f'{MAX} == 540', grupo(texto(56, 47, 16, 'HOY', DIM, w=80)))], icono(56, 39, 26, C1)) + texto(56, 78, 27, TEXTO, letra='normal', w=84)),
+            'SHORT_TEXT': dibuja(bola(56, 56, 56, '#12161A'), amb(0)) + icono(56, 39, 28, C1) + texto(56, 78, 27, TEXTO, letra='normal', w=90)}, ('Hoy', 'RANGED_VALUE'), PILA, 245, 236, 112, 112) + \
+        lista('agujas', [manecillas(k) for k, _ in MANILLAS]) + logico('segundos', seg) + dibuja(bola(227, 227, 10, C0) + bola(227, 227, 3.5, '#000000'))
+def grupo_en(c): return c
+
+def cuadro_camion():
+    a = lambda v: -125 + 250 * v
+    dial = dibuja(arco(196, -125, 125, '#3A4650', 20, cap='BUTT') + arco(196, a(.78), a(.93), W, 20, cap='BUTT') + arco(196, a(.93), 125, ROJO, 20, cap='BUTT'), amb(110))
+    dial += dibuja(''.join(raya(a(i / 9), 182, 164 if i % 2 == 0 else 172, '#FFFFFF' if i % 2 == 0 else '#7B858F', 4 if i % 2 == 0 else 2) for i in range(10)))
+    dial += ''.join(texto(punto(a(i / 4.5), 145)[0], punto(a(i / 4.5), 145)[1] + 9.5, 27, str(i), letra='normal', w=50) for i in range(5))
+    aguja = f'<PartImage x="{e(215)}" y="{e(46)}" width="{e(24)}" height="{e(181)}" pivotX="0.5" pivotY="1.0" tintColor="{C0}"><Transform target="angle" value="{q("-125 + 250 * " + PARTE)}"/><Image resource="aguja_cuadro"/></PartImage>'
+    barra = dibuja(caja(143, 394, 167, 9, 3, '#2B333B') + caja(143, 394, 1, 9, 3, C0, ancho=f'{PARTE} * {167 * K:.1f}') + ''.join(f'<Rectangle x="{n(143 + i * 19 - 4)}" y="{n(392)}" width="{n(4)}" height="{n(13)}"><Fill color="[CONFIGURATION.fondo.0]"/></Rectangle>' for i in range(1, 9)), '', 0, 0)
+    return color() + fondo() + LETRA(), FONDO + dial + hueco(0, 'Aguja de conducción', borde(196, 22), {'RANGED_VALUE': aguja}, ('Seguida', 'RANGED_VALUE'), NADA) + \
+        dibuja(bola(227, 227, 62, '#2B333B') + bola(227, 227, 59, '#12161A')) + \
+        hueco(1, 'Cuenta atrás', ovalo(62, 62, 60), {'RANGED_VALUE': icono(62, 30, 24, C0) + texto(62, 73, 40, TEXTO, letra='normal', w=112) + texto(62, 97, 17, TITULO, DIM, w=96)}, ('Esfera', 'RANGED_VALUE'), NADA, 165, 165, 124, 124) + \
+        hora(227, 347, 68, w=240) + texto(227, 378, 20, FECHA, DIM, w=200, mayus=True) + \
+        hueco(2, 'Conducción de hoy', cuadro(143, 386, 168, 48), {'RANGED_VALUE': barra + texto(227, 428, 17, ('hoy %s de 9 h', '[COMPLICATION.TEXT]'), DIM, 'texto', 190)}, ('Hoy', 'RANGED_VALUE'), NADA)
+
+def aros():
+    def aro(r, c, y, nombre): return dibuja(arco(r, 0, 360, '#2B333B', 24)) + dibuja(arco(r, 0, 1, c, 24, fin=f'{PARTE} * 360')) + dibuja(bola(150, y - 7, 6, c)) + texto(163, y, 20, nombre, DIM, 'texto', 86, 'START') + texto(306, y, 21, TEXTO, letra='normal', w=70, ali='END')
+    temas = [('Clásico', (O, W, B)), ('Fuego', ('#FF5252', '#FF9F2E', '#FFD54A')), ('Mar', ('#3FE0D0', '#4AA8FF', '#7C8CFF')), ('Campo', ('#C6F04A', '#4CD08A', '#2FA58A')), ('Neón', ('#FF4FD8', '#8A6BFF', '#35E0FF')), ('Un color', ('#FFFFFF', '#C3CAD2', '#8A949E'))]
+    cfg = f'<ColorConfiguration id="aros" displayName="{res("op_aros", "Color de los aros")}" defaultValue="0">' + ''.join(f'<ColorOption id="{i}" displayName="{res(f"aros_{i}", t)}" colors="{" ".join(c)}"/>' for i, (t, c) in enumerate(temas)) + '</ColorConfiguration>'
+    c = lambda i: f'[CONFIGURATION.aros.{i}]'
+    return cfg + fondo() + LETRA(), FONDO + \
+        hueco(0, 'Aro de fuera', borde(204, 26), {'RANGED_VALUE': aro(204, c(0), 256, TITULO)}, ('Esfera', 'RANGED_VALUE'), NADA) + \
+        hueco(1, 'Aro del medio', borde(174, 26), {'RANGED_VALUE': aro(174, c(1), 281, TITULO)}, ('Hoy', 'RANGED_VALUE'), NADA) + \
+        hueco(2, 'Aro de dentro', borde(144, 26), {'RANGED_VALUE': aro(144, c(2), 306, TITULO)}, ('Semana', 'RANGED_VALUE'), NADA) + \
+        texto(227, 160, 18, FECHA, DIM, w=170, mayus=True) + hora(227, 222, 66, w=230)
+
+def digital():
+    pinta = lambda c: dibuja(arco(212, 0, 360, '#2B333B', 15) + arco(212, 0, 1, c, 15, fin=f'{PARTE} * 360')) + icono(122, 253, 38, c) + texto(146, 270, 46, TEXTO, c, 'normal', 118, 'START')
+    return color() + fondo() + LETRA() + AUTO(), FONDO + hueco(0, 'Cuenta atrás', TODO, {'RANGED_VALUE': segun(pinta)}, ('Esfera', 'RANGED_VALUE'), NADA) + \
+        texto(227, 92, 24, FECHA, DIM, w=260, mayus=True) + hora(227, 212, 128, w=390) + apoyo(1, 268, 253, 140, 'START')(True) + \
+        chico(2, 'Dato izquierda', 143, 340, PULSO) + chico(3, 'Dato centro', 227, 362, PILA) + chico(4, 'Dato derecha', 311, 340, PASOS)
+
+ESFERAS = [('disco', 'Disco', disco, 'DIGITAL'), ('gigante', 'Gigante', gigante, 'DIGITAL'), ('agujas', 'Agujas', agujas, 'ANALOG'), ('cuadro', 'Cuadro', cuadro_camion, 'DIGITAL'), ('aros', 'Aros', aros, 'DIGITAL'), ('digital', 'Digital', digital, 'DIGITAL')]
+
+def manecillas_png(carpeta):
+    from PIL import Image, ImageDraw
+    F = 8; os.makedirs(carpeta, exist_ok=True)
+    def nueva(w, h): i = Image.new('L', (w * F, h * F)); return i, ImageDraw.Draw(i)
+    def guarda(i, nombre):
+        a = i.resize((i.width * 2 // F, i.height * 2 // F), Image.LANCZOS); b = Image.new('RGBA', a.size, (255, 255, 255, 0)); b.putalpha(a); b.save(f'{carpeta}/{nombre}.png')
+    def barra(d, w, y0, y1, g, v=255): d.rounded_rectangle([(w / 2 - g / 2) * F, y0 * F, (w / 2 + g / 2) * F, y1 * F], g / 2 * F, fill=v)
+    for nombre, h, g in (('hora', 146, 17), ('minuto', 208, 13)):
+        pie = h - 16
+        i, d = nueva(32, h); barra(d, 32, 2, pie, g); barra(d, 32, 6, 2 + (h - 20) * .62, g - 8, 0); guarda(i, f'{nombre}_hueca')
+        i, d = nueva(32, h); barra(d, 32, 2, pie + 8, g); guarda(i, f'{nombre}_llena')
+        i, d = nueva(32, h); barra(d, 32, 2, pie + 12, g * .42); guarda(i, f'{nombre}_fina')
+        i, d = nueva(32, h); d.polygon([(16 * F, 2 * F), ((16 + g * .7) * F, pie * F), (16 * F, (pie + 14) * F), ((16 - g * .7) * F, pie * F)], fill=255); guarda(i, f'{nombre}_punta')
+    i, d = nueva(20, 230); barra(d, 20, 2, 228, 3); guarda(i, 'segundo')
+
+def aguja_png(carpeta):
+    from PIL import Image, ImageDraw
+    os.makedirs(carpeta, exist_ok=True); F = 8; i = Image.new('L', (24 * F, 180 * F)); d = ImageDraw.Draw(i)
+    d.polygon([(6 * F, 180 * F), (10.4 * F, 3 * F), (13.6 * F, 3 * F), (18 * F, 180 * F)], fill=255); a = i.resize((48, 360), Image.LANCZOS)
+    b = Image.new('RGBA', a.size, (255, 255, 255, 0)); b.putalpha(a); b.save(f'{carpeta}/aguja_cuadro.png')
+
+if __name__ == '__main__':
+    import xml.dom.minidom as dom
+    for clave, nombre, hace, tipo in ESFERAS:
+        textos.clear(); cuenta[0] = 0
+        cfg, escena = hace()
+        x = (f'<WatchFace width="450" height="450"><Metadata key="CLOCK_TYPE" value="{tipo}"/><Metadata key="PREVIEW_TIME" value="14:47:33"/>'
+             f'<UserConfigurations>{cfg}</UserConfigurations><Scene backgroundColor="#000000">{escena}</Scene></WatchFace>')
+        base = f'{AQUI}/src/{clave}/res'
+        for c in ('raw', 'values', 'drawable-nodpi'): os.makedirs(f'{base}/{c}', exist_ok=True)
+        # Sin saltos dentro de los textos: el formato los pintaria
+        dom.parseString(x); open(f'{base}/raw/watchface.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n' + x.replace('><', '>\n<').replace('\n</Template>', '</Template>').replace('\n<Parameter', '<Parameter').replace('\n<Template>', '<Template>').replace('</Template>\n', '</Template>').replace('<Upper>\n', '<Upper>').replace('\n<Upper>', '<Upper>').replace('</Upper>\n', '</Upper>') + '\n')
+        textos['nombre'] = f'Descansos · {nombre}'
+        open(f'{base}/values/textos.xml', 'w').write('<resources>\n' + ''.join(f'    <string name="{k}">{escape(v)}</string>\n' for k, v in textos.items()) + '</resources>\n')
+        print(clave, len(x))
+    manecillas_png(f'{AQUI}/src/agujas/res/drawable-nodpi'); aguja_png(f'{AQUI}/src/cuadro/res/drawable-nodpi')

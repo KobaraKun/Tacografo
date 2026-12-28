@@ -19,7 +19,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.time.ZoneId;
 
-/** Reloj: tres paginas que se pasan deslizando o con el bisel; al tocar la primera salen las cuatro actividades. */
+/** Reloj: paginas que se pasan deslizando o con el bisel; al tocar la primera salen las cuatro actividades. */
 public class MainActivity extends Activity {
     private static final String[] SHORT = {"Conducir", "Trabajo", "Dispon.", "Descanso"};
     private static final int[] ORDER = {Engine.DRIVE, Engine.REST, Engine.WORK, Engine.AVAIL};
@@ -27,6 +27,7 @@ public class MainActivity extends Activity {
     private final PageView[] pages = new PageView[PageView.PAGES];
     private final LinearLayout[] buttons = new LinearLayout[4];
     private Pager pager;
+    private Caras faces;
     private FrameLayout menu;
     private long turned;
     private final Runnable tick = new Runnable() {
@@ -41,6 +42,7 @@ public class MainActivity extends Activity {
         root.setBackgroundColor(0xFF000000);
         pager = new Pager(this, width);
         for (int i = 0; i < pages.length; i++) pager.add(pages[i] = new PageView(this, i));
+        pager.add(faces = new Caras(this, k));
         pages[0].setOnClickListener(v -> menu.setVisibility(View.VISIBLE));
         root.addView(pager, new FrameLayout.LayoutParams(-1, -1));
 
@@ -92,6 +94,7 @@ public class MainActivity extends Activity {
         long now = System.currentTimeMillis();
         Engine.Status s = Engine.compute(Store.load(this), now, ZoneId.systemDefault(), Store.settled(this, false));
         for (PageView p : pages) p.set(s, now);
+        faces.refresh();
         for (int i = 0; i < 4; i++) {
             boolean on = !s.empty && s.act == i;
             ((GradientDrawable) buttons[i].getBackground()).setColor(on ? RingView.COLORS[i] : 0xFF1E242B);

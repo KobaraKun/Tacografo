@@ -1,0 +1,788 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WatchFace width="450" height="450">
+<Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+<Metadata key="PREVIEW_TIME" value="14:47:33"/>
+<UserConfigurations>
+<ColorConfiguration id="color" displayName="op_color" defaultValue="0">
+<ColorOption id="0" displayName="color_0" colors="#FF7A59 #FF7A59"/>
+<ColorOption id="1" displayName="color_1" colors="#4CD08A #4CD08A"/>
+<ColorOption id="2" displayName="color_2" colors="#6FB1FF #6FB1FF"/>
+<ColorOption id="3" displayName="color_3" colors="#F2C14E #F2C14E"/>
+<ColorOption id="4" displayName="color_4" colors="#FF9F2E #FF9F2E"/>
+<ColorOption id="5" displayName="color_5" colors="#FF5252 #FF5252"/>
+<ColorOption id="6" displayName="color_6" colors="#FF7EB6 #FF7EB6"/>
+<ColorOption id="7" displayName="color_7" colors="#B69CFF #B69CFF"/>
+<ColorOption id="8" displayName="color_8" colors="#3FE0D0 #3FE0D0"/>
+<ColorOption id="9" displayName="color_9" colors="#C6F04A #C6F04A"/>
+<ColorOption id="10" displayName="color_10" colors="#FFFFFF #FFFFFF"/>
+</ColorConfiguration>
+<ColorConfiguration id="fondo" displayName="op_fondo" defaultValue="0">
+<ColorOption id="0" displayName="fondo_0" colors="#000000"/>
+<ColorOption id="1" displayName="fondo_1" colors="#1C2127"/>
+<ColorOption id="2" displayName="fondo_2" colors="#0B1A33"/>
+<ColorOption id="3" displayName="fondo_3" colors="#0C2418"/>
+<ColorOption id="4" displayName="fondo_4" colors="#2A0D16"/>
+<ColorOption id="5" displayName="fondo_5" colors="#1D1233"/>
+<ColorOption id="6" displayName="fondo_6" colors="#241910"/>
+</ColorConfiguration>
+<ListConfiguration id="letra" displayName="op_letra" defaultValue="0">
+<ListOption id="0" displayName="letra_0"/>
+<ListOption id="1" displayName="letra_1"/>
+<ListOption id="2" displayName="letra_2"/>
+<ListOption id="3" displayName="letra_3"/>
+<ListOption id="4" displayName="letra_4"/>
+<ListOption id="5" displayName="letra_5"/>
+</ListConfiguration>
+<BooleanConfiguration id="auto" displayName="op_auto" defaultValue="TRUE"/>
+</UserConfigurations>
+<Scene backgroundColor="#000000">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Rectangle x="0" y="0" width="450" height="450">
+<Fill color="[CONFIGURATION.fondo.0]"/>
+</Rectangle>
+</PartDraw>
+<ComplicationSlot x="0" y="0" width="450" height="450" slotId="0" displayName="hueco_0" supportedTypes="RANGED_VALUE EMPTY">
+<DefaultProviderPolicy primaryProvider="es.tacografo.descansos/es.tacografo.descansos.Esfera" primaryProviderType="RANGED_VALUE" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
+<BoundingOval x="0" y="0" width="450" height="450"/>
+<Complication type="RANGED_VALUE">
+<Group name="g15" x="0" y="0" width="450" height="450">
+<BooleanConfiguration id="auto">
+<BooleanOption id="TRUE">
+<Condition>
+<Expressions>
+<Expression name="c0">[COMPLICATION.RANGED_VALUE_MAX] == 1000</Expression>
+<Expression name="c1">[COMPLICATION.RANGED_VALUE_MAX] == 1001</Expression>
+<Expression name="c2">[COMPLICATION.RANGED_VALUE_MAX] == 1002</Expression>
+<Expression name="c3">[COMPLICATION.RANGED_VALUE_MAX] == 1003</Expression>
+<Expression name="c4">[COMPLICATION.RANGED_VALUE_MAX] == 1005</Expression>
+</Expressions>
+<Compare expression="c0">
+<Group name="g2" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Arc centerX="225.0" centerY="225.0" width="426.2" height="426.2" startAngle="0" endAngle="360">
+<Stroke color="#2B333B" thickness="9.9" cap="ROUND"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="426.2" height="426.2" startAngle="0" endAngle="1">
+<Stroke color="#FF7A59" thickness="9.9" cap="ROUND"/>
+<Transform target="endAngle" value="clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.002, 0.9999) * 360"/>
+</Arc>
+</PartDraw>
+<Group name="g1" x="0" y="0" width="450" height="450">
+<ListConfiguration id="letra">
+<ListOption id="0">
+<DigitalClock x="41" y="171" width="287" height="245">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="245">
+<Font family="normal" size="188.3" color="#FF7A59"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="1">
+<DigitalClock x="41" y="171" width="287" height="245">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="245">
+<Font family="fina" size="188.3" color="#FF7A59"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="2">
+<DigitalClock x="41" y="174" width="287" height="240">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="240">
+<Font family="redonda" size="184.6" color="#FF7A59"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="3">
+<DigitalClock x="41" y="178" width="287" height="233">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="233">
+<Font family="estrecha" size="178.9" color="#FF7A59"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="4">
+<DigitalClock x="41" y="203" width="287" height="181">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="181">
+<Font family="futurista" size="139.4" color="#FF7A59"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="5">
+<DigitalClock x="41" y="181" width="287" height="225">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="225">
+<Font family="SYNC_TO_DEVICE" size="173.3" color="#FF7A59" weight="BOLD"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+</ListConfiguration>
+</Group>
+<PartImage x="330" y="130" width="38" height="38" tintColor="#FF7A59">
+<Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+</PartImage>
+<PartText x="294" y="158" width="109" height="46">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="35.7" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="301" y="202" width="95" height="23">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="media" size="17.8" color="#B4BCC6"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Compare>
+<Compare expression="c1">
+<Group name="g4" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Arc centerX="225.0" centerY="225.0" width="426.2" height="426.2" startAngle="0" endAngle="360">
+<Stroke color="#2B333B" thickness="9.9" cap="ROUND"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="426.2" height="426.2" startAngle="0" endAngle="1">
+<Stroke color="#F2C14E" thickness="9.9" cap="ROUND"/>
+<Transform target="endAngle" value="clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.002, 0.9999) * 360"/>
+</Arc>
+</PartDraw>
+<Group name="g3" x="0" y="0" width="450" height="450">
+<ListConfiguration id="letra">
+<ListOption id="0">
+<DigitalClock x="41" y="171" width="287" height="245">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="245">
+<Font family="normal" size="188.3" color="#F2C14E"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="1">
+<DigitalClock x="41" y="171" width="287" height="245">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="245">
+<Font family="fina" size="188.3" color="#F2C14E"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="2">
+<DigitalClock x="41" y="174" width="287" height="240">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="240">
+<Font family="redonda" size="184.6" color="#F2C14E"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="3">
+<DigitalClock x="41" y="178" width="287" height="233">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="233">
+<Font family="estrecha" size="178.9" color="#F2C14E"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="4">
+<DigitalClock x="41" y="203" width="287" height="181">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="181">
+<Font family="futurista" size="139.4" color="#F2C14E"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="5">
+<DigitalClock x="41" y="181" width="287" height="225">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="225">
+<Font family="SYNC_TO_DEVICE" size="173.3" color="#F2C14E" weight="BOLD"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+</ListConfiguration>
+</Group>
+<PartImage x="330" y="130" width="38" height="38" tintColor="#F2C14E">
+<Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+</PartImage>
+<PartText x="294" y="158" width="109" height="46">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="35.7" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="301" y="202" width="95" height="23">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="media" size="17.8" color="#B4BCC6"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Compare>
+<Compare expression="c2">
+<Group name="g6" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Arc centerX="225.0" centerY="225.0" width="426.2" height="426.2" startAngle="0" endAngle="360">
+<Stroke color="#2B333B" thickness="9.9" cap="ROUND"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="426.2" height="426.2" startAngle="0" endAngle="1">
+<Stroke color="#6FB1FF" thickness="9.9" cap="ROUND"/>
+<Transform target="endAngle" value="clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.002, 0.9999) * 360"/>
+</Arc>
+</PartDraw>
+<Group name="g5" x="0" y="0" width="450" height="450">
+<ListConfiguration id="letra">
+<ListOption id="0">
+<DigitalClock x="41" y="171" width="287" height="245">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="245">
+<Font family="normal" size="188.3" color="#6FB1FF"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="1">
+<DigitalClock x="41" y="171" width="287" height="245">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="245">
+<Font family="fina" size="188.3" color="#6FB1FF"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="2">
+<DigitalClock x="41" y="174" width="287" height="240">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="240">
+<Font family="redonda" size="184.6" color="#6FB1FF"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="3">
+<DigitalClock x="41" y="178" width="287" height="233">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="233">
+<Font family="estrecha" size="178.9" color="#6FB1FF"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="4">
+<DigitalClock x="41" y="203" width="287" height="181">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="181">
+<Font family="futurista" size="139.4" color="#6FB1FF"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="5">
+<DigitalClock x="41" y="181" width="287" height="225">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="225">
+<Font family="SYNC_TO_DEVICE" size="173.3" color="#6FB1FF" weight="BOLD"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+</ListConfiguration>
+</Group>
+<PartImage x="330" y="130" width="38" height="38" tintColor="#6FB1FF">
+<Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+</PartImage>
+<PartText x="294" y="158" width="109" height="46">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="35.7" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="301" y="202" width="95" height="23">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="media" size="17.8" color="#B4BCC6"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Compare>
+<Compare expression="c3">
+<Group name="g8" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Arc centerX="225.0" centerY="225.0" width="426.2" height="426.2" startAngle="0" endAngle="360">
+<Stroke color="#2B333B" thickness="9.9" cap="ROUND"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="426.2" height="426.2" startAngle="0" endAngle="1">
+<Stroke color="#4CD08A" thickness="9.9" cap="ROUND"/>
+<Transform target="endAngle" value="clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.002, 0.9999) * 360"/>
+</Arc>
+</PartDraw>
+<Group name="g7" x="0" y="0" width="450" height="450">
+<ListConfiguration id="letra">
+<ListOption id="0">
+<DigitalClock x="41" y="171" width="287" height="245">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="245">
+<Font family="normal" size="188.3" color="#4CD08A"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="1">
+<DigitalClock x="41" y="171" width="287" height="245">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="245">
+<Font family="fina" size="188.3" color="#4CD08A"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="2">
+<DigitalClock x="41" y="174" width="287" height="240">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="240">
+<Font family="redonda" size="184.6" color="#4CD08A"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="3">
+<DigitalClock x="41" y="178" width="287" height="233">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="233">
+<Font family="estrecha" size="178.9" color="#4CD08A"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="4">
+<DigitalClock x="41" y="203" width="287" height="181">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="181">
+<Font family="futurista" size="139.4" color="#4CD08A"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="5">
+<DigitalClock x="41" y="181" width="287" height="225">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="225">
+<Font family="SYNC_TO_DEVICE" size="173.3" color="#4CD08A" weight="BOLD"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+</ListConfiguration>
+</Group>
+<PartImage x="330" y="130" width="38" height="38" tintColor="#4CD08A">
+<Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+</PartImage>
+<PartText x="294" y="158" width="109" height="46">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="35.7" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="301" y="202" width="95" height="23">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="media" size="17.8" color="#B4BCC6"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Compare>
+<Compare expression="c4">
+<Group name="g10" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Arc centerX="225.0" centerY="225.0" width="426.2" height="426.2" startAngle="0" endAngle="360">
+<Stroke color="#2B333B" thickness="9.9" cap="ROUND"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="426.2" height="426.2" startAngle="0" endAngle="1">
+<Stroke color="#FF4D4D" thickness="9.9" cap="ROUND"/>
+<Transform target="endAngle" value="clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.002, 0.9999) * 360"/>
+</Arc>
+</PartDraw>
+<Group name="g9" x="0" y="0" width="450" height="450">
+<ListConfiguration id="letra">
+<ListOption id="0">
+<DigitalClock x="41" y="171" width="287" height="245">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="245">
+<Font family="normal" size="188.3" color="#FF4D4D"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="1">
+<DigitalClock x="41" y="171" width="287" height="245">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="245">
+<Font family="fina" size="188.3" color="#FF4D4D"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="2">
+<DigitalClock x="41" y="174" width="287" height="240">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="240">
+<Font family="redonda" size="184.6" color="#FF4D4D"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="3">
+<DigitalClock x="41" y="178" width="287" height="233">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="233">
+<Font family="estrecha" size="178.9" color="#FF4D4D"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="4">
+<DigitalClock x="41" y="203" width="287" height="181">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="181">
+<Font family="futurista" size="139.4" color="#FF4D4D"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="5">
+<DigitalClock x="41" y="181" width="287" height="225">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="225">
+<Font family="SYNC_TO_DEVICE" size="173.3" color="#FF4D4D" weight="BOLD"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+</ListConfiguration>
+</Group>
+<PartImage x="330" y="130" width="38" height="38" tintColor="#FF4D4D">
+<Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+</PartImage>
+<PartText x="294" y="158" width="109" height="46">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="35.7" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="301" y="202" width="95" height="23">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="media" size="17.8" color="#B4BCC6"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Compare>
+<Default>
+<Group name="g12" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Arc centerX="225.0" centerY="225.0" width="426.2" height="426.2" startAngle="0" endAngle="360">
+<Stroke color="#2B333B" thickness="9.9" cap="ROUND"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="426.2" height="426.2" startAngle="0" endAngle="1">
+<Stroke color="#B4BCC6" thickness="9.9" cap="ROUND"/>
+<Transform target="endAngle" value="clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.002, 0.9999) * 360"/>
+</Arc>
+</PartDraw>
+<Group name="g11" x="0" y="0" width="450" height="450">
+<ListConfiguration id="letra">
+<ListOption id="0">
+<DigitalClock x="41" y="171" width="287" height="245">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="245">
+<Font family="normal" size="188.3" color="#B4BCC6"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="1">
+<DigitalClock x="41" y="171" width="287" height="245">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="245">
+<Font family="fina" size="188.3" color="#B4BCC6"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="2">
+<DigitalClock x="41" y="174" width="287" height="240">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="240">
+<Font family="redonda" size="184.6" color="#B4BCC6"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="3">
+<DigitalClock x="41" y="178" width="287" height="233">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="233">
+<Font family="estrecha" size="178.9" color="#B4BCC6"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="4">
+<DigitalClock x="41" y="203" width="287" height="181">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="181">
+<Font family="futurista" size="139.4" color="#B4BCC6"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="5">
+<DigitalClock x="41" y="181" width="287" height="225">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="225">
+<Font family="SYNC_TO_DEVICE" size="173.3" color="#B4BCC6" weight="BOLD"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+</ListConfiguration>
+</Group>
+<PartImage x="330" y="130" width="38" height="38" tintColor="#B4BCC6">
+<Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+</PartImage>
+<PartText x="294" y="158" width="109" height="46">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="35.7" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="301" y="202" width="95" height="23">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="media" size="17.8" color="#B4BCC6"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Default>
+</Condition>
+</BooleanOption>
+<BooleanOption id="FALSE">
+<Group name="g14" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Arc centerX="225.0" centerY="225.0" width="426.2" height="426.2" startAngle="0" endAngle="360">
+<Stroke color="#2B333B" thickness="9.9" cap="ROUND"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="426.2" height="426.2" startAngle="0" endAngle="1">
+<Stroke color="[CONFIGURATION.color.0]" thickness="9.9" cap="ROUND"/>
+<Transform target="endAngle" value="clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.002, 0.9999) * 360"/>
+</Arc>
+</PartDraw>
+<Group name="g13" x="0" y="0" width="450" height="450">
+<ListConfiguration id="letra">
+<ListOption id="0">
+<DigitalClock x="41" y="171" width="287" height="245">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="245">
+<Font family="normal" size="188.3" color="[CONFIGURATION.color.0]"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="1">
+<DigitalClock x="41" y="171" width="287" height="245">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="245">
+<Font family="fina" size="188.3" color="[CONFIGURATION.color.0]"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="2">
+<DigitalClock x="41" y="174" width="287" height="240">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="240">
+<Font family="redonda" size="184.6" color="[CONFIGURATION.color.0]"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="3">
+<DigitalClock x="41" y="178" width="287" height="233">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="233">
+<Font family="estrecha" size="178.9" color="[CONFIGURATION.color.0]"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="4">
+<DigitalClock x="41" y="203" width="287" height="181">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="181">
+<Font family="futurista" size="139.4" color="[CONFIGURATION.color.0]"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="5">
+<DigitalClock x="41" y="181" width="287" height="225">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="225">
+<Font family="SYNC_TO_DEVICE" size="173.3" color="[CONFIGURATION.color.0]" weight="BOLD"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+</ListConfiguration>
+</Group>
+<PartImage x="330" y="130" width="38" height="38" tintColor="[CONFIGURATION.color.0]">
+<Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+</PartImage>
+<PartText x="294" y="158" width="109" height="46">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="35.7" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="301" y="202" width="95" height="23">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="media" size="17.8" color="#B4BCC6"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</BooleanOption>
+</BooleanConfiguration>
+</Group>
+</Complication>
+<Complication type="EMPTY">
+<Group name="g16" x="0" y="0" width="450" height="450">
+<ListConfiguration id="letra">
+<ListOption id="0">
+<DigitalClock x="41" y="171" width="287" height="245">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="245">
+<Font family="normal" size="188.3" color="[CONFIGURATION.color.0]"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="1">
+<DigitalClock x="41" y="171" width="287" height="245">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="245">
+<Font family="fina" size="188.3" color="[CONFIGURATION.color.0]"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="2">
+<DigitalClock x="41" y="174" width="287" height="240">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="240">
+<Font family="redonda" size="184.6" color="[CONFIGURATION.color.0]"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="3">
+<DigitalClock x="41" y="178" width="287" height="233">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="233">
+<Font family="estrecha" size="178.9" color="[CONFIGURATION.color.0]"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="4">
+<DigitalClock x="41" y="203" width="287" height="181">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="181">
+<Font family="futurista" size="139.4" color="[CONFIGURATION.color.0]"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="5">
+<DigitalClock x="41" y="181" width="287" height="225">
+<TimeText format="mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="225">
+<Font family="SYNC_TO_DEVICE" size="173.3" color="[CONFIGURATION.color.0]" weight="BOLD"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+</ListConfiguration>
+</Group>
+</Complication>
+</ComplicationSlot>
+<Group name="g17" x="0" y="0" width="450" height="450">
+<ListConfiguration id="letra">
+<ListOption id="0">
+<DigitalClock x="41" y="25" width="287" height="245">
+<TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="245">
+<Font family="normal" size="188.3" color="#FFFFFF"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="1">
+<DigitalClock x="41" y="25" width="287" height="245">
+<TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="245">
+<Font family="fina" size="188.3" color="#FFFFFF"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="2">
+<DigitalClock x="41" y="27" width="287" height="240">
+<TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="240">
+<Font family="redonda" size="184.6" color="#FFFFFF"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="3">
+<DigitalClock x="41" y="31" width="287" height="233">
+<TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="233">
+<Font family="estrecha" size="178.9" color="#FFFFFF"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="4">
+<DigitalClock x="41" y="57" width="287" height="181">
+<TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="181">
+<Font family="futurista" size="139.4" color="#FFFFFF"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="5">
+<DigitalClock x="41" y="35" width="287" height="225">
+<TimeText format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="225">
+<Font family="SYNC_TO_DEVICE" size="173.3" color="#FFFFFF" weight="BOLD"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+</ListConfiguration>
+</Group>
+<PartText x="294" y="238" width="109" height="28">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="media" size="21.8" color="#B4BCC6"><Upper><Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template></Upper></Font>
+</Text>
+</PartText>
+<ComplicationSlot x="315" y="274" width="63" height="63" slotId="1" displayName="hueco_1" supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+<DefaultProviderPolicy defaultSystemProvider="HEART_RATE" defaultSystemProviderType="SHORT_TEXT"/>
+<BoundingOval x="0" y="0" width="63" height="63"/>
+<Complication type="SHORT_TEXT">
+<PartDraw x="0" y="0" width="63" height="63" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Ellipse x="0.0" y="0.0" width="63.4" height="63.4">
+<Fill color="#1A2026"/>
+</Ellipse>
+</PartDraw>
+<Condition>
+<Expressions>
+<Expression name="c0">[COMPLICATION.MONOCHROMATIC_IMAGE] != null</Expression>
+<Expression name="c1">[COMPLICATION.TITLE] != null</Expression>
+</Expressions>
+<Compare expression="c0">
+<Group name="g18" x="0" y="0" width="450" height="450">
+<PartImage x="19" y="6" width="26" height="26" tintColor="[CONFIGURATION.color.1]">
+<Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+</PartImage>
+<PartText x="2" y="31" width="59" height="28">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="media" size="21.8" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Compare>
+<Compare expression="c1">
+<Group name="g19" x="0" y="0" width="450" height="450">
+<PartText x="5" y="9" width="54" height="22">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="media" size="16.9" color="[CONFIGURATION.color.1]"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="2" y="31" width="59" height="28">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="media" size="21.8" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Compare>
+<Default>
+<Group name="g20" x="0" y="0" width="450" height="450">
+<PartText x="2" y="16" width="59" height="31">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="media" size="23.8" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Default>
+</Condition>
+</Complication>
+<Complication type="RANGED_VALUE">
+<PartDraw x="0" y="0" width="63" height="63" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Ellipse x="0.0" y="0.0" width="63.4" height="63.4">
+<Fill color="#1A2026"/>
+</Ellipse>
+</PartDraw>
+<PartDraw x="0" y="0" width="63" height="63" >
+<Arc centerX="31.7" centerY="31.7" width="55.5" height="55.5" startAngle="0" endAngle="360">
+<Stroke color="#2B333B" thickness="5.0" cap="ROUND"/>
+</Arc>
+<Arc centerX="31.7" centerY="31.7" width="55.5" height="55.5" startAngle="0" endAngle="1">
+<Stroke color="[CONFIGURATION.color.0]" thickness="5.0" cap="ROUND"/>
+<Transform target="endAngle" value="clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.002, 0.9999) * 360"/>
+</Arc>
+</PartDraw>
+<Condition>
+<Expressions>
+<Expression name="c0">[COMPLICATION.MONOCHROMATIC_IMAGE] != null</Expression>
+</Expressions>
+<Compare expression="c0">
+<Group name="g21" x="0" y="0" width="450" height="450">
+<PartImage x="21" y="10" width="22" height="22" tintColor="[CONFIGURATION.color.1]">
+<Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+</PartImage>
+<PartText x="7" y="31" width="50" height="26">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="media" size="19.8" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Compare>
+<Default>
+<Group name="g22" x="0" y="0" width="450" height="450">
+<PartText x="7" y="18" width="50" height="28">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="media" size="21.8" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Default>
+</Condition>
+</Complication>
+<Complication type="MONOCHROMATIC_IMAGE">
+<PartDraw x="0" y="0" width="63" height="63" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Ellipse x="0.0" y="0.0" width="63.4" height="63.4">
+<Fill color="#1A2026"/>
+</Ellipse>
+</PartDraw>
+<PartImage x="16" y="16" width="32" height="32" tintColor="[CONFIGURATION.color.1]">
+<Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+</PartImage>
+</Complication>
+<Complication type="SMALL_IMAGE">
+<PartDraw x="0" y="0" width="63" height="63" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Ellipse x="0.0" y="0.0" width="63.4" height="63.4">
+<Fill color="#1A2026"/>
+</Ellipse>
+</PartDraw>
+<PartImage x="11" y="11" width="41" height="41">
+<Image resource="[COMPLICATION.SMALL_IMAGE]"/>
+</PartImage>
+</Complication>
+</ComplicationSlot>
+</Scene>
+</WatchFace>

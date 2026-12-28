@@ -13,7 +13,7 @@ import java.util.Locale;
 
 /** Las tres paginas del reloj: cuenta atras, hoy y descanso semanal. Medidas sobre un ancho de 454. */
 final class PageView extends View {
-    static final int PAGES = 3;
+    static final int PAGES = 3, DOTS = 4;
     private static final int WHITE = 0xFFFFFFFF, DIM = RingView.DIM, LINE = 0xFF262C34;
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("EEE HH:mm", new Locale("es"));
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -52,9 +52,9 @@ final class PageView extends View {
 
     private void dots(float at) {
         p.setStyle(Paint.Style.FILL);
-        for (int i = 0; i < PAGES; i++) {
+        for (int i = 0; i < DOTS; i++) {
             p.setColor(i == page ? WHITE : 0xFF4A525B);
-            g.drawCircle((227 + (i - 1) * 21) * k, at * k, 5.5f * k, p);
+            g.drawCircle((227 + (i - 1.5f) * 21) * k, at * k, 5.5f * k, p);
         }
     }
 
@@ -65,6 +65,7 @@ final class PageView extends View {
         if (!said.toString().contentEquals(getContentDescription() == null ? "" : getContentDescription())) setContentDescription(said.toString());
     }
 
+    /** Los puntos de abajo: cuatro paginas, la ultima es la de las esferas. */
     private void main() {
         float r = 210 * k, m = 227 * k;
         p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(17 * k); p.setStrokeCap(Paint.Cap.ROUND); p.setColor(RingView.TRACK);

@@ -1,0 +1,565 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WatchFace width="450" height="450">
+<Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+<Metadata key="PREVIEW_TIME" value="14:47:33"/>
+<UserConfigurations>
+<ColorConfiguration id="color" displayName="op_color" defaultValue="0">
+<ColorOption id="0" displayName="color_0" colors="#FF7A59 #FF7A59"/>
+<ColorOption id="1" displayName="color_1" colors="#4CD08A #4CD08A"/>
+<ColorOption id="2" displayName="color_2" colors="#6FB1FF #6FB1FF"/>
+<ColorOption id="3" displayName="color_3" colors="#F2C14E #F2C14E"/>
+<ColorOption id="4" displayName="color_4" colors="#FF9F2E #FF9F2E"/>
+<ColorOption id="5" displayName="color_5" colors="#FF5252 #FF5252"/>
+<ColorOption id="6" displayName="color_6" colors="#FF7EB6 #FF7EB6"/>
+<ColorOption id="7" displayName="color_7" colors="#B69CFF #B69CFF"/>
+<ColorOption id="8" displayName="color_8" colors="#3FE0D0 #3FE0D0"/>
+<ColorOption id="9" displayName="color_9" colors="#C6F04A #C6F04A"/>
+<ColorOption id="10" displayName="color_10" colors="#FFFFFF #FFFFFF"/>
+</ColorConfiguration>
+<ColorConfiguration id="fondo" displayName="op_fondo" defaultValue="0">
+<ColorOption id="0" displayName="fondo_0" colors="#000000"/>
+<ColorOption id="1" displayName="fondo_1" colors="#1C2127"/>
+<ColorOption id="2" displayName="fondo_2" colors="#0B1A33"/>
+<ColorOption id="3" displayName="fondo_3" colors="#0C2418"/>
+<ColorOption id="4" displayName="fondo_4" colors="#2A0D16"/>
+<ColorOption id="5" displayName="fondo_5" colors="#1D1233"/>
+<ColorOption id="6" displayName="fondo_6" colors="#241910"/>
+</ColorConfiguration>
+<ListConfiguration id="letra" displayName="op_letra" defaultValue="0">
+<ListOption id="0" displayName="letra_0"/>
+<ListOption id="1" displayName="letra_1"/>
+<ListOption id="2" displayName="letra_2"/>
+<ListOption id="3" displayName="letra_3"/>
+<ListOption id="4" displayName="letra_4"/>
+<ListOption id="5" displayName="letra_5"/>
+</ListConfiguration>
+<BooleanConfiguration id="auto" displayName="op_auto" defaultValue="TRUE"/>
+</UserConfigurations>
+<Scene backgroundColor="#000000">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Rectangle x="0" y="0" width="450" height="450">
+<Fill color="[CONFIGURATION.fondo.0]"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="0" y="0" width="450" height="450" >
+<Arc centerX="225.0" centerY="225.0" width="406.4" height="406.4" startAngle="0" endAngle="360">
+<Stroke color="#232A31" thickness="27.8" cap="BUTT"/>
+</Arc>
+</PartDraw>
+<ComplicationSlot x="0" y="0" width="450" height="450" slotId="0" displayName="hueco_0" supportedTypes="PHOTO_IMAGE EMPTY">
+<DefaultProviderPolicy primaryProvider="es.tacografo.descansos/es.tacografo.descansos.Disco" primaryProviderType="PHOTO_IMAGE" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
+<BoundingArc centerX="225" centerY="225" width="406.4" height="406.4" thickness="29.7" startAngle="0" endAngle="360"/>
+<Variant mode="AMBIENT" target="alpha" value="150"/>
+<Complication type="PHOTO_IMAGE">
+<PartImage x="0" y="0" width="450" height="450">
+<Image resource="[COMPLICATION.PHOTO_IMAGE]"/>
+</PartImage>
+</Complication>
+</ComplicationSlot>
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="90"/>
+<Line startX="225.0" startY="42.6" endX="225.0" endY="56.5">
+<Stroke color="#7B858F" thickness="3.0" cap="ROUND"/>
+</Line>
+<Line startX="272.2" startY="48.8" endX="270.7" endY="54.6">
+<Stroke color="#7B858F" thickness="2.0" cap="ROUND"/>
+</Line>
+<Line startX="316.2" startY="67.1" endX="313.2" endY="72.2">
+<Stroke color="#7B858F" thickness="2.0" cap="ROUND"/>
+</Line>
+<Line startX="354.0" startY="96.0" endX="349.8" endY="100.2">
+<Stroke color="#7B858F" thickness="2.0" cap="ROUND"/>
+</Line>
+<Line startX="382.9" startY="133.8" endX="377.8" endY="136.8">
+<Stroke color="#7B858F" thickness="2.0" cap="ROUND"/>
+</Line>
+<Line startX="401.2" startY="177.8" endX="395.4" endY="179.3">
+<Stroke color="#7B858F" thickness="2.0" cap="ROUND"/>
+</Line>
+<Line startX="407.4" startY="225.0" endX="393.5" endY="225.0">
+<Stroke color="#7B858F" thickness="3.0" cap="ROUND"/>
+</Line>
+<Line startX="401.2" startY="272.2" endX="395.4" endY="270.7">
+<Stroke color="#7B858F" thickness="2.0" cap="ROUND"/>
+</Line>
+<Line startX="382.9" startY="316.2" endX="377.8" endY="313.2">
+<Stroke color="#7B858F" thickness="2.0" cap="ROUND"/>
+</Line>
+<Line startX="354.0" startY="354.0" endX="349.8" endY="349.8">
+<Stroke color="#7B858F" thickness="2.0" cap="ROUND"/>
+</Line>
+<Line startX="316.2" startY="382.9" endX="313.2" endY="377.8">
+<Stroke color="#7B858F" thickness="2.0" cap="ROUND"/>
+</Line>
+<Line startX="272.2" startY="401.2" endX="270.7" endY="395.4">
+<Stroke color="#7B858F" thickness="2.0" cap="ROUND"/>
+</Line>
+<Line startX="225.0" startY="407.4" endX="225.0" endY="393.5">
+<Stroke color="#7B858F" thickness="3.0" cap="ROUND"/>
+</Line>
+<Line startX="177.8" startY="401.2" endX="179.3" endY="395.4">
+<Stroke color="#7B858F" thickness="2.0" cap="ROUND"/>
+</Line>
+<Line startX="133.8" startY="382.9" endX="136.8" endY="377.8">
+<Stroke color="#7B858F" thickness="2.0" cap="ROUND"/>
+</Line>
+<Line startX="96.0" startY="354.0" endX="100.2" endY="349.8">
+<Stroke color="#7B858F" thickness="2.0" cap="ROUND"/>
+</Line>
+<Line startX="67.1" startY="316.2" endX="72.2" endY="313.2">
+<Stroke color="#7B858F" thickness="2.0" cap="ROUND"/>
+</Line>
+<Line startX="48.8" startY="272.2" endX="54.6" endY="270.7">
+<Stroke color="#7B858F" thickness="2.0" cap="ROUND"/>
+</Line>
+<Line startX="42.6" startY="225.0" endX="56.5" endY="225.0">
+<Stroke color="#7B858F" thickness="3.0" cap="ROUND"/>
+</Line>
+<Line startX="48.8" startY="177.8" endX="54.6" endY="179.3">
+<Stroke color="#7B858F" thickness="2.0" cap="ROUND"/>
+</Line>
+<Line startX="67.1" startY="133.8" endX="72.2" endY="136.8">
+<Stroke color="#7B858F" thickness="2.0" cap="ROUND"/>
+</Line>
+<Line startX="96.0" startY="96.0" endX="100.2" endY="100.2">
+<Stroke color="#7B858F" thickness="2.0" cap="ROUND"/>
+</Line>
+<Line startX="133.8" startY="67.1" endX="136.8" endY="72.2">
+<Stroke color="#7B858F" thickness="2.0" cap="ROUND"/>
+</Line>
+<Line startX="177.8" startY="48.8" endX="179.3" endY="54.6">
+<Stroke color="#7B858F" thickness="2.0" cap="ROUND"/>
+</Line>
+</PartDraw>
+<PartText x="200" y="60" width="50" height="28">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="media" size="21.8" color="#B4BCC6">0</Font>
+</Text>
+</PartText>
+<PartText x="351" y="211" width="50" height="28">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="media" size="21.8" color="#B4BCC6">6</Font>
+</Text>
+</PartText>
+<PartText x="200" y="362" width="50" height="28">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="media" size="21.8" color="#B4BCC6">12</Font>
+</Text>
+</PartText>
+<PartText x="50" y="211" width="50" height="28">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="media" size="21.8" color="#B4BCC6">18</Font>
+</Text>
+</PartText>
+<PartDraw x="0" y="0" width="450" height="450" pivotX="0.5" pivotY="0.5">
+<Transform target="angle" value="[HOUR_0_23] * 15 + [MINUTE] * 0.25"/>
+<RoundRectangle x="221.0" y="5.0" width="7.9" height="39.6" cornerRadiusX="4.0" cornerRadiusY="4.0">
+<Fill color="#FFFFFF"/>
+</RoundRectangle>
+</PartDraw>
+<PartText x="126" y="107" width="198" height="26">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="media" size="19.8" color="#B4BCC6"><Upper><Template>%s %s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/><Parameter expression="[MONTH_S]"/></Template></Upper></Font>
+</Text>
+</PartText>
+<Group name="g1" x="0" y="0" width="450" height="450">
+<ListConfiguration id="letra">
+<ListOption id="0">
+<DigitalClock x="81" y="122" width="287" height="113">
+<TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="113">
+<Font family="normal" size="87.2" color="#FFFFFF"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="1">
+<DigitalClock x="81" y="122" width="287" height="113">
+<TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="113">
+<Font family="fina" size="87.2" color="#FFFFFF"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="2">
+<DigitalClock x="81" y="124" width="287" height="111">
+<TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="111">
+<Font family="redonda" size="85.5" color="#FFFFFF"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="3">
+<DigitalClock x="81" y="125" width="287" height="108">
+<TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="108">
+<Font family="estrecha" size="82.9" color="#FFFFFF"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="4">
+<DigitalClock x="81" y="137" width="287" height="84">
+<TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="84">
+<Font family="futurista" size="64.5" color="#FFFFFF"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+<ListOption id="5">
+<DigitalClock x="81" y="127" width="287" height="104">
+<TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="287" height="104">
+<Font family="SYNC_TO_DEVICE" size="80.2" color="#FFFFFF" weight="BOLD"/>
+</TimeText>
+</DigitalClock>
+</ListOption>
+</ListConfiguration>
+</Group>
+<ComplicationSlot x="0" y="0" width="450" height="450" slotId="1" displayName="hueco_1" supportedTypes="RANGED_VALUE EMPTY">
+<DefaultProviderPolicy primaryProvider="es.tacografo.descansos/es.tacografo.descansos.Esfera" primaryProviderType="RANGED_VALUE" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
+<BoundingBox x="139" y="222" width="172" height="46"/>
+<Complication type="RANGED_VALUE">
+<Group name="g9" x="0" y="0" width="450" height="450">
+<BooleanConfiguration id="auto">
+<BooleanOption id="TRUE">
+<Condition>
+<Expressions>
+<Expression name="c0">[COMPLICATION.RANGED_VALUE_MAX] == 1000</Expression>
+<Expression name="c1">[COMPLICATION.RANGED_VALUE_MAX] == 1001</Expression>
+<Expression name="c2">[COMPLICATION.RANGED_VALUE_MAX] == 1002</Expression>
+<Expression name="c3">[COMPLICATION.RANGED_VALUE_MAX] == 1003</Expression>
+<Expression name="c4">[COMPLICATION.RANGED_VALUE_MAX] == 1005</Expression>
+</Expressions>
+<Compare expression="c0">
+<Group name="g2" x="0" y="0" width="450" height="450">
+<PartImage x="154" y="228" width="34" height="34" tintColor="#FF7A59">
+<Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+</PartImage>
+<PartText x="194" y="218" width="129" height="54">
+<Text align="START" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="41.6" color="#FF7A59"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Compare>
+<Compare expression="c1">
+<Group name="g3" x="0" y="0" width="450" height="450">
+<PartImage x="154" y="228" width="34" height="34" tintColor="#F2C14E">
+<Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+</PartImage>
+<PartText x="194" y="218" width="129" height="54">
+<Text align="START" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="41.6" color="#F2C14E"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Compare>
+<Compare expression="c2">
+<Group name="g4" x="0" y="0" width="450" height="450">
+<PartImage x="154" y="228" width="34" height="34" tintColor="#6FB1FF">
+<Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+</PartImage>
+<PartText x="194" y="218" width="129" height="54">
+<Text align="START" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="41.6" color="#6FB1FF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Compare>
+<Compare expression="c3">
+<Group name="g5" x="0" y="0" width="450" height="450">
+<PartImage x="154" y="228" width="34" height="34" tintColor="#4CD08A">
+<Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+</PartImage>
+<PartText x="194" y="218" width="129" height="54">
+<Text align="START" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="41.6" color="#4CD08A"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Compare>
+<Compare expression="c4">
+<Group name="g6" x="0" y="0" width="450" height="450">
+<PartImage x="154" y="228" width="34" height="34" tintColor="#FF4D4D">
+<Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+</PartImage>
+<PartText x="194" y="218" width="129" height="54">
+<Text align="START" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="41.6" color="#FF4D4D"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Compare>
+<Default>
+<Group name="g7" x="0" y="0" width="450" height="450">
+<PartImage x="154" y="228" width="34" height="34" tintColor="#B4BCC6">
+<Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+</PartImage>
+<PartText x="194" y="218" width="129" height="54">
+<Text align="START" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="41.6" color="#B4BCC6"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Default>
+</Condition>
+</BooleanOption>
+<BooleanOption id="FALSE">
+<Group name="g8" x="0" y="0" width="450" height="450">
+<PartImage x="154" y="228" width="34" height="34" tintColor="[CONFIGURATION.color.0]">
+<Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+</PartImage>
+<PartText x="194" y="218" width="129" height="54">
+<Text align="START" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="41.6" color="[CONFIGURATION.color.0]"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</BooleanOption>
+</BooleanConfiguration>
+</Group>
+</Complication>
+</ComplicationSlot>
+<ComplicationSlot x="101" y="275" width="248" height="26" slotId="2" displayName="hueco_2" supportedTypes="LONG_TEXT EMPTY">
+<DefaultProviderPolicy primaryProvider="es.tacografo.descansos/es.tacografo.descansos.Esfera" primaryProviderType="LONG_TEXT" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
+<BoundingBox x="0" y="0" width="248" height="26"/>
+<Complication type="LONG_TEXT">
+<PartText x="0" y="-1" width="248" height="26">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="texto" size="19.8" color="#B4BCC6"><Template>%s %s<Parameter expression="[COMPLICATION.TITLE]"/><Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+</Complication>
+</ComplicationSlot>
+<ComplicationSlot x="158" y="304" width="61" height="61" slotId="3" displayName="hueco_3" supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+<DefaultProviderPolicy defaultSystemProvider="HEART_RATE" defaultSystemProviderType="SHORT_TEXT"/>
+<BoundingOval x="0" y="0" width="61" height="61"/>
+<Complication type="SHORT_TEXT">
+<PartDraw x="0" y="0" width="61" height="61" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Ellipse x="0.0" y="0.0" width="61.5" height="61.5">
+<Fill color="#1A2026"/>
+</Ellipse>
+</PartDraw>
+<Condition>
+<Expressions>
+<Expression name="c0">[COMPLICATION.MONOCHROMATIC_IMAGE] != null</Expression>
+<Expression name="c1">[COMPLICATION.TITLE] != null</Expression>
+</Expressions>
+<Compare expression="c0">
+<Group name="g10" x="0" y="0" width="450" height="450">
+<PartImage x="18" y="5" width="26" height="26" tintColor="[CONFIGURATION.color.1]">
+<Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+</PartImage>
+<PartText x="2" y="30" width="57" height="28">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="media" size="21.8" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Compare>
+<Compare expression="c1">
+<Group name="g11" x="0" y="0" width="450" height="450">
+<PartText x="5" y="8" width="52" height="22">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="media" size="16.9" color="[CONFIGURATION.color.1]"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="2" y="30" width="57" height="28">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="media" size="21.8" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Compare>
+<Default>
+<Group name="g12" x="0" y="0" width="450" height="450">
+<PartText x="2" y="15" width="57" height="31">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="media" size="23.8" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Default>
+</Condition>
+</Complication>
+<Complication type="RANGED_VALUE">
+<PartDraw x="0" y="0" width="61" height="61" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Ellipse x="0.0" y="0.0" width="61.5" height="61.5">
+<Fill color="#1A2026"/>
+</Ellipse>
+</PartDraw>
+<PartDraw x="0" y="0" width="61" height="61" >
+<Arc centerX="30.7" centerY="30.7" width="53.5" height="53.5" startAngle="0" endAngle="360">
+<Stroke color="#2B333B" thickness="5.0" cap="ROUND"/>
+</Arc>
+<Arc centerX="30.7" centerY="30.7" width="53.5" height="53.5" startAngle="0" endAngle="1">
+<Stroke color="[CONFIGURATION.color.0]" thickness="5.0" cap="ROUND"/>
+<Transform target="endAngle" value="clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.002, 0.9999) * 360"/>
+</Arc>
+</PartDraw>
+<Condition>
+<Expressions>
+<Expression name="c0">[COMPLICATION.MONOCHROMATIC_IMAGE] != null</Expression>
+</Expressions>
+<Compare expression="c0">
+<Group name="g13" x="0" y="0" width="450" height="450">
+<PartImage x="20" y="9" width="22" height="22" tintColor="[CONFIGURATION.color.1]">
+<Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+</PartImage>
+<PartText x="7" y="30" width="48" height="26">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="media" size="19.8" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Compare>
+<Default>
+<Group name="g14" x="0" y="0" width="450" height="450">
+<PartText x="7" y="17" width="48" height="28">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="media" size="21.8" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Default>
+</Condition>
+</Complication>
+<Complication type="MONOCHROMATIC_IMAGE">
+<PartDraw x="0" y="0" width="61" height="61" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Ellipse x="0.0" y="0.0" width="61.5" height="61.5">
+<Fill color="#1A2026"/>
+</Ellipse>
+</PartDraw>
+<PartImage x="15" y="15" width="31" height="31" tintColor="[CONFIGURATION.color.1]">
+<Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+</PartImage>
+</Complication>
+<Complication type="SMALL_IMAGE">
+<PartDraw x="0" y="0" width="61" height="61" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Ellipse x="0.0" y="0.0" width="61.5" height="61.5">
+<Fill color="#1A2026"/>
+</Ellipse>
+</PartDraw>
+<PartImage x="11" y="11" width="40" height="40">
+<Image resource="[COMPLICATION.SMALL_IMAGE]"/>
+</PartImage>
+</Complication>
+</ComplicationSlot>
+<ComplicationSlot x="231" y="304" width="61" height="61" slotId="4" displayName="hueco_4" supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY">
+<DefaultProviderPolicy defaultSystemProvider="WATCH_BATTERY" defaultSystemProviderType="SHORT_TEXT"/>
+<BoundingOval x="0" y="0" width="61" height="61"/>
+<Complication type="SHORT_TEXT">
+<PartDraw x="0" y="0" width="61" height="61" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Ellipse x="0.0" y="0.0" width="61.5" height="61.5">
+<Fill color="#1A2026"/>
+</Ellipse>
+</PartDraw>
+<Condition>
+<Expressions>
+<Expression name="c0">[COMPLICATION.MONOCHROMATIC_IMAGE] != null</Expression>
+<Expression name="c1">[COMPLICATION.TITLE] != null</Expression>
+</Expressions>
+<Compare expression="c0">
+<Group name="g15" x="0" y="0" width="450" height="450">
+<PartImage x="18" y="5" width="26" height="26" tintColor="[CONFIGURATION.color.1]">
+<Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+</PartImage>
+<PartText x="2" y="30" width="57" height="28">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="media" size="21.8" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Compare>
+<Compare expression="c1">
+<Group name="g16" x="0" y="0" width="450" height="450">
+<PartText x="5" y="8" width="52" height="22">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="media" size="16.9" color="[CONFIGURATION.color.1]"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="2" y="30" width="57" height="28">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="media" size="21.8" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Compare>
+<Default>
+<Group name="g17" x="0" y="0" width="450" height="450">
+<PartText x="2" y="15" width="57" height="31">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="media" size="23.8" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Default>
+</Condition>
+</Complication>
+<Complication type="RANGED_VALUE">
+<PartDraw x="0" y="0" width="61" height="61" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Ellipse x="0.0" y="0.0" width="61.5" height="61.5">
+<Fill color="#1A2026"/>
+</Ellipse>
+</PartDraw>
+<PartDraw x="0" y="0" width="61" height="61" >
+<Arc centerX="30.7" centerY="30.7" width="53.5" height="53.5" startAngle="0" endAngle="360">
+<Stroke color="#2B333B" thickness="5.0" cap="ROUND"/>
+</Arc>
+<Arc centerX="30.7" centerY="30.7" width="53.5" height="53.5" startAngle="0" endAngle="1">
+<Stroke color="[CONFIGURATION.color.0]" thickness="5.0" cap="ROUND"/>
+<Transform target="endAngle" value="clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.002, 0.9999) * 360"/>
+</Arc>
+</PartDraw>
+<Condition>
+<Expressions>
+<Expression name="c0">[COMPLICATION.MONOCHROMATIC_IMAGE] != null</Expression>
+</Expressions>
+<Compare expression="c0">
+<Group name="g18" x="0" y="0" width="450" height="450">
+<PartImage x="20" y="9" width="22" height="22" tintColor="[CONFIGURATION.color.1]">
+<Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+</PartImage>
+<PartText x="7" y="30" width="48" height="26">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="media" size="19.8" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Compare>
+<Default>
+<Group name="g19" x="0" y="0" width="450" height="450">
+<PartText x="7" y="17" width="48" height="28">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="media" size="21.8" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Default>
+</Condition>
+</Complication>
+<Complication type="MONOCHROMATIC_IMAGE">
+<PartDraw x="0" y="0" width="61" height="61" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Ellipse x="0.0" y="0.0" width="61.5" height="61.5">
+<Fill color="#1A2026"/>
+</Ellipse>
+</PartDraw>
+<PartImage x="15" y="15" width="31" height="31" tintColor="[CONFIGURATION.color.1]">
+<Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+</PartImage>
+</Complication>
+<Complication type="SMALL_IMAGE">
+<PartDraw x="0" y="0" width="61" height="61" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Ellipse x="0.0" y="0.0" width="61.5" height="61.5">
+<Fill color="#1A2026"/>
+</Ellipse>
+</PartDraw>
+<PartImage x="11" y="11" width="40" height="40">
+<Image resource="[COMPLICATION.SMALL_IMAGE]"/>
+</PartImage>
+</Complication>
+</ComplicationSlot>
+</Scene>
+</WatchFace>

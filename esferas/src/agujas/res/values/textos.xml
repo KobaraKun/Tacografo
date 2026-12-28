@@ -1,0 +1,36 @@
+<resources>
+    <string name="op_color">Color</string>
+    <string name="color_0">Coral</string>
+    <string name="color_1">Verde</string>
+    <string name="color_2">Azul</string>
+    <string name="color_3">Amarillo</string>
+    <string name="color_4">Naranja</string>
+    <string name="color_5">Rojo</string>
+    <string name="color_6">Rosa</string>
+    <string name="color_7">Morado</string>
+    <string name="color_8">Turquesa</string>
+    <string name="color_9">Lima</string>
+    <string name="color_10">Blanco</string>
+    <string name="op_fondo">Fondo</string>
+    <string name="fondo_0">Negro</string>
+    <string name="fondo_1">Grafito</string>
+    <string name="fondo_2">Azul noche</string>
+    <string name="fondo_3">Bosque</string>
+    <string name="fondo_4">Vino</string>
+    <string name="fondo_5">Morado</string>
+    <string name="fondo_6">Café</string>
+    <string name="op_agujas">Agujas</string>
+    <string name="agujas_0">Huecas</string>
+    <string name="agujas_1">Llenas</string>
+    <string name="agujas_2">Finas</string>
+    <string name="agujas_3">Afiladas</string>
+    <string name="op_numeros">Números</string>
+    <string name="numeros_0">Cuatro</string>
+    <string name="numeros_1">Los doce</string>
+    <string name="numeros_2">Sin números</string>
+    <string name="op_segundos">Segundero</string>
+    <string name="op_auto">Color según la actividad</string>
+    <string name="hueco_0">Cuenta atrás</string>
+    <string name="hueco_1">Conducción de hoy</string>
+    <string name="nombre">Descansos · Agujas</string>
+</resources>
