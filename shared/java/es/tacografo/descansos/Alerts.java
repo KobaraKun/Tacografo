@@ -8,8 +8,13 @@ import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
 import android.os.Build;
 import java.time.ZoneId;
+import java.util.List;
 
 /** Programa el siguiente aviso y mantiene la notificacion con la cuenta atras. */
 public class Alerts extends BroadcastReceiver {
@@ -17,12 +22,32 @@ public class Alerts extends BroadcastReceiver {
     private static final String CH_ALERT = "avisos", CH_NOW = "actual";
     private static final int ID_NOW = 1, ID_ALERT = 2, ID_UPDATE = 3, ID_TEST = 4;
 
+    /** Simbolos del tacografo, en el orden de Engine. */
+    static final int[] ICONS = {R.drawable.ic_conducir, R.drawable.ic_trabajo, R.drawable.ic_disponible,
+            R.drawable.ic_descanso, R.drawable.ic_hueco};
+
+    /** Pone el simbolo de la actividad en la barra de estado y, en su color, dentro de la notificacion. */
+    private static Notification.Builder icon(Context c, Notification.Builder b, List<Engine.Ev> l, long now) {
+        Engine.Status s = Engine.compute(l, now, ZoneId.systemDefault());
+        if (s.empty) return b;
+        Bitmap m = Bitmap.createBitmap(144, 144, Bitmap.Config.ARGB_8888);
+        Canvas g = new Canvas(m);
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        p.setColor(RingView.COLORS[s.act]);
+        g.drawRoundRect(0, 0, 144, 144, 44, 44, p);
+        Drawable d = c.getDrawable(ICONS[s.act]).mutate();
+        d.setTint(0xFF101418);
+        d.setBounds(28, 28, 116, 116);
+        d.draw(g);
+        return b.setSmallIcon(ICONS[s.act]).setColor(RingView.COLORS[s.act]).setLargeIcon(m);
+    }
+
     @Override public void onReceive(Context c, Intent i) {
         if (FIRE.equals(i.getAction())) {
             Notification.Builder b = base(c, CH_ALERT)
                     .setContentTitle(i.getStringExtra("t")).setContentText(i.getStringExtra("x"))
                     .setCategory(Notification.CATEGORY_ALARM).setAutoCancel(true);
-            manager(c).notify(ID_ALERT, b.build());
+            manager(c).notify(ID_ALERT, icon(c, b, Store.real(c), System.currentTimeMillis()).build());
         }
         if (Intent.ACTION_MY_PACKAGE_REPLACED.equals(i.getAction())) manager(c).cancel(ID_UPDATE);
         Update.plan(c);
@@ -31,8 +56,9 @@ public class Alerts extends BroadcastReceiver {
 
     /** Aviso del modo prueba: suena y vibra igual que uno real. */
     static void test(Context c, String title, String text) {
-        manager(c).notify(ID_TEST, base(c, CH_ALERT).setContentTitle("PRUEBA: " + title).setContentText(text)
-                .setCategory(Notification.CATEGORY_ALARM).setAutoCancel(true).build());
+        Notification.Builder b = base(c, CH_ALERT).setContentTitle("PRUEBA: " + title).setContentText(text)
+                .setCategory(Notification.CATEGORY_ALARM).setAutoCancel(true);
+        manager(c).notify(ID_TEST, icon(c, b, Store.load(c), Store.now(c)).build());
     }
 
     static void update(Context c, String title, String text, Intent open) {
@@ -62,11 +88,13 @@ public class Alerts extends BroadcastReceiver {
         if (s.empty) { manager(c).cancel(ID_NOW); return; }
         Notification.Builder b = base(c, CH_NOW)
                 .setContentTitle(Engine.NAMES[s.act])
-                .setContentText(s.mainLabel + " · " + Engine.clock(s.mainAt))
+                .setContentText(s.mainLabel.replace("Empezar descanso", "Descanso")
+                        + (s.over ? " · era a las " : s.goal || s.mainLabel.startsWith("Límite") ? " a las " : " antes de las ")
+                        + Engine.clock(s.mainAt))
                 .setOngoing(true).setOnlyAlertOnce(true);
         if (s.mainAt > System.currentTimeMillis())
             b.setWhen(s.mainAt).setShowWhen(true).setUsesChronometer(true).setChronometerCountDown(true);
-        manager(c).notify(ID_NOW, b.build());
+        manager(c).notify(ID_NOW, icon(c, b, Store.real(c), System.currentTimeMillis()).build());
     }
 
     private static NotificationManager manager(Context c) {

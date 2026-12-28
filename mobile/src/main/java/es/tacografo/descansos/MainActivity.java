@@ -75,8 +75,6 @@ public class MainActivity extends Activity {
     }
 
     private static final int CARD = 0xFF1E242B, LINK = RingView.COLORS[Engine.AVAIL], DARK = 0xFF101418;
-    private static final int[] ICONS = {R.drawable.ic_conducir, R.drawable.ic_trabajo, R.drawable.ic_disponible,
-            R.drawable.ic_descanso, R.drawable.ic_hueco};
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -247,7 +245,7 @@ public class MainActivity extends Activity {
 
     private ImageView icon(int type, int color) {
         ImageView v = new ImageView(this);
-        v.setImageResource(ICONS[type]);
+        v.setImageResource(Alerts.ICONS[type]);
         v.setColorFilter(color);
         return v;
     }
