@@ -1,5 +1,60 @@
+Physical size: 454x454
+Physical density: 320
+14
+Mon Dec 28 14:46:03 UTC 2026
+
 Performing Streamed Install
 Success
 
-True
-cierres False
+foto r-0vacio
+[('Sin actividad', '[0,0][454,454]')]
+Activity }
+Status: ok
+LaunchState: COLD
+Activity: com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity
+TotalTime: 799
+WaitTime: 800
+Complete
+
+foto r-1conduciendo
+[('Conducción. Pausa de 45 min: 1:49', '[0,0][454,454]')]
+foto r-2menu
+[('Conducción. Pausa de 45 min: 1:49', '[0,0][454,454]'), ('Conducir', '[51,51][221,221]'), ('Descanso', '[233,51][403,221]'), ('Trabajo', '[51,233][221,403]'), ('Dispon.', '[233,233][403,403]'), ('v1.999', '[45,409][409,454]')]
+Activity }
+Status: ok
+LaunchState: COLD
+Activity: com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity
+TotalTime: 785
+WaitTime: 786
+Complete
+
+foto r-3descanso
+tivity }
+Status: ok
+LaunchState: COLD
+Activity: com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity
+TotalTime: 1189
+WaitTime: 1191
+Complete
+
+foto r-4pausa
+foto r-5alarma
+[('100%', '[183,62][272,100]'), ('02&#10;47', '[147,117][307,337]'), ('Mon 28', '[179,354][275,392]'), ('Unread notification', '[209,395][245,431]')]
+suena False
+foto r-6esfera
+    NotificationRecord(0x083631d0: pkg=es.tacografo.descansos user=UserHandle{0} id=5 tag=null importance=4 key=0|es.tacografo.descansos|5|null|10115: Notification(channel=alarma2 shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x1e2 color=0xff4cd08a category=alarm groupKey=alarma2 actions=2 vis=PRIVATE))
+      icon=Icon(typ=RESOURCE pkg=es.tacografo.descansos id=0x7f040016)
+                android.title=String (Pausa completa)
+                android.text=String (45 min hechos)
+                android.title=String (AmbientService)
+                android.text=String (AmbientService)
+    NotificationRecord(0x041404b7: pkg=es.tacografo.descansos user=UserHandle{0} id=1 tag=null importance=2 key=0|es.tacografo.descansos|1|null|10115: Notification(channel=actual shortcut=null contentView=null vibrate=null sound=null defaults=0x0 flags=0x10a color=0xff4cd08a groupKey=actual actions=3 vis=PRIVATE))
+      icon=Icon(typ=RESOURCE pkg=es.tacografo.descansos id=0x7f040016)
+                android.title=String (Descanso · pausa hecha)
+                android.text=String (3 h de descanso a las 17:02)
+                android.title=String (Serial console enabled)
+                android.text=String (Performance is impacted. To disable, check bootloader.)
+                android.title=String (Configure AT Translated Set 2 keyboard)
+                android.text=String (Tap to select language and layout)
+
+cierres False 
