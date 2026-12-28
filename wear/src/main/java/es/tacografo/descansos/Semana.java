@@ -7,6 +7,6 @@ import androidx.wear.watchface.complications.data.ComplicationType;
 public class Semana extends Fuente {
     @Override ComplicationData make(ComplicationType type, Engine.Status s, long now) {
         long d = s == null ? 1112 * Engine.MIN : s.empty ? 0 : s.weekDrive;
-        return data(type, plain(Engine.hm(d, false)), "Semana", d / Engine.MIN, 3360, R.drawable.ic_conducir, "Conducción de la semana " + Engine.hm(d, false));
+        return data(type, plain(Engine.hm(d, false)), "semana", d / Engine.MIN, 3360, R.drawable.ic_conducir, "Conducción de la semana " + Engine.hm(d, false));
     }
 }

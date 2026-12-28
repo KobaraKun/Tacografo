@@ -7,6 +7,6 @@ import androidx.wear.watchface.complications.data.ComplicationType;
 public class Hoy extends Fuente {
     @Override ComplicationData make(ComplicationType type, Engine.Status s, long now) {
         long d = s == null ? 290 * Engine.MIN : s.empty ? 0 : s.dayDrive;
-        return data(type, plain(Engine.hm(d, false)), "Hoy", d / Engine.MIN, d > 9 * Engine.H ? 600 : 540, R.drawable.ic_conducir, "Conducción de hoy " + Engine.hm(d, false));
+        return data(type, plain(Engine.hm(d, false)), "hoy", d / Engine.MIN, d > 9 * Engine.H ? 600 : 540, R.drawable.ic_conducir, "Conducción de hoy " + Engine.hm(d, false));
     }
 }
