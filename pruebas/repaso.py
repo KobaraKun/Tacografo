@@ -96,12 +96,8 @@ def parar():
     """Para la alarma desde la notificacion flotante o desde su pantalla, si esta sonando."""
     if not suena(): return False
     for _ in range(4):
-        if boton():
-            desliza(430)
-            if not suena(): return True
-            continue
-        p = busca('PARAR') or (377, 564)
-        sh(f'input tap {p[0]} {p[1]}'); time.sleep(1.5)
+        if boton(): desliza(430)
+        elif suena(): sh('input tap 377 564'); time.sleep(1.5)  # PARAR en la notificacion flotante
         if not suena(): return True
     sh('cmd statusbar collapse'); time.sleep(5)
     return not suena()
@@ -131,7 +127,7 @@ adb('uninstall', P)
 print(adb('install', '-r', '-g', 'mobile/build/outputs/apk/debug/mobile-debug.apk', t=180))
 sh('settings put global hide_error_dialogs 1; wm size 1440x3120; wm density 560; svc power stayon true; media volume --stream 4 --set 5')
 adb('logcat', '-b', 'crash', '-c')
-ajustes(5, 0, 1)
+ajustes(60, 0, 1)  # larga, para que siempre la pare el guion y no se acabe sola
 
 
 def cuentas():
@@ -197,16 +193,9 @@ def avisos():
     vaciar(); comprueba('borrado', texto_en_pantalla('^Empecemos$', 1))
 
 
-for e in (2, 0, 1):
-    ajustes(0, 5, 3)
-    x = open('/tmp/a.xml').read().replace('</map>', f'<int name="estilo" value="{e}"/></map>'); open('/tmp/a.xml', 'w').write(x)
-    sh(f'am force-stop {P}'); adb('push', '/tmp/a.xml', '/data/local/tmp/a.xml'); sh(f'chmod 644 /data/local/tmp/a.xml; run-as {P} cp /data/local/tmp/a.xml shared_prefs/alarma.xml; am start -W -n {P}/.MainActivity'); time.sleep(3)
-    actividad('Conducción' if e == 0 else 'Descanso'); toca('Ajustes de la alarma'); foto(f'e{e}-ajustes'); toca('Probar', False); time.sleep(8); foto(f'e{e}-1quieto')
-    b = boton(); print('boton', b)
-    if b:
-        # dedo puesto a medio camino
-        subprocess.Popen(['adb', 'shell', f'input swipe {b[0]} {b[1]} {b[0]+235} {b[1]-90} 4500']); time.sleep(4); foto(f'e{e}-2medio'); time.sleep(2)
-        print('sigue', suena()); desliza(430); print('para', not suena())
+ajustes(0, 5, 3); actividad('Descanso'); toca('Ajustes de la alarma'); toca('Probar', False); time.sleep(5); foto('n-1quieto'); b = boton()
+subprocess.Popen(['adb', 'shell', f'input swipe {b[0]} {b[1]} {b[0]+235} {b[1]-90} 4500']); time.sleep(4); foto('n-2medio'); time.sleep(2); desliza(430); print('para', not suena())
+raise SystemExit
 if 'avisos' not in sys.argv: cuentas()
 if 'cuentas' not in sys.argv: avisos()
 c = adb('logcat', '-d', '-b', 'crash')

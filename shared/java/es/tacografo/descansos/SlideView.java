@@ -13,9 +13,8 @@ import java.util.function.Consumer;
 
 /** Boton que se arrastra hacia cualquier lado y se suelta fuera del anillo. Si se suelta antes, vuelve al centro. */
 final class SlideView extends View {
-    static final int RING = 0, HALO = 1, BOTH = 2;
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final int style, color;
+    private final int color;
     private final Runnable done;
     private final Consumer<Boolean> ready;
     private final float dp;
@@ -23,9 +22,9 @@ final class SlideView extends View {
     private boolean drag, full;
     private ValueAnimator back;
 
-    SlideView(Context c, int style, int color, Runnable done, Consumer<Boolean> ready) {
+    SlideView(Context c, int color, Runnable done, Consumer<Boolean> ready) {
         super(c);
-        this.style = style; this.color = color; this.done = done; this.ready = ready;
+        this.color = color; this.done = done; this.ready = ready;
         dp = getResources().getDisplayMetrics().density;
         setContentDescription("Parar la alarma");
         setClickable(true); // TalkBack la para con doble toque; un toque normal no hace nada
@@ -37,26 +36,23 @@ final class SlideView extends View {
 
     @Override protected void onDraw(Canvas g) {
         float cx = getWidth() / 2f, cy = getHeight() / 2f, f = progress(), r = 98 * dp;
-        if (style != RING) {
-            float h = (72 + 68 * f) * dp;
-            int a = Math.round(38 + 46 * f);
-            p.setStyle(Paint.Style.FILL);
-            p.setShader(new RadialGradient(cx, cy, h, new int[]{a << 24 | 0xFFFFFF, 0x00FFFFFF}, new float[]{0.15f, 1}, Shader.TileMode.CLAMP));
-            g.drawCircle(cx, cy, h, p);
-            p.setShader(null);
-        }
-        if (style != HALO) {
-            p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(7 * dp); p.setStrokeCap(Paint.Cap.ROUND);
-            p.setColor(RingView.TRACK);
-            g.drawCircle(cx, cy, r, p);
-            if (f > 0.02f) { p.setColor(color); g.drawArc(cx - r, cy - r, cx + r, cy + r, -90, 360 * f, false, p); }
-        }
+        // Halo que crece y anillo que se llena segun se desliza
+        float h = (72 + 68 * f) * dp;
+        int a = Math.round(38 + 46 * f);
+        p.setStyle(Paint.Style.FILL);
+        p.setShader(new RadialGradient(cx, cy, h, new int[]{a << 24 | 0xFFFFFF, 0x00FFFFFF}, new float[]{0.15f, 1}, Shader.TileMode.CLAMP));
+        g.drawCircle(cx, cy, h, p);
+        p.setShader(null);
+        p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(7 * dp); p.setStrokeCap(Paint.Cap.ROUND);
+        p.setColor(RingView.TRACK);
+        g.drawCircle(cx, cy, r, p);
+        if (f > 0.02f) { p.setColor(color); g.drawArc(cx - r, cy - r, cx + r, cy + r, -90, 360 * f, false, p); }
         float x = cx + dx, y = cy + dy, k = 50 * dp, m = 13 * dp;
         p.setStyle(Paint.Style.FILL);
-        p.setColor(style == RING ? 0xFFFFFFFF : RingView.ALERT);
+        p.setColor(0xFFFFFFFF);
         g.drawCircle(x, y, k, p);
         p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(4.5f * dp); p.setStrokeCap(Paint.Cap.ROUND);
-        p.setColor(style == RING ? 0xFF101418 : 0xFFFFFFFF);
+        p.setColor(0xFF101418);
         g.drawLine(x - m, y - m, x + m, y + m, p);
         g.drawLine(x + m, y - m, x - m, y + m, p);
     }

@@ -57,7 +57,7 @@ public class Alerts extends BroadcastReceiver {
         }
         if (CHECK.equals(i.getAction())) {
             note(c, "retraso", (int) Math.min(100_000, System.currentTimeMillis() - i.getLongExtra("at", 0)));
-            ring(c, "Revisión del móvil", "Pulsa PARAR y vuelve a la app para ver el resultado", 0);
+            ring(c, "Revisión del móvil", "Párala y vuelve a la app para ver el resultado", 0);
             return;
         }
         if (HUSH.equals(i.getAction())) { hush(c); return; }
@@ -146,10 +146,23 @@ public class Alerts extends BroadcastReceiver {
         else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, p);
     }
 
+    /** Prueba desde los ajustes: suena y se enseña la pantalla entera, sin la notificacion flotante encima. */
+    static void preview(Context c) {
+        String t = "PRUEBA: Pausa completa", x = "Así te avisará la app";
+        int left = Ring.Settings.repeats(c);
+        hush(c);
+        c.startForegroundService(new Intent(c, Ring.class).putExtra("t", t).putExtra("x", x).putExtra("n", left).putExtra("s", true));
+        c.startActivity(new Intent(c, RingActivity.class).putExtra("t", t).putExtra("x", x).putExtra("n", left));
+    }
+
     static Notification ringing(Context c, String title, String text, int left, boolean now, boolean again) {
+        return ringing(c, title, text, left, now, again, false);
+    }
+
+    static Notification ringing(Context c, String title, String text, int left, boolean now, boolean again, boolean shown) {
         int f = PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE, every = Ring.Settings.every(c);
         PendingIntent stop = PendingIntent.getBroadcast(c, 30, new Intent(c, Alerts.class).setAction(HUSH), f);
-        Notification.Builder b = icon(c, base(c, now ? CH_ALERT : CH_NOW).setContentTitle(title)
+        Notification.Builder b = icon(c, base(c, now && !shown ? CH_ALERT : CH_NOW).setContentTitle(title)
                 .setContentText(!again ? text : text + " · Vuelve a sonar en " + every + " min")
                 .setCategory(Notification.CATEGORY_ALARM).setAutoCancel(true).setOngoing(now).setDeleteIntent(stop)
                 .setContentIntent(PendingIntent.getActivity(c, 32, new Intent(c, MainActivity.class).putExtra("parar", true)
@@ -158,7 +171,7 @@ public class Alerts extends BroadcastReceiver {
         if (now && every > 0) b.addAction(new Notification.Action.Builder(null, "Posponer " + every + " min",
                 PendingIntent.getBroadcast(c, 31, new Intent(c, Alerts.class).setAction(SNOOZE)
                         .putExtra("t", title).putExtra("x", text).putExtra("n", left), f)).build());
-        if (now) b.setFullScreenIntent(PendingIntent.getActivity(c, 33, new Intent(c, RingActivity.class)
+        if (now && !shown) b.setFullScreenIntent(PendingIntent.getActivity(c, 33, new Intent(c, RingActivity.class)
                 .putExtra("t", title).putExtra("x", text).putExtra("n", left)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP), f), true);
         return b.build();
