@@ -1,10 +1,20 @@
 Performing Streamed Install
 Success
 
+boton (720, 2218)
+sigue True
+para True
+boton (720, 2218)
+sigue True
+para True
+boton (720, 2218)
+sigue True
+para True
 Revision con el movil bloqueado
   bien: suena bloqueado
   bien: pantalla completa
-  bien: parar
+  bien: deslizar poco no la para
+  bien: deslizar la para
   bien: resultado puntual
   bien: resultado sonido
   bien: resultado pantalla
@@ -18,4 +28,4 @@ Botones de la notificacion y cambio de actividad
   bien: icono de cuenta atras
   bien: borrado
   bien: sin cierres
-REPASO CORRECTO: 14 comprobaciones
+REPASO CORRECTO: 15 comprobaciones
