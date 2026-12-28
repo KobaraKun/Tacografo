@@ -63,6 +63,9 @@
 <Arc centerX="225.0" centerY="225.0" width="420.3" height="420.3" startAngle="0" endAngle="360">
 <Stroke color="#2B333B" thickness="14.9" cap="ROUND"/>
 </Arc>
+</PartDraw>
+<PartDraw x="0" y="0" width="450" height="450" >
+<Transform target="alpha" value="[COMPLICATION.RANGED_VALUE_VALUE] &gt; [COMPLICATION.RANGED_VALUE_MIN] ? 255 : 0"/>
 <Arc centerX="225.0" centerY="225.0" width="420.3" height="420.3" startAngle="0" endAngle="1">
 <Stroke color="#FF7A59" thickness="14.9" cap="ROUND"/>
 <Transform target="endAngle" value="clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.002, 0.9999) * 360"/>
@@ -84,6 +87,9 @@
 <Arc centerX="225.0" centerY="225.0" width="420.3" height="420.3" startAngle="0" endAngle="360">
 <Stroke color="#2B333B" thickness="14.9" cap="ROUND"/>
 </Arc>
+</PartDraw>
+<PartDraw x="0" y="0" width="450" height="450" >
+<Transform target="alpha" value="[COMPLICATION.RANGED_VALUE_VALUE] &gt; [COMPLICATION.RANGED_VALUE_MIN] ? 255 : 0"/>
 <Arc centerX="225.0" centerY="225.0" width="420.3" height="420.3" startAngle="0" endAngle="1">
 <Stroke color="#F2C14E" thickness="14.9" cap="ROUND"/>
 <Transform target="endAngle" value="clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.002, 0.9999) * 360"/>
@@ -105,6 +111,9 @@
 <Arc centerX="225.0" centerY="225.0" width="420.3" height="420.3" startAngle="0" endAngle="360">
 <Stroke color="#2B333B" thickness="14.9" cap="ROUND"/>
 </Arc>
+</PartDraw>
+<PartDraw x="0" y="0" width="450" height="450" >
+<Transform target="alpha" value="[COMPLICATION.RANGED_VALUE_VALUE] &gt; [COMPLICATION.RANGED_VALUE_MIN] ? 255 : 0"/>
 <Arc centerX="225.0" centerY="225.0" width="420.3" height="420.3" startAngle="0" endAngle="1">
 <Stroke color="#6FB1FF" thickness="14.9" cap="ROUND"/>
 <Transform target="endAngle" value="clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.002, 0.9999) * 360"/>
@@ -126,6 +135,9 @@
 <Arc centerX="225.0" centerY="225.0" width="420.3" height="420.3" startAngle="0" endAngle="360">
 <Stroke color="#2B333B" thickness="14.9" cap="ROUND"/>
 </Arc>
+</PartDraw>
+<PartDraw x="0" y="0" width="450" height="450" >
+<Transform target="alpha" value="[COMPLICATION.RANGED_VALUE_VALUE] &gt; [COMPLICATION.RANGED_VALUE_MIN] ? 255 : 0"/>
 <Arc centerX="225.0" centerY="225.0" width="420.3" height="420.3" startAngle="0" endAngle="1">
 <Stroke color="#4CD08A" thickness="14.9" cap="ROUND"/>
 <Transform target="endAngle" value="clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.002, 0.9999) * 360"/>
@@ -147,6 +159,9 @@
 <Arc centerX="225.0" centerY="225.0" width="420.3" height="420.3" startAngle="0" endAngle="360">
 <Stroke color="#2B333B" thickness="14.9" cap="ROUND"/>
 </Arc>
+</PartDraw>
+<PartDraw x="0" y="0" width="450" height="450" >
+<Transform target="alpha" value="[COMPLICATION.RANGED_VALUE_VALUE] &gt; [COMPLICATION.RANGED_VALUE_MIN] ? 255 : 0"/>
 <Arc centerX="225.0" centerY="225.0" width="420.3" height="420.3" startAngle="0" endAngle="1">
 <Stroke color="#FF4D4D" thickness="14.9" cap="ROUND"/>
 <Transform target="endAngle" value="clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.002, 0.9999) * 360"/>
@@ -168,6 +183,9 @@
 <Arc centerX="225.0" centerY="225.0" width="420.3" height="420.3" startAngle="0" endAngle="360">
 <Stroke color="#2B333B" thickness="14.9" cap="ROUND"/>
 </Arc>
+</PartDraw>
+<PartDraw x="0" y="0" width="450" height="450" >
+<Transform target="alpha" value="[COMPLICATION.RANGED_VALUE_VALUE] &gt; [COMPLICATION.RANGED_VALUE_MIN] ? 255 : 0"/>
 <Arc centerX="225.0" centerY="225.0" width="420.3" height="420.3" startAngle="0" endAngle="1">
 <Stroke color="#B4BCC6" thickness="14.9" cap="ROUND"/>
 <Transform target="endAngle" value="clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.002, 0.9999) * 360"/>
@@ -191,6 +209,9 @@
 <Arc centerX="225.0" centerY="225.0" width="420.3" height="420.3" startAngle="0" endAngle="360">
 <Stroke color="#2B333B" thickness="14.9" cap="ROUND"/>
 </Arc>
+</PartDraw>
+<PartDraw x="0" y="0" width="450" height="450" >
+<Transform target="alpha" value="[COMPLICATION.RANGED_VALUE_VALUE] &gt; [COMPLICATION.RANGED_VALUE_MIN] ? 255 : 0"/>
 <Arc centerX="225.0" centerY="225.0" width="420.3" height="420.3" startAngle="0" endAngle="1">
 <Stroke color="[CONFIGURATION.color.0]" thickness="14.9" cap="ROUND"/>
 <Transform target="endAngle" value="clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.002, 0.9999) * 360"/>
@@ -340,6 +361,9 @@
 <Arc centerX="35.7" centerY="35.7" width="63.4" height="63.4" startAngle="0" endAngle="360">
 <Stroke color="#2B333B" thickness="5.0" cap="ROUND"/>
 </Arc>
+</PartDraw>
+<PartDraw x="0" y="0" width="71" height="71" >
+<Transform target="alpha" value="[COMPLICATION.RANGED_VALUE_VALUE] &gt; [COMPLICATION.RANGED_VALUE_MIN] ? 255 : 0"/>
 <Arc centerX="35.7" centerY="35.7" width="63.4" height="63.4" startAngle="0" endAngle="1">
 <Stroke color="[CONFIGURATION.color.0]" thickness="5.0" cap="ROUND"/>
 <Transform target="endAngle" value="clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.002, 0.9999) * 360"/>
@@ -458,6 +482,9 @@
 <Arc centerX="35.7" centerY="35.7" width="63.4" height="63.4" startAngle="0" endAngle="360">
 <Stroke color="#2B333B" thickness="5.0" cap="ROUND"/>
 </Arc>
+</PartDraw>
+<PartDraw x="0" y="0" width="71" height="71" >
+<Transform target="alpha" value="[COMPLICATION.RANGED_VALUE_VALUE] &gt; [COMPLICATION.RANGED_VALUE_MIN] ? 255 : 0"/>
 <Arc centerX="35.7" centerY="35.7" width="63.4" height="63.4" startAngle="0" endAngle="1">
 <Stroke color="[CONFIGURATION.color.0]" thickness="5.0" cap="ROUND"/>
 <Transform target="endAngle" value="clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.002, 0.9999) * 360"/>
@@ -576,6 +603,9 @@
 <Arc centerX="35.7" centerY="35.7" width="63.4" height="63.4" startAngle="0" endAngle="360">
 <Stroke color="#2B333B" thickness="5.0" cap="ROUND"/>
 </Arc>
+</PartDraw>
+<PartDraw x="0" y="0" width="71" height="71" >
+<Transform target="alpha" value="[COMPLICATION.RANGED_VALUE_VALUE] &gt; [COMPLICATION.RANGED_VALUE_MIN] ? 255 : 0"/>
 <Arc centerX="35.7" centerY="35.7" width="63.4" height="63.4" startAngle="0" endAngle="1">
 <Stroke color="[CONFIGURATION.color.0]" thickness="5.0" cap="ROUND"/>
 <Transform target="endAngle" value="clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.002, 0.9999) * 360"/>

@@ -49,7 +49,7 @@
 </PartDraw>
 <ComplicationSlot x="0" y="0" width="450" height="450" slotId="0" displayName="hueco_0" supportedTypes="PHOTO_IMAGE EMPTY">
 <DefaultProviderPolicy primaryProvider="es.tacografo.descansos/es.tacografo.descansos.Disco" primaryProviderType="PHOTO_IMAGE" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
-<BoundingArc centerX="225" centerY="225" width="406.4" height="406.4" thickness="29.7" startAngle="0" endAngle="360"/>
+<BoundingOval x="0" y="0" width="450" height="450"/>
 <Variant mode="AMBIENT" target="alpha" value="150"/>
 <Complication type="PHOTO_IMAGE">
 <PartImage x="0" y="0" width="450" height="450">
@@ -388,6 +388,9 @@
 <Arc centerX="30.7" centerY="30.7" width="53.5" height="53.5" startAngle="0" endAngle="360">
 <Stroke color="#2B333B" thickness="5.0" cap="ROUND"/>
 </Arc>
+</PartDraw>
+<PartDraw x="0" y="0" width="61" height="61" >
+<Transform target="alpha" value="[COMPLICATION.RANGED_VALUE_VALUE] &gt; [COMPLICATION.RANGED_VALUE_MIN] ? 255 : 0"/>
 <Arc centerX="30.7" centerY="30.7" width="53.5" height="53.5" startAngle="0" endAngle="1">
 <Stroke color="[CONFIGURATION.color.0]" thickness="5.0" cap="ROUND"/>
 <Transform target="endAngle" value="clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.002, 0.9999) * 360"/>
@@ -506,6 +509,9 @@
 <Arc centerX="30.7" centerY="30.7" width="53.5" height="53.5" startAngle="0" endAngle="360">
 <Stroke color="#2B333B" thickness="5.0" cap="ROUND"/>
 </Arc>
+</PartDraw>
+<PartDraw x="0" y="0" width="61" height="61" >
+<Transform target="alpha" value="[COMPLICATION.RANGED_VALUE_VALUE] &gt; [COMPLICATION.RANGED_VALUE_MIN] ? 255 : 0"/>
 <Arc centerX="30.7" centerY="30.7" width="53.5" height="53.5" startAngle="0" endAngle="1">
 <Stroke color="[CONFIGURATION.color.0]" thickness="5.0" cap="ROUND"/>
 <Transform target="endAngle" value="clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.002, 0.9999) * 360"/>

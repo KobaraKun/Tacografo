@@ -39,6 +39,8 @@ def texto(x, base, talla, que, color='#FFFFFF', letra='media', w=300, ali='CENTE
 TEXTO, TITULO = ('%s', '[COMPLICATION.TEXT]'), ('%s', '[COMPLICATION.TITLE]')
 FECHA = ('%s %s %s', '[DAY_OF_WEEK_S]', '[DAY]', '[MONTH_S]'); FECHA2 = ('%s %s', '[DAY_OF_WEEK_S]', '[DAY]')
 def icono(x, y, t, color): return f'<PartImage x="{e(x - t / 2)}" y="{e(y - t / 2)}" width="{e(t)}" height="{e(t)}" tintColor="{color}"><Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/></PartImage>'
+LLENO = f'<Transform target="alpha" value="{q(V + " > " + MIN + " ? 255 : 0")}"/>'
+def avance(r, color, g, cx=227, cy=227, w=454, h=454): return dibuja(arco(r, 0, 1, color, g, cx, cy, fin=f'{PARTE} * 360'), LLENO, 0, 0, w, h)
 cuenta = [0]
 def grupo(cuerpo, extra=''):
     cuenta[0] += 1
@@ -69,7 +71,7 @@ def hueco(id_, nombre, forma, tipos, fuente, sistema, x=0, y=0, w=454, h=454, ex
     return (f'<ComplicationSlot x="{e(x)}" y="{e(y)}" width="{e(w)}" height="{e(h)}" slotId="{id_}" displayName="{res(f"hueco_{id_}", nombre)}" supportedTypes="{" ".join(tipos)} EMPTY">'
             f'<DefaultProviderPolicy {prim}defaultSystemProvider="{sistema[0]}" defaultSystemProviderType="{sistema[1]}"/>{forma}{extra}{c}</ComplicationSlot>')
 def ovalo(x, y, r): return f'<BoundingOval x="{e(x - r)}" y="{e(y - r)}" width="{e(2 * r)}" height="{e(2 * r)}"/>'
-def borde(r, g): return f'<BoundingArc centerX="225" centerY="225" width="{n(2 * r)}" height="{n(2 * r)}" thickness="{n(g)}" startAngle="0" endAngle="360"/>'
+# Nada de BoundingArc: el Galaxy Watch recorta el dibujo a ese arco y lo deja en un trozo. Mejor el circulo entero (TODO).
 def cuadro(x, y, w, h): return f'<BoundingBox x="{e(x)}" y="{e(y)}" width="{e(w)}" height="{e(h)}"/>'
 NADA = ('EMPTY', 'EMPTY')
 def chico(id_, nombre, x, y, sistema, r=36, fondo=True):
@@ -78,7 +80,7 @@ def chico(id_, nombre, x, y, sistema, r=36, fondo=True):
     corto = f + si([('[COMPLICATION.MONOCHROMATIC_IMAGE] != null', grupo(conicono)), ('[COMPLICATION.TITLE] != null', grupo(texto(r, r - 6, 17, TITULO, C1, w=d - 10) + texto(r, r + 21, 22, TEXTO, w=d - 4)))], grupo(texto(r, r + 8, 24, TEXTO, w=d - 4)))
     return hueco(id_, nombre, ovalo(r, r, r), {
         'SHORT_TEXT': corto,
-        'RANGED_VALUE': f + dibuja(arco(r - 4, 0, 360, '#2B333B', 5, r, r) + arco(r - 4, 0, 1, C0, 5, r, r, fin=f'{PARTE} * 360'), '', 0, 0, d, d) + si([('[COMPLICATION.MONOCHROMATIC_IMAGE] != null', grupo(icono(r, r - 11, 22, C1) + texto(r, r + 19, 20, TEXTO, w=d - 14)))], grupo(texto(r, r + 8, 22, TEXTO, w=d - 14))),
+        'RANGED_VALUE': f + dibuja(arco(r - 4, 0, 360, '#2B333B', 5, r, r), '', 0, 0, d, d) + avance(r - 4, C0, 5, r, r, d, d) + si([('[COMPLICATION.MONOCHROMATIC_IMAGE] != null', grupo(icono(r, r - 11, 22, C1) + texto(r, r + 19, 20, TEXTO, w=d - 14)))], grupo(texto(r, r + 8, 22, TEXTO, w=d - 14))),
         'MONOCHROMATIC_IMAGE': f + icono(r, r, r, C1),
         'SMALL_IMAGE': f + f'<PartImage x="{e(r * .35)}" y="{e(r * .35)}" width="{e(r * 1.3)}" height="{e(r * 1.3)}"><Image resource="[COMPLICATION.SMALL_IMAGE]"/></PartImage>',
     }, None, sistema, x - r, y - r, d, d)
@@ -107,13 +109,13 @@ def disco():
     ahora = dibuja(caja(223, 5, 8, 40, 4, '#FFFFFF'), '<Transform target="angle" value="[HOUR_0_23] * 15 + [MINUTE] * 0.25"/>', attr='pivotX="0.5" pivotY="0.5"')
     foto = '<PartImage x="0" y="0" width="450" height="450"><Image resource="[COMPLICATION.PHOTO_IMAGE]"/></PartImage>'
     return color() + fondo() + LETRA() + AUTO(), FONDO + dibuja(arco(205, 0, 360, '#232A31', 28, cap='BUTT')) + \
-        hueco(0, 'Disco de 24 horas', borde(205, 30), {'PHOTO_IMAGE': foto}, ('Disco', 'PHOTO_IMAGE'), NADA, extra=amb(150)) + dibuja(marcas, amb(90)) + nums + ahora + \
+        hueco(0, 'Disco de 24 horas', TODO, {'PHOTO_IMAGE': foto}, ('Disco', 'PHOTO_IMAGE'), NADA, extra=amb(150)) + dibuja(marcas, amb(90)) + nums + ahora + \
         texto(227, 128, 20, FECHA, DIM, w=200, mayus=True) + hora(227, 212, 88, w=290) + \
         hueco(1, 'Cuenta atrás', cuadro(140, 224, 174, 46), {'RANGED_VALUE': segun(lambda c: icono(172, 247, 34, c) + texto(196, 262, 42, TEXTO, c, 'normal', 130, 'START'))}, ('Esfera', 'RANGED_VALUE'), NADA) + \
         apoyo(2, 227, 295, 300, talla=19)(False) + chico(3, 'Dato izquierda', 190, 338, PULSO, 31) + chico(4, 'Dato derecha', 264, 338, PILA, 31)
 
 def gigante():
-    aro = lambda c: dibuja(arco(215, 0, 360, '#2B333B', 10) + arco(215, 0, 1, c, 10, fin=f'{PARTE} * 360'))
+    aro = lambda c: dibuja(arco(215, 0, 360, '#2B333B', 10)) + avance(215, c, 10)
     pinta = lambda c: aro(c) + hora(186, 364, 190, c, 'mm', 290) + icono(352, 150, 38, c) + texto(352, 196, 36, TEXTO, letra='normal', w=110) + texto(352, 222, 18, TITULO, DIM, w=96)
     return color() + fondo() + LETRA() + AUTO(), FONDO + hueco(0, 'Cuenta atrás', TODO, {'RANGED_VALUE': segun(pinta), 'EMPTY': hora(186, 364, 190, C0, 'mm', 290)}, ('Esfera', 'RANGED_VALUE'), NADA).replace(' EMPTY EMPTY"', ' EMPTY"') + \
         hora(186, 216, 190, formato='hh', w=290) + texto(352, 262, 22, FECHA2, DIM, w=110, mayus=True) + chico(1, 'Dato', 350, 308, PULSO, 32)
@@ -122,7 +124,7 @@ MANILLAS = [('hueca', 'Huecas'), ('llena', 'Llenas'), ('fina', 'Finas'), ('punta
 def agujas():
     marcas = ''.join(raya(i * 6, 218, 200 if i % 5 == 0 else 210, C0 if i % 15 == 0 else '#FFFFFF' if i % 5 == 0 else '#6A747E', 6 if i % 5 == 0 else 2) for i in range(60))
     num = lambda horas, t, r: ''.join(texto(punto(h * 30, r)[0], punto(h * 30, r)[1] + t * .3555, t, str(h), letra='normal', w=80) for h in horas)
-    reloj = lambda x, y, col, dentro: dibuja(bola(x, y, 56, '#12161A'), amb(0)) + dibuja(arco(47, 0, 360, '#2B333B', 8, x, y) + arco(47, 0, 1, col, 8, x, y, fin=f'{PARTE} * 360')) + dentro
+    reloj = lambda x, y, col, dentro: dibuja(bola(x, y, 56, '#12161A'), amb(0)) + dibuja(arco(47, 0, 360, '#2B333B', 8, x, y)) + avance(47, col, 8, x, y) + dentro
     def manecillas(k):
         h, m = f'hora_{k}', f'minuto_{k}'
         return (f'<AnalogClock x="0" y="0" width="450" height="450"><HourHand resource="{h}" x="209" y="95" width="32" height="146" pivotX="0.5" pivotY="0.8904" tintColor="#FFFFFF"/>'
@@ -144,25 +146,25 @@ def cuadro_camion():
     dial += ''.join(texto(punto(a(i / 4.5), 145)[0], punto(a(i / 4.5), 145)[1] + 9.5, 27, str(i), letra='normal', w=50) for i in range(5))
     aguja = f'<PartImage x="{e(215)}" y="{e(46)}" width="{e(24)}" height="{e(181)}" pivotX="0.5" pivotY="1.0" tintColor="{C0}"><Transform target="angle" value="{q("-125 + 250 * " + PARTE)}"/><Image resource="aguja_cuadro"/></PartImage>'
     barra = dibuja(caja(143, 394, 167, 9, 3, '#2B333B') + caja(143, 394, 1, 9, 3, C0, ancho=f'{PARTE} * {167 * K:.1f}') + ''.join(f'<Rectangle x="{n(143 + i * 19 - 4)}" y="{n(392)}" width="{n(4)}" height="{n(13)}"><Fill color="[CONFIGURATION.fondo.0]"/></Rectangle>' for i in range(1, 9)), '', 0, 0)
-    return color() + fondo() + LETRA() + AUTO(), FONDO + dial + hueco(0, 'Aguja de conducción', borde(196, 22), {'RANGED_VALUE': aguja}, ('Seguida', 'RANGED_VALUE'), NADA) + \
+    return color() + fondo() + LETRA() + AUTO(), FONDO + dial + hueco(0, 'Aguja de conducción', TODO, {'RANGED_VALUE': aguja}, ('Seguida', 'RANGED_VALUE'), NADA) + \
         dibuja(bola(227, 227, 62, '#2B333B') + bola(227, 227, 59, '#12161A')) + \
         hueco(1, 'Cuenta atrás', ovalo(62, 62, 60), {'RANGED_VALUE': segun(lambda c: icono(62, 30, 24, c)) + texto(62, 73, 40, TEXTO, letra='normal', w=112) + texto(62, 97, 17, TITULO, DIM, w=96)}, ('Esfera', 'RANGED_VALUE'), NADA, 165, 165, 124, 124) + \
         hora(227, 347, 68, w=240) + texto(227, 378, 20, FECHA, DIM, w=200, mayus=True) + \
         hueco(2, 'Conducción de hoy', cuadro(143, 386, 168, 48), {'RANGED_VALUE': barra + texto(227, 428, 17, ('hoy %s de 9 h', '[COMPLICATION.TEXT]'), DIM, 'texto', 190)}, ('Hoy', 'RANGED_VALUE'), NADA)
 
 def aros():
-    def aro(r, c, y, nombre): return dibuja(arco(r, 0, 360, '#2B333B', 24)) + dibuja(arco(r, 0, 1, c, 24, fin=f'{PARTE} * 360')) + dibuja(bola(150, y - 7, 6, c)) + texto(163, y, 20, nombre, DIM, 'texto', 86, 'START') + texto(306, y, 21, TEXTO, letra='normal', w=70, ali='END')
+    def aro(r, c, y, nombre): return dibuja(arco(r, 0, 360, '#2B333B', 24)) + avance(r, c, 24) + dibuja(bola(150, y - 7, 6, c)) + texto(163, y, 20, nombre, DIM, 'texto', 86, 'START') + texto(306, y, 21, TEXTO, letra='normal', w=70, ali='END')
     temas = [('Clásico', (O, W, B)), ('Fuego', ('#FF5252', '#FF9F2E', '#FFD54A')), ('Mar', ('#3FE0D0', '#4AA8FF', '#7C8CFF')), ('Campo', ('#C6F04A', '#4CD08A', '#2FA58A')), ('Neón', ('#FF4FD8', '#8A6BFF', '#35E0FF')), ('Un color', ('#FFFFFF', '#C3CAD2', '#8A949E'))]
     cfg = f'<ColorConfiguration id="aros" displayName="{res("op_aros", "Color de los aros")}" defaultValue="0">' + ''.join(f'<ColorOption id="{i}" displayName="{res(f"aros_{i}", t)}" colors="{" ".join(c)}"/>' for i, (t, c) in enumerate(temas)) + '</ColorConfiguration>'
     c = lambda i: f'[CONFIGURATION.aros.{i}]'
     return cfg + fondo() + LETRA(), FONDO + \
-        hueco(0, 'Aro de fuera', borde(204, 26), {'RANGED_VALUE': aro(204, c(0), 256, TITULO)}, ('Esfera', 'RANGED_VALUE'), NADA) + \
-        hueco(1, 'Aro del medio', borde(174, 26), {'RANGED_VALUE': aro(174, c(1), 281, TITULO)}, ('Hoy', 'RANGED_VALUE'), NADA) + \
-        hueco(2, 'Aro de dentro', borde(144, 26), {'RANGED_VALUE': aro(144, c(2), 306, TITULO)}, ('Semana', 'RANGED_VALUE'), NADA) + \
+        hueco(0, 'Aro de fuera', TODO, {'RANGED_VALUE': aro(204, c(0), 256, TITULO)}, ('Esfera', 'RANGED_VALUE'), NADA) + \
+        hueco(1, 'Aro del medio', TODO, {'RANGED_VALUE': aro(174, c(1), 281, TITULO)}, ('Hoy', 'RANGED_VALUE'), NADA) + \
+        hueco(2, 'Aro de dentro', TODO, {'RANGED_VALUE': aro(144, c(2), 306, TITULO)}, ('Semana', 'RANGED_VALUE'), NADA) + \
         texto(227, 160, 18, FECHA, DIM, w=170, mayus=True) + hora(227, 222, 66, w=230)
 
 def digital():
-    pinta = lambda c: dibuja(arco(212, 0, 360, '#2B333B', 15) + arco(212, 0, 1, c, 15, fin=f'{PARTE} * 360')) + icono(122, 253, 38, c) + texto(146, 270, 46, TEXTO, c, 'normal', 118, 'START')
+    pinta = lambda c: dibuja(arco(212, 0, 360, '#2B333B', 15)) + avance(212, c, 15) + icono(122, 253, 38, c) + texto(146, 270, 46, TEXTO, c, 'normal', 118, 'START')
     return color() + fondo() + LETRA() + AUTO(), FONDO + hueco(0, 'Cuenta atrás', TODO, {'RANGED_VALUE': segun(pinta)}, ('Esfera', 'RANGED_VALUE'), NADA) + \
         texto(227, 92, 24, FECHA, DIM, w=260, mayus=True) + hora(227, 212, 128, w=390) + apoyo(1, 268, 253, 140, 'START')(True) + \
         chico(2, 'Dato izquierda', 143, 340, PULSO) + chico(3, 'Dato centro', 227, 362, PILA) + chico(4, 'Dato derecha', 311, 340, PASOS)
