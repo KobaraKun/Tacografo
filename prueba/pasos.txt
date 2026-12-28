@@ -1,4 +1,4 @@
-tap Posibles infracciones: NO Posibles infracciones
-tap Vale: NO Vale
-tap Compensación pendiente: NO Compensación pendiente
-tap Ya está hecha: NO Ya está hecha
+toca Compensa antes: 720 1964
+toca h del descanso: 720 1584
+tap Todavía no: 756 1829
+toca Posibles infracciones: 681 1344
