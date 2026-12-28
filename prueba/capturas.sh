@@ -18,10 +18,8 @@ poner(){ adb shell am force-stop $P; echo "<?xml version='1.0' encoding='utf-8'?
 D=$((24*H)); N=$NOW
 baja(){ adb shell input swipe 700 1900 700 1000 700; sleep 1; }
 toca(){ adb shell uiautomator dump /sdcard/u.xml >/dev/null; adb pull /sdcard/u.xml /tmp/u.xml >/dev/null; XY=$(python3 prueba/xy.py "$1"); echo "toca $1: $XY" >> prueba/pasos.txt; adb shell input tap $XY; sleep 2; }
-poner "3:$((N-60*H));0:$((N-30*H));3:$((N-26*H));0:$((N-14*H));3:$((N-10*H-50*M));0:$((N-10*H));"
-baja; cap 1-debe15; toca "Compensa antes"; cap 2-lista; toca "h del descanso"; cap 3-marcar; tap "Todavía no"
-adb shell input keyevent BACK; sleep 1; adb shell am start -W -n $P/.MainActivity; sleep 2; abajo; adb shell input swipe 700 900 700 1700 600; sleep 1; toca "Posibles infracciones"; cap 4-infracciones
-poner "0:$((N-34*H));3:$((N-30*H));"; baja; cap 5-reducido-en-curso
-poner "3:$((N-9*D));0:$((N-9*D+30*H));3:$((N-9*D+34*H));0:$((N-9*D+46*H));3:$((N-5*H));"; baja; cap 6-descansando-con-deuda
-poner "0:$((N-2*H));"; baja; cap 7-sin-datos
+poner "3:$((N-200*H));0:$((N-170*H));3:$((N-158*H));1:$((N-140*H));3:$((N-61*H));"
+cap 1-completo; adb shell cmd statusbar expand-notifications; sleep 2; cap 2-notificacion; adb shell cmd statusbar collapse; baja; cap 3-tarjeta
+poner "3:$((N-200*H));0:$((N-170*H));3:$((N-158*H));1:$((N-140*H));3:$((N-50*H));"; baja; cap 4-falta-compensar
+abajo; tap "Modo prueba"; tap Entrar; toca "Descanso"; adb shell input swipe 700 1000 700 2600 300; toca "+4 h"; sleep 1; cap 5-aviso; sleep 7; abajo; cap 6-tira-fija
 adb logcat -d -b crash > prueba/fallos.txt

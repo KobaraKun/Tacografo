@@ -178,7 +178,17 @@ public class MainActivity extends Activity {
         ScrollView sv = scroll = new ScrollView(this);
         sv.setBackgroundColor(0xFF0F1317);
         sv.addView(page);
-        setContentView(sv);
+        // Tira fija: el modo prueba se ve aunque se deslice.
+        trialClock = text("", 15, DARK, true);
+        trialClock.setGravity(Gravity.CENTER);
+        trialClock.setPadding(dp(16), dp(7), dp(16), dp(7));
+        trialClock.setBackgroundColor(0xFFF2C14E);
+        trialClock.setOnClickListener(v -> scroll.smoothScrollTo(0, 0));
+        LinearLayout root = column();
+        root.setBackgroundColor(0xFF0F1317);
+        root.addView(trialClock, lp(-1, -2, 0));
+        root.addView(sv, lp(-1, 0, 1));
+        setContentView(root);
         if (Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
     }
 
@@ -187,9 +197,7 @@ public class MainActivity extends Activity {
         trialBox = column();
         trialBox.setPadding(dp(16), dp(12), dp(16), dp(12));
         trialBox.setBackground(box(0xFFF2C14E));
-        trialClock = text("", 17, DARK, true);
-        trialBox.addView(trialClock);
-        trialBox.addView(text("Nada de esto cuenta como real.", 14, DARK, false));
+        trialBox.addView(text("Nada de esto cuenta como real.", 15, DARK, true));
         LinearLayout a = new LinearLayout(this), b = new LinearLayout(this);
         a.addView(chip("+15 min", () -> jump(15 * Engine.MIN)), chipSize());
         a.addView(chip("+1 h", () -> jump(Engine.H)), chipSize());
@@ -348,6 +356,7 @@ public class MainActivity extends Activity {
         muted.setVisibility(Alerts.enabled(this) ? View.GONE : View.VISIBLE);
         boolean trial = Store.testing(this);
         trialBox.setVisibility(trial ? View.VISIBLE : View.GONE);
+        trialClock.setVisibility(trial ? View.VISIBLE : View.GONE);
         trialLink.setVisibility(trial ? View.GONE : View.VISIBLE);
         trialClock.setText("MODO PRUEBA · " + day(now));
         welcome.setVisibility(s.empty ? View.VISIBLE : View.GONE);
@@ -397,6 +406,9 @@ public class MainActivity extends Activity {
         weekly.addView(text(Engine.hm(inWeekly ? s.elapsed : total, false) + " h", 26, white, true));
         if (owed > 0) weeklyLine((inWeekly ? "Para saldar: " : "") + "45 h + " + Engine.hm(owed, true) + " h que debes"
                 + (inWeekly ? " = " + Engine.hm(total, true) + " h" : ""), white);
+        if (inWeekly && s.elapsed >= 45 * Engine.H)
+            weeklyLine(owed > 0 ? "Semanal hecho. Sigue para saldar también lo que debes." : "Hecho: no debes nada. Puedes salir cuando quieras.",
+                    RingView.COLORS[Engine.REST]);
         if (s.wouldOwe > 0) {
             weeklyLine("Si sales ahora es reducido: deberás " + Engine.hm(s.wouldOwe, true) + " h antes del " + dayOnly(s.wouldOweBy), amber);
             if (s.needFull) weeklyLine("El anterior ya fue reducido: este debería llegar a 45 h", RingView.ALERT);
@@ -406,8 +418,8 @@ public class MainActivity extends Activity {
         }
         if (resting) {
             StringBuilder b = new StringBuilder();
-            for (long t : new long[]{24 * Engine.H, 45 * Engine.H, total})
-                if (t > s.elapsed && (t != total || owed > 0)) b.append(b.length() > 0 ? "\n" : "")
+            for (long t : owed > 0 ? new long[]{24 * Engine.H, 45 * Engine.H, total} : new long[]{24 * Engine.H, 45 * Engine.H})
+                if (t > s.elapsed) b.append(b.length() > 0 ? "\n" : "")
                         .append(Engine.hm(t, true)).append(" h: ").append(day(s.actStart + t));
             if (b.length() > 0) weeklyLine(b.toString(), RingView.DIM);
         }
@@ -472,7 +484,8 @@ public class MainActivity extends Activity {
                 if (d == 9 * Engine.H || d == 11 * Engine.H) b.append(b.length() > 0 ? "\n" : "")
                         .append(d / Engine.H).append(" h a las ").append(Engine.clock(m.at));
             }
-            card(false, "Descanso actual", Engine.hm(s.elapsed, false), b.toString(), s.elapsed / (11f * Engine.H), green, false);
+            card(false, "Descanso actual", Engine.hm(s.elapsed, false),
+                    s.elapsed >= 11 * Engine.H ? "Descanso diario\nhecho" : b.toString(), s.elapsed / (11f * Engine.H), green, false);
         } else if (s.restNormalBy >= 0) {
             boolean two = s.restNormalBy < s.restReducedBy, late = now > s.restNormalBy;
             long by = two && late ? s.restReducedBy : s.restNormalBy;

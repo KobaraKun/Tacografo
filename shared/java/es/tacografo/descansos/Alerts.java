@@ -48,6 +48,7 @@ public class Alerts extends BroadcastReceiver {
         if (FIRE.equals(i.getAction())) {
             Notification.Builder b = base(c, CH_ALERT)
                     .setContentTitle(i.getStringExtra("t")).setContentText(i.getStringExtra("x"))
+                    .setStyle(new Notification.BigTextStyle().bigText(i.getStringExtra("x")))
                     .setCategory(Notification.CATEGORY_ALARM).setAutoCancel(true);
             manager(c).notify(ID_ALERT, icon(c, b, Store.real(c), System.currentTimeMillis()).build());
         }
@@ -65,6 +66,7 @@ public class Alerts extends BroadcastReceiver {
     /** Aviso del modo prueba: suena y vibra igual que uno real. */
     static void test(Context c, String title, String text) {
         Notification.Builder b = base(c, CH_ALERT).setContentTitle("PRUEBA: " + title).setContentText(text)
+                .setStyle(new Notification.BigTextStyle().bigText(text))
                 .setCategory(Notification.CATEGORY_ALARM).setAutoCancel(true);
         manager(c).notify(ID_TEST, icon(c, b, Store.load(c), Store.now(c)).build());
     }
@@ -116,7 +118,7 @@ public class Alerts extends BroadcastReceiver {
         Notification.Builder b = base(c, CH_NOW)
                 .setContentTitle(s.pauseDone ? "Descanso · pausa hecha" : Engine.NAMES[s.act])
                 .setContentText(s.mainLabel.replace("Empezar descanso", "Descanso")
-                        + (s.over ? " · era a las " : s.goal || s.mainLabel.startsWith("Límite") ? " a las " : " antes de las ")
+                        + (s.complete ? " desde las " : s.over ? " · era a las " : s.goal || s.mainLabel.startsWith("Límite") ? " a las " : " antes de las ")
                         + Engine.clock(s.mainAt))
                 .setOngoing(true).setOnlyAlertOnce(true).setDeleteIntent(self(c, GONE, 21, -1));
         long total = s.mainAt - s.mainFrom, done = System.currentTimeMillis() - s.mainFrom;
