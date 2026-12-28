@@ -1,4 +1,5 @@
 P=es.tacografo.descansos; NOW=$(($(date +%s)*1000)); M=60000; H=3600000
+adb shell settings put global hide_error_dialogs 1
 adb install -r mobile/build/outputs/apk/debug/mobile-debug.apk
 adb shell pm grant $P android.permission.POST_NOTIFICATIONS
 adb shell wm size 1440x3120; adb shell wm density 560
@@ -18,8 +19,6 @@ poner(){ adb shell am force-stop $P; echo "<?xml version='1.0' encoding='utf-8'?
 D=$((24*H)); N=$NOW
 baja(){ adb shell input swipe 700 1900 700 1000 700; sleep 1; }
 toca(){ adb shell uiautomator dump /sdcard/u.xml >/dev/null; adb pull /sdcard/u.xml /tmp/u.xml >/dev/null; XY=$(python3 prueba/xy.py "$1"); echo "toca $1: $XY" >> prueba/pasos.txt; adb shell input tap $XY; sleep 2; }
-poner "3:$((N-200*H));0:$((N-170*H));3:$((N-158*H));1:$((N-140*H));3:$((N-61*H));"
-cap 1-completo; adb shell cmd statusbar expand-notifications; sleep 2; cap 2-notificacion; adb shell cmd statusbar collapse; baja; cap 3-tarjeta
-poner "3:$((N-200*H));0:$((N-170*H));3:$((N-158*H));1:$((N-140*H));3:$((N-50*H));"; baja; cap 4-falta-compensar
+poner "0:$((N-2*H));"
 abajo; tap "Modo prueba"; tap Entrar; toca "Descanso"; adb shell input swipe 700 1000 700 2600 300; toca "+4 h"; sleep 1; cap 5-aviso; sleep 7; abajo; cap 6-tira-fija
 adb logcat -d -b crash > prueba/fallos.txt
