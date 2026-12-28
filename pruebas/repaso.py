@@ -96,12 +96,8 @@ def parar():
     """Para la alarma desde la notificacion flotante o desde su pantalla, si esta sonando."""
     if not suena(): return False
     for _ in range(4):
-        if boton():
-            desliza(430)
-            if not suena(): return True
-            continue
-        p = busca('PARAR') or (377, 564)
-        sh(f'input tap {p[0]} {p[1]}'); time.sleep(1.5)
+        if boton(): desliza(430)
+        elif suena(): sh('input tap 377 564'); time.sleep(1.5)  # PARAR en la notificacion flotante
         if not suena(): return True
     sh('cmd statusbar collapse'); time.sleep(5)
     return not suena()
@@ -131,7 +127,7 @@ adb('uninstall', P)
 print(adb('install', '-r', '-g', 'mobile/build/outputs/apk/debug/mobile-debug.apk', t=180))
 sh('settings put global hide_error_dialogs 1; wm size 1440x3120; wm density 560; svc power stayon true; media volume --stream 4 --set 5')
 adb('logcat', '-b', 'crash', '-c')
-ajustes(5, 0, 1)
+ajustes(60, 0, 1)  # larga, para que siempre la pare el guion y no se acabe sola
 
 
 def cuentas():
