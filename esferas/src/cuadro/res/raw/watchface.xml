@@ -33,6 +33,7 @@
 <ListOption id="4" displayName="letra_4"/>
 <ListOption id="5" displayName="letra_5"/>
 </ListConfiguration>
+<BooleanConfiguration id="auto" displayName="op_auto" defaultValue="TRUE"/>
 </UserConfigurations>
 <Scene backgroundColor="#000000">
 <PartDraw x="0" y="0" width="450" height="450" >
@@ -87,27 +88,27 @@
 </PartDraw>
 <PartText x="82" y="290" width="50" height="35">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="26.8" color="#FFFFFF">0</Font>
+<Font family="normal" size="27" color="#FFFFFF">0</Font>
 </Text>
 </PartText>
 <PartText x="66" y="157" width="50" height="35">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="26.8" color="#FFFFFF">1</Font>
+<Font family="normal" size="27" color="#FFFFFF">1</Font>
 </Text>
 </PartText>
 <PartText x="166" y="68" width="50" height="35">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="26.8" color="#FFFFFF">2</Font>
+<Font family="normal" size="27" color="#FFFFFF">2</Font>
 </Text>
 </PartText>
 <PartText x="296" y="100" width="50" height="35">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="26.8" color="#FFFFFF">3</Font>
+<Font family="normal" size="27" color="#FFFFFF">3</Font>
 </Text>
 </PartText>
 <PartText x="343" y="226" width="50" height="35">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="26.8" color="#FFFFFF">4</Font>
+<Font family="normal" size="27" color="#FFFFFF">4</Font>
 </Text>
 </PartText>
 <ComplicationSlot x="0" y="0" width="450" height="450" slotId="0" displayName="hueco_0" supportedTypes="RANGED_VALUE EMPTY">
@@ -132,62 +133,123 @@
 <DefaultProviderPolicy primaryProvider="es.tacografo.descansos/es.tacografo.descansos.Esfera" primaryProviderType="RANGED_VALUE" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
 <BoundingOval x="2" y="2" width="119" height="119"/>
 <Complication type="RANGED_VALUE">
+<Group name="g8" x="0" y="0" width="450" height="450">
+<BooleanConfiguration id="auto">
+<BooleanOption id="TRUE">
+<Condition>
+<Expressions>
+<Expression name="c0">[COMPLICATION.RANGED_VALUE_MAX] == 1000</Expression>
+<Expression name="c1">[COMPLICATION.RANGED_VALUE_MAX] == 1001</Expression>
+<Expression name="c2">[COMPLICATION.RANGED_VALUE_MAX] == 1002</Expression>
+<Expression name="c3">[COMPLICATION.RANGED_VALUE_MAX] == 1003</Expression>
+<Expression name="c4">[COMPLICATION.RANGED_VALUE_MAX] == 1005</Expression>
+</Expressions>
+<Compare expression="c0">
+<Group name="g1" x="0" y="0" width="450" height="450">
+<PartImage x="50" y="18" width="24" height="24" tintColor="#FF7A59">
+<Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+</PartImage>
+</Group>
+</Compare>
+<Compare expression="c1">
+<Group name="g2" x="0" y="0" width="450" height="450">
+<PartImage x="50" y="18" width="24" height="24" tintColor="#F2C14E">
+<Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+</PartImage>
+</Group>
+</Compare>
+<Compare expression="c2">
+<Group name="g3" x="0" y="0" width="450" height="450">
+<PartImage x="50" y="18" width="24" height="24" tintColor="#6FB1FF">
+<Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+</PartImage>
+</Group>
+</Compare>
+<Compare expression="c3">
+<Group name="g4" x="0" y="0" width="450" height="450">
+<PartImage x="50" y="18" width="24" height="24" tintColor="#4CD08A">
+<Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+</PartImage>
+</Group>
+</Compare>
+<Compare expression="c4">
+<Group name="g5" x="0" y="0" width="450" height="450">
+<PartImage x="50" y="18" width="24" height="24" tintColor="#FF4D4D">
+<Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+</PartImage>
+</Group>
+</Compare>
+<Default>
+<Group name="g6" x="0" y="0" width="450" height="450">
+<PartImage x="50" y="18" width="24" height="24" tintColor="#B4BCC6">
+<Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+</PartImage>
+</Group>
+</Default>
+</Condition>
+</BooleanOption>
+<BooleanOption id="FALSE">
+<Group name="g7" x="0" y="0" width="450" height="450">
 <PartImage x="50" y="18" width="24" height="24" tintColor="[CONFIGURATION.color.0]">
 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
 </PartImage>
+</Group>
+</BooleanOption>
+</BooleanConfiguration>
+</Group>
 <PartText x="6" y="32" width="111" height="52">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="39.6" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+<Font family="normal" size="40" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
 </Text>
 </PartText>
 <PartText x="14" y="79" width="95" height="22">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="media" size="16.9" color="#B4BCC6"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
+<Font family="media" size="17" color="#B4BCC6"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
 </Text>
 </PartText>
 </Complication>
 </ComplicationSlot>
-<Group name="g1" x="0" y="0" width="450" height="450">
+<Group name="g9" x="0" y="0" width="450" height="450">
 <ListConfiguration id="letra">
 <ListOption id="0">
 <DigitalClock x="106" y="276" width="238" height="88">
 <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="238" height="88">
-<Font family="normal" size="67.4" color="#FFFFFF"/>
+<Font family="normal" size="67" color="#FFFFFF"/>
 </TimeText>
 </DigitalClock>
 </ListOption>
 <ListOption id="1">
 <DigitalClock x="106" y="276" width="238" height="88">
 <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="238" height="88">
-<Font family="fina" size="67.4" color="#FFFFFF"/>
+<Font family="fina" size="67" color="#FFFFFF"/>
 </TimeText>
 </DigitalClock>
 </ListOption>
 <ListOption id="2">
 <DigitalClock x="106" y="277" width="238" height="86">
 <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="238" height="86">
-<Font family="redonda" size="66.1" color="#FFFFFF"/>
+<Font family="redonda" size="66" color="#FFFFFF"/>
 </TimeText>
 </DigitalClock>
 </ListOption>
 <ListOption id="3">
 <DigitalClock x="106" y="278" width="238" height="83">
 <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="238" height="83">
-<Font family="estrecha" size="64.0" color="#FFFFFF"/>
+<Font family="estrecha" size="64" color="#FFFFFF"/>
 </TimeText>
 </DigitalClock>
 </ListOption>
 <ListOption id="4">
 <DigitalClock x="106" y="288" width="238" height="65">
 <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="238" height="65">
-<Font family="futurista" size="49.9" color="#FFFFFF"/>
+<Font family="futurista" size="50" color="#FFFFFF"/>
 </TimeText>
 </DigitalClock>
 </ListOption>
 <ListOption id="5">
 <DigitalClock x="106" y="280" width="238" height="81">
 <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="238" height="81">
-<Font family="SYNC_TO_DEVICE" size="62.0" color="#FFFFFF" weight="BOLD"/>
+<Font family="SYNC_TO_DEVICE" size="62" color="#FFFFFF" weight="BOLD"/>
 </TimeText>
 </DigitalClock>
 </ListOption>
@@ -195,7 +257,7 @@
 </Group>
 <PartText x="126" y="355" width="198" height="26">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="media" size="19.8" color="#B4BCC6"><Upper><Template>%s %s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/><Parameter expression="[MONTH_S]"/></Template></Upper></Font>
+<Font family="media" size="20" color="#B4BCC6"><Upper><Template>%s %s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/><Parameter expression="[MONTH_S]"/></Template></Upper></Font>
 </Text>
 </PartText>
 <ComplicationSlot x="0" y="0" width="450" height="450" slotId="2" displayName="hueco_2" supportedTypes="RANGED_VALUE EMPTY">
@@ -237,7 +299,7 @@
 </PartDraw>
 <PartText x="131" y="407" width="188" height="22">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="texto" size="16.9" color="#B4BCC6"><Template>hoy %s de 9 h<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+<Font family="texto" size="17" color="#B4BCC6"><Template>hoy %s de 9 h<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
 </Text>
 </PartText>
 </Complication>

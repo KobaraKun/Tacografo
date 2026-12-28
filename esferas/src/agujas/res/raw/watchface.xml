@@ -234,22 +234,22 @@
 <Group name="g1" x="0" y="0" width="450" height="450">
 <PartText x="185" y="24" width="79" height="62">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="47.6" color="#FFFFFF">12</Font>
+<Font family="normal" size="48" color="#FFFFFF">12</Font>
 </Text>
 </PartText>
 <PartText x="356" y="194" width="79" height="62">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="47.6" color="#FFFFFF">3</Font>
+<Font family="normal" size="48" color="#FFFFFF">3</Font>
 </Text>
 </PartText>
 <PartText x="185" y="365" width="79" height="62">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="47.6" color="#FFFFFF">6</Font>
+<Font family="normal" size="48" color="#FFFFFF">6</Font>
 </Text>
 </PartText>
 <PartText x="15" y="194" width="79" height="62">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="47.6" color="#FFFFFF">9</Font>
+<Font family="normal" size="48" color="#FFFFFF">9</Font>
 </Text>
 </PartText>
 </Group>
@@ -258,62 +258,62 @@
 <Group name="g2" x="0" y="0" width="450" height="450">
 <PartText x="274" y="52" width="79" height="41">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="31.7" color="#FFFFFF">1</Font>
+<Font family="normal" size="32" color="#FFFFFF">1</Font>
 </Text>
 </PartText>
 <PartText x="338" y="116" width="79" height="41">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="31.7" color="#FFFFFF">2</Font>
+<Font family="normal" size="32" color="#FFFFFF">2</Font>
 </Text>
 </PartText>
 <PartText x="362" y="204" width="79" height="41">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="31.7" color="#FFFFFF">3</Font>
+<Font family="normal" size="32" color="#FFFFFF">3</Font>
 </Text>
 </PartText>
 <PartText x="338" y="293" width="79" height="41">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="31.7" color="#FFFFFF">4</Font>
+<Font family="normal" size="32" color="#FFFFFF">4</Font>
 </Text>
 </PartText>
 <PartText x="274" y="357" width="79" height="41">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="31.7" color="#FFFFFF">5</Font>
+<Font family="normal" size="32" color="#FFFFFF">5</Font>
 </Text>
 </PartText>
 <PartText x="185" y="381" width="79" height="41">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="31.7" color="#FFFFFF">6</Font>
+<Font family="normal" size="32" color="#FFFFFF">6</Font>
 </Text>
 </PartText>
 <PartText x="97" y="357" width="79" height="41">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="31.7" color="#FFFFFF">7</Font>
+<Font family="normal" size="32" color="#FFFFFF">7</Font>
 </Text>
 </PartText>
 <PartText x="33" y="293" width="79" height="41">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="31.7" color="#FFFFFF">8</Font>
+<Font family="normal" size="32" color="#FFFFFF">8</Font>
 </Text>
 </PartText>
 <PartText x="9" y="204" width="79" height="41">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="31.7" color="#FFFFFF">9</Font>
+<Font family="normal" size="32" color="#FFFFFF">9</Font>
 </Text>
 </PartText>
 <PartText x="33" y="116" width="79" height="41">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="31.7" color="#FFFFFF">10</Font>
+<Font family="normal" size="32" color="#FFFFFF">10</Font>
 </Text>
 </PartText>
 <PartText x="97" y="52" width="79" height="41">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="31.7" color="#FFFFFF">11</Font>
+<Font family="normal" size="32" color="#FFFFFF">11</Font>
 </Text>
 </PartText>
 <PartText x="185" y="28" width="79" height="41">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="31.7" color="#FFFFFF">12</Font>
+<Font family="normal" size="32" color="#FFFFFF">12</Font>
 </Text>
 </PartText>
 </Group>
@@ -331,7 +331,7 @@
 </Group>
 <PartText x="146" y="127" width="159" height="28">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="media" size="21.8" color="#B4BCC6"><Upper><Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template></Upper></Font>
+<Font family="media" size="22" color="#B4BCC6"><Upper><Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template></Upper></Font>
 </Text>
 </PartText>
 <ComplicationSlot x="96" y="234" width="111" height="111" slotId="0" displayName="hueco_0" supportedTypes="RANGED_VALUE EMPTY">
@@ -371,7 +371,7 @@
 </PartImage>
 <PartText x="14" y="50" width="83" height="35">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="26.8" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+<Font family="normal" size="27" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
 </Text>
 </PartText>
 </Group>
@@ -398,7 +398,7 @@
 </PartImage>
 <PartText x="14" y="50" width="83" height="35">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="26.8" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+<Font family="normal" size="27" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
 </Text>
 </PartText>
 </Group>
@@ -425,7 +425,7 @@
 </PartImage>
 <PartText x="14" y="50" width="83" height="35">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="26.8" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+<Font family="normal" size="27" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
 </Text>
 </PartText>
 </Group>
@@ -452,7 +452,7 @@
 </PartImage>
 <PartText x="14" y="50" width="83" height="35">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="26.8" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+<Font family="normal" size="27" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
 </Text>
 </PartText>
 </Group>
@@ -479,7 +479,7 @@
 </PartImage>
 <PartText x="14" y="50" width="83" height="35">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="26.8" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+<Font family="normal" size="27" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
 </Text>
 </PartText>
 </Group>
@@ -506,7 +506,7 @@
 </PartImage>
 <PartText x="14" y="50" width="83" height="35">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="26.8" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+<Font family="normal" size="27" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
 </Text>
 </PartText>
 </Group>
@@ -535,7 +535,7 @@
 </PartImage>
 <PartText x="14" y="50" width="83" height="35">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="26.8" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+<Font family="normal" size="27" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
 </Text>
 </PartText>
 </Group>
@@ -571,7 +571,7 @@
 <Group name="g13" x="0" y="0" width="450" height="450">
 <PartText x="16" y="31" width="79" height="21">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="media" size="15.9" color="#B4BCC6">HOY</Font>
+<Font family="media" size="16" color="#B4BCC6">HOY</Font>
 </Text>
 </PartText>
 </Group>
@@ -584,7 +584,7 @@
 </Condition>
 <PartText x="14" y="50" width="83" height="35">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="26.8" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+<Font family="normal" size="27" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
 </Text>
 </PartText>
 </Complication>
@@ -600,7 +600,7 @@
 </PartImage>
 <PartText x="11" y="50" width="89" height="35">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="26.8" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+<Font family="normal" size="27" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
 </Text>
 </PartText>
 </Complication>

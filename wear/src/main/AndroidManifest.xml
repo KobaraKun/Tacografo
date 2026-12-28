@@ -76,7 +76,7 @@
         <service android:name=".Disco" android:exported="true" android:label="Descansos: disco de 24 horas" android:icon="@drawable/ic_reloj"
             android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
             <intent-filter><action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST"/></intent-filter>
-            <meta-data android:name="android.support.wearable.complications.SUPPORTED_TYPES" android:value="PHOTO_IMAGE"/>
+            <meta-data android:name="android.support.wearable.complications.SUPPORTED_TYPES" android:value="LARGE_IMAGE"/>
             <meta-data android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS" android:value="600"/>
             <meta-data android:name="android.support.wearable.complications.SAFE_WATCH_FACES" android:value="es.tacografo.esfera.disco,es.tacografo.esfera.gigante,es.tacografo.esfera.agujas,es.tacografo.esfera.cuadro,es.tacografo.esfera.aros,es.tacografo.esfera.digital"/>
         </service>
