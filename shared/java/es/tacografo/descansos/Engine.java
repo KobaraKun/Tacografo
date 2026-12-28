@@ -11,7 +11,7 @@ import java.util.List;
 public final class Engine {
     public static final int DRIVE = 0, WORK = 1, AVAIL = 2, REST = 3, UNKNOWN = 4;
     public static final String[] NAMES = {"Conducción", "Otros trabajos", "Disponibilidad", "Descanso", "Sin registrar"};
-    static final long KEEP = 35L * 24 * 60 * 60_000;
+    static final long KEEP = 56L * 24 * 60 * 60_000;
     public static final long MIN = 60_000L, H = 60 * MIN;
     public static final long CONT = 270 * MIN;
 
@@ -31,48 +31,130 @@ public final class Engine {
         Mark(long at, String title, String text) { this.at = at; this.title = title; this.text = text; }
     }
 
+    public static final class Fault {
+        public final long at; public final String title, detail;
+        Fault(long at, String title, String detail) { this.at = at; this.title = title; this.detail = detail; }
+    }
+
+    /** Horas que faltaron en un descanso semanal reducido. */
+    public static final class Debt {
+        public final long rest, owed, by; boolean paid;
+        Debt(long rest, long owed, long by) { this.rest = rest; this.owed = owed; this.by = by; }
+    }
+
     static final class State implements Cloneable {
-        long cont, dayDrive, dayStart = -1, weekRestEnd = -1;
-        boolean first15, split, crewSeen, soloAfter;
+        final ZoneId zone;
+        long cont, contOver, dayDrive, dayStart = -1, weekRestEnd = -1, shortWeek = -1;
+        // Los huecos sin registrar impiden juzgar lo que pasa a su alrededor.
+        boolean first15, split, crewSeen, soloAfter, contGap, dayGap, weekGap;
         long soloDrive;
         int reduced;
-        List<Long> extended = new ArrayList<>();
+        List<Long> extended = new ArrayList<>(), fullWeeks = new ArrayList<>();
+        List<Fault> faults = new ArrayList<>();
+        List<Debt> debts = new ArrayList<>();
+
+        State(ZoneId zone) { this.zone = zone; }
 
         State copy() {
-            try { State s = (State) clone(); s.extended = new ArrayList<>(extended); return s; }
-            catch (CloneNotSupportedException e) { throw new AssertionError(e); }
+            try { return (State) clone(); } catch (CloneNotSupportedException e) { throw new AssertionError(e); }
         }
 
+        void fault(long at, String title, String detail) { faults.add(new Fault(at, title, detail)); }
+
+        void judgeCont() {
+            if (cont > CONT && !contGap) fault(contOver, "Conducción seguida", hm(cont, false) + " sin pausa completa (máximo 4:30)");
+        }
+        void resetCont() { judgeCont(); cont = 0; first15 = false; contGap = false; }
+
+        int extensions(long day) {
+            long w = monday(day, zone, 0), n = monday(day, zone, 1);
+            int c = 0;
+            for (long d : extended) if (d >= w && d < n) c++;
+            return c;
+        }
+        void judgeDrive() {
+            long max = extensions(dayStart) < 2 ? 10 * H : 9 * H;
+            if (dayDrive > max && !dayGap) fault(dayStart, "Conducción diaria", hm(dayDrive, false) + " (máximo " + max / H + ":00)");
+        }
         void endDay() {
-            if (dayDrive > 9 * H) extended.add(dayStart);
+            if (dayStart >= 0) {
+                judgeDrive();
+                if (dayDrive > 9 * H) extended.add(dayStart);
+            }
             dayDrive = 0; dayStart = -1; split = false;
-            crewSeen = soloAfter = false; soloDrive = 0;
+            crewSeen = soloAfter = dayGap = false; soloDrive = 0;
         }
 
         /** Jornada en equipo: solo la primera hora de conduccion puede ser sin el otro conductor. */
         boolean crewDay() { return crewSeen && !soloAfter && soloDrive <= H; }
 
-        void apply(Ev ev, long e) {
+        void apply(Ev ev, long e, boolean open) {
             int type = ev.type; long s = ev.start, d = e - s;
             if (type != REST) {
                 if (dayStart < 0) dayStart = s;
                 if (ev.crew) crewSeen = true;
+                if (type == UNKNOWN && d >= 15 * MIN) { contGap = dayGap = true; weekGap |= d >= 24 * H; }
                 if (type == DRIVE) {
+                    if (cont <= CONT && cont + d > CONT) contOver = s + CONT - cont;
                     cont += d; dayDrive += d;
                     if (!ev.crew) { if (crewSeen) soloAfter = true; else soloDrive += d; }
                 }
                 // Art. 7: en equipo, 45 min seguidos de acompañante valen como pausa (no el 15 + 30).
-                if (type == AVAIL && ev.crew && d >= 45 * MIN) { cont = 0; first15 = false; }
+                if (type == AVAIL && ev.crew && d >= 45 * MIN) resetCont();
                 return;
             }
-            if (d >= 45 * MIN || (first15 && d >= 30 * MIN)) { cont = 0; first15 = false; }
+            if (d >= 45 * MIN || (first15 && d >= 30 * MIN)) resetCont();
             else if (d >= 15 * MIN) first15 = true;
 
-            if (d >= 24 * H) { endDay(); weekRestEnd = e; reduced = 0; }
-            else if (d >= 11 * H) endDay();
-            else if (d >= 9 * H && (split || reduced < 3)) { if (!split) reduced++; endDay(); }
-            else if (d >= 3 * H) split = true;
+            long win = dayStart < 0 ? Long.MAX_VALUE : dayStart + (crewDay() ? 30 : 24) * H;
+            if (d >= 11 * H || (d >= 9 * H && (split || reduced < 3))) {
+                // Art. 8.2: cuenta la parte del descanso que cae dentro de las 24 h (30 en equipo).
+                long in = Math.max(0, Math.min(e, win) - s);
+                if (in < 11 * H && !(split && in >= 9 * H)) {
+                    if (in >= 9 * H && reduced < 3) reduced++;
+                    else {
+                        if (!dayGap) fault(s, "Descanso diario", in >= 9 * H ? hm(in, false) + " dentro del plazo, sin reducidos libres"
+                                : in == 0 ? "Empezó fuera de plazo" : "Solo " + hm(in, false) + " dentro del plazo");
+                        if (d < 11 * H && !split) reduced++;
+                    }
+                }
+                endDay();
+                if (d >= 24 * H) weekly(s, e, d, open);
+                pay(s, d);
+            } else if (d >= 7 * H && !open && e > win - 9 * H) {
+                // La Comision recomienda dar por acabada la jornada con 7 h de descanso, aunque sea insuficiente.
+                if (!dayGap) fault(s, "Descanso diario", hm(d, false) + (d >= 9 * H ? " con los 3 reducidos ya usados" : " (mínimo 9:00)"));
+                endDay();
+            } else if (d >= 3 * H) split = true;
         }
+
+        private void weekly(long s, long e, long d, boolean open) {
+            long limit = weekRestEnd + 144 * H;
+            if (weekRestEnd >= 0 && !weekGap && s > limit) fault(limit, "Descanso semanal", "Empezó " + hm(s - limit, false) + " tarde");
+            long week = monday(s, zone, 0);
+            if (d >= 45 * H) { fullWeeks.add(week); shortWeek = -1; }
+            else if (!open) {
+                if (shortWeek >= 0 && shortWeek != week) fault(s, "Dos semanales reducidos seguidos",
+                        "Solo vale en transporte internacional, fuera del país de la empresa y con condiciones");
+                shortWeek = week;
+                debts.add(new Debt(s, 45 * H - d, monday(s, zone, 4)));
+            }
+            weekRestEnd = e; reduced = 0; weekGap = false;
+        }
+
+        /** Art. 8.6 y 8.7: en bloque, unida a otro descanso y antes de acabar la 3.ª semana siguiente. */
+        private void pay(long s, long d) {
+            long used = d >= 45 * H ? 45 * H : 11 * H;
+            if (d >= 24 * H && d < 45 * H) return;
+            for (Debt x : debts) if (!x.paid && x.rest < s && used + x.owed <= d && s + used + x.owed <= x.by) {
+                x.paid = true; used += x.owed;
+            }
+        }
+    }
+
+    static long monday(long t, ZoneId z, int plusWeeks) {
+        return Instant.ofEpochMilli(t).atZone(z).toLocalDate().with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
+                .plusWeeks(plusWeeks).atStartOfDay(z).toInstant().toEpochMilli();
     }
 
     public static final class Status {
@@ -84,6 +166,11 @@ public final class Engine {
         public boolean crewDay, crewNow;
         /** La cuenta principal es algo que se completa (descanso), no un limite. */
         public boolean goal;
+        /** Descansando con la pausa ya completa. */
+        public boolean pauseDone;
+        /** Posibles infracciones, de la mas reciente a la mas antigua, y compensaciones pendientes. */
+        public List<Fault> faults = new ArrayList<>();
+        public List<Debt> debts = new ArrayList<>();
         public int reducedUsed, extendedUsed;
         /** Hora limite para empezar el descanso diario; -1 si no hay jornada abierta. */
         public long restNormalBy = -1, restReducedBy = -1;
@@ -119,24 +206,26 @@ public final class Engine {
     }
 
     public static Status compute(List<Ev> events, long now, ZoneId zone) {
+        return compute(events, now, zone, java.util.Collections.emptySet());
+    }
+
+    /** settled: descansos reducidos que el conductor da por compensados. */
+    public static Status compute(List<Ev> events, long now, ZoneId zone, java.util.Set<Long> settled) {
         Status r = new Status();
         List<Ev> l = new ArrayList<>();
         for (Ev e : normalize(events)) if (e.start <= now) l.add(e);
         if (l.isEmpty()) { r.empty = true; return r; }
 
-        State st = new State(), pre = st;
+        State st = new State(zone), pre = st;
         for (int i = 0; i < l.size(); i++) {
             boolean last = i == l.size() - 1;
             if (last) pre = st.copy();
-            st.apply(l.get(i), last ? now : l.get(i + 1).start);
+            st.apply(l.get(i), last ? now : l.get(i + 1).start, last);
         }
         Ev cur = l.get(l.size() - 1);
         r.act = cur.type; r.actStart = cur.start; r.elapsed = now - cur.start;
 
-        java.time.ZonedDateTime monday = Instant.ofEpochMilli(now).atZone(zone).toLocalDate()
-                .with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)).atStartOfDay(zone);
-        long week = monday.toInstant().toEpochMilli();
-        long prevWeek = monday.minusWeeks(1).toInstant().toEpochMilli();
+        long week = monday(now, zone, 0), prevWeek = monday(now, zone, -1);
         r.weekDrive = driveBetween(l, now, week, now);
         r.fortDrive = r.weekDrive + driveBetween(l, now, prevWeek, week);
         for (long d : st.extended) if (d >= week) r.extendedUsed++;
@@ -157,8 +246,72 @@ public final class Engine {
         boolean riding = cur.type == AVAIL && cur.crew && pre.cont > 0;
         if (riding) r.marks.add(new Mark(cur.start + 45 * MIN, "Pausa completa", "45 min de acompañante hechos"));
         r.marks.sort((a, b) -> Long.compare(a.at, b.at));
+        r.pauseDone = cur.type == REST && r.elapsed >= (pre.first15 ? 30 : 45) * MIN && r.elapsed < 9 * H;
+        review(r, st, l, now, zone, settled);
+        if (cur.type == REST && !r.debts.isEmpty()) {
+            long owed = r.debts.get(0).owed;
+            if (owed < 13 * H) r.marks.add(new Mark(cur.start + 11 * H + owed, "Compensación hecha", "11 h + " + hm(owed, true)));
+            r.marks.add(new Mark(cur.start + 45 * H + owed, "Semanal y compensación", "45 h + " + hm(owed, true)));
+        }
+        r.marks.sort((a, b) -> Long.compare(a.at, b.at));
         chooseMain(r, now, riding);
+        for (Debt x : r.debts) r.marks.add(new Mark(x.by - 7 * 24 * H, "Compensación pendiente", hm(x.owed, true) + " en menos de 7 días"));
+        if (cur.type != REST) repeats(r, now);
+        r.marks.sort((a, b) -> Long.compare(a.at, b.at));
         return r;
+    }
+
+    /** Cierra el repaso de infracciones y compensaciones con lo que sigue abierto. */
+    private static void review(Status r, State st, List<Ev> l, long now, ZoneId zone, java.util.Set<Long> settled) {
+        st.judgeCont();
+        if (st.dayStart >= 0) {
+            st.judgeDrive();
+            if (now > r.restReducedBy && !st.dayGap && !(r.act == REST && r.actStart <= r.restReducedBy))
+                st.fault(r.restReducedBy, "Descanso diario", r.act == REST ? "Empezó fuera de plazo" : "Sin empezar a tiempo");
+        }
+        if (r.weeklyBy >= 0 && now > r.weeklyBy && !st.weekGap && !(r.act == REST && r.actStart <= r.weeklyBy))
+            st.fault(r.weeklyBy, "Descanso semanal", r.act == REST ? "Empezó fuera de plazo" : "Sin empezar a tiempo");
+        long before = 0;
+        for (long w = monday(l.get(0).start, zone, 0); w <= now; w = monday(w, zone, 1)) {
+            long d = driveBetween(l, now, w, monday(w, zone, 1));
+            if (d > 56 * H) st.fault(w, "Conducción semanal", hm(d, false) + " (máximo 56:00)");
+            if (before + d > 90 * H) st.fault(w, "Conducción en 2 semanas", hm(before + d, false) + " (máximo 90:00)");
+            before = d;
+        }
+        for (Debt x : st.debts) {
+            // Si esa semana hubo otro descanso de 45 h, el corto no era el semanal obligatorio.
+            if (x.paid || settled.contains(x.rest) || st.fullWeeks.contains(monday(x.rest, zone, 0))) continue;
+            if (now >= x.by) st.fault(x.by, "Compensación semanal", hm(x.owed, true) + " sin compensar a tiempo");
+            else r.debts.add(x);
+        }
+        r.faults = st.faults;
+        r.faults.sort((a, b) -> Long.compare(b.at, a.at));
+    }
+
+    /** Pasado un limite, insiste cada 15 min durante 2 h. */
+    private static void repeats(Status r, long now) {
+        if (r.act == DRIVE) {
+            again(r, now + CONT - r.cont, now, "Para a hacer la pausa");
+            again(r, now + r.dayLimit - r.dayDrive, now, "Conducción diaria agotada");
+        }
+        if (r.restReducedBy >= 0) again(r, r.restReducedBy, now, "Empieza ya el descanso diario");
+    }
+    private static void again(Status r, long at, long now, String title) {
+        if (at > now) return;
+        for (int k = 1; k <= 8; k++) r.marks.add(new Mark(at + k * 15 * MIN, title, "Límite pasado a las " + clock(at)));
+    }
+
+    /** Mete un descanso ya terminado y conserva lo que se hizo al acabarlo; next solo se usa si no se sabe. */
+    public static List<Ev> insertRest(List<Ev> l, long from, long to, int next) {
+        List<Ev> out = new ArrayList<>();
+        Ev at = null;
+        for (Ev e : normalize(l)) {
+            if (e.start <= to) at = e;
+            if (e.start < from || e.start > to) out.add(e);
+        }
+        out.add(new Ev(REST, from));
+        out.add(at == null ? new Ev(next, to) : new Ev(at.type, to, at.crew));
+        return normalize(out);
     }
 
     private static void restMarks(Status r, State pre) {

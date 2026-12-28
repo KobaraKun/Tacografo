@@ -24,7 +24,23 @@ final class Store {
     /** Lo que se ve en pantalla: datos y hora de prueba o reales. */
     static long now(Context c) { return System.currentTimeMillis() + (testing(c) ? trial(c).getLong("off", 0) : 0); }
     static List<Engine.Ev> load(Context c) { return testing(c) ? Engine.decode(trial(c).getString("s", "")) : real(c); }
-    static String stamp(Context c) { return testing(c) ? "p" + trial(c).getLong("v", 0) : "r" + version(c); }
+    static String stamp(Context c) { return (testing(c) ? "p" + trial(c).getLong("v", 0) : "r" + version(c)) + settled(c, testing(c)); }
+
+    /** Descansos reducidos que el conductor da por compensados (hora de inicio). */
+    static java.util.Set<Long> settled(Context c, boolean trial) {
+        java.util.Set<Long> r = new java.util.TreeSet<>();
+        for (String x : (trial ? trial(c) : prefs(c)).getString("compensados", "").split(","))
+            if (!x.isEmpty()) r.add(Long.parseLong(x));
+        return r;
+    }
+    static void settle(Context c, long rest) {
+        java.util.Set<Long> r = settled(c, testing(c));
+        r.add(rest);
+        StringBuilder b = new StringBuilder();
+        for (long x : r) b.append(x).append(',');
+        (testing(c) ? trial(c) : prefs(c)).edit().putString("compensados", b.toString()).commit();
+        Alerts.schedule(c);
+    }
 
     static void save(Context c, List<Engine.Ev> list) { save(c, list, testing(c)); }
 

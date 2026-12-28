@@ -59,7 +59,7 @@ final class Card {
             activities(u16(id, 5), now - Engine.KEEP, days, p);
         }
         if (!any) throw new IOException("No parece una tarjeta de tacógrafo");
-        if (days.isEmpty()) throw new IOException("La tarjeta no tiene actividades de los últimos 35 días");
+        if (days.isEmpty()) throw new IOException("La tarjeta no tiene actividades de los últimos 56 días");
         return build(new ArrayList<>(days.values()));
     }
 

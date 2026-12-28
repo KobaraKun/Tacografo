@@ -69,6 +69,12 @@ public class Alerts extends BroadcastReceiver {
         manager(c).notify(ID_TEST, icon(c, b, Store.load(c), Store.now(c)).build());
     }
 
+    /** Si Android deja que los avisos suenen: ni la app ni el canal estan apagados. */
+    static boolean enabled(Context c) {
+        NotificationManager m = manager(c);
+        return m.areNotificationsEnabled() && m.getNotificationChannel(CH_ALERT).getImportance() >= NotificationManager.IMPORTANCE_DEFAULT;
+    }
+
     static void update(Context c, String title, String text, Intent open) {
         Notification.Builder b = base(c, CH_NOW).setContentTitle(title).setContentText(text).setAutoCancel(true);
         if (open != null) b.setContentIntent(PendingIntent.getActivity(c, 3, open,
@@ -78,7 +84,7 @@ public class Alerts extends BroadcastReceiver {
 
     static void schedule(Context c) {
         long now = System.currentTimeMillis();
-        Engine.Status s = Engine.compute(Store.real(c), now, ZoneId.systemDefault());
+        Engine.Status s = Engine.compute(Store.real(c), now, ZoneId.systemDefault(), Store.settled(c, false));
         showNow(c, s);
         AlarmManager am = c.getSystemService(AlarmManager.class);
         int flags = PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE;
@@ -108,7 +114,7 @@ public class Alerts extends BroadcastReceiver {
         // Mueve la barra cada 5 min, sin despertar el movil si esta dormido.
         am.set(AlarmManager.RTC, System.currentTimeMillis() + 5 * Engine.MIN, tick);
         Notification.Builder b = base(c, CH_NOW)
-                .setContentTitle(Engine.NAMES[s.act])
+                .setContentTitle(s.pauseDone ? "Descanso · pausa hecha" : Engine.NAMES[s.act])
                 .setContentText(s.mainLabel.replace("Empezar descanso", "Descanso")
                         + (s.over ? " · era a las " : s.goal || s.mainLabel.startsWith("Límite") ? " a las " : " antes de las ")
                         + Engine.clock(s.mainAt))

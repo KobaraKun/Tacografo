@@ -38,7 +38,7 @@ public class MainActivity extends Activity {
     private RingView ring;
     private ScrollView scroll;
     private TextView trialClock;
-    private View trialLink;
+    private View trialLink, muted;
     private LinearLayout crew;
     private TextView crewText;
     private Switch crewSwitch;
@@ -84,6 +84,16 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams tb = gap(0);
         tb.bottomMargin = dp(16);
         page.addView(banner(), tb);
+        muted = option("Los avisos están apagados", "Sin ellos no te enterarás de las pausas. Toca para activarlos.", false, () -> {
+            try {
+                startActivity(new android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                        .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, getPackageName()));
+            } catch (RuntimeException e) { toast("Actívalos en los ajustes de Android"); }
+        });
+        muted.setBackground(box(0xFF5A2323));
+        LinearLayout.LayoutParams mb = gap(0);
+        mb.bottomMargin = dp(16);
+        page.addView(muted, mb);
         welcome = column();
         TextView hi = text("Empecemos", 28, 0xFFFFFFFF, true);
         hi.setPadding(0, dp(14), 0, dp(8));
@@ -154,7 +164,8 @@ public class MainActivity extends Activity {
                 "Ayuda orientativa para conductor solo o en equipo (Reglamento CE 561/2006).\n\n"
                 + "Lo que vale es lo que registra el tacógrafo.\n\n"
                 + "La tarjeta solo se lee, no se escribe: no sustituye a la descarga legal.\n\n"
-                + "No calcula compensaciones de descansos semanales, ferry ni tren.\n\n"
+                + "Las infracciones y compensaciones son un cálculo de la app, no un dato oficial. No tiene en cuenta ferry, tren "
+                + "ni las excepciones del transporte internacional o de viajeros.\n\n"
                 + "Cambia de actividad con el vehículo parado.")));
         page.addView(link("Versión 1." + Update.current(this) + " · Buscar actualización", RingView.DIM, () -> {
             toast("Buscando…");
@@ -305,7 +316,9 @@ public class MainActivity extends Activity {
         cards.addView(c, p);
     }
 
-    private void row(String a, String b, boolean bad) {
+    private void row(String a, String b, boolean bad) { row(a, b, bad, null); }
+
+    private void row(String a, String b, boolean bad, Runnable open) {
         LinearLayout l = new LinearLayout(this);
         l.setGravity(Gravity.CENTER_VERTICAL);
         l.setMinimumHeight(dp(42));
@@ -313,6 +326,12 @@ public class MainActivity extends Activity {
         TextView v = text(b, 16, bad ? RingView.ALERT : 0xFFFFFFFF, true);
         v.setGravity(Gravity.END);
         l.addView(v);
+        if (open != null) {
+            if (!bad) v.setTextColor(LINK);
+            v.append("  ›");
+            l.setMinimumHeight(dp(48));
+            l.setOnClickListener(x -> open.run());
+        }
         info.addView(l);
     }
 
@@ -321,7 +340,8 @@ public class MainActivity extends Activity {
     private void refresh() {
         long now = Store.now(this);
         List<Engine.Ev> evs = Store.load(this);
-        Engine.Status s = Engine.compute(evs, now, ZoneId.systemDefault());
+        Engine.Status s = Engine.compute(evs, now, ZoneId.systemDefault(), Store.settled(this, Store.testing(this)));
+        muted.setVisibility(Alerts.enabled(this) ? View.GONE : View.VISIBLE);
         boolean trial = Store.testing(this);
         trialBox.setVisibility(trial ? View.VISIBLE : View.GONE);
         trialLink.setVisibility(trial ? View.GONE : View.VISIBLE);
@@ -350,10 +370,39 @@ public class MainActivity extends Activity {
         row("Días de 10 h", s.extendedUsed + " de 2", s.extendedUsed > 2);
         row("Descansos reducidos", s.reducedUsed + " de 3", false);
         row("Descanso semanal", s.weeklyBy < 0 ? "Añade el último" : day(s.weeklyBy),
-                s.weeklyBy >= 0 && now > s.weeklyBy && s.act != Engine.REST);
+                s.weeklyBy >= 0 && now > s.weeklyBy && s.act != Engine.REST, s.weeklyBy < 0 ? this::lastRest : null);
+        if (s.debts.isEmpty()) row("Compensación pendiente", "Ninguna", false);
+        else {
+            Engine.Debt d = s.debts.get(0);
+            row("Compensación pendiente", s.debts.size() > 1 ? s.debts.size() + " descansos" : Engine.hm(d.owed, true) + " h", false, () -> showDebts(s));
+        }
         row("Conducción esta semana", Engine.hm(s.weekDrive, false) + " de 56:00", s.weekDrive > 56 * Engine.H);
         row("Conducción en 2 semanas", Engine.hm(s.fortDrive, false) + " de 90:00", s.fortDrive > 90 * Engine.H);
+        row("Posibles infracciones", s.faults.isEmpty() ? "Ninguna" : "" + s.faults.size(), !s.faults.isEmpty(),
+                s.faults.isEmpty() ? null : () -> showFaults(s));
         showHistory(evs, now);
+    }
+
+    private void showFaults(Engine.Status s) {
+        StringBuilder b = new StringBuilder();
+        for (Engine.Fault f : s.faults) b.append(day(f.at)).append("\n").append(f.title).append(": ").append(f.detail).append("\n\n");
+        message("Posibles infracciones", b + "Calculado con lo que hay en la app de los últimos 56 días. Los días con huecos sin registrar "
+                + "no se juzgan. Si una actividad está mal, corrígela y se vuelve a calcular.");
+    }
+
+    private void showDebts(Engine.Status s) {
+        String[] n = new String[s.debts.size()];
+        for (int i = 0; i < n.length; i++) {
+            Engine.Debt d = s.debts.get(i);
+            n[i] = Engine.hm(d.owed, true) + " h del descanso del " + day(d.rest) + "\nHasta el " + day(d.by - Engine.MIN);
+        }
+        new AlertDialog.Builder(this).setTitle("Compensación pendiente").setItems(n, (d, i) ->
+                new AlertDialog.Builder(this).setTitle("¿Ya la has compensado?")
+                        .setMessage("Se hace de una vez, unida a otro descanso. La app la quita sola cuando ve un descanso de 11 h o de 45 h "
+                                + "más esas horas. Márcala tú si la hiciste de otra forma válida.")
+                        .setPositiveButton("Ya está hecha", (x, w) -> { Store.settle(this, s.debts.get(i).rest); refresh(); })
+                        .setNegativeButton("Todavía no", null).show())
+                .setNegativeButton("Cerrar", null).show();
     }
 
     private void askCrew() {
@@ -418,23 +467,33 @@ public class MainActivity extends Activity {
         }
     }
 
-    /** Primer uso: ultimo descanso con inicio, fin y lo que vino despues. */
+    /** Pone el ultimo descanso con inicio y fin, sin tocar lo que ya haya fuera de ese rato. */
     private void lastRest() {
         toast("Elige cuándo empezó el descanso");
         pick(Store.now(this), from -> new AlertDialog.Builder(this).setTitle("¿Ya terminó ese descanso?")
                 .setNegativeButton("Sigo descansando", (d, w) -> {
-                    Store.save(this, Arrays.asList(new Engine.Ev(Engine.REST, from)));
+                    List<Engine.Ev> l = Store.load(this);
+                    for (Engine.Ev e : l) if (e.start > from && e.type != Engine.REST) {
+                        toast("Tienes actividades marcadas después de esa hora");
+                        return;
+                    }
+                    l.add(new Engine.Ev(Engine.REST, from));
+                    Store.save(this, l);
                     refresh();
                 })
                 .setPositiveButton("Sí, ya terminó", (d, w) -> {
                     toast("Elige cuándo terminó");
                     pick(Store.now(this), to -> {
                         if (to <= from) { toast("El final debe ser posterior al inicio"); return; }
-                        String[] n = {Engine.NAMES[0], Engine.NAMES[1], Engine.NAMES[2]};
-                        new AlertDialog.Builder(this).setTitle("¿Qué hiciste al terminar?").setItems(n, (x, t) -> {
-                            Store.save(this, Arrays.asList(new Engine.Ev(Engine.REST, from), new Engine.Ev(t, to)));
-                            refresh();
-                        }).show();
+                        List<Engine.Ev> l = Store.load(this);
+                        boolean known = false;
+                        for (Engine.Ev e : l) known |= e.start <= to;
+                        if (known) { Store.save(this, Engine.insertRest(l, from, to, Engine.WORK)); refresh(); return; }
+                        new AlertDialog.Builder(this).setTitle("¿Qué hiciste al terminar?")
+                                .setItems(Arrays.copyOf(Engine.NAMES, 3), (x, t) -> {
+                                    Store.save(this, Engine.insertRest(l, from, to, t));
+                                    refresh();
+                                }).show();
                     });
                 }).show());
     }

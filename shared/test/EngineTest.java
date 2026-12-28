@@ -19,6 +19,50 @@ public class EngineTest {
     }
     static long m(long ms) { return ms / Engine.MIN; }
 
+    static String names(Status s) { StringBuilder b = new StringBuilder(); for (Fault f : s.faults) b.append(f.title).append(';'); return b.toString(); }
+
+    static void faults() {
+        int D = 0, W = 1, R = 3; long h = Engine.H;
+        Status s = run(T0, D, 270, R, 45, D, 270, R, 660); eq("jornada legal", names(s), "");
+        s = run(T0, D, 300, R, 45); eq("seguida", names(s), "Conducción seguida;"); eq("cuando", s.faults.get(0).at, T0 + 270 * Engine.MIN);
+        s = run(T0, D, 300); eq("seguida en curso", names(s), "Conducción seguida;");
+        s = run(T0, D, 270, R, 45, D, 270, R, 45, D, 61, R, 660); eq("diaria", names(s), "Conducción diaria;");
+        int[] ten = {D, 270, R, 45, D, 270, R, 45, D, 30, R, 660}; int[] x = new int[36]; for (int i = 0; i < 36; i++) x[i] = ten[i % 12];
+        s = run(T0, x); eq("3er dia de 9:30", names(s), "Conducción diaria;"); eq("detalle", s.faults.get(0).detail, "9:30 (máximo 9:00)");
+        // jornada de 14 h + 11 h: solo 10 h caen en las 24 h => reducido
+        s = run(T0, W, 14 * 60, R, 660); eq("11 h tarde es reducido", s.reducedUsed, 1); eq("legal", names(s), "");
+        s = run(T0, W, 13 * 60, R, 660); eq("11 h a tiempo", s.reducedUsed, 0);
+        s = run(T0, W, 16 * 60, R, 660, W, 10); eq("8 h en plazo", names(s), "Descanso diario;"); eq("texto", s.faults.get(0).detail, "Solo 8:00 dentro del plazo");
+        s = run(T0, W, 14 * 60, R, 8 * 60, W, 10); eq("8 h", names(s), "Descanso diario;"); eq("jornada nueva", m(end - s.dayStart), 10L);
+        s = run(T0, W, 120, R, 8 * 60, W, 240, R, 540, W, 5); eq("8 + 9 partido", names(s), ""); eq("sin reducido", s.reducedUsed, 0);
+        s = run(T0, W, 16 * 60); eq("sin empezar", names(s), "Descanso diario;");
+        s = run(T0, W, 14 * 60, R, 60); eq("descansando a tiempo", names(s), "");
+        s = run(T0, W, 60, 4, 600, W, 600); eq("con hueco no juzga", names(s), "");
+        // semanal
+        s = run(T0, R, 45 * 60, W, 60, R, 660, W, 60, R, 660, W, 60, R, 660, W, 60, R, 660, W, 60, R, 660, W, 60, R, 660, W, 60, R, 660, W, 60, R, 660, W, 60, R, 660, W, 60, R, 660, W, 60, R, 660, W, 60, R, 660, W, 60);
+        eq("semanal tarde", names(s), "Descanso semanal;");
+        // compensacion: 30 h empezadas el lunes 16 => deben 15 h antes del lunes 14 dic
+        s = run(T0, R, 1800, W, 60); eq("deuda", s.debts.size(), 1); eq("15 h", s.debts.get(0).owed, 15 * h);
+        eq("plazo", s.debts.get(0).by, ZonedDateTime.of(2026, 12, 14, 0, 0, 0, 0, Z).toInstant().toEpochMilli());
+        long sat = T0 - 48 * h; s = run(sat, R, 1800, W, 780, R, 60 * 60 - 1, W, 5); eq("59:59 no paga", s.debts.size(), 1);
+        s = run(sat, R, 1800, W, 780, R, 60 * 60); eq("45 + 15 paga", s.debts.size(), 0);
+        s = run(T0, R, 36 * 60, W, 60, R, 20 * 60, W, 5); eq("11 + 9 paga", s.debts.size(), 0);
+        s = run(T0, R, 36 * 60, W, 60, R, 19 * 60, W, 5); eq("11 + 8 no", s.debts.size(), 1);
+        s = run(T0, R, 1800, W, 60); eq("marcada a mano", Engine.compute(evs, end, Z, Set.of(T0)).debts.size(), 0);
+        s = run(T0, R, 1800); eq("en curso no debe", s.debts.size(), 0);
+        s = run(T0, R, 1800, W, 60, R, 2700, W, 5); eq("otro de 45 esa semana", s.debts.size(), 0);
+        long later = ZonedDateTime.of(2026, 12, 14, 1, 0, 0, 0, Z).toInstant().toEpochMilli();
+        run(T0, R, 1800, 4, 60); eq("vencida", names(Engine.compute(evs, later, Z)).contains("Compensación semanal;"), true);
+        s = run(T0, R, 1500, 4, 7 * 1440, R, 1500, W, 5); eq("dos reducidos", names(s), "Dos semanales reducidos seguidos;"); eq("dos deudas", s.debts.size(), 2);
+        // pausa hecha, avisos repetidos, insertar descanso
+        s = run(T0, D, 60, R, 44); eq("aun no", s.pauseDone, false); s = run(T0, D, 60, R, 50); eq("pausa hecha", s.pauseDone, true);
+        s = run(T0, D, 275); eq("repite", Engine.nextAlert(s, end).title, "Para a hacer la pausa"); eq("a los 15", m(Engine.nextAlert(s, end).at - end), 10L);
+        List<Ev> q = Engine.insertRest(List.of(new Ev(D, T0)), T0 - 50 * h, T0 - 2 * h, W);
+        eq("inserta antes", Engine.encode(q), "3:" + (T0 - 50 * h) + ";1:" + (T0 - 2 * h) + ";0:" + T0 + ";");
+        q = Engine.insertRest(List.of(new Ev(D, T0), new Ev(W, T0 + h)), T0 + 2 * h, T0 + 3 * h, D);
+        eq("inserta en medio", Engine.encode(q), "0:" + T0 + ";1:" + (T0 + h) + ";3:" + (T0 + 2 * h) + ";1:" + (T0 + 3 * h) + ";");
+    }
+
     public static void main(String[] a) {
         int D = 0, W = 1, P = 2, R = 3;
         Status s = run(T0, D, 240);
@@ -60,6 +104,7 @@ public class EngineTest {
         s = run(T0, W, 14 * 60); eq("anillo 9 h", s.mainAt, T0 + 15 * Engine.H); eq("etiqueta 9 h", s.mainLabel, "Empezar descanso de 9 h"); eq("no pasado", s.over, false);
         s = run(T0, W, 16 * 60); eq("pasado de 9 h", s.over, true);
         s = run(T0, W, 60, R, 180, W, 10); eq("partido 9 h", s.mainLabel, "Empezar descanso de 9 h"); eq("partido hora", s.mainAt, T0 + 15 * Engine.H);
+        faults();
         // equipo
         long h = Engine.H, mn = Engine.MIN; Status q;
         List<Ev> t = new ArrayList<>(List.of(new Ev(D, T0, true)));
