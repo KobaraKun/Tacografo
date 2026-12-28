@@ -34,7 +34,10 @@ public class MainActivity extends Activity {
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("EEE d MMM, HH:mm", new Locale("es"));
     private final Handler h = new Handler(Looper.getMainLooper());
     private RingView ring;
-    private LinearLayout welcome, main, cards, info, history;
+    private ScrollView scroll;
+    private TextView trialClock;
+    private View trialLink;
+    private LinearLayout trialBox, welcome, main, cards, info, history;
     private final LinearLayout[] buttons = new LinearLayout[4];
     private String shown = "";
     private final Runnable tick = new Runnable() {
@@ -75,6 +78,7 @@ public class MainActivity extends Activity {
         LinearLayout page = column();
         page.setPadding(dp(16), dp(10), dp(16), dp(32));
 
+        page.addView(banner());
         welcome = column();
         TextView hi = text("Empecemos", 28, 0xFFFFFFFF, true);
         hi.setPadding(0, dp(14), 0, dp(8));
@@ -110,6 +114,18 @@ public class MainActivity extends Activity {
         main.addView(link("Leer tarjeta de conductor", LINK, this::readCard));
         page.addView(main);
 
+        trialLink = link("Modo prueba", LINK, () -> new AlertDialog.Builder(this).setTitle("Modo prueba")
+                .setMessage("Empieza vacío y puedes adelantar el reloj para ver las cuentas y los avisos. "
+                        + "Tus datos reales no cambian y sus avisos siguen funcionando.\n\n"
+                        + "Lo que marques en pruebas no cuenta: sal antes de trabajar.")
+                .setPositiveButton("Entrar", (d, w) -> mode(true)).setNegativeButton("Cancelar", null).show());
+        page.addView(trialLink);
+        page.addView(link("Borrar todo y empezar de cero", RingView.ALERT, () -> new AlertDialog.Builder(this)
+                .setTitle(Store.testing(this) ? "¿Borrar la prueba?" : "¿Borrar todas tus actividades?")
+                .setMessage(Store.testing(this) ? "Solo se borra lo que has marcado en pruebas."
+                        : "Se borran del móvil, y del reloj si está conectado. No se puede deshacer.")
+                .setPositiveButton("Borrar", (d, w) -> { Store.save(this, new java.util.ArrayList<>()); refresh(); })
+                .setNegativeButton("Cancelar", null).show()));
         page.addView(link("Información y avisos legales", LINK, () -> message("Información",
                 "Ayuda orientativa para conductor en solitario (Reglamento CE 561/2006).\n\n"
                 + "Lo que vale es lo que registra el tacógrafo.\n\n"
@@ -120,11 +136,57 @@ public class MainActivity extends Activity {
             toast("Buscando…");
             Update.run(this, false, r -> updated(r, true));
         }));
-        ScrollView sv = new ScrollView(this);
+        ScrollView sv = scroll = new ScrollView(this);
         sv.setBackgroundColor(0xFF0F1317);
         sv.addView(page);
         setContentView(sv);
         if (Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
+    }
+
+    /** Franja del modo prueba, siempre arriba para no confundirlo con el real. */
+    private View banner() {
+        trialBox = column();
+        trialBox.setPadding(dp(16), dp(12), dp(16), dp(12));
+        trialBox.setBackground(box(0xFFF2C14E));
+        trialClock = text("", 17, DARK, true);
+        trialBox.addView(trialClock);
+        trialBox.addView(text("Nada de esto cuenta como real.", 14, DARK, false));
+        LinearLayout a = new LinearLayout(this), b = new LinearLayout(this);
+        a.addView(chip("+15 min", () -> jump(15 * Engine.MIN)), chipSize());
+        a.addView(chip("+1 h", () -> jump(Engine.H)), chipSize());
+        a.addView(chip("+4 h", () -> jump(4 * Engine.H)), chipSize());
+        b.addView(chip("Probar aviso", () -> Alerts.test(this, "Pausa completa", "Así te avisará la app")), chipSize());
+        b.addView(chip("Salir", () -> mode(false)), chipSize());
+        trialBox.addView(a);
+        trialBox.addView(b);
+        return trialBox;
+    }
+
+    private LinearLayout.LayoutParams chipSize() {
+        LinearLayout.LayoutParams p = lp(0, dp(48), 1);
+        p.setMargins(dp(3), dp(8), dp(3), 0);
+        return p;
+    }
+
+    private View chip(String s, Runnable r) {
+        TextView t = text(s, 15, 0xFFFFFFFF, true);
+        t.setGravity(Gravity.CENTER);
+        t.setBackground(box(DARK));
+        t.setOnClickListener(v -> r.run());
+        return t;
+    }
+
+    private void mode(boolean on) { Store.setTesting(this, on); shown = ""; refresh(); scroll.scrollTo(0, 0); }
+
+    /** Adelanta el reloj de prueba y lanza el ultimo aviso que habria sonado por el camino. */
+    private void jump(long ms) {
+        long from = Store.now(this), to = from + ms;
+        Engine.Status s = Engine.compute(Store.load(this), from, ZoneId.systemDefault());
+        Store.advance(this, ms);
+        Engine.Mark last = null;
+        if (!s.empty) for (Engine.Mark m = Engine.nextAlert(s, from); m != null && m.at <= to; m = Engine.nextAlert(s, m.at)) last = m;
+        if (last != null) Alerts.test(this, last.title, last.text);
+        refresh();
     }
 
     private LinearLayout.LayoutParams gap(int top) {
@@ -233,15 +295,19 @@ public class MainActivity extends Activity {
     private static String day(long t) { return DAY.format(Instant.ofEpochMilli(t).atZone(ZoneId.systemDefault())); }
 
     private void refresh() {
-        long now = System.currentTimeMillis();
+        long now = Store.now(this);
         List<Engine.Ev> evs = Store.load(this);
         Engine.Status s = Engine.compute(evs, now, ZoneId.systemDefault());
+        boolean trial = Store.testing(this);
+        trialBox.setVisibility(trial ? View.VISIBLE : View.GONE);
+        trialLink.setVisibility(trial ? View.GONE : View.VISIBLE);
+        trialClock.setText("MODO PRUEBA · " + day(now));
         welcome.setVisibility(s.empty ? View.VISIBLE : View.GONE);
         main.setVisibility(s.empty ? View.GONE : View.VISIBLE);
         if (s.empty) { shown = ""; return; }
         ring.set(s, now);
         // Lo demas solo cambia con el minuto o al tocar algo.
-        String key = now / Engine.MIN + "/" + Store.version(this);
+        String key = now / Engine.MIN + "/" + Store.stamp(this);
         if (key.equals(shown)) return;
         shown = key;
         for (int i = 0; i < 4; i++) {
@@ -313,14 +379,14 @@ public class MainActivity extends Activity {
     /** Primer uso: ultimo descanso con inicio, fin y lo que vino despues. */
     private void lastRest() {
         toast("Elige cuándo empezó el descanso");
-        pick(System.currentTimeMillis(), from -> new AlertDialog.Builder(this).setTitle("¿Ya terminó ese descanso?")
+        pick(Store.now(this), from -> new AlertDialog.Builder(this).setTitle("¿Ya terminó ese descanso?")
                 .setNegativeButton("Sigo descansando", (d, w) -> {
                     Store.save(this, Arrays.asList(new Engine.Ev(Engine.REST, from)));
                     refresh();
                 })
                 .setPositiveButton("Sí, ya terminó", (d, w) -> {
                     toast("Elige cuándo terminó");
-                    pick(System.currentTimeMillis(), to -> {
+                    pick(Store.now(this), to -> {
                         if (to <= from) { toast("El final debe ser posterior al inicio"); return; }
                         String[] n = {Engine.NAMES[0], Engine.NAMES[1], Engine.NAMES[2]};
                         new AlertDialog.Builder(this).setTitle("¿Qué hiciste al terminar?").setItems(n, (x, t) -> {
@@ -363,7 +429,7 @@ public class MainActivity extends Activity {
 
     private void addPast() {
         chooseType(type ->
-                pick(System.currentTimeMillis(), t -> {
+                pick(Store.now(this), t -> {
                     List<Engine.Ev> l = Store.load(this);
                     l.add(new Engine.Ev(type, t));
                     Store.save(this, l);
@@ -375,8 +441,8 @@ public class MainActivity extends Activity {
         ZonedDateTime z = Instant.ofEpochMilli(initial).atZone(ZoneId.systemDefault());
         new DatePickerDialog(this, (v, y, m, d) -> new TimePickerDialog(this, (tv, hh, mm) -> {
             long t = ZonedDateTime.of(y, m + 1, d, hh, mm, 0, 0, ZoneId.systemDefault()).toInstant().toEpochMilli();
-            if (t > System.currentTimeMillis()) toast("Esa hora aún no ha llegado");
-            else if (t < System.currentTimeMillis() - Store.KEEP) toast("Solo se guardan los últimos 35 días");
+            if (t > Store.now(this)) toast("Esa hora aún no ha llegado");
+            else if (t < Store.now(this) - Store.KEEP) toast("Solo se guardan los últimos 35 días");
             else done.accept(t);
         }, z.getHour(), z.getMinute(), true).show(), z.getYear(), z.getMonthValue() - 1, z.getDayOfMonth()).show();
     }
@@ -426,7 +492,7 @@ public class MainActivity extends Activity {
         StringBuilder g = new StringBuilder();
         for (int i = l.size() - 1; i >= 0; i--) {
             if (l.get(i).type != Engine.UNKNOWN) continue;
-            long end = i + 1 < l.size() ? l.get(i + 1).start : System.currentTimeMillis();
+            long end = i + 1 < l.size() ? l.get(i + 1).start : Store.now(this);
             if (++gaps <= 8) g.append("\n• ").append(day(l.get(i).start)).append("  (")
                     .append(Engine.hm(end - l.get(i).start, false)).append(" h)");
         }

@@ -74,7 +74,7 @@ public class Update extends JobService {
     private static int work(Context c, boolean install) throws IOException {
         if (latest() <= current(c)) return NONE;
         // Instalar cierra la app un momento: nunca mientras se conduce.
-        Engine.Status s = Engine.compute(Store.load(c), System.currentTimeMillis(), ZoneId.systemDefault());
+        Engine.Status s = Engine.compute(Store.real(c), System.currentTimeMillis(), ZoneId.systemDefault());
         if (!s.empty && s.act == Engine.DRIVE) return WAIT_DRIVING;
         if (!install) return AVAILABLE;
         if (!c.getPackageManager().canRequestPackageInstalls()) return NEEDS_PERMISSION;
