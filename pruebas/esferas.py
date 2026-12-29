@@ -20,7 +20,7 @@ if pasada == 'a':
 semana = (3, 50 * H), (1, 30 * M), (0, 4 * H), (3, 45 * M), (0, 3 * H), (3, 30 * H)
 conduce = *semana, (1, 20 * M), (0, 130 * M), (3, 50 * M), (1, 47 * M), (0, 160 * M)
 estado(*conduce)
-E = ['disco', 'gigante', 'agujas', 'cuadro', 'aros', 'digital']
+E = ['disco', 'gigante', 'agujas', 'cuadro', 'aros', 'digital', 'diario']
 for n in E:
     print(n, adb('install', '-r', glob.glob(f'esferas/build/outputs/apk/{n}/debug/*.apk')[0]).strip()[-60:], flush=True)
 def pon(n): return sh(C + f'set-watchface --es watchFaceId es.tacografo.esfera.{n}').strip()[-90:]

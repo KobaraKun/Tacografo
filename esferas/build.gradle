@@ -1,4 +1,4 @@
-// Las seis esferas: solo recursos, sin codigo. Se generan con esferas/genera.py
+// Las esferas: solo recursos, sin codigo. Se generan con esferas/genera.py
 plugins { id 'com.android.application' }
 
 android {
@@ -17,7 +17,7 @@ android {
         }
     }
     flavorDimensions 'esfera'
-    productFlavors { ['disco', 'gigante', 'agujas', 'cuadro', 'aros', 'digital'].each { e -> create(e) { dimension 'esfera'; applicationId "es.tacografo.esfera.$e" } } }
+    productFlavors { ['disco', 'gigante', 'agujas', 'cuadro', 'aros', 'digital', 'diario'].each { e -> create(e) { dimension 'esfera'; applicationId "es.tacografo.esfera.$e" } } }
     buildTypes {
         debug { minifyEnabled true }
         release { signingConfig signingConfigs.propia; minifyEnabled true; shrinkResources false } // minify quita el codigo vacio

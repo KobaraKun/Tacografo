@@ -1,4 +1,4 @@
-"""Genera las seis esferas (Watch Face Format 2). Medidas sobre un ancho de 454, como los diseños. Uso: python3 esferas/genera.py"""
+"""Genera las esferas (Watch Face Format 2). Medidas sobre un ancho de 454, como los diseños. Uso: python3 esferas/genera.py"""
 import math, os, shutil
 from xml.sax.saxutils import escape
 AQUI = os.path.dirname(os.path.abspath(__file__)); K = 450 / 454
@@ -169,7 +169,43 @@ def digital():
         texto(227, 92, 24, FECHA, DIM, w=260, mayus=True) + hora(227, 212, 128, w=390) + apoyo(1, 268, 253, 140, 'START')(True) + \
         chico(2, 'Dato izquierda', 143, 340, PULSO) + chico(3, 'Dato centro', 227, 362, PILA) + chico(4, 'Dato derecha', 311, 340, PASOS)
 
-ESFERAS = [('disco', 'Disco', disco, 'DIGITAL'), ('gigante', 'Gigante', gigante, 'DIGITAL'), ('agujas', 'Agujas', agujas, 'ANALOG'), ('cuadro', 'Cuadro', cuadro_camion, 'DIGITAL'), ('aros', 'Aros', aros, 'DIGITAL'), ('digital', 'Digital', digital, 'DIGITAL')]
+def fijo(x, y, t, nombre, color='#FFFFFF'): return f'<PartImage x="{e(x - t / 2)}" y="{e(y - t / 2)}" width="{e(t)}" height="{e(t)}" tintColor="{color}"><Image resource="{nombre}"/></PartImage>'
+def bajo(id_, nombre, x, y, sistema, vacio=None):
+    """Dato de la fila de abajo: icono y cifra, sin circulo. vacio: lo que sale mientras no se elige nada."""
+    w, h = 78, 48; m = w / 2; cifra = texto(m, 43, 20, TEXTO, w=w)
+    d = si([('[COMPLICATION.MONOCHROMATIC_IMAGE] != null', grupo(icono(m, 13, 24, C1) + cifra)), ('[COMPLICATION.TITLE] != null', grupo(texto(m, 20, 16, TITULO, C1, w=w) + cifra))], grupo(texto(m, 32, 22, TEXTO, w=w)))
+    tipos = {'SHORT_TEXT': d, 'RANGED_VALUE': d, 'MONOCHROMATIC_IMAGE': icono(m, h / 2, 36, C1), 'SMALL_IMAGE': f'<PartImage x="{e(m - 21)}" y="{e(h / 2 - 21)}" width="{e(42)}" height="{e(42)}"><Image resource="[COMPLICATION.SMALL_IMAGE]"/></PartImage>'}
+    if vacio: tipos['EMPTY'] = vacio(m, cifra)
+    return hueco(id_, nombre, cuadro(0, 0, w, h), tipos, None, sistema, x - m, y, w, h, extra=amb(0)).replace(' EMPTY EMPTY"', ' EMPTY"')
+def tiempo(m, _):
+    """El tiempo que da el reloj; en ese hueco se puede poner cualquier otra cosa."""
+    es = lambda *l: ' || '.join(f'[WEATHER.CONDITION] == {i}' for i in l)
+    cielo = si([(f'({es(1, 8)}) && ![WEATHER.IS_DAY]', grupo(fijo(m, 13, 28, 'luna', '#C9D6F2'))), (es(1, 8), grupo(fijo(m, 13, 28, 'sol', W))), (es(4, 6, 10, 12), grupo(fijo(m, 13, 28, 'lluvia', B))),
+                (es(5, 7, 11), grupo(fijo(m, 13, 28, 'nieve'))), (es(9), grupo(fijo(m, 13, 28, 'tormenta', W)))], grupo(fijo(m, 13, 28, 'nube', '#C3CAD2')))
+    return grupo(si([('[WEATHER.IS_AVAILABLE]', grupo(cielo + texto(m, 43, 20, ('%s°', '[WEATHER.TEMPERATURE]'), w=78)))], grupo(fijo(m, 13, 28, 'nube', '#7B858F') + texto(m, 43, 20, '--', DIM, w=78))))
+
+def diario():
+    """El velocimetro para cualquier dia, sin tacografo: la aguja marca lo que se elija."""
+    a = lambda v: -125 + 250 * v
+    rayas = dibuja(''.join(raya(a(i / 10), 182, 164 if i % 2 == 0 else 172, '#FFFFFF' if i % 2 == 0 else '#7B858F', 4 if i % 2 == 0 else 2) for i in range(11)))
+    def funcion(parte, numeros, nombre, valor, pie, rojo=None, quieto=True):
+        # Los extremos van un poco hacia dentro para dejar sitio a la hora; la aguja se queda corta y no tapa los numeros.
+        nums = ''.join(texto(punto({0: -112, 5: 112}.get(i, a(i / 5)), 146)[0], punto({0: -112, 5: 112}.get(i, a(i / 5)), 146)[1] + 8.5, 24 if len(numeros[-1]) < 3 else 21, t, letra='normal', w=60) for i, t in enumerate(numeros))
+        gira = f'-125 + 250 * clamp({parte}, 0, 1)'
+        lleno = dibuja(arco(196, -125, -124, C0, 20, cap='BUTT', fin=gira), amb(0) + f'<Transform target="alpha" value="{q(parte + " > 0.004 ? 255 : 0")}"/>')
+        aguja = f'<PartImage x="{e(215)}" y="{e(46)}" width="{e(24)}" height="{e(181)}" pivotX="0.5" pivotY="1.0" tintColor="{C0}">{"" if quieto else amb(0)}<Transform target="angle" value="{q(gira)}"/><Image resource="aguja_diario"/></PartImage>'
+        arriba = dibuja(arco(196, -125, 125, '#3A4650', 20, cap='BUTT') + (arco(196, *rojo, ROJO, 20, cap='BUTT') if rojo else ''), amb(0)) + logico('arco', lleno)
+        centro = dibuja(bola(227, 227, 57, '#2B333B') + bola(227, 227, 54, '#12161A')) + fijo(227, 199, 30, nombre, C0) + texto(227, 243, 33, valor, letra='normal', w=104) + texto(227, 264, 16, pie, DIM, 'texto', 90)
+        return grupo(arriba + rayas + nums + aguja + centro)
+    return color() + fondo() + LETRA() + opciones('aguja', 'Qué marca la aguja', ['Pasos', 'Batería', 'Pulso', 'Segundos']) + interruptor('arco', 'Arco de color'), FONDO + lista('aguja', [
+        funcion('[STEP_COUNT] / 10000', ['0', '2', '4', '6', '8', '10'], 'pasos', ('%s', '[STEP_COUNT]'), 'pasos'),
+        funcion('[BATTERY_PERCENT] / 100', ['0', '20', '40', '60', '80', '100'], 'pila', ('%s %%', '[BATTERY_PERCENT]'), 'batería', (-125, a(.15))),
+        funcion('(round([HEART_RATE]) - 40) / 150', ['40', '70', '100', '130', '160', '190'], 'pulso', ('%s', 'round([HEART_RATE])'), 'pulso', (a(.8), 125)),
+        funcion('[SECOND] / 60', ['0', '12', '24', '36', '48', '60'], 'crono', ('%s', '[SECOND]'), 'segundos', quieto=False)]) + \
+        hora(227, 347, 68, w=240) + texto(227, 374, 19, FECHA, DIM, w=200, mayus=True) + \
+        bajo(0, 'Dato izquierda', 153, 381, PULSO) + bajo(1, 'Dato centro', 227, 390, NADA, tiempo) + bajo(2, 'Dato derecha', 301, 381, PILA)
+
+ESFERAS = [('disco', 'Disco', disco, 'DIGITAL'), ('gigante', 'Gigante', gigante, 'DIGITAL'), ('agujas', 'Agujas', agujas, 'ANALOG'), ('cuadro', 'Cuadro', cuadro_camion, 'DIGITAL'), ('aros', 'Aros', aros, 'DIGITAL'), ('digital', 'Digital', digital, 'DIGITAL'), ('diario', 'Diario', diario, 'DIGITAL')]
 
 def manecillas_png(carpeta):
     from PIL import Image, ImageDraw
@@ -192,6 +228,29 @@ def aguja_png(carpeta):
     d.polygon([(6 * F, 180 * F), (10.4 * F, 3 * F), (13.6 * F, 3 * F), (18 * F, 180 * F)], fill=255); a = i.resize((48, 360), Image.LANCZOS)
     b = Image.new('RGBA', a.size, (255, 255, 255, 0)); b.putalpha(a); b.save(f'{carpeta}/aguja_cuadro.png')
 
+def diario_png(carpeta):
+    from PIL import Image, ImageDraw
+    os.makedirs(carpeta, exist_ok=True); F = 8
+    def guarda(i, w, h, nombre): a = i.resize((w, h), Image.LANCZOS); b = Image.new('RGBA', a.size, (255, 255, 255, 0)); b.putalpha(a); b.save(f'{carpeta}/{nombre}.png')
+    i = Image.new('L', (24 * F, 180 * F)); d = ImageDraw.Draw(i)
+    d.polygon([(5 * F, 180 * F), (9.6 * F, 60 * F), (14.4 * F, 60 * F), (19 * F, 180 * F)], fill=255); d.ellipse([9.6 * F, 57.6 * F, 14.4 * F, 62.4 * F], fill=255); guarda(i, 48, 360, 'aguja_diario')
+    def ico(nombre, pinta):
+        i = Image.new('L', (768, 768)); d = ImageDraw.Draw(i)  # se dibuja en 24 x 24
+        pinta(lambda l, v=255: d.polygon([(x * 32, y * 32) for x, y in l], fill=v), lambda x, y, r, v=255: d.ellipse([(x - r) * 32, (y - r) * 32, (x + r) * 32, (y + r) * 32], fill=v),
+              lambda x, y, X, Y, r, v=255: d.rounded_rectangle([x * 32, y * 32, X * 32, Y * 32], r * 32, fill=v), lambda x, y, X, Y, g, v=255: (d.line([x * 32, y * 32, X * 32, Y * 32], fill=v, width=int(g * 32)), [d.ellipse([(p - g / 2) * 32, (t - g / 2) * 32, (p + g / 2) * 32, (t + g / 2) * 32], fill=v) for p, t in ((x, y), (X, Y))]))
+        guarda(i, 96, 96, nombre)
+    def nube(p, b, c, y=0): b(8, 13 + y, 4.5); b(13.5, 10.5 + y, 5.5); b(18, 13.5 + y, 4); c(6, 13 + y, 19, 17.5 + y, 2)
+    ico('pasos', lambda p, b, c, l: (p([(2, 8), (5, 10), (8, 7), (15, 12), (19, 13.5), (22, 16), (22, 17), (2, 17)]), c(2, 18, 22, 20, 1)))
+    ico('pila', lambda p, b, c, l: (c(7, 4, 17, 22, 2), c(10, 2, 14, 6, 1)))
+    ico('pulso', lambda p, b, c, l: (b(7.3, 8.6, 5), b(16.7, 8.6, 5), p([(2.9, 11), (21.1, 11), (12, 21.5)]), p([(7, 8), (17, 8), (12, 14)])))
+    ico('crono', lambda p, b, c, l: (b(12, 13.5, 8.5), b(12, 13.5, 6.3, 0), c(10, 1.5, 14, 4, .8), l(12, 13.5, 12, 9.5, 2)))
+    ico('sol', lambda p, b, c, l: (b(12, 12, 4.6), [l(12 + 7.6 * math.sin(k * math.pi / 4), 12 + 7.6 * math.cos(k * math.pi / 4), 12 + 10 * math.sin(k * math.pi / 4), 12 + 10 * math.cos(k * math.pi / 4), 2) for k in range(8)]))
+    ico('luna', lambda p, b, c, l: (b(11.5, 12, 9), b(16, 9, 8, 0)))
+    ico('nube', lambda p, b, c, l: nube(p, b, c, 1))
+    ico('lluvia', lambda p, b, c, l: (nube(p, b, c, -4), [l(x, 17, x - 1.5, 21.5, 1.8) for x in (8, 13, 18)]))
+    ico('nieve', lambda p, b, c, l: (nube(p, b, c, -4), [b(x, y, 1.4) for x, y in ((7, 17), (12, 18.5), (17, 17), (9, 21.5), (15, 21.5))]))
+    ico('tormenta', lambda p, b, c, l: (nube(p, b, c, -4), p([(13, 11), (8, 18), (11.5, 18), (10, 23), (16, 15.5), (12.5, 15.5), (14.5, 11)])))
+
 if __name__ == '__main__':
     import xml.dom.minidom as dom
     for clave, nombre, hace, tipo in ESFERAS:
@@ -206,4 +265,4 @@ if __name__ == '__main__':
         textos['nombre'] = f'Descansos · {nombre}'
         open(f'{base}/values/textos.xml', 'w').write('<resources>\n' + ''.join(f'    <string name="{k}">{escape(v)}</string>\n' for k, v in textos.items()) + '</resources>\n')
         print(clave, len(x))
-    manecillas_png(f'{AQUI}/src/agujas/res/drawable-nodpi'); aguja_png(f'{AQUI}/src/cuadro/res/drawable-nodpi')
+    manecillas_png(f'{AQUI}/src/agujas/res/drawable-nodpi'); aguja_png(f'{AQUI}/src/cuadro/res/drawable-nodpi'); diario_png(f'{AQUI}/src/diario/res/drawable-nodpi')
