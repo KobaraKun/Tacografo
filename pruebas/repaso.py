@@ -220,12 +220,12 @@ def turnos():
     sh('content call --method scan_volume --uri content://media --arg external_primary'); time.sleep(3)
     n = re.search(r'_id=(\d+)', sh('content query --uri content://media/external/images/media --projection _id'))
     comprueba('foto en el móvil', n)
-    print(sh(f'am start -W -a android.intent.action.SEND -t image/jpeg --eu android.intent.extra.STREAM content://media/external/images/media/{n[1]} --grant-read-uri-permission -n {P}/.CuadranteActivity'))
+    print(sh(f'am start -W -a android.intent.action.SEND -d content://media/external/images/media/{n[1]} -t image/jpeg --eu android.intent.extra.STREAM content://media/external/images/media/{n[1]} --grant-read-uri-permission -n {P}/.CuadranteActivity'))
     time.sleep(3); sh('input text Adrian'); sh('input keyevent KEYCODE_BACK'); time.sleep(1); toca('Guardar', False)
     for _ in range(25):
         if any(x == '¿Está bien?' for x, _, _ in nodos()): break
         time.sleep(4)
-    foto('7-repaso'); comprueba('dos semanas', texto_en_pantalla('^4 – 10 ene$') and texto_en_pantalla('^11 – 17 ene$'))
+    foto('7-repaso'); print(sh('logcat -d -s Descansos:W')[-900:]); comprueba('dos semanas', texto_en_pantalla('^4 – 10 ene$') and texto_en_pantalla('^11 – 17 ene$'))
     comprueba('ruta 4 seguida', texto_en_pantalla('^L a V$')); comprueba('libres juntos', texto_en_pantalla('^J y V$')); comprueba('servicio leído', texto_en_pantalla('^1ª Faro y Molino$'))
     foto('7b-repaso'); toca('Guardar')
 
