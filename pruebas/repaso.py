@@ -230,7 +230,7 @@ def jornada(horas, noche=False, camion=None, abierta=True):
 
 
 def vehiculo(letras, tipo):
-    toca('+ Añadir vehículo'); sh(f'input text {letras}'); time.sleep(1); toca(tipo, False); time.sleep(1)
+    toca('+ Añadir vehículo'); [(sh(f'input text {x}'), time.sleep(.6)) for x in letras]; toca(tipo, False); time.sleep(1)
 
 
 def turnos():
