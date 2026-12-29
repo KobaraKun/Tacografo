@@ -19,7 +19,7 @@ import android.widget.Toast;
 final class Caras extends ScrollView {
     private static final String[][] ALL = {{"disco", "Disco"}, {"gigante", "Gigante"}, {"agujas", "Agujas"}, {"cuadro", "Cuadro"}, {"aros", "Aros"}, {"digital", "Digital"}, {"diario", "Diario"}};
     /** La version de cada una en esferas/build.gradle. */
-    private static final int[] VERSION = {3, 3, 3, 4, 4, 3, 3};
+    private static final int[] VERSION = {3, 3, 3, 4, 4, 3, 4};
     private static final int[] PICTURES = {R.drawable.cara_disco, R.drawable.cara_gigante, R.drawable.cara_agujas, R.drawable.cara_cuadro, R.drawable.cara_aros, R.drawable.cara_digital, R.drawable.cara_diario};
     private final TextView[] state = new TextView[ALL.length];
     private final float k;
