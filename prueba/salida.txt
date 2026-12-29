@@ -3,6 +3,21 @@ Success
 
 Foto del cuadrante
   bien: foto en el móvil
+  bien: nombre escrito
   bien: selector de fotos
 
-FALLO en dos semanas: 
+  bien: dos semanas
+  bien: ruta 4 seguida
+  bien: libres juntos
+  bien: servicio leído
+Horas
+  bien: pide las horas
+  bien: todas puestas
+  bien: sábado aparte
+  bien: semana prevista
+  bien: día en la semana
+Widget
+  bien: widget puesto
+  bien: widget, mañana
+Proxima salida
+FALLO en la de mañana, sola: 
