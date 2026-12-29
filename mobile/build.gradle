@@ -23,6 +23,7 @@ android {
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     sourceSets { main { java.srcDir '../shared/java'; res.srcDir '../shared/res' } }
     lint { checkReleaseBuilds false }
+    packaging { jniLibs { useLegacyPackaging true } } // comprimido: la descarga ocupa la mitad
 }
 
 dependencies {
