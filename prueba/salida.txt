@@ -1,33 +1,25 @@
 Performing Streamed Install
 Success
 
-Modo prueba
-  bien: tira del modo prueba
-Pasarse de las 4:30
-  bien: faltan 30 min
-  bien: limite pasado
-  bien: sale la infraccion
-  bien: pausa de 45
-  bien: tras 4:45 manda el limite de 9 h
-Pausa partida
-  bien: pide 30 min
-  bien: pausa 15 + 30
-En equipo
-  bien: 30 h en equipo
-Proxima salida
-  bien: ruta guardada
-  bien: si acabara ahora
-Semanal reducido y compensacion
-  bien: avisa de lo que deberas
-  bien: pide 60 h
-  bien: debe 15 h
-  bien: jornada en la lista
-  bien: semanal en la lista
-  bien: toca normal
-  bien: semanal completo
-  bien: nada pendiente
-  bien: vuelve a 45 h
-  bien: puede ser reducido
-  bien: datos reales intactos
+Revision con el movil bloqueado
+  bien: suena bloqueado
+  bien: pantalla completa
+  bien: deslizar poco no la para
+  bien: deslizar la para, aunque sea muy rapido
+  bien: resultado puntual
+  bien: resultado sonido
+  bien: resultado pantalla
+Posponer y parar
+  bien: prueba del tacógrafo
+['', '', '', '', '', 'Probar el tacógrafo', '', '', '✓', '', 'Bluetooth encendido', '', '…', '', 'Buscando el tacógrafo', 'Hasta 30 segundos', 'Cancelar', '', '']
+  bien: lo dice
+  bien: hasta que la pare
+  bien: pospuesta
+  bien: vuelve a sonar
+  bien: parada
+  bien: no se repite
+Botones de la notificacion y cambio de actividad
+  bien: icono de cuenta atras
+  bien: borrado
   bien: sin cierres
-REPASO CORRECTO: 23 comprobaciones
+REPASO CORRECTO: 17 comprobaciones
