@@ -1,71 +1,56 @@
-ming Streamed Install
+Performing Streamed Install
 Success
 
-pas Performing Streamed Install
-Success
-has extras) }
-Broadcast completed: result=1, data="Favorite Id=[10] Runtime=[2]"
-12-29 21:41:30.226  2932  3328 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:41:30.233  2932  3328 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:41:30.241  2932  3328 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:41:30.244  2932  3328 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:41:30.248  2932  3328 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:41:30.248  2932  3328 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:41:33.143  2932  3326 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=6, errorMessage=INTERNAL: Internal Server error, recoveryIntent=null)
-12-29 21:41:40.240  1786  1786 E RWF     : [RwfWatchFaceService] unregisterReceiver exception java.lang.IllegalArgumentException: Receiver not registered: com.google.android.wearable.watchface.common.j@8d232ee
-rel Performing Streamed Install
-Success
-has extras) }
-Broadcast completed: result=1, data="Favorite Id=[11] Runtime=[2]"
-12-29 21:41:56.247  2932  4012 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:41:56.250  2932  4012 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:41:56.254  2932  4012 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:41:56.258  2932  4012 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:41:56.262  2932  4012 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:41:56.264  2932  4012 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:41:56.264  2932  4012 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:41:56.446  2932  3326 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=5, errorMessage=Failed to read weather data, recoveryIntent=null)
-relbat Performing Streamed Install
-Success
-has extras) }
-Broadcast completed: result=1, data="Favorite Id=[12] Runtime=[2]"
-12-29 21:42:21.396  2932  4182 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:42:21.402  2932  4182 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:42:21.404  2932  4182 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:42:21.409  2932  4182 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:42:21.414  2932  4182 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:42:21.415  2932  4182 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:42:21.415  2932  4182 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:42:21.765  2932  3326 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=5, errorMessage=Failed to read weather data, recoveryIntent=null)
-pas Performing Streamed Install
-Success
-has extras) }
-Broadcast completed: result=1, data="Favorite Id=[13] Runtime=[2]"
-12-29 21:42:46.523  2932  4328 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:42:46.526  2932  4330 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:42:46.526  2932  4328 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:42:46.526  2932  4328 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:42:46.535  2932  4330 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:42:46.536  2932  4330 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:42:46.536  2932  4330 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:42:46.780  2932  3326 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=5, errorMessage=Failed to read weather data, recoveryIntent=null)
-real Performing Streamed Install
-Success
-has extras) }
-Broadcast completed: result=1, data="Favorite Id=[14] Runtime=[2]"
-12-29 21:43:11.374  2932  4470 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:43:11.377  2932  4470 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:43:11.382  2932  4470 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:43:11.386  2932  4470 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:43:11.391  2932  4470 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:43:11.393  2932  4470 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:43:11.393  2932  4470 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:43:11.692  2932  3326 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=5, errorMessage=Failed to read weather data, recoveryIntent=null)
-[('Watch face picker', '[0,0][454,454]'), ('Descansos · Disco', '[0,9][67,364]'), ('Activate Descansos · Disco', '[0,65][47,346]'), ('Descansos · Diario', '[67,9][387,364]'), ('Activate Descansos · Diario', '[87,65][367,346]'), ('Add new', '[387,9][454,364]'), ('Move watch face left', '[103,354][167,418]'), ('Edit watch face', '[175,380][279,444]')]
-0 ['Customize Watch Faces', 'Turn the crown to change the Color. The watch face will change to the last Color you hear.', 'Coral', 'Coral watch face Color', 'Swipe to edit Fondo. Swipe back to exit the editor. 1 of 7 in list.']
-1 ['Customize Watch Faces', 'Turn the crown to change the Fondo. The watch face will change to the last Fondo you hear.', 'Negro', 'Negro watch face Fondo', 'Swipe to edit Letra. Swipe back to return to Color, or press the crown to exit editor and confirm changes. 2 of 7 in list.']
-2 ['Customize Watch Faces', 'Turn the crown to change the Letra. The watch face will change to the last Letra you hear.', 'Normal', 'Normal watch face Letra', 'Swipe to edit Qué marca la aguja. Swipe back to return to Fondo, or press the crown to exit editor and confirm changes. 3 of 7 in list.']
-3 ['Customize Watch Faces', 'Turn the crown to change the Qué marca la aguja. The watch face will change to the last Qué marca la aguja you hear.', 'Pasos', 'Pasos watch face Qué marca la aguja', 'Swipe to edit Tamaño de la aguja. Swipe back to return to Letra, or press the crown to exit editor and confirm changes. 4 of 7 in list.']
-4 ['Customize Watch Faces', 'Turn the crown to change the Tamaño de la aguja. The watch face will change to the last Tamaño de la aguja you hear.', 'Pequeña', 'Pequeña watch face Tamaño de la aguja', 'Swipe to edit Complications. Swipe back to return to Qué marca la aguja, or press the crown to exit editor and confirm changes. 5 of 7 in list.']
-5 ['Customize Watch Faces', 'Add complication', 'Placeholder Heart Rate', 'Add complication', 'Battery', 'Swipe to edit Other options. Swipe back to return to Tamaño de la aguja, or press the crown to exit editor and confirm changes. 6 of 7 in list.']
-cierres 
+Foto del cuadrante
+  bien: foto en el móvil
+  bien: nombre escrito
+  bien: selector de fotos
+
+  bien: dos semanas
+  bien: ruta 4 seguida
+  bien: libres juntos
+  bien: servicio leído
+Horas
+  bien: pide las horas
+  bien: todas puestas
+  bien: sábado aparte
+  bien: opción de furgón
+  bien: furgón puesto
+  bien: vehículo de siempre
+  bien: semana prevista
+  bien: día en la semana
+  bien: sale el de siempre
+  bien: horas extra
+  bien: mes
+  bien: suma del mes
+  bien: mes siguiente
+Widget
+  bien: widget puesto
+  bien: widget, mañana
+Proxima salida
+  bien: pregunta al empezar
+  bien: la de mañana, sola
+  bien: día de furgón
+  bien: sin conducción
+  bien: cambia a camión
+  bien: vuelve conducción
+  bien: y vuelve a furgón
+  bien: jornada con sus letras
+  bien: no pregunta dos veces
+  bien: la tarjeta ya lo sabe
+  bien: salta los libres
+  bien: semanal completo
+  bien: matrícula
+  bien: sale el de siempre al preguntar
+  bien: sale la noche anterior
+  bien: widget, esta noche
+  bien: pregunta otro día
+  bien: sin cuadrante
+  bien: widget en día libre
+Empezar sin abrir la app
+  bien: descansando no pregunta
+  bien: aviso para elegir
+  bien: elegido
+  bien: se quita el aviso
+  bien: sin cierres
+REPASO CORRECTO: 46 comprobaciones
