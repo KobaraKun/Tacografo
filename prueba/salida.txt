@@ -5,103 +5,91 @@ bat Performing Streamed Install
 Success
 has extras) }
 Broadcast completed: result=1, data="Favorite Id=[10] Runtime=[2]"
-12-29 20:31:27.261  3073  3101 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:31:27.262  3073  3101 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:31:27.357  3073  3181 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:31:27.359  3073  3181 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:31:27.361  3073  3181 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:31:27.363  3073  3181 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:31:27.364  3073  3181 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:31:27.941  3073  3180 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=6, errorMessage=INTERNAL: Internal Server error, recoveryIntent=null)
-pas Performing Streamed Install
+12-29 20:37:50.411  3183  3423 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:37:50.412  3183  3423 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:37:50.415  3183  3423 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:37:50.416  3183  3423 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:37:50.418  3183  3423 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:37:51.703  3183  3275 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=6, errorMessage=INTERNAL: Internal Server error, recoveryIntent=null)
+12-29 20:37:51.999  1589  1589 E RWF     : [RwfWatchFaceService] unregisterReceiver exception java.lang.IllegalArgumentException: Receiver not registered: com.google.android.wearable.watchface.common.j@a48d2e0
+12-29 20:37:52.300  1589  1589 E RWF     : [RwfWatchFaceService] unregisterReceiver exception java.lang.IllegalArgumentException: Receiver not registered: com.google.android.wearable.watchface.common.j@8364f3f
+batg Performing Streamed Install
 Success
 has extras) }
 Broadcast completed: result=1, data="Favorite Id=[11] Runtime=[2]"
-12-29 20:31:42.395  3073  3322 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:31:42.398  3073  3322 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:31:42.399  3073  3322 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:31:42.400  3073  3322 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:31:42.402  3073  3322 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:31:42.564  3073  3073 E WatchFaceService: WatchFace exception observed in onDestroy (may have occurred during init)
-12-29 20:31:42.564  3073  3073 E WatchFaceService: java.lang.IllegalArgumentException: Service not registered: z1.s@2d8c8a4
-12-29 20:31:42.646  3073  3180 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=4, errorMessage=Failed to read weather data, recoveryIntent=null)
-pasg Performing Streamed Install
+12-29 20:38:06.014  3183  3618 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:38:06.014  3183  3616 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:38:06.015  3183  3616 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:38:06.015  3183  3618 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:38:06.017  3183  3618 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:38:06.018  3183  3618 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:38:06.018  3183  3618 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:38:06.207  3183  3275 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=6, errorMessage=INTERNAL: Internal Server error, recoveryIntent=null)
+pas Performing Streamed Install
 Success
 has extras) }
 Broadcast completed: result=1, data="Favorite Id=[12] Runtime=[2]"
-12-29 20:31:57.241  3073  3391 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:31:57.241  3073  3391 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:31:57.354  3073  3412 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:31:57.356  3073  3412 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:31:57.357  3073  3412 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:31:57.358  3073  3412 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:31:57.359  3073  3412 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:31:57.417  3073  3180 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=4, errorMessage=Failed to read weather data, recoveryIntent=null)
-seis Performing Streamed Install
+12-29 20:38:20.951  3183  3521 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:38:21.039  3183  3720 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:38:21.040  3183  3720 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:38:21.041  3183  3720 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:38:21.043  3183  3720 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:38:21.044  3183  3720 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:38:21.044  3183  3720 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:38:21.184  3183  3275 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=5, errorMessage=Failed to read weather data, recoveryIntent=null)
+grande Performing Streamed Install
 Success
 has extras) }
 Broadcast completed: result=1, data="Favorite Id=[13] Runtime=[2]"
-12-29 20:32:12.233  3073  3323 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:32:12.233  3073  3323 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:32:12.343  3073  3502 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:32:12.346  3073  3502 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:32:12.346  3073  3502 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:32:12.348  3073  3502 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:32:12.348  3073  3502 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:32:12.434  3073  3180 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=4, errorMessage=Failed to read weather data, recoveryIntent=null)
-diez Performing Streamed Install
+12-29 20:38:36.047  3183  3813 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:38:36.053  3183  3815 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:38:36.056  3183  3815 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:38:36.057  3183  3815 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:38:36.058  3183  3815 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:38:36.059  3183  3815 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:38:36.060  3183  3815 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:38:36.574  3183  3275 W DWF:WeatherProvider: Failed to register and fetch initial data.
+c0 Performing Streamed Install
 Success
 has extras) }
 Broadcast completed: result=1, data="Favorite Id=[14] Runtime=[2]"
-12-29 20:32:27.228  3073  3588 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:32:27.228  3073  3588 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:32:27.278  3073  3590 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:32:27.280  3073  3590 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:32:27.282  3073  3590 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:32:27.284  3073  3590 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:32:27.285  3073  3590 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:32:27.472  3073  3180 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=4, errorMessage=Failed to read weather data, recoveryIntent=null)
-cuenta Performing Streamed Install
+12-29 20:38:50.851  3183  3267 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:38:50.853  3183  3267 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:38:50.853  3183  3267 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:38:50.923  3183  3923 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:38:50.933  3183  3923 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:38:50.935  3183  3923 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:38:50.937  3183  3923 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:38:50.938  3183  3923 E DWF:ResourceManager: Path is empty or null : 
+c1 Performing Streamed Install
 Success
 has extras) }
 Broadcast completed: result=1, data="Favorite Id=[15] Runtime=[2]"
-12-29 20:32:42.228  3073  3672 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:32:42.228  3073  3672 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:32:42.230  3073  3670 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:32:42.231  3073  3670 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:32:42.232  3073  3670 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:32:42.240  3073  3670 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:32:42.241  3073  3670 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:32:42.410  3073  3180 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=4, errorMessage=Failed to read weather data, recoveryIntent=null)
-pulso Performing Streamed Install
-Success
-has extras) }
-Broadcast completed: result=1, data="Favorite Id=[16] Runtime=[2]"
-12-29 20:32:57.080  3073  3567 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:32:57.080  3073  3567 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:32:57.184  3073  3761 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:32:57.186  3073  3761 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:32:57.187  3073  3761 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:32:57.189  3073  3761 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:32:57.189  3073  3761 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:32:57.315  3073  3180 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=4, errorMessage=Failed to read weather data, recoveryIntent=null)
+12-29 20:39:05.855  3183  4018 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:39:05.864  3183  4018 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:39:05.865  3183  4018 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:39:05.905  3183  4020 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:39:05.907  3183  4020 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:39:05.908  3183  4020 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:39:05.911  3183  4020 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:39:05.912  3183  4020 E DWF:ResourceManager: Path is empty or null : 
 real Performing Streamed Install
 Success
 has extras) }
-Broadcast completed: result=1, data="Favorite Id=[17] Runtime=[2]"
-12-29 20:33:12.068  3073  3846 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:33:12.075  3073  3846 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:33:12.079  3073  3846 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:33:12.080  3073  3846 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:33:12.081  3073  3846 E DWF:ResourceManager: Path is empty or null : 
-12-29 20:33:12.308  3073  3180 W DWF:WeatherProvider: Failed to register and fetch initial data.
-12-29 20:33:12.309  3073  3073 E WatchFaceService: WatchFace exception observed in onDestroy (may have occurred during init)
-12-29 20:33:12.309  3073  3073 E WatchFaceService: java.lang.IllegalArgumentException: Service not registered: z1.s@8e25f68
+Broadcast completed: result=1, data="Favorite Id=[16] Runtime=[2]"
+12-29 20:39:20.803  3183  3790 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:39:20.889  3183  4110 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:39:20.890  3183  4110 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:39:20.891  3183  4110 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:39:20.898  3183  4110 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:39:20.900  3183  4110 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:39:20.900  3183  4110 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:39:21.173  3183  3275 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=5, errorMessage=Failed to read weather data, recoveryIntent=null)
 [('Watch face picker', '[0,0][454,454]'), ('Descansos · Disco', '[0,9][67,364]'), ('Activate Descansos · Disco', '[0,65][47,346]'), ('Descansos · Diario', '[67,9][387,364]'), ('Activate Descansos · Diario', '[87,65][367,346]'), ('Add new', '[387,9][454,364]'), ('Move watch face left', '[103,354][167,418]'), ('Edit watch face', '[175,380][279,444]')]
-0 ['Customize Watch Faces', 'Turn the crown to change the Color. The watch face will change to the last Color you hear.', 'Coral', 'Coral watch face Color', 'Swipe to edit Fondo. Swipe back to exit the editor. 1 of 6 in list.']
-1 ['Customize Watch Faces', 'Turn the crown to change the Fondo. The watch face will change to the last Fondo you hear.', 'Negro', 'Negro watch face Fondo', 'Swipe to edit Letra. Swipe back to return to Color, or press the crown to exit editor and confirm changes. 2 of 6 in list.']
-2 ['Customize Watch Faces', 'Turn the crown to change the Letra. The watch face will change to the last Letra you hear.', 'Normal', 'Normal watch face Letra', 'Swipe to edit Aguja sin función. Swipe back to return to Fondo, or press the crown to exit editor and confirm changes. 3 of 6 in list.']
-3 ['Customize Watch Faces', 'Turn the crown to change the Aguja sin función. The watch face will change to the last Aguja sin función you hear.', 'Pasos', 'Pasos watch face Aguja sin función', 'Swipe to edit Complications. Swipe back to return to Letra, or press the crown to exit editor and confirm changes. 4 of 6 in list.']
-4 ['Customize Watch Faces', 'Add complication', 'Placeholder Heart Rate', 'Add complication', 'Battery', 'Swipe to edit Other options. Swipe back to return to Aguja sin función, or press the crown to exit editor and confirm changes. 5 of 6 in list.']
-5 ['Customize Watch Faces', 'Arco de color', 'Arco de color On', 'Arco de color', 'Arco de color', 'Arco de color', 'Arco de color', 'Swipe back to return to Complications, or press the crown to exit editor and confirm changes. 6 of 6 in list.']
+0 ['Customize Watch Faces', 'Turn the crown to change the Color. The watch face will change to the last Color you hear.', 'Coral', 'Coral watch face Color', 'Swipe to edit Fondo. Swipe back to exit the editor. 1 of 7 in list.']
+1 ['Customize Watch Faces', 'Turn the crown to change the Fondo. The watch face will change to the last Fondo you hear.', 'Negro', 'Negro watch face Fondo', 'Swipe to edit Letra. Swipe back to return to Color, or press the crown to exit editor and confirm changes. 2 of 7 in list.']
+2 ['Customize Watch Faces', 'Turn the crown to change the Letra. The watch face will change to the last Letra you hear.', 'Normal', 'Normal watch face Letra', 'Swipe to edit Aguja sin función. Swipe back to return to Fondo, or press the crown to exit editor and confirm changes. 3 of 7 in list.']
+3 ['Customize Watch Faces', 'Turn the crown to change the Aguja sin función. The watch face will change to the last Aguja sin función you hear.', 'Pasos', 'Pasos watch face Aguja sin función', 'Swipe to edit Tamaño de la aguja. Swipe back to return to Letra, or press the crown to exit editor and confirm changes. 4 of 7 in list.']
+4 ['Customize Watch Faces', 'Turn the crown to change the Tamaño de la aguja. The watch face will change to the last Tamaño de la aguja you hear.', 'Pequeña', 'Pequeña watch face Tamaño de la aguja', 'Swipe to edit Complications. Swipe back to return to Aguja sin función, or press the crown to exit editor and confirm changes. 5 of 7 in list.']
+5 ['Customize Watch Faces', 'Add complication', 'Placeholder Heart Rate', 'Add complication', 'Battery', 'Swipe to edit Other options. Swipe back to return to Tamaño de la aguja, or press the crown to exit editor and confirm changes. 6 of 7 in list.']
 cierres 
