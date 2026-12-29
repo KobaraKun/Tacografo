@@ -225,6 +225,10 @@ def jornada(horas, noche=False, camion=None):
     sh(f'chmod 644 /data/local/tmp/e.xml; run-as {P} cp /data/local/tmp/e.xml shared_prefs/estado.xml; am start -W -n {P}/.MainActivity'); time.sleep(5)
 
 
+def vehiculo(letras, tipo):
+    toca('+ Añadir vehículo'); sh(f'input text {letras}'); time.sleep(1); toca(tipo, False); time.sleep(1)
+
+
 def turnos():
     print('Foto del cuadrante')
     adb('root'); time.sleep(4); sh('settings put global auto_time 0; settings put global time_12_24 24; settings put system time_12_24 24'); fecha('011110002027')
@@ -252,9 +256,14 @@ def turnos():
     comprueba('todas puestas', not busca('Poner')); toca('1ª Faro y Molino'); toca('Sábados: igual', False); toca('OK', False); comprueba('sábado aparte', texto_en_pantalla('^Sábados a las 06:00$'))
     b = [b for _, d, b in nodos() if d == 'Con furgón, desactivado']; comprueba('opción de furgón', len(b) > 1)
     sh(f'input tap {(b[1][0] + b[1][2]) // 2} {(b[1][1] + b[1][3]) // 2}'); time.sleep(2); comprueba('furgón puesto', any(d == 'Con furgón, activado' for _, d, _ in nodos()))
-    foto('8-horas'); toca('Listo'); comprueba('semana prevista', texto_en_pantalla('^previsto$')); subir(); foto('9-cuadrante')
+    subir(); toca('Vehículo de siempre'); foto('8a-lista'); vehiculo('jkl', 'Es camión'); comprueba('vehículo de siempre', texto_en_pantalla('^JKL  ›$'))
+    subir(); foto('8-horas'); toca('Listo'); comprueba('semana prevista', texto_en_pantalla('^previsto$')); subir(); foto('9-cuadrante')
     dia = [b for _, d, b in nodos() if d.startswith('martes 12 de enero')]; comprueba('día en la semana', dia and '1ª Faro y Molino' in [d for _, d, b in nodos() if d.startswith('martes 12 de enero')][0])
-    b = dia[0]; sh(f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}'); time.sleep(2); foto('9b-dia'); toca('Cerrar', False)
+    b = dia[0]; sh(f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}'); time.sleep(2); foto('9b-dia')
+    comprueba('sale el de siempre', any(x == 'JKL' for x, _, _ in nodos())); toca('+', False); toca('+', False); toca('+', False); comprueba('horas extra', busca('1 h 30 min'))
+    toca('Escribe lo que quieras', False); sh('input text rueda'); time.sleep(1); foto('9c-nota'); sh('input keyevent KEYCODE_BACK'); time.sleep(1); toca('Guardar', False)
+    toca('Ver el mes entero'); comprueba('mes', texto_en_pantalla('^Enero 2027$')); foto('9d-mes'); comprueba('suma del mes', texto_en_pantalla('^1 h 30 min$'))
+    dia = [d for _, d, _ in nodos() if d.startswith('martes 12 de enero')]; subir(); toca('›', False); comprueba('mes siguiente', busca('Febrero 2027')); toca('Ver por semanas')
 
     print('Widget')
     toca('Poner el widget en la pantalla de inicio'); time.sleep(2); foto('10-pedir'); toca('Add to home screen', False); time.sleep(2)
@@ -262,15 +271,17 @@ def turnos():
     comprueba('widget, mañana', any(x.startswith('Mañana: 1ª Faro') for x, _, _ in nodos()))
 
     print('Proxima salida')
-    jornada(4); comprueba('la de mañana, sola', texto_en_pantalla('^Próxima salida · Ruta 1$') and texto_en_pantalla('^mar 06:00$')); subir(); foto('11-lunes')
-    comprueba('día de furgón', texto_en_pantalla('^Hoy vas con furgón$')); t = [x for x, _, _ in nodos()]; comprueba('sin conducción', 'Conducción' not in t and 'Trabajo y furgón' in t, t)
-    toca('Cambiar'); comprueba('cambia a camión', texto_en_pantalla('^Hoy vas con camión$')); comprueba('vuelve conducción', texto_en_pantalla('^Conducción$')); subir(); foto('11b-camion')
-    toca('Cambiar'); comprueba('y vuelve a furgón', texto_en_pantalla('^Hoy vas con furgón$')); comprueba('jornada de furgón', texto_en_pantalla('^Furgón$')); foto('11c-lista')
-    fecha('011315002027'); jornada(9, camion='1234 BCD'); comprueba('salta los libres', texto_en_pantalla('^jueves y viernes$')); comprueba('semanal completo', texto_en_pantalla('63:00 de descanso|62:59 de descanso')); subir(); foto('12-miercoles')
-    comprueba('matrícula', texto_en_pantalla('^1234 BCD$')); foto('12b-matricula')
-    fecha('011615002027'); jornada(9, noche=True); comprueba('sale la noche anterior', texto_en_pantalla('^sáb 23:30$')); subir(); foto('13a-noche'); sh('input keyevent KEYCODE_HOME'); time.sleep(3); foto('13b-widget-noche')
+    jornada(4); comprueba('pregunta al empezar', busca('¿Qué llevas hoy?')); foto('10b-pregunta'); vehiculo('xyz', 'Es furgón')
+    comprueba('la de mañana, sola', texto_en_pantalla('^Próxima salida · Ruta 1$') and texto_en_pantalla('^mar 06:00$')); subir(); foto('11-lunes')
+    comprueba('día de furgón', texto_en_pantalla('^XYZ · Furgón$')); t = [x for x, _, _ in nodos()]; comprueba('sin conducción', 'Conducción' not in t and 'Trabajo y furgón' in t, t)
+    toca('Cambiar'); foto('11a-lista'); toca('Un camión, sin apuntar cuál'); comprueba('cambia a camión', texto_en_pantalla('^Camión$')); comprueba('vuelve conducción', texto_en_pantalla('^Conducción$')); subir(); foto('11b-camion')
+    toca('Cambiar'); toca('XYZ', False); comprueba('y vuelve a furgón', texto_en_pantalla('^XYZ · Furgón$')); comprueba('jornada con sus letras', texto_en_pantalla('^XYZ$')); foto('11c-lista')
+    sh(f'am force-stop {P}; am start -W -n {P}/.MainActivity'); time.sleep(5); comprueba('no pregunta dos veces', not busca('¿Qué llevas hoy?'))
+    fecha('011315002027'); jornada(9, camion='1234 BCD'); comprueba('la tarjeta ya lo sabe', not busca('¿Qué llevas hoy?') and texto_en_pantalla('^BCD 1234 · Camión$')); comprueba('salta los libres', texto_en_pantalla('^jueves y viernes$')); comprueba('semanal completo', texto_en_pantalla('63:00 de descanso|62:59 de descanso')); subir(); foto('12-miercoles')
+    comprueba('matrícula', texto_en_pantalla('^BCD$')); foto('12b-matricula')
+    fecha('011615002027'); jornada(9, noche=True); comprueba('sale el de siempre al preguntar', busca('¿Qué llevas hoy?')); foto('12c-siempre'); toca('JKL', False); comprueba('sale la noche anterior', texto_en_pantalla('^sáb 23:30$')); subir(); foto('13a-noche'); sh('input keyevent KEYCODE_HOME'); time.sleep(3); foto('13b-widget-noche')
     comprueba('widget, esta noche', any(x.startswith('Esta noche: Faro Completo') for x, _, _ in nodos()))
-    fecha('011715002027'); jornada(9); comprueba('sin cuadrante', texto_en_pantalla('^Falta el cuadrante de esa semana')); subir(); foto('13-previsto')
+    fecha('011715002027'); jornada(9); comprueba('pregunta otro día', busca('¿Qué llevas hoy?')); sh('input keyevent KEYCODE_BACK'); time.sleep(1); comprueba('sin cuadrante', texto_en_pantalla('^Falta el cuadrante de esa semana')); subir(); foto('13-previsto')
     fecha('011412002027'); sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); sh('input keyevent KEYCODE_HOME'); time.sleep(3); foto('14-widget-libre'); comprueba('widget en día libre', any(x.startswith('Vuelves el sábado') for x, _, _ in nodos()))
 
 

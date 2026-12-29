@@ -143,7 +143,7 @@ public class TacoActivity extends Activity {
         String n = longName();
         if (n != null) {
             LinearLayout w = card();
-            line(w, "!", AMBER, "Acorta el nombre del móvil", "Se llama «" + n + "». El tacógrafo solo admite " + NAME + " letras: ponle, por ejemplo, «Sergio». Luego vuelve aquí.");
+            line(w, "!", AMBER, "Acorta el nombre del móvil", "Se llama «" + n + "». El tacógrafo solo admite " + NAME + " letras: ponle, por ejemplo, «Móvil». Luego vuelve aquí.");
             w.addView(button("Cambiar el nombre", false, () -> open(Settings.ACTION_BLUETOOTH_SETTINGS)), gap(6));
         }
         page.addView(button("Buscar tacógrafo", n == null, this::start), gap(16));

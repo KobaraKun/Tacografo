@@ -30,6 +30,8 @@ final class Turnos {
         int normal = -1, saturday = -1;
         /** Empieza la noche de antes del dia que pone el cuadrante; se hace con furgon, sin tacografo. */
         boolean before, van;
+        /** Matricula de siempre en ese servicio; vacia si cambia. */
+        String plate = "";
     }
 
     /** Dias libres habituales de cada ruta (lunes = 0), hasta que los cuadrantes guardados digan otra cosa. */
@@ -51,12 +53,13 @@ final class Turnos {
             } catch (RuntimeException ignored) { }
         }
         for (String x : services.split("\n")) {
-            String[] p = x.split("\\|", 4);
+            String[] p = x.split("\\|", 5);
             if (p.length < 3) continue;
             try {
                 Hours h = new Hours();
                 h.normal = Integer.parseInt(p[0]); h.saturday = Integer.parseInt(p[1]);
                 if (p.length > 3) { h.before = p[3].contains("n"); h.van = p[3].contains("f"); }
+                if (p.length > 4) h.plate = p[4];
                 t.services.put(p[2], h);
             } catch (RuntimeException ignored) { }
         }
@@ -74,7 +77,7 @@ final class Turnos {
     String services() {
         StringBuilder b = new StringBuilder();
         for (Map.Entry<String, Hours> e : services.entrySet()) b.append(e.getValue().normal).append('|').append(e.getValue().saturday).append('|').append(clean(e.getKey())).append('|')
-                .append(e.getValue().before ? "n" : "").append(e.getValue().van ? "f" : "").append('\n');
+                .append(e.getValue().before ? "n" : "").append(e.getValue().van ? "f" : "").append('|').append(clean(e.getValue().plate)).append('\n');
         return b.toString();
     }
 
@@ -127,10 +130,35 @@ final class Turnos {
         return !s.free && (s.van >= 0 ? s.van == 1 : h != null && h.van);
     }
 
+    /** El dia del cuadrante al que pertenece una jornada que empezo a esa hora: de noche puede ser ya la del siguiente. */
+    LocalDate day(LocalDateTime t) {
+        LocalDate d = t.toLocalDate(), next = d.plusDays(1);
+        if (t.getHour() < 19) return d;
+        Shift s = on(next);
+        LocalDateTime at = s == null || s.free ? null : start(s);
+        return at != null && !at.isAfter(t.plusHours(5)) ? next : d;
+    }
+
     /** El turno guardado de una jornada que empezo a esa hora; null si no hay. */
     Shift at(LocalDateTime t) {
-        Shift s = days.get(t.plusHours(5).toLocalDate());
+        Shift s = days.get(day(t));
         return s != null && !s.free ? s : null;
+    }
+
+    /** Ese dia va con furgon o con camion; si no estaba en el cuadrante, se apunta. */
+    boolean drive(LocalDate d, boolean van) {
+        Shift s = on(d);
+        if (s == null || s.free) {
+            if (!van) return false;
+            if (s == null) s = new Shift(d);
+            s.free = false; s.service = ""; s.minute = -1;
+        }
+        if (van(s) == van) return false;
+        Hours h = services.get(s.service);
+        s.van = van == (h != null && h.van) ? -1 : van ? 1 : 0;
+        s.expected = false;
+        days.put(d, s);
+        return true;
     }
 
     /** Mete las semanas leidas. La hora puesta a mano para un dia se conserva si el servicio no cambia. */
@@ -142,7 +170,7 @@ final class Turnos {
             days.put(s.date, s);
             if (!s.free && !s.service.isEmpty()) services.computeIfAbsent(s.service, k -> new Hours());
         }
-        if (!days.isEmpty()) days.headMap(days.lastKey().minusWeeks(30)).clear();
+        if (!days.isEmpty()) days.headMap(days.lastKey().minusWeeks(60)).clear();
     }
 
     /** Servicios que salen en el cuadrante desde hace un mes o que ya tienen hora. */
@@ -155,7 +183,7 @@ final class Turnos {
     }
 
     boolean missingHours(LocalDate today) {
-        for (Shift s : days.tailMap(today).values()) if (!s.free && minute(s) < 0) return true;
+        for (Shift s : days.tailMap(today).values()) if (!s.free && !s.service.isEmpty() && minute(s) < 0) return true;
         return false;
     }
 

@@ -19,20 +19,22 @@ import java.util.Set;
 final class Signed {
     private static final long MAX = 60L << 20;
 
-    static File download(Context c, String name, String pkg) throws IOException {
+    static File download(Context c, String name, String pkg) throws IOException { return Update.retry(() -> once(c, name, pkg)); }
+
+    private static File once(Context c, String name, String pkg) throws IOException {
         File dir = new File(c.getCacheDir(), "version"), f = new File(dir, "descansos.apk");
-        if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException("Sin espacio");
+        if (!dir.isDirectory() && !dir.mkdirs()) throw new Update.Stop("No queda espacio. Borra algo y vuelve a intentarlo.");
         HttpURLConnection h = Update.open(name);
         long size = h.getContentLengthLong(), got = 0;
         try (InputStream in = h.getInputStream(); OutputStream out = new FileOutputStream(f)) {
             byte[] b = new byte[32_768];
             for (int n; (n = in.read(b)) > 0; got += n) {
-                if (got + n > MAX) throw new IOException("Demasiado grande");
+                if (got + n > MAX) throw new Update.Stop("El archivo no es el esperado. No se ha instalado nada.");
                 out.write(b, 0, n);
             }
         } finally { h.disconnect(); }
         if (size > 0 && got != size) throw new IOException("Descarga incompleta");
-        if (!trusted(c, f, pkg)) { f.delete(); throw new IOException("La firma no es la de Descansos"); }
+        if (!trusted(c, f, pkg)) { f.delete(); throw new Update.Stop("La firma no es la de Descansos. No se ha instalado nada."); }
         return f;
     }
 

@@ -161,7 +161,8 @@ public class MainActivity extends Activity {
             offered = false; // al volver de los ajustes se ofrece otra vez
             if (Update.askPermission(this)) toast("Permite a Descansos instalar apps");
             else toast("Este reloj no tiene ese ajuste");
-        } else if (r != Update.STARTED) toast("No se ha podido actualizar");
+        } else if (r == Update.FAILED) toast(Update.why);
+        else if (r != Update.STARTED) toast("No se ha podido actualizar");
     }
 
     private void toast(String s) { android.widget.Toast.makeText(this, s, android.widget.Toast.LENGTH_LONG).show(); }

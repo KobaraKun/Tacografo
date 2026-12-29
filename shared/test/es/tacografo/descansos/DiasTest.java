@@ -1,0 +1,66 @@
+package es.tacografo.descansos;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.util.ArrayList;
+import java.util.List;
+
+public class DiasTest {
+    private static int n;
+    private static final ZoneId Z = ZoneId.of("Europe/Madrid");
+    private static void eq(String what, Object a, Object b) { n++; if (!String.valueOf(a).equals(String.valueOf(b))) throw new AssertionError(what + ": " + a + " y no " + b); }
+    private static long ms(LocalDateTime t) { return t.atZone(Z).toInstant().toEpochMilli(); }
+    private static Card.Vehicle use(LocalDateTime a, LocalDateTime b, String plate) { return new Card.Vehicle(ms(a), ms(b), plate); }
+    private static String names(Dias d, LocalDate today) { StringBuilder b = new StringBuilder(); for (Dias.Vehicle v : d.list(today)) b.append(v.plate).append(v.van ? "*" : "").append(','); return b.toString(); }
+
+    public static void main(String[] a) {
+        LocalDate m = LocalDate.of(2027, 1, 4);
+        eq("con espacio", Dias.plate("1234bcd"), "1234 BCD"); eq("con guion", Dias.plate(" 1234-BCD "), "1234 BCD"); eq("solo letras", Dias.plate("bcd"), "BCD");
+        eq("letras", Dias.letters("1234 BCD"), "BCD"); eq("otra", Dias.letters("C1234XX"), "C1234XX"); eq("sin apuntar", Dias.letters(Dias.NONE), "");
+        eq("el mismo", Dias.same("BCD", "1234 BCD"), true); eq("otro numero", Dias.same("4321 BCD", "1234 BCD"), false); eq("nada", Dias.same("1234 BCD", ""), false);
+
+        Turnos t = new Turnos();
+        List<Turnos.Shift> l = new ArrayList<>();
+        String[] w = {"Mar", "Faro", "Noche", "Mar", "Faro", "", ""};
+        for (int i = 0; i < 7; i++) { Turnos.Shift s = new Turnos.Shift(m.plusDays(i)); s.route = "4"; s.free = w[i].isEmpty(); s.service = w[i]; l.add(s); }
+        t.merge(l);
+        t.services.get("Mar").normal = 420; t.services.get("Mar").van = true; t.services.get("Mar").plate = "FGH"; t.services.get("Faro").normal = 480;
+        Turnos.Hours q = t.services.get("Noche"); q.normal = 23 * 60 + 30; q.before = true;
+        t = Turnos.parse(t.days(), t.services());
+        eq("se guarda el de siempre", t.services.get("Mar").plate, "FGH"); eq("sin poner", t.services.get("Faro").plate, "");
+        eq("formato de la 1.36", Turnos.parse("", "420|-1|Mar|f").services.get("Mar").van, true);
+
+        eq("de dia", t.day(m.atTime(6, 50)), m); eq("la noche antes", t.day(m.plusDays(1).atTime(23, 27)), m.plusDays(2)); eq("tarde sin noche", t.day(m.atTime(20, 0)), m);
+
+        List<Card.Vehicle> card = new ArrayList<>();
+        card.add(use(m.plusDays(1).atTime(8, 0), m.plusDays(1).atTime(17, 0), "1234BCD"));
+        card.add(use(m.plusDays(1).atTime(23, 40), m.plusDays(2).atTime(9, 0), "1234 BCD"));
+        Dias d = Dias.parse("", "", card, t, Z);
+        eq("la tarjeta", d.known(m.plusDays(1)), "1234 BCD"); eq("la noche es del miercoles", d.known(m.plusDays(2)), "1234 BCD"); eq("el lunes no", d.known(m), "");
+        eq("el de siempre", d.of(m, t), "FGH"); eq("sin saber", d.of(m.plusDays(4), t), ""); eq("libre", d.of(m.plusDays(5), t), "");
+
+        d.add("FGH", true); d.add("JKL", false);
+        d.day(m).plate = "FGH"; d.day(m).extra = 90; d.day(m).note = "una|nota\nlarga"; d.day(m.plusDays(3)).plate = "";
+        d = Dias.parse(d.days(), d.own(), card, t, Z);
+        eq("vuelve igual", d.days.get(m).note + d.days.get(m).extra + d.known(m), "una nota larga90FGH"); eq("los vacios no se guardan", d.days.size(), 1);
+        eq("primero el mas usado", names(d, m.plusDays(4)), "1234 BCD,FGH*,JKL,");
+        d.add("BCD", false); eq("no se repite", names(d, m.plusDays(4)), "1234 BCD,FGH*,JKL,");
+        d.hide("JKL"); d.hide("1234 BCD"); eq("quitados", names(d, m.plusDays(4)), "FGH*,"); eq("siguen quitados", names(Dias.parse(d.days(), d.own(), card, t, Z), m.plusDays(4)), "FGH*,");
+
+        // Lo elegido vale hasta que la tarjeta dice otra cosa.
+        d.day(m.plusDays(1)).plate = "JKL"; eq("manda lo elegido", d.known(m.plusDays(1)), "JKL"); d.read(card, t, Z); eq("y luego la tarjeta", d.known(m.plusDays(1)), "1234 BCD");
+        // La tarjeta puesta varios dias: los libres no cuentan.
+        List<Card.Vehicle> two = new ArrayList<>(); two.add(use(m.plusDays(3).atTime(8, 0), m.plusDays(6).atTime(3, 0), "1234 BCD"));
+        eq("varios dias", Dias.dates(two.get(0), t, Z), "[2027-01-07, 2027-01-08]");
+
+        eq("mes hasta hoy", java.util.Arrays.toString(d.month(m.withDayOfMonth(1), m.plusDays(3), t)), "[4, 2, 90]");
+        eq("mes por venir", d.month(m.withDayOfMonth(1), m.minusDays(20), t)[0] > 15, true);
+        // Cambiar de vehiculo cambia el dia.
+        eq("ya iba en furgon", t.drive(m, true), false); eq("hoy camion", t.drive(m, false), true); eq("van 0", t.van(t.on(m)), false); eq("vuelve", t.drive(m, true) && t.on(m).van == -1, true);
+        eq("libre con camion no toca nada", t.drive(m.plusDays(5), false), false); eq("libre con furgon", t.drive(m.plusDays(5), true) && t.van(t.on(m.plusDays(5))), true); eq("no pide hora", t.missingHours(m.plusDays(5)), false);
+        Turnos none = new Turnos(); eq("sin cuadrante", none.drive(m, true) && none.van(none.on(m)), true);
+        eq("corto", Dias.brief("Mar"), "Mar"); eq("primera", Dias.brief("1ª Hospital y Faro"), "1ª Hosp."); eq("con guiones", Dias.brief("Sta-Pontedeume-Mar"), "Sta-Pon."); eq("dos palabras", Dias.brief("Pequeños Mar"), "P. Mar"); eq("una larga", Dias.brief("Pontedeume"), "Pontede.");
+        System.out.println("DiasTest: " + n + " comprobaciones");
+    }
+}
