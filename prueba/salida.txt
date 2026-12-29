@@ -30,4 +30,27 @@ Widget
 Proxima salida
   bien: pregunta al empezar
   bien: la de mañana, sola
-FALLO en día de furgón: 
+  bien: día de furgón
+  bien: sin conducción
+  bien: cambia a camión
+  bien: vuelve conducción
+  bien: y vuelve a furgón
+  bien: jornada con sus letras
+  bien: no pregunta dos veces
+  bien: la tarjeta ya lo sabe
+  bien: salta los libres
+  bien: semanal completo
+  bien: matrícula
+  bien: sale el de siempre al preguntar
+  bien: sale la noche anterior
+  bien: widget, esta noche
+  bien: pregunta otro día
+  bien: sin cuadrante
+  bien: widget en día libre
+Empezar sin abrir la app
+  bien: descansando no pregunta
+  bien: aviso para elegir
+  bien: elegido
+  bien: se quita el aviso
+  bien: sin cierres
+REPASO CORRECTO: 46 comprobaciones
