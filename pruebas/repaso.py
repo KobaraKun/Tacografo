@@ -206,6 +206,7 @@ def fecha(d):
 
 def jornada(horas):
     """Una jornada de otros trabajos que empezó hace esas horas, tras un descanso semanal, sin tocar el cuadrante guardado."""
+    sh(f'am force-stop {P}'); time.sleep(1)
     x = sh(f'run-as {P} cat shared_prefs/estado.xml'); t = int(sh('date +%s')) * 1000; h = 3600_000
     x = re.sub(r' *<(string|long) name="(s|v)"[^\n]*\n', '', x)
     x = x.replace('<map>', f'<map>\n<string name="s">1:{t - 70 * h};3:{t - (60 + horas) * h};1:{t - horas * h};</string>\n<long name="v" value="{t}" />')
