@@ -54,6 +54,7 @@ public class Alerts extends BroadcastReceiver {
             Store.prefs(c).edit().remove("quitada").commit(); // con cada aviso vuelve la cuenta atras
             fire(c, ID_ALERT, i.getStringExtra("t"), i.getStringExtra("x"), i.getBooleanExtra("l", true),
                     Store.real(c), System.currentTimeMillis());
+            if (i.getBooleanExtra("b", false) && !i.getBooleanExtra("l", true)) buzz(c);
         }
         if (CHECK.equals(i.getAction())) {
             note(c, "retraso", (int) Math.min(100_000, System.currentTimeMillis() - i.getLongExtra("at", 0)));
@@ -80,6 +81,9 @@ public class Alerts extends BroadcastReceiver {
         Update.plan(c);
         schedule(c); // tambien tras reiniciar, actualizar o cambiar la hora
     }
+
+    /** Dos toques, para lo que no merece una alarma. */
+    static void buzz(Context c) { c.getSystemService(Vibrator.class).vibrate(VibrationEffect.createWaveform(new long[]{0, 350, 200, 350}, -1), Ring.ALARM); }
 
     /** Aviso del modo prueba: suena y vibra igual que uno real. */
     static void test(Context c, String title, String text, boolean loud) {
@@ -222,6 +226,7 @@ public class Alerts extends BroadcastReceiver {
     static void schedule(Context c) {
         long now = System.currentTimeMillis();
         Engine.Status s = Engine.compute(Store.real(c), now, ZoneId.systemDefault(), Store.settled(c, false));
+        if (!s.empty) Engine.planMarks(s, Store.plan(c, Store.real(c), s, now, false), Store.exitName(c, false));
         showNow(c, s);
         Esfera.update(c);
         AlarmManager am = c.getSystemService(AlarmManager.class);
@@ -230,7 +235,7 @@ public class Alerts extends BroadcastReceiver {
         Engine.Mark m = s.empty ? null : Engine.nextAlert(s, now);
         if (m == null) { am.cancel(PendingIntent.getBroadcast(c, 0, i, flags)); return; }
         i.putExtra("t", m.title).putExtra("x", m.text)
-                .putExtra("l", m.loud && !(s.act == Engine.REST && Store.quiet(c, s.actStart, false)));
+                .putExtra("b", m.buzz).putExtra("l", m.loud && !(s.act == Engine.REST && Store.quiet(c, s.actStart, false)));
         PendingIntent p = PendingIntent.getBroadcast(c, 0, i, flags);
         if (Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms())
             am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, m.at, p);

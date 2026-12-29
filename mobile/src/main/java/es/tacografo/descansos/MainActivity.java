@@ -44,7 +44,7 @@ public class MainActivity extends Activity {
     private LinearLayout crew, quiet;
     private TextView crewText;
     private Switch crewSwitch, quietSwitch;
-    private LinearLayout trialBox, weekly, welcome, main, cards, info, history;
+    private LinearLayout trialBox, weekly, welcome, main, cards, info, history, exit;
     private final LinearLayout[] buttons = new LinearLayout[4];
     private String shown = "";
     private final Runnable tick = new Runnable() {
@@ -133,6 +133,11 @@ public class MainActivity extends Activity {
         main.addView(grid(buttons));
         cards = new LinearLayout(this);
         main.addView(cards, gap(8));
+        exit = column();
+        exit.setPadding(dp(14), dp(12), dp(14), dp(12));
+        exit.setBackground(box(0xFF171C22));
+        exit.setOnClickListener(v -> chooseExit());
+        main.addView(exit, gap(8));
         crewText = text("", 14, RingView.DIM, false);
         crewSwitch = new Switch(this);
         crew = toggle("En equipo", crewText, crewSwitch, this::askCrew);
@@ -272,9 +277,11 @@ public class MainActivity extends Activity {
         Engine.Status s = Engine.compute(Store.load(this), from, ZoneId.systemDefault());
         Store.advance(this, ms);
         Engine.Mark last = null;
+        if (!s.empty) Engine.planMarks(s, Store.plan(this, Store.load(this), s, from, Store.testing(this)), Store.exitName(this, Store.testing(this)));
         if (!s.empty) for (Engine.Mark m = Engine.nextAlert(s, from); m != null && m.at <= to; m = Engine.nextAlert(s, m.at)) last = m;
         if (last != null) Alerts.test(this, last.title, last.text,
                 last.loud && !(s.act == Engine.REST && Store.quiet(this, s.actStart, true)));
+        if (last != null && last.buzz && !last.loud) Alerts.buzz(this);
         refresh();
     }
 
@@ -439,6 +446,7 @@ public class MainActivity extends Activity {
             ((TextView) buttons[i].getChildAt(1)).setTextColor(on ? DARK : 0xFFFFFFFF);
         }
         showCards(s, now);
+        showExit(evs, s, now);
         crew.setVisibility(s.dayStart >= 0 ? View.VISIBLE : View.GONE);
         crewSwitch.setChecked(s.crewNow);
         quiet.setVisibility(s.act == Engine.REST ? View.VISIBLE : View.GONE);
@@ -532,6 +540,215 @@ public class MainActivity extends Activity {
                 .setPositiveButton("Toda la jornada", (d, w) -> { Store.setCrew(this, on, true); refresh(); })
                 .setNegativeButton("Cancelar", null);
         if (s.act != Engine.REST) b.setNeutralButton("Desde ahora", (d, w) -> { Store.setCrew(this, on, false); refresh(); });
+        b.show();
+    }
+
+    // ---- Proxima salida y rutas
+
+    private static final DateTimeFormatter SHORT = DateTimeFormatter.ofPattern("EEE HH:mm", new Locale("es")),
+            CHIP = DateTimeFormatter.ofPattern("EEE d", new Locale("es"));
+
+    /** La hora; con el dia delante si no es hoy. */
+    private static String hour(long t, long now) {
+        ZonedDateTime a = Instant.ofEpochMilli(t).atZone(ZoneId.systemDefault()), b = Instant.ofEpochMilli(now).atZone(ZoneId.systemDefault());
+        return a.toLocalDate().equals(b.toLocalDate()) ? Engine.clock(t) : SHORT.format(a).replace(".", "");
+    }
+
+    private ImageView truck(int color) {
+        ImageView v = new ImageView(this);
+        v.setImageResource(R.drawable.ic_camion);
+        v.setColorFilter(color);
+        return v;
+    }
+
+    private void exitLine(String a, String b, int color) {
+        LinearLayout l = new LinearLayout(this);
+        l.setPadding(0, dp(9), 0, 0);
+        l.addView(text(a, 16, RingView.DIM, false), lp(0, -2, 1));
+        l.addView(text(b, 16, color, true));
+        exit.addView(l);
+    }
+
+    private void showExit(List<Engine.Ev> evs, Engine.Status s, long now) {
+        exit.removeAllViews();
+        boolean trial = Store.testing(this);
+        long at = Store.exit(this, s, trial);
+        String name = Store.exitName(this, trial);
+        LinearLayout top = new LinearLayout(this);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        top.addView(truck(LINK), lp(dp(26), dp(26), 0));
+        LinearLayout t = column();
+        t.setPadding(dp(12), 0, dp(8), 0);
+        t.addView(text("Próxima salida", 14, RingView.DIM, false));
+        t.addView(text(at == 0 ? "¿Cuándo sales?" : name.isEmpty() ? "Otra hora" : name, 17, 0xFFFFFFFF, true));
+        top.addView(t, lp(0, -2, 1));
+        top.addView(text(at == 0 ? "Elegir  ›" : SHORT.format(Instant.ofEpochMilli(at).atZone(ZoneId.systemDefault())).replace(".", ""),
+                at == 0 ? 16 : 20, at == 0 ? LINK : 0xFFFFFFFF, true));
+        exit.addView(top);
+        if (at == 0) return;
+        View line = new View(this);
+        line.setBackgroundColor(0xFF2A313A);
+        LinearLayout.LayoutParams p = lp(-1, dp(1), 0);
+        p.topMargin = dp(11);
+        exit.addView(line, p);
+        int green = RingView.COLORS[Engine.REST], amber = RingView.COLORS[Engine.WORK];
+        Engine.Plan x = Store.plan(this, evs, s, now, trial);
+        if (x == null) { verdict("Esa hora ya ha pasado. Toca para elegir otra.", RingView.DIM); return; }
+        int color = x.level == Engine.Plan.GOOD ? green : x.level == Engine.Plan.REDUCED ? amber : RingView.ALERT;
+        String total = Engine.hm(x.total, false), late = x.earliest < 0 ? "Este descanso empieza fuera de plazo."
+                : "No salgas antes de las " + hour(x.earliest, x.exit) + ".";
+        if (x.resting) {
+            exitLine("Empezaste el descanso", hour(x.from, now), 0xFFFFFFFF);
+            exitLine("Al salir llevarás", total, color);
+            verdict(x.level == Engine.Plan.BAD ? (x.total < 9 * Engine.H ? "No llegas a 9 h. " : "No basta: ya no te quedan reducidos. ") + late
+                    : x.level == Engine.Plan.REDUCED ? "Descanso reducido: gastas el " + x.number + ".º de 3" : x.name + (x.total >= 11 * Engine.H ? " completo" : ""), color);
+            return;
+        }
+        if (now <= x.by) {
+            exitLine("Acaba antes de", hour(x.by, now) + " para " + x.full + " h", green);
+            if (x.byReduced > x.by) exitLine("Como muy tarde", hour(x.byReduced, now) + " para 9 h", amber);
+        } else if (now <= x.byReduced) exitLine("Acaba antes de", hour(x.byReduced, now) + " para 9 h", amber);
+        verdict((s.act == Engine.REST ? "Si ya no sigues: " : "Si acabaras ahora: ") + total + " de descanso"
+                + (x.level == Engine.Plan.BAD ? ". " + late : ""), color);
+    }
+
+    private void verdict(String t, int color) {
+        TextView v = text(t, 15, color, true);
+        v.setPadding(dp(12), dp(9), dp(12), dp(9));
+        GradientDrawable g = box(color & 0xFFFFFF | 0x24000000);
+        g.setCornerRadius(dp(12));
+        v.setBackground(g);
+        LinearLayout.LayoutParams p = gap(12);
+        exit.addView(v, p);
+    }
+
+    private long at(java.time.LocalDate d, int minute) { return d.atTime(minute / 60, minute % 60).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli(); }
+
+    /** De madrugada, lo normal es salir hoy mismo; el resto del dia, mañana. */
+    private void chooseExit() {
+        java.time.LocalDateTime n = Instant.ofEpochMilli(Store.now(this)).atZone(ZoneId.systemDefault()).toLocalDateTime();
+        chooseExit(n.toLocalDate().plusDays(n.getHour() < 4 ? 0 : 1));
+    }
+
+    private void chooseExit(java.time.LocalDate day) {
+        long now = Store.now(this);
+        java.time.LocalDate today = Instant.ofEpochMilli(now).atZone(ZoneId.systemDefault()).toLocalDate();
+        LinearLayout l = column();
+        l.setPadding(dp(18), dp(18), dp(18), dp(12));
+        l.setBackground(box(0xFF171C22));
+        ScrollView sv = new ScrollView(this);
+        sv.addView(l);
+        AlertDialog d = new AlertDialog.Builder(this).setView(sv).create();
+        l.addView(text("¿Cuándo sales?", 20, 0xFFFFFFFF, true));
+        LinearLayout chips = new LinearLayout(this);
+        boolean listed = false;
+        for (int i = 0; i < 3; i++) {
+            java.time.LocalDate x = today.plusDays(i);
+            listed |= x.equals(day);
+            dayChip(chips, i == 0 ? "Hoy" : i == 1 ? "Mañana" : CHIP.format(x).replace(".", ""), x.equals(day), () -> { d.dismiss(); chooseExit(x); });
+        }
+        dayChip(chips, listed ? "Otro día" : CHIP.format(day).replace(".", ""), !listed, () -> {
+            DatePickerDialog q = new DatePickerDialog(this, (v, y, m, dd) -> { d.dismiss(); chooseExit(java.time.LocalDate.of(y, m + 1, dd)); },
+                    day.getYear(), day.getMonthValue() - 1, day.getDayOfMonth());
+            q.getDatePicker().setMinDate(System.currentTimeMillis() - 1000);
+            q.show();
+        });
+        l.addView(chips, gap(12));
+        long set = Store.exit(this, Engine.compute(Store.load(this), now, ZoneId.systemDefault()), Store.testing(this));
+        List<Store.Route> routes = Store.routes(this);
+        for (Store.Route r : routes) {
+            long t = at(day, r.minute);
+            boolean on = t == set && r.name.equals(Store.exitName(this, Store.testing(this)));
+            LinearLayout c = choice(r.name, on, () -> setExit(d, t, r.name));
+            c.addView(truck(on ? LINK : RingView.DIM), 0, lp(dp(24), dp(24), 0));
+            c.addView(text(r.time(), 18, 0xFFFFFFFF, true));
+            l.addView(c, gap(8));
+        }
+        if (routes.isEmpty()) {
+            TextView v = text("Guarda tus rutas una vez y aquí las eliges con un toque.", 15, RingView.DIM, false);
+            l.addView(v, gap(14));
+        }
+        l.addView(choice("Otra hora…", false, () -> new TimePickerDialog(this, (v, hh, mm) -> setExit(d, at(day, hh * 60 + mm), ""), 8, 0, true).show()), gap(8));
+        l.addView(choice("Aún no lo sé", false, () -> { Store.setExit(this, 0, ""); d.dismiss(); refresh(); }), gap(8));
+        TextView e = (TextView) link(routes.isEmpty() ? "+ Añadir una ruta" : "Editar mis rutas", LINK, () -> { d.dismiss(); if (Store.routes(this).isEmpty()) editRoute(-1); else editRoutes(); });
+        e.setGravity(Gravity.CENTER);
+        l.addView(e, gap(6));
+        d.show();
+        d.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));
+    }
+
+    private void dayChip(LinearLayout to, String s, boolean on, Runnable r) {
+        TextView t = text(s, 14, on ? DARK : 0xFFFFFFFF, true);
+        t.setGravity(Gravity.CENTER);
+        t.setMaxLines(1);
+        t.setBackground(box(on ? LINK : 0xFF262C34));
+        t.setSelected(on);
+        t.setOnClickListener(v -> r.run());
+        LinearLayout.LayoutParams p = lp(0, dp(42), 1);
+        p.setMarginEnd(dp(6));
+        to.addView(t, p);
+    }
+
+    private LinearLayout choice(String s, boolean on, Runnable r) {
+        LinearLayout c = new LinearLayout(this);
+        c.setGravity(Gravity.CENTER_VERTICAL);
+        c.setPadding(dp(14), 0, dp(14), 0);
+        c.setMinimumHeight(dp(54));
+        GradientDrawable g = box(0xFF20262D);
+        if (on) g.setStroke(dp(2), LINK);
+        c.setBackground(g);
+        TextView t = text(s, 17, 0xFFFFFFFF, true);
+        t.setPadding(dp(4), 0, dp(10), 0);
+        c.addView(t, lp(0, -2, 1));
+        c.setOnClickListener(v -> r.run());
+        return c;
+    }
+
+    private void setExit(AlertDialog d, long t, String name) {
+        if (t <= Store.now(this)) { toast("Esa hora ya ha pasado. Elige otro día."); return; }
+        Store.setExit(this, t, name);
+        d.dismiss();
+        refresh();
+    }
+
+    private void editRoutes() {
+        List<Store.Route> l = Store.routes(this);
+        String[] n = new String[l.size()];
+        for (int i = 0; i < n.length; i++) n[i] = l.get(i).time() + "   " + l.get(i).name;
+        new AlertDialog.Builder(this).setTitle("Mis rutas").setItems(n, (d, i) -> editRoute(i))
+                .setPositiveButton("Listo", (d, w) -> chooseExit()).setNeutralButton("Añadir", (d, w) -> editRoute(-1)).show();
+    }
+
+    /** i < 0: una nueva. */
+    private void editRoute(int i) {
+        List<Store.Route> l = Store.routes(this);
+        Store.Route old = i < 0 ? null : l.get(i);
+        int[] minute = {old == null ? 8 * 60 : old.minute};
+        LinearLayout c = column();
+        c.setPadding(dp(22), dp(10), dp(22), 0);
+        android.widget.EditText name = new android.widget.EditText(this);
+        name.setHint("Nombre de la ruta");
+        name.setSingleLine(true);
+        name.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(24)});
+        name.setText(old == null ? "" : old.name);
+        c.addView(name);
+        TextView hour = text("Sale a las " + new Store.Route("", minute[0]).time() + "  ›", 18, LINK, true);
+        hour.setGravity(Gravity.CENTER_VERTICAL);
+        hour.setMinHeight(dp(56));
+        hour.setOnClickListener(v -> new TimePickerDialog(this, (tv, hh, mm) -> {
+            minute[0] = hh * 60 + mm;
+            hour.setText("Sale a las " + new Store.Route("", minute[0]).time() + "  ›");
+        }, minute[0] / 60, minute[0] % 60, true).show());
+        c.addView(hour);
+        AlertDialog.Builder b = new AlertDialog.Builder(this).setTitle(old == null ? "Nueva ruta" : "Cambiar ruta").setView(c)
+                .setPositiveButton("Guardar", (d, w) -> {
+                    String s = name.getText().toString().trim();
+                    if (old != null) l.remove(i);
+                    l.add(new Store.Route(s.isEmpty() ? "Ruta " + (l.size() + 1) : s, minute[0]));
+                    Store.setRoutes(this, l);
+                    editRoutes();
+                }).setNegativeButton("Cancelar", null);
+        if (old != null) b.setNeutralButton("Borrar", (d, w) -> { l.remove(i); Store.setRoutes(this, l); if (l.isEmpty()) chooseExit(); else editRoutes(); });
         b.show();
     }
 

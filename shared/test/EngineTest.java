@@ -17,6 +17,7 @@ public class EngineTest {
         for (int i = 0; i < p.length; i += 2) { evs.add(new Ev(p[i], t)); t += p[i + 1] * Engine.MIN; }
         end = t; return Engine.compute(evs, t, Z);
     }
+    static List<Ev> day(long t0, int... p) { run(t0, p); return new ArrayList<>(evs); }
     static long m(long ms) { return ms / Engine.MIN; }
 
     static String names(Status s) { StringBuilder b = new StringBuilder(); for (Fault f : s.faults) b.append(f.title).append(';'); return b.toString(); }
@@ -70,6 +71,20 @@ public class EngineTest {
         // Normal entre semana y dos cortos de mas: ni se deben ni obligan al siguiente.
         s = run(T0, W, 480, R, 63 * 60, W, 380, R, 44 * 60, W, 280, R, 40 * 60, W, 240, R, 300);
         eq("cortos de mas, no se deben", s.debts.size(), 0); eq("cortos de mas, no obligan", s.needFull, false); eq("cortos de mas, sin faltas", names(s), "");
+        // Mis rutas: lo que queda hasta la proxima salida. Jornada desde el lunes a las 0:00.
+        java.time.ZoneId z = Z; List<Ev> pl = day(T0 - 60 * h, R, 60 * 60, W, 11 * 60 + 20); long at = T0 + 11 * h + 20 * Engine.MIN;
+        s = Engine.compute(pl, at, z); Engine.Plan p = Engine.plan(pl, s, T0 + 24 * h, at, z, false);
+        eq("acaba para 11", p.by, T0 + 13 * h); eq("acaba para 9", p.byReduced, T0 + 15 * h); eq("si acabara ahora", p.total, 12 * h + 40 * Engine.MIN); eq("bien", p.level, Engine.Plan.GOOD);
+        int before = s.marks.size(); Engine.planMarks(s, p, "Ruta 1"); eq("dos avisos", s.marks.size(), before + 2);
+        Engine.Mark mk = Engine.nextAlert(s, T0 + 12 * h + 29 * Engine.MIN); eq("aviso media hora antes", mk.at, T0 + 12 * h + 30 * Engine.MIN); eq("vibra", mk.buzz, true);
+        p = Engine.plan(pl, s, T0 + 34 * h, at, z, false); eq("salida lejana, manda el plazo", p.by, s.restNormalBy);
+        pl = day(T0 - 60 * h, R, 60 * 60, W, 13 * 60 + 48, R, 90); at = T0 + 15 * h + 18 * Engine.MIN; s = Engine.compute(pl, at, z);
+        p = Engine.plan(pl, s, T0 + 24 * h, at, z, false); eq("descansando", p.resting, true); eq("10:12", p.total, 10 * h + 12 * Engine.MIN); eq("reducido", p.level, Engine.Plan.REDUCED); eq("el primero", p.number, 1);
+        pl = day(T0 - 60 * h, R, 60 * 60, W, 14 * 60 + 50, R, 90); at = T0 + 16 * h + 20 * Engine.MIN; s = Engine.compute(pl, at, z);
+        p = Engine.plan(pl, s, T0 + 23 * h, at, z, false); eq("no llega", p.level, Engine.Plan.BAD); eq("no antes de", p.earliest, T0 + 23 * h + 50 * Engine.MIN);
+        pl = day(T0 - 60 * h, R, 60 * 60, W, 5 * 60, R, 10); at = T0 + 5 * h + 10 * Engine.MIN; s = Engine.compute(pl, at, z);
+        p = Engine.plan(pl, s, T0 + 24 * h, at, z, false); eq("pausa corta, sigue la jornada", p.resting, false); eq("pausa corta, hora", p.by, T0 + 13 * h);
+        eq("salida pasada", Engine.plan(pl, s, at, at, z, false) == null, true);
         // El corto de mas no se lleva la compensacion del que si se debe.
         s = run(sat, R, 1800, W, 780, R, 45 * 60, W, 380, R, 40 * 60, W, 280, R, 26 * 60, W, 60); eq("solo debe el primero", s.debts.size(), 1); eq("solo debe 15", s.owed(), 15 * h);
         // Un hueco largo sin registrar puede tapar un semanal: no se juzga.

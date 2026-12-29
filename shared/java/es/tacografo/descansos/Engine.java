@@ -30,6 +30,8 @@ public final class Engine {
         public final long at; public final String title, text;
         /** Suena como alarma. Los descansos largos no: pueden pillar durmiendo. */
         public final boolean loud;
+        /** Sin sonido, pero con una vibracion corta. */
+        public boolean buzz;
         Mark(long at, String title, String text) { this(at, title, text, true); }
         Mark(long at, String title, String text, boolean loud) { this.at = at; this.title = title; this.text = text; this.loud = loud; }
     }
@@ -514,15 +516,79 @@ public final class Engine {
 
     /** Proximo aviso posterior a t, juntando los que caen en el mismo minuto. */
     public static Mark nextAlert(Status r, long t) {
-        Mark first = null; boolean loud = false; StringBuilder title = new StringBuilder(); String text = "";
+        Mark first = null; boolean loud = false, buzz = false; StringBuilder title = new StringBuilder(); String text = "";
         for (Mark m : r.marks) {
             if (m.at <= t) continue;
             if (first == null) { first = m; title.append(m.title); text = m.text; }
             else if (m.at - first.at < MIN) title.append(" · ").append(m.title);
             else break;
-            loud |= m.loud;
+            loud |= m.loud; buzz |= m.buzz;
         }
-        return first == null ? null : new Mark(first.at, title.toString(), text, loud);
+        if (first == null) return null;
+        Mark next = new Mark(first.at, title.toString(), text, loud);
+        next.buzz = buzz;
+        return next;
+    }
+
+    /** El descanso que queda hasta la proxima salida. Nada depende de la hora prevista de acabar: solo de la de salir. */
+    public static final class Plan {
+        public static final int GOOD = 0, REDUCED = 1, BAD = 2;
+        public long exit;
+        /** Ya en el descanso largo (from es cuando empezo) o aun en la jornada (from es ahora o el inicio de la pausa). */
+        public boolean resting; public long from, total;
+        public int level;
+        /** Nombre del descanso tal como lo contaria la app; null si no llega a cerrar la jornada. */
+        public String name;
+        /** Con BAD: primera hora a la que se puede salir; -1 si el descanso ya empieza fuera de plazo. */
+        public long earliest = -1;
+        /** Ultima hora para acabar con el descanso entero (full horas) y con el reducido; -1 si no hay. */
+        public long by = -1, byReduced = -1; public int full = 11;
+        /** Numero del reducido que gastaria. */
+        public int number;
+    }
+
+    private static String nightOf(List<Ev> l, long from, long exit, ZoneId z) {
+        List<Ev> x = new ArrayList<>();
+        for (Ev e : l) if (e.start < from) x.add(e);
+        x.add(new Ev(REST, from)); x.add(new Ev(WORK, exit));
+        String n = compute(x, exit + MIN, z).nights.get(from);
+        return n == null || n.contains("insuficiente") ? null : n;
+    }
+
+    /** null si no hay salida elegida, ya ha pasado o no hay datos. longRest: el conductor ha marcado descanso largo. */
+    public static Plan plan(List<Ev> events, Status s, long exit, long now, ZoneId z, boolean longRest) {
+        if (s.empty || exit <= now) return null;
+        List<Ev> l = normalize(events);
+        Plan p = new Plan();
+        p.exit = exit;
+        p.resting = s.act == REST && (longRest || s.elapsed >= H);
+        p.from = s.act == REST ? s.actStart : now;
+        p.total = exit - p.from;
+        p.name = nightOf(l, p.from, exit, z);
+        p.level = p.name == null ? Plan.BAD : p.name.contains("diario reducido") ? Plan.REDUCED : Plan.GOOD;
+        if (p.level == Plan.BAD) for (int h : new int[]{9, 11}) if (p.earliest < 0 && p.from + h * H > exit && nightOf(l, p.from, p.from + h * H, z) != null) p.earliest = p.from + h * H;
+        p.number = Math.min(3, s.reducedUsed + 1);
+        if (p.resting || s.dayStart < 0) return p;
+        if (s.split) { p.full = 9; p.by = Math.min(exit - 9 * H, s.restReducedBy); }
+        else {
+            p.by = Math.min(exit - 11 * H, s.restNormalBy);
+            if (s.reducedUsed < 3) p.byReduced = Math.min(exit - 9 * H, s.restReducedBy);
+        }
+        return p;
+    }
+
+    /** Aviso con vibracion media hora antes de la hora de acabar, si la manda la salida y no el plazo de siempre. */
+    public static void planMarks(Status s, Plan p, String name) {
+        if (p == null || p.resting) return;
+        String text = "Sales a las " + clock(p.exit) + (name == null || name.isEmpty() ? "" : " (" + name + ")");
+        if (p.by >= 0 && p.by == p.exit - p.full * H) buzz(s, p.by - 30 * MIN, "Acaba antes de las " + clock(p.by) + " para descansar " + p.full + " h", text);
+        if (p.byReduced >= 0 && p.byReduced == p.exit - 9 * H) buzz(s, p.byReduced - 30 * MIN, "Acaba antes de las " + clock(p.byReduced) + ": 9 h, lo mínimo", text);
+        s.marks.sort((a, b) -> Long.compare(a.at, b.at));
+    }
+    private static void buzz(Status s, long at, String title, String text) {
+        Mark m = new Mark(at, title, text, false);
+        m.buzz = true;
+        s.marks.add(m);
     }
 
     public static String clock(long t) {

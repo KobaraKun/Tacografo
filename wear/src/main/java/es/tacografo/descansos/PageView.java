@@ -19,6 +19,7 @@ final class PageView extends View {
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final int page;
     private Engine.Status s;
+    private Engine.Plan plan;
     private long now;
     private Canvas g;
     private float k, y;
@@ -26,7 +27,7 @@ final class PageView extends View {
 
     PageView(Context c, int page) { super(c); this.page = page; }
 
-    void set(Engine.Status s, long now) { this.s = s; this.now = now; invalidate(); }
+    void set(Engine.Status s, Engine.Plan plan, long now) { this.s = s; this.plan = plan; this.now = now; invalidate(); }
 
     private static String day(long t) { return DAY.format(Instant.ofEpochMilli(t).atZone(ZoneId.systemDefault())).replace(".", ""); }
 
@@ -107,11 +108,18 @@ final class PageView extends View {
             row(h + " h a las", h > 11 ? day(at) : Engine.clock(at), WHITE, false);
         } else {
             boolean normal = now <= s.restNormalBy;
-            row(normal ? "Descanso antes de" : "Descanso 9 h antes de", Engine.clock(normal ? s.restNormalBy : s.restReducedBy),
+            if (plan != null && plan.by >= 0) {
+                boolean full = now <= plan.by, less = now <= plan.byReduced;
+                row("Acabar antes de", Engine.clock(full || plan.byReduced < 0 ? plan.by : plan.byReduced),
+                        full ? RingView.COLORS[Engine.REST] : less ? RingView.COLORS[Engine.WORK] : RingView.ALERT, false);
+            } else row(normal ? "Descanso antes de" : "Descanso 9 h antes de", Engine.clock(normal ? s.restNormalBy : s.restReducedBy),
                     normal ? RingView.COLORS[Engine.REST] : now <= s.restReducedBy ? RingView.COLORS[Engine.WORK] : RingView.ALERT, false);
-            row("Días de 10 h", s.extendedUsed + " de 2", s.extendedUsed > 2 ? RingView.ALERT : WHITE, false);
+            if (plan != null) row("Salida", day(plan.exit), RingView.COLORS[Engine.AVAIL], false);
+            else row("Días de 10 h", s.extendedUsed + " de 2", s.extendedUsed > 2 ? RingView.ALERT : WHITE, false);
         }
-        row("Reducidos", s.reducedUsed + " de 3", WHITE, true);
+        if (plan != null && s.act == Engine.REST) row("Salida", day(plan.exit), plan.level == Engine.Plan.GOOD ? RingView.COLORS[Engine.REST]
+                : plan.level == Engine.Plan.REDUCED ? RingView.COLORS[Engine.WORK] : RingView.ALERT, true);
+        else row("Reducidos", s.reducedUsed + " de 3", WHITE, true);
     }
 
     private void weekly() {

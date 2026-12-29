@@ -25,7 +25,8 @@ final class Store {
     static long now(Context c) { return System.currentTimeMillis() + (testing(c) ? trial(c).getLong("off", 0) : 0); }
     static List<Engine.Ev> load(Context c) { return testing(c) ? Engine.decode(trial(c).getString("s", "")) : real(c); }
     static String stamp(Context c) { return (testing(c) ? "p" + trial(c).getLong("v", 0) : "r" + version(c)) + settled(c, testing(c))
-            + (testing(c) ? trial(c) : prefs(c)).getLong("callado", -1); }
+            + (testing(c) ? trial(c) : prefs(c)).getLong("callado", -1)
+            + "/" + (testing(c) ? trial(c) : prefs(c)).getLong("salida", 0) + exitName(c, testing(c)); }
 
     /** Descanso largo: el que empezo a esa hora no hace sonar nada. */
     static boolean quiet(Context c, long rest, boolean trial) { return (trial ? trial(c) : prefs(c)).getLong("callado", -1) == rest; }
@@ -51,6 +52,49 @@ final class Store {
         (testing(c) ? trial(c) : prefs(c)).edit().putString("compensados", b.toString()).commit();
         Alerts.schedule(c);
         Sync.settings(c);
+    }
+
+    // ---- Mis rutas: nombre y hora de salida, y la proxima salida elegida.
+
+    static final class Route {
+        final String name; final int minute;
+        Route(String name, int minute) { this.name = name; this.minute = minute; }
+        String time() { return String.format(java.util.Locale.ROOT, "%02d:%02d", minute / 60, minute % 60); }
+    }
+
+    static List<Route> routes(Context c) {
+        List<Route> r = new ArrayList<>();
+        for (String x : prefs(c).getString("rutas", "").split("\n")) {
+            int i = x.indexOf(' ');
+            if (i > 0) r.add(new Route(x.substring(i + 1), Integer.parseInt(x.substring(0, i))));
+        }
+        return r;
+    }
+    static void setRoutes(Context c, List<Route> l) {
+        l.sort((a, b) -> a.minute != b.minute ? a.minute - b.minute : a.name.compareToIgnoreCase(b.name));
+        StringBuilder b = new StringBuilder();
+        for (Route r : l) b.append(r.minute).append(' ').append(r.name.replace('\n', ' ')).append('\n');
+        prefs(c).edit().putString("rutas", b.toString()).commit();
+    }
+
+    /** at 0: aun no se sabe. */
+    static void setExit(Context c, long at, String name) {
+        (testing(c) ? trial(c) : prefs(c)).edit().putLong("salida", at).putLong("salidaPuesta", now(c)).putString("salidaRuta", name).commit();
+        Alerts.schedule(c);
+        Sync.settings(c);
+    }
+    static String exitName(Context c, boolean trial) { return (trial ? trial(c) : prefs(c)).getString("salidaRuta", ""); }
+
+    /** La salida elegida, mientras no haya empezado otra jornada despues de elegirla. */
+    static long exit(Context c, Engine.Status s, boolean trial) {
+        SharedPreferences p = trial ? trial(c) : prefs(c);
+        long at = p.getLong("salida", 0);
+        return at > 0 && (s.empty || s.dayStart <= p.getLong("salidaPuesta", 0)) ? at : 0;
+    }
+
+    static Engine.Plan plan(Context c, List<Engine.Ev> l, Engine.Status s, long now, boolean trial) {
+        long at = exit(c, s, trial);
+        return at == 0 ? null : Engine.plan(l, s, at, now, java.time.ZoneId.systemDefault(), s.act == Engine.REST && quiet(c, s.actStart, trial));
     }
 
     static void save(Context c, List<Engine.Ev> list) { save(c, list, testing(c)); }

@@ -33,6 +33,9 @@ public class Sync extends WearableListenerService {
         android.content.SharedPreferences p = Store.prefs(c), a = c.getSharedPreferences("alarma", MODE_PRIVATE);
         m.putLong("callado", p.getLong("callado", -1));
         m.putString("compensados", p.getString("compensados", ""));
+        m.putLong("salida", p.getLong("salida", 0));
+        m.putLong("salidaPuesta", p.getLong("salidaPuesta", 0));
+        m.putString("salidaRuta", p.getString("salidaRuta", ""));
         for (String k : new String[]{"segundos", "cada", "veces"}) if (a.contains(k)) m.putInt(k, a.getInt(k, 0));
         r.setUrgent();
         Wearable.getDataClient(c.getApplicationContext()).putDataItem(r.asPutDataRequest());
@@ -42,7 +45,8 @@ public class Sync extends WearableListenerService {
         if (!Ring.watch(c)) return;
         android.content.SharedPreferences p = Store.prefs(c);
         boolean quiet = m.getLong("callado") != p.getLong("callado", -1);
-        p.edit().putLong("callado", m.getLong("callado")).putString("compensados", m.getString("compensados")).commit();
+        p.edit().putLong("callado", m.getLong("callado")).putString("compensados", m.getString("compensados"))
+                .putLong("salida", m.getLong("salida")).putLong("salidaPuesta", m.getLong("salidaPuesta")).putString("salidaRuta", m.getString("salidaRuta")).commit();
         android.content.SharedPreferences.Editor a = c.getSharedPreferences("alarma", MODE_PRIVATE).edit();
         for (String k : new String[]{"segundos", "cada", "veces"}) if (m.containsKey(k)) a.putInt(k, m.getInt(k));
         a.commit();

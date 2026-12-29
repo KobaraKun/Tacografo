@@ -153,6 +153,11 @@ def cuentas():
     actividad('Conducción'); toca('En equipo'); toca('Toda la jornada', False)
     comprueba('30 h en equipo', texto_en_pantalla('Descanso dentro de 30 h')); foto('2-equipo')
 
+    print('Proxima salida')
+    vaciar(); actividad('Descanso'); salta(*['+4 h'] * 12); actividad('Otros trabajos'); salta('+4 h')
+    toca('Elegir…'); toca('+ Añadir una ruta', False); sh('input text Vigo'); sh('input keyevent KEYCODE_BACK'); time.sleep(1); toca('Guardar', False)
+    comprueba('ruta guardada', bool(busca('08:00   Vigo'))); toca('Listo', False); foto('3c-elegir'); toca('Vigo', False)
+    comprueba('si acabara ahora', texto_en_pantalla('^Si acabaras ahora: ')); foto('3d-salida')
     print('Semanal reducido y compensacion')
     vaciar(); actividad('Conducción'); salta('+1 h'); actividad('Descanso'); salta(*['+4 h'] * 7, '+1 h', '+1 h')
     comprueba('avisa de lo que deberas', texto_en_pantalla('Si sales ahora es reducido: deberás (15:00|14:59)'))
