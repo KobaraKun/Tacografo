@@ -1,56 +1,33 @@
 Performing Streamed Install
 Success
 
-Foto del cuadrante
-  bien: foto en el móvil
-  bien: nombre escrito
-  bien: selector de fotos
-
-  bien: dos semanas
-  bien: ruta 4 seguida
-  bien: libres juntos
-  bien: servicio leído
-Horas
-  bien: pide las horas
-  bien: todas puestas
-  bien: sábado aparte
-  bien: opción de furgón
-  bien: furgón puesto
-  bien: vehículo de siempre
-  bien: semana prevista
-  bien: día en la semana
-  bien: sale el de siempre
-  bien: horas extra
-  bien: mes
-  bien: suma del mes
-  bien: mes siguiente
-Widget
-  bien: widget puesto
-  bien: widget, mañana
+Modo prueba
+  bien: tira del modo prueba
+Pasarse de las 4:30
+  bien: faltan 30 min
+  bien: limite pasado
+  bien: sale la infraccion
+  bien: pausa de 45
+  bien: tras 4:45 manda el limite de 9 h
+Pausa partida
+  bien: pide 30 min
+  bien: pausa 15 + 30
+En equipo
+  bien: 30 h en equipo
 Proxima salida
-  bien: pregunta al empezar
-  bien: la de mañana, sola
-  bien: día de furgón
-  bien: sin conducción
-  bien: cambia a camión
-  bien: vuelve conducción
-  bien: y vuelve a furgón
-  bien: jornada con sus letras
-  bien: no pregunta dos veces
-  bien: la tarjeta ya lo sabe
-  bien: salta los libres
+  bien: ruta guardada
+  bien: si acabara ahora
+Semanal reducido y compensacion
+  bien: avisa de lo que deberas
+  bien: pide 60 h
+  bien: debe 15 h
+  bien: jornada en la lista
+  bien: semanal en la lista
+  bien: toca normal
   bien: semanal completo
-  bien: matrícula
-  bien: sale el de siempre al preguntar
-  bien: sale la noche anterior
-  bien: widget, esta noche
-  bien: pregunta otro día
-  bien: sin cuadrante
-  bien: widget en día libre
-Empezar sin abrir la app
-  bien: descansando no pregunta
-  bien: aviso para elegir
-  bien: elegido
-  bien: se quita el aviso
+  bien: nada pendiente
+  bien: vuelve a 45 h
+  bien: puede ser reducido
+  bien: datos reales intactos
   bien: sin cierres
-REPASO CORRECTO: 46 comprobaciones
+REPASO CORRECTO: 23 comprobaciones
