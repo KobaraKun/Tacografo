@@ -5,4 +5,15 @@ Revision con el movil bloqueado
   bien: suena bloqueado
   bien: pantalla completa
   bien: deslizar poco no la para
-FALLO en deslizar la para: 
+  bien: deslizar la para
+  bien: resultado puntual
+  bien: resultado sonido
+  bien: resultado pantalla
+Posponer y parar
+  bien: prueba del tacógrafo
+['', '', '', '', '', 'Probar el tacógrafo', '', '', '✓', '', 'Bluetooth encendido', '', '…', '', 'Buscando el tacógrafo', 'Hasta 30 segundos', 'Cancelar', '', '']
+  bien: lo dice
+  bien: hasta que la pare
+  bien: pospuesta
+  bien: vuelve a sonar
+FALLO en boton: no se ve
