@@ -37,6 +37,9 @@ public class DiasTest {
         card.add(use(m.plusDays(1).atTime(8, 0), m.plusDays(1).atTime(17, 0), "1234BCD"));
         card.add(use(m.plusDays(1).atTime(23, 40), m.plusDays(2).atTime(9, 0), "1234 BCD"));
         Dias d = Dias.parse("", "", card, t, Z);
+        eq("para el reloj, cada salida con el suyo", d.worn(m.plusDays(1), t, Z), ms(m.atTime(7, 0)) + "|FGH\n" + ms(m.plusDays(1).atTime(8, 0)) + "|BCD\n"
+                + ms(m.plusDays(1).atTime(23, 30)) + "|BCD\n" + ms(m.plusDays(3).atTime(7, 0)) + "|FGH\n");
+        eq("mismas horas que las salidas", t.exits(m.plusDays(1), Z).contains(ms(m.plusDays(1).atTime(23, 30)) + "|1|"), true);
         eq("la tarjeta", d.known(m.plusDays(1)), "1234 BCD"); eq("la noche es del miercoles", d.known(m.plusDays(2)), "1234 BCD"); eq("el lunes no", d.known(m), "");
         eq("el de siempre", d.of(m, t), "FGH"); eq("sin saber", d.of(m.plusDays(4), t), ""); eq("libre", d.of(m.plusDays(5), t), "");
 

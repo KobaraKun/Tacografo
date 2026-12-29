@@ -27,7 +27,7 @@ final class Store {
     static String stamp(Context c) { return (testing(c) ? "p" + trial(c).getLong("v", 0) : "r" + version(c)) + settled(c, testing(c))
             + (testing(c) ? trial(c) : prefs(c)).getLong("callado", -1)
             + "/" + (testing(c) ? trial(c) : prefs(c)).getLong("salida", 0) + exitName(c, testing(c))
-            + prefs(c).getString("salidas", "").hashCode(); }
+            + prefs(c).getString("salidas", "").hashCode() + prefs(c).getString("llevas", "").hashCode(); }
 
     /** Descanso largo: el que empezo a esa hora no hace sonar nada. */
     static boolean quiet(Context c, long rest, boolean trial) { return (trial ? trial(c) : prefs(c)).getLong("callado", -1) == rest; }
@@ -144,6 +144,20 @@ final class Store {
             e.van = Integer.parseInt(p[5]);
         }
         return e;
+    }
+
+    /** Las letras del vehiculo de la jornada en marcha o, descansando, del de hoy; "" si no se sabe. */
+    static String plate(Context c, Engine.Status s, long now) {
+        Exit e = current(c, s, now);
+        java.time.ZoneId z = java.time.ZoneId.systemDefault();
+        java.time.LocalDate day = java.time.Instant.ofEpochMilli(!s.empty && s.dayStart >= 0 ? s.dayStart : now).atZone(z).toLocalDate();
+        for (String x : prefs(c).getString("llevas", "").split("\n")) {
+            String[] p = x.split("\\|", 3);
+            if (p.length < 2) continue;
+            long at = Long.parseLong(p[0]);
+            if (e != null ? at == e.at : java.time.Instant.ofEpochMilli(at).atZone(z).toLocalDate().equals(day)) return p[1];
+        }
+        return "";
     }
 
     /** Como va hoy, segun el cuadrante (ver Exit.van). Con conduccion ya marcada manda lo marcado. */

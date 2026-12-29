@@ -152,6 +152,19 @@ final class Dias {
         return letters(k).isEmpty() ? s != null && t.van(s) : van(k);
     }
 
+    /** Para el reloj, el vehiculo de estos dias: "salida, igual que en Turnos.exits|letras". Los dias sin turno, con el inicio del dia. */
+    String worn(LocalDate today, Turnos t, ZoneId z) {
+        StringBuilder b = new StringBuilder();
+        for (LocalDate d = today.minusDays(1); d.isBefore(today.plusDays(4)); d = d.plusDays(1)) {
+            Turnos.Shift s = t.on(d);
+            boolean free = s == null || s.free;
+            String p = letters(free ? known(d) : of(d, t));
+            java.time.LocalDateTime at = free ? null : t.start(s);
+            if (!p.isEmpty()) b.append((at == null ? d.atStartOfDay() : at).atZone(z).toInstant().toEpochMilli()).append('|').append(clean(p)).append('\n');
+        }
+        return b.toString();
+    }
+
     static String clean(String s) { return s.replace('\n', ' ').replace('|', ' ').trim(); }
 
     String days() {

@@ -29,6 +29,8 @@ public class MainActivity extends Activity {
     private Pager pager;
     private Caras faces;
     private Engine.Plan plan;
+    private long work; // lo trabajado hoy, para los dias de furgon
+    private String plate = "";
     private String planned = ""; // el plan solo cambia con el minuto o los datos
     private FrameLayout menu;
     private TextView truck;
@@ -108,9 +110,16 @@ public class MainActivity extends Activity {
         long now = System.currentTimeMillis();
         Engine.Status s = Store.status(this, Store.load(this), now, false);
         String key = now / Engine.MIN + Store.stamp(this);
-        if (!key.equals(planned)) { planned = key; plan = Store.plan(this, Store.load(this), s, now, false); }
         s.van = Store.van(this, s, now, false) == 1;
-        for (PageView p : pages) p.set(s, plan, now);
+        if (!key.equals(planned)) {
+            planned = key;
+            java.util.List<Engine.Ev> l = Store.load(this);
+            plan = Store.plan(this, l, s, now, false);
+            plate = Store.plate(this, s, now);
+            work = 0;
+            if (s.van && s.dayStart >= 0) for (Engine.Block b : Engine.blocks(l, s, now)) if (b.gap == null) { if (b.open) work = b.total[Engine.WORK]; break; }
+        }
+        for (PageView p : pages) p.set(s, plan, now, plate, work);
         // Dias de furgon: solo trabajo y descanso, salvo que diga que va con camion.
         boolean less = s.van && !all;
         for (int type : ORDER) {
