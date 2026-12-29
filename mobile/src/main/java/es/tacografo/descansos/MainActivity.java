@@ -660,7 +660,9 @@ public class MainActivity extends Activity {
             long t = at(day, r.minute);
             boolean on = t == set && r.name.equals(Store.exitName(this, Store.testing(this)));
             LinearLayout c = choice(r.name, on, () -> setExit(d, t, r.name));
-            c.addView(truck(on ? LINK : RingView.DIM), 0, lp(dp(24), dp(24), 0));
+            LinearLayout.LayoutParams tp = lp(dp(24), dp(24), 0);
+            tp.setMarginEnd(dp(8));
+            c.addView(truck(on ? LINK : RingView.DIM), 0, tp);
             c.addView(text(r.time(), 18, 0xFFFFFFFF, true));
             l.addView(c, gap(8));
         }
