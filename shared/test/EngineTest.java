@@ -191,6 +191,40 @@ public class EngineTest {
         q = Engine.compute(List.of(new Ev(D, T0, true), new Ev(R, T0 + h)), T0 + 12 * h, Z); eq("se quita tras descanso", q.crewNow, false);
         q = Engine.compute(List.of(new Ev(D, T0, true), new Ev(R, T0 + 20 * h)), T0 + 29 * h, Z); eq("9 h cuenta reducido", q.reducedUsed, 1);
         t = List.of(new Ev(D, T0, true), new Ev(R, T0 + h, true)); eq("codifica", Engine.encode(Engine.decode(Engine.encode(t))), "0e:" + T0 + ";3:" + (T0 + h) + ";");
+        semanales();
         System.out.println(n + " comprobaciones correctas");
+    }
+
+    private static long at(int month, int day, int hour, int min) { return ZonedDateTime.of(month == 1 ? 2027 : 2026, month, day, hour, min, 0, 0, Z).toInstant().toEpochMilli(); }
+
+    /** Una semana que empieza de noche: el hueco del lunes al martes pasa de 24 h, pero el semanal es otro. */
+    private static void semanales() {
+        int W = Engine.WORK, R = Engine.REST;
+        List<Ev> l = new ArrayList<>(List.of(new Ev(W, at(12, 21, 8, 0)), new Ev(R, at(12, 21, 16, 0)), new Ev(W, at(12, 24, 9, 0)), new Ev(R, at(12, 24, 17, 0)),
+                new Ev(W, at(12, 25, 8, 0)), new Ev(R, at(12, 25, 17, 0)), new Ev(W, at(12, 26, 8, 0)), new Ev(R, at(12, 26, 15, 40)), new Ev(W, at(12, 27, 23, 27)), new Ev(R, at(12, 28, 6, 21)),
+                new Ev(W, at(12, 29, 9, 44)), new Ev(R, at(12, 29, 16, 39))));
+        long now = at(12, 30, 0, 10);
+        String exits = at(12, 29, 9, 45) + "|1|3|0|A|0\n" + at(12, 30, 7, 55) + "|1|3|0|A|0\n" + at(12, 31, 7, 55) + "|1|3|0|A|0\n" + at(1, 1, 7, 55) + "|1|3|0|A|0\n" + at(1, 2, 7, 55) + "|1|3|0|A|0\n" + at(1, 4, 7, 0) + "|1|4|0|B|0\n";
+        List<long[]> ahead = Engine.ahead(exits);
+        eq("un descanso largo previsto", ahead.size(), 1); eq("del sabado", ahead.get(0)[0], at(1, 2, 17, 55)); eq("al lunes", ahead.get(0)[1], at(1, 4, 7, 0));
+        java.util.Set<Long> none = java.util.Collections.emptySet();
+        Status s = Engine.compute(l, now, Z);
+        eq("sin cuadrante, cuenta", s.debts.size(), 1); eq("17:37", Engine.hm(s.owed(), true), "17:37");
+        s = Engine.compute(l, now, Z, none, ahead);
+        eq("con cuadrante, no debe", s.debts.size(), 0); eq("cuenta como diario", s.daily.contains(at(12, 28, 6, 21)), true); eq("el plazo, desde el domingo", s.weeklyBy, at(12, 27, 23, 27) + 144 * Engine.H);
+        for (Engine.Block b : Engine.blocks(l, s, now)) if (b.from == at(12, 28, 6, 21)) eq("nombre", b.gap, "Descanso diario");
+        // El lunes por la tarde, descansando: ni avisa de deuda ni lo da por semanal.
+        List<Ev> m = l.subList(0, 10);
+        s = Engine.compute(m, at(12, 29, 8, 0), Z, none, ahead); eq("en curso", s.wouldOwe, 0L);
+        Engine.Plan p = Engine.plan(m, s, at(12, 29, 9, 45), at(12, 28, 20, 0), Z, true, ahead); eq("salida del martes", p.daily, true); eq("sin deuda", p.owe, 0L); eq("diario", p.name, "Descanso diario");
+        // Pasado el fin de semana, sin cuadrante: solo el largo.
+        l.add(new Ev(W, at(12, 30, 7, 55))); l.add(new Ev(R, at(12, 30, 16, 0))); l.add(new Ev(W, at(12, 31, 7, 55))); l.add(new Ev(R, at(12, 31, 16, 0)));
+        l.add(new Ev(W, at(1, 1, 7, 55))); l.add(new Ev(R, at(1, 1, 16, 0))); l.add(new Ev(W, at(1, 2, 7, 55))); l.add(new Ev(R, at(1, 2, 16, 0))); l.add(new Ev(W, at(1, 4, 7, 0)));
+        s = Engine.compute(l, at(1, 4, 8, 0), Z); eq("solo el del fin de semana", s.debts.size(), 1); eq("39 h", s.debts.get(0).rest, at(1, 2, 16, 0)); eq("6 h", Engine.hm(s.owed(), true), "6:00"); eq("sin infracciones", s.faults.size(), 0);
+        // Si el fin de semana al final no se descansa, vuelve a contar el de entre semana.
+        List<Ev> x = new ArrayList<>(l.subList(0, 19)); x.add(new Ev(R, at(1, 2, 16, 0))); x.add(new Ev(W, at(1, 3, 5, 0))); x.add(new Ev(R, at(1, 3, 14, 0))); x.add(new Ev(W, at(1, 4, 7, 0)));
+        s = Engine.compute(x, at(1, 4, 8, 0), Z); eq("era el unico", s.debts.get(0).rest, at(12, 28, 6, 21)); eq("no es diario", s.daily.contains(at(12, 28, 6, 21)), false);
+        // Hace falta para no pasar de seis dias entre semanales: no se quita.
+        s = Engine.compute(l.subList(0, 12), now, Z, none, Engine.ahead(at(1, 2, 17, 0) + "|1|3|0|A|0\n" + at(1, 5, 7, 0) + "|1|4|0|B|0\n")); eq("mas de seis dias", s.daily.contains(at(12, 28, 6, 21)), false);
     }
 }

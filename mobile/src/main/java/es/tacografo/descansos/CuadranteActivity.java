@@ -35,7 +35,7 @@ public class CuadranteActivity extends Activity {
     /** Un color por servicio en el mes, para reconocerlo de un vistazo. */
     private static final int[] TINT = {0xFFC58AF9, 0xFF6FD3F2, 0xFFF2A65A, 0xFF5CC9B0, 0xFFF29CA3, 0xFF7FA8FF, 0xFFD6C46A, 0xFFB5D67A};
 
-    private LinearLayout page;
+    private LinearLayout page, bar;
     private ScrollView scroll;
     private Turnos t;
     private int screen = WEEKS;
@@ -115,7 +115,13 @@ public class CuadranteActivity extends Activity {
         scroll = new ScrollView(this);
         scroll.setBackgroundColor(0xFF0F1317);
         scroll.addView(page);
-        setContentView(scroll);
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setBackgroundColor(0xFF0F1317);
+        root.addView(scroll, lp(-1, 0, 1));
+        root.addView(bar = Nav.bar(this, this::tab), lp(-1, -2, 0));
+        Nav.select(bar, Nav.SHIFTS);
+        setContentView(root);
         if (getIntent().getBooleanExtra("horas", false)) screen = HOURS;
         show();
         if (b == null) shared(getIntent());
@@ -136,6 +142,31 @@ public class CuadranteActivity extends Activity {
         if (screen == WEEKS || getIntent().getBooleanExtra("horas", false)) { super.onBackPressed(); return; }
         if (screen == REVIEW) new AlertDialog.Builder(this).setTitle("¿Salir sin guardar?").setPositiveButton("Salir", (d, w) -> go(WEEKS)).setNegativeButton("Seguir", null).show();
         else go(WEEKS);
+    }
+
+    /** A otra pantalla de la barra. Con una foto a medio repasar, pregunta antes. */
+    private void tab(int n) {
+        if (screen == REVIEW) { onBackPressed(); return; }
+        if (n == Nav.SHIFTS) { go(WEEKS); return; }
+        startActivity(new Intent(this, MainActivity.class).putExtra("tab", n).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_NO_ANIMATION));
+        finish();
+    }
+
+    /** Semanas o mes, en el mismo sitio. */
+    private void switcher(boolean months) {
+        LinearLayout l = new LinearLayout(this);
+        l.setPadding(dp(4), dp(4), dp(4), dp(4));
+        l.setBackground(box(0xFF1E242B, 14));
+        for (int i = 0; i < 2; i++) {
+            boolean on = months == (i == 1);
+            TextView v = text(i == 0 ? "Semanas" : "Mes", 16, on ? DARK : DIM, true);
+            v.setGravity(Gravity.CENTER);
+            if (on) v.setBackground(box(LINK, 11));
+            int to = i == 0 ? WEEKS : MONTHS;
+            v.setOnClickListener(x -> { if (screen == to) return; month = LocalDate.now().withDayOfMonth(1); go(to); });
+            l.addView(v, lp(0, dp(40), 1));
+        }
+        page.addView(l, gap(2));
     }
 
     private void go(int s) { screen = s; show(); scroll.scrollTo(0, 0); }
@@ -171,15 +202,16 @@ public class CuadranteActivity extends Activity {
     }
 
     private void weeks() {
-        title("Mi cuadrante");
+        title("Turnos");
+        switcher(false);
         LocalDate today = LocalDate.now(), m = Turnos.monday(today);
         if (t.days.isEmpty()) {
+            page.addView(new View(this), lp(-1, dp(14), 0));
             note("Dale la foto del cuadrante y la app busca tu nombre, apunta tus servicios y tus días libres, y pone sola la próxima salida.");
             page.addView(button("Leer una foto", true, this::pick), gap(18));
             TextView v = text("También puedes compartirla desde WhatsApp: Compartir → Descansos. Se lee en el móvil, sin subirla a ningún sitio.", 14, DIM, false);
             v.setPadding(0, dp(12), 0, dp(6));
             page.addView(v);
-            page.addView(link("Ver el mes entero", () -> go(MONTHS)));
             nameRow();
             return;
         }
@@ -202,40 +234,26 @@ public class CuadranteActivity extends Activity {
                 if (s[i] != null) { route = s[i].route; expected &= s[i].expected; }
             }
             c.addView(weekHead(range(mon), route, expected && !route.isEmpty()));
-            LinearLayout r = new LinearLayout(this);
+            LinearLayout n = new LinearLayout(this), r = new LinearLayout(this);
             for (int i = 0; i < 7; i++) {
-                LocalDate d = mon.plusDays(i);
-                TextView v = text(LETTER[i] + "\n" + d.getDayOfMonth(), 15, WHITE, true);
-                boolean free = s[i] != null && s[i].free, sure = s[i] != null && !s[i].expected;
-                v.setGravity(Gravity.CENTER);
-                v.setTextColor(free && sure ? DARK : s[i] == null ? DIM : WHITE);
-                GradientDrawable g = box(free ? sure ? GREEN : GREEN & 0xFFFFFF | 0x55000000 : sure ? 0xFF2F3740 : ITEM, 10);
-                if (d.equals(today)) g.setStroke(dp(2), LINK);
-                v.setBackground(g);
-                v.setContentDescription(LONG.format(d) + ": " + (s[i] == null ? "sin datos" : s[i].title()));
-                Turnos.Shift now = s[i];
-                v.setOnClickListener(x -> sheet(d));
-                LinearLayout.LayoutParams p = lp(0, dp(48), 1);
-                if (i > 0) p.setMarginStart(dp(5));
-                r.addView(v, p);
+                LinearLayout.LayoutParams p = lp(0, -1, 1), q = lp(0, -2, 1);
+                if (i > 0) { p.setMarginStart(dp(4)); q.setMarginStart(dp(4)); }
+                TextView x = text(LETTER[i], 13, DIM, false);
+                x.setGravity(Gravity.CENTER);
+                n.addView(x, q);
+                r.addView(cell(mon.plusDays(i), today), p);
             }
-            c.addView(r, gap(9));
+            c.addView(n, gap(8));
+            c.addView(r, gap(3));
             page.addView(c, gap(9));
         }
+        page.addView(text("Toca un día para el vehículo, las horas extra o una nota.", 14, DIM, false), gap(12));
         LinearLayout l = row();
-        for (int i = 0; i < 2; i++) {
-            View k = new View(this);
-            k.setBackground(box(i == 0 ? GREEN : 0xFF2F3740, 5));
-            l.addView(k, lp(dp(16), dp(16), 0));
-            TextView v = text(i == 0 ? "Libre" : "Trabajo", 14, DIM, false);
-            v.setPadding(dp(7), 0, dp(16), 0);
-            l.addView(v);
-        }
-        l.addView(text("Toca un día para verlo", 14, DIM, false));
-        page.addView(l, gap(12));
-        page.addView(button("Ver el mes entero", true, () -> { month = today.withDayOfMonth(1); go(MONTHS); }), gap(16));
-        page.addView(button("Leer otra foto", false, this::pick), gap(10));
-        page.addView(link("Hora de salida de cada servicio", () -> go(HOURS)), gap(6));
+        l.addView(button("Leer foto", true, this::pick), lp(0, -2, 1));
+        LinearLayout.LayoutParams hp = lp(0, -2, 1);
+        hp.setMarginStart(dp(9));
+        l.addView(button("Horas de salida", false, () -> go(HOURS)), hp);
+        page.addView(l, gap(14));
         android.appwidget.AppWidgetManager wm = android.appwidget.AppWidgetManager.getInstance(this);
         android.content.ComponentName wc = new android.content.ComponentName(this, Widget.class);
         if (wm != null && wm.isRequestPinAppWidgetSupported() && wm.getAppWidgetIds(wc).length == 0)
@@ -302,11 +320,13 @@ public class CuadranteActivity extends Activity {
 
     private void month() {
         LocalDate today = LocalDate.now(), end = month.plusMonths(1);
+        title("Turnos");
+        switcher(true);
         LinearLayout h = row();
-        h.addView(text(big(WHOLE.format(month)), 24, WHITE, true), lp(0, -2, 1));
+        h.addView(text(big(WHOLE.format(month)), 20, WHITE, true), lp(0, -2, 1));
         h.addView(arrow("‹", "Mes anterior", -1), lp(dp(50), dp(50), 0));
         h.addView(arrow("›", "Mes siguiente", 1), lp(dp(50), dp(50), 0));
-        page.addView(h);
+        page.addView(h, gap(4));
         LinearLayout r = new LinearLayout(this);
         for (String x : LETTER) { TextView v = text(x, 14, DIM, false); v.setGravity(Gravity.CENTER); r.addView(v, lp(0, -2, 1)); }
         page.addView(r, gap(4));
@@ -327,7 +347,6 @@ public class CuadranteActivity extends Activity {
         sum(c, "Horas extra apuntadas", extra(n[2]), WHITE);
         page.addView(c, gap(14));
         page.addView(text("Toca un día para el vehículo, las horas extra o una nota.", 14, DIM, false), gap(12));
-        page.addView(button("Ver por semanas", false, () -> go(WEEKS)), gap(14));
     }
 
     private void sum(LinearLayout c, String a, String b, int color) {
@@ -354,8 +373,8 @@ public class CuadranteActivity extends Activity {
         c.setOrientation(LinearLayout.VERTICAL);
         c.setGravity(Gravity.CENTER_HORIZONTAL);
         c.setPadding(dp(1), dp(5), dp(1), dp(5));
-        c.setMinimumHeight(dp(66));
-        GradientDrawable g = box(free ? GREEN & 0xFFFFFF | (sure ? 0x55000000 : 0x2A000000) : sure ? ITEM : CARD, 10);
+        c.setMinimumHeight(dp(64));
+        GradientDrawable g = box(free ? GREEN & 0xFFFFFF | (sure ? 0x55000000 : 0x2A000000) : sure ? 0xFF262D35 : 0xFF1C2228, 10);
         if (d.equals(today)) g.setStroke(dp(2), LINK);
         c.setBackground(g);
         c.addView(small(d.getDayOfMonth() + (x != null && !x.note.isEmpty() ? " •" : ""), 15, free ? GREEN : sure ? WHITE : DIM, true));

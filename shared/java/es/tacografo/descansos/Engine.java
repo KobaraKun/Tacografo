@@ -62,6 +62,9 @@ public final class Engine {
         /** Descansos que cierran una jornada, con su nombre. */
         java.util.Map<Long, String> nights = new java.util.HashMap<>();
 
+        /** Descansos de 24 a 45 h que no son el semanal, porque esa semana hay otro mejor: cuentan como diarios. */
+        java.util.Set<Long> daily = java.util.Collections.emptySet();
+
         State(ZoneId zone) { this.zone = zone; }
 
         State copy() {
@@ -129,9 +132,10 @@ public final class Engine {
                         if (d < 11 * H && !split) reduced++;
                     }
                 }
-                nights.put(s, d >= 45 * H ? "Descanso semanal" : d >= 24 * H ? "Descanso semanal reducido" : name);
+                boolean week = d >= 45 * H || d >= 24 * H && !daily.contains(s);
+                nights.put(s, d >= 45 * H ? "Descanso semanal" : week ? "Descanso semanal reducido" : name);
                 endDay();
-                if (d >= 24 * H) weekly(s, e, d, open);
+                if (week) weekly(s, e, d, open);
                 rests.add(new long[]{s, d});
             } else if (d >= 7 * H && !open && e > win - 9 * H) {
                 // La Comision recomienda dar por acabada la jornada con 7 h de descanso, aunque sea insuficiente.
@@ -188,6 +192,8 @@ public final class Engine {
         public boolean needFull;
         /** Horas que se deberian si el descanso en curso (24-45 h) acabara ahora, y hasta cuando. */
         public long wouldOwe, wouldOweBy;
+        /** Descansos de mas de 24 h que cuentan como diarios (hora de inicio). */
+        public java.util.Set<Long> daily = java.util.Collections.emptySet();
         public long owed() { long t = 0; for (Debt d : debts) t += d.owed; return t; }
         public int reducedUsed, extendedUsed;
         /** Hora limite para empezar el descanso diario; -1 si no hay jornada abierta. */
@@ -229,12 +235,97 @@ public final class Engine {
 
     /** settled: descansos reducidos que el conductor da por compensados. */
     public static Status compute(List<Ev> events, long now, ZoneId zone, java.util.Set<Long> settled) {
+        return compute(events, now, zone, settled, java.util.Collections.emptyList());
+    }
+
+    /** ahead: descansos largos {desde, hasta} que saldran segun el cuadrante. */
+    public static Status compute(List<Ev> events, long now, ZoneId zone, java.util.Set<Long> settled, List<long[]> ahead) {
+        State[] st = new State[1];
+        Status r = compute(events, now, zone, settled, java.util.Collections.emptySet(), st);
+        if (r.empty) return r;
+        java.util.Set<Long> daily = extra(st[0], r, now, ahead);
+        if (daily.isEmpty()) return r;
+        r = compute(events, now, zone, settled, daily, st);
+        r.daily = daily;
+        return r;
+    }
+
+    /** Descansos de 24 h o mas entre una salida del cuadrante y la siguiente, contando jornadas de 10 h. exits: como lo guarda Store. */
+    public static List<long[]> ahead(String exits) {
+        List<long[]> r = new ArrayList<>();
+        long free = -1;
+        for (String x : exits.split("\n")) {
+            String[] p = x.split("\\|", 6);
+            if (p.length < 5) continue;
+            long at = Long.parseLong(p[0]);
+            if (free > 0 && at - free >= 24 * H) r.add(new long[]{free, at});
+            // Sin hora puesta, at es el inicio del dia: se da ese dia entero por trabajado.
+            free = at + (p[1].equals("1") ? 10 : 24) * H;
+        }
+        return r;
+    }
+
+    /** Semanas naturales, antes de until, que tienen un semanal propio: cada descanso vale para una sola. */
+    private static int covered(List<long[]> l, ZoneId z, long until) {
+        if (l.isEmpty()) return 0;
+        List<long[]> left = new ArrayList<>(l);
+        long first = Long.MAX_VALUE;
+        for (long[] x : l) first = Math.min(first, x[0]);
+        int n = 0;
+        for (long w = monday(first, z, 0); w < until; w = monday(w, z, 1)) {
+            long[] best = null;
+            for (long[] x : left) if (x[0] < monday(w, z, 1) && x[1] > w && (best == null || x[1] < best[1])) best = x;
+            if (best != null) { left.remove(best); n++; }
+        }
+        return n;
+    }
+
+    /**
+     * Descansos de 24 a 45 h que no hacen falta como semanal: esa semana hay otro mas largo (hecho o previsto) y, sin
+     * ellos, entre un semanal y el siguiente no pasan mas de seis dias. Con uno por semana basta (art. 8.6).
+     */
+    private static java.util.Set<Long> extra(State st, Status r, long now, List<long[]> ahead) {
+        List<long[]> keep = new ArrayList<>(st.fulls), small = new ArrayList<>(st.shorts);
+        if (r.act == REST && r.elapsed >= 24 * H && r.elapsed < 45 * H) small.add(new long[]{r.actStart, now});
+        java.util.Set<Long> out = new java.util.HashSet<>();
+        if (small.isEmpty()) return out;
+        for (long[] x : ahead) {
+            // El que ya ha empezado cuenta desde que empezo de verdad.
+            long from = r.act == REST && x[0] <= now ? r.actStart : x[0];
+            if (x[1] > now && (from > now || r.act == REST) && x[1] - from >= 24 * H) keep.add(new long[]{from, x[1]});
+        }
+        keep.addAll(small);
+        small.sort((a, b) -> Long.compare(a[1] - a[0], b[1] - b[0]));
+        ZoneId z = st.zone;
+        for (long[] x : small) {
+            List<long[]> rest = new ArrayList<>();
+            for (long[] y : keep) if (y[0] != x[0]) rest.add(y);
+            boolean better = false;
+            long before = -1, after = -1;
+            for (long[] y : rest) {
+                better |= y[1] - y[0] > x[1] - x[0] && monday(y[0], z, 0) <= monday(x[1] - 1, z, 0) && monday(y[1] - 1, z, 0) >= monday(x[0], z, 0);
+                if (y[1] <= x[0]) before = Math.max(before, y[1]);
+                if (y[0] >= x[1] && (after < 0 || y[0] < after)) after = y[0];
+            }
+            // Las semanas ya acabadas y la de este descanso; las que vienen tendran el suyo.
+            long until = Math.max(monday(x[1] - 1, z, 1), monday(now, z, 0));
+            if (!better || before < 0 || after < 0 || after - before > 144 * H || covered(rest, z, until) < covered(keep, z, until)
+                    || touching(st.gaps, before, after) > 0) continue;
+            keep = rest;
+            out.add(x[0]);
+        }
+        return out;
+    }
+
+    private static Status compute(List<Ev> events, long now, ZoneId zone, java.util.Set<Long> settled, java.util.Set<Long> daily, State[] end) {
         Status r = new Status();
         List<Ev> l = new ArrayList<>();
         for (Ev e : normalize(events)) if (e.start <= now) l.add(e);
         if (l.isEmpty()) { r.empty = true; return r; }
 
         State st = new State(zone), pre = st;
+        st.daily = daily;
+        end[0] = st;
         for (int i = 0; i < l.size(); i++) {
             boolean last = i == l.size() - 1;
             if (last) pre = st.copy();
@@ -267,7 +358,7 @@ public final class Engine {
         r.pauseDone = cur.type == REST && r.elapsed >= (pre.first15 ? 30 : 45) * MIN && r.elapsed < 9 * H;
         r.nights = st.nights;
         review(r, st, l, now, zone, settled);
-        if (cur.type == REST && r.elapsed >= 24 * H && r.elapsed < 45 * H) {
+        if (cur.type == REST && r.elapsed >= 24 * H && r.elapsed < 45 * H && !daily.contains(cur.start)) {
             r.wouldOwe = 45 * H - r.elapsed; r.wouldOweBy = monday(cur.start, zone, 4);
         }
         if (cur.type == REST && !r.debts.isEmpty()) {
@@ -550,20 +641,30 @@ public final class Engine {
         public int number;
         /** Con 24 h o mas: lo que se deberia por no llegar a 45 h, y hasta cuando. */
         public long owe, oweBy;
+        /** Pasa de 24 h, pero el semanal de esa semana sera otro mas largo. */
+        public boolean daily;
         /** Acabando antes de esta hora saldria un semanal de 45 h; -1 si no depende de hoy. */
         public long by45 = -1;
     }
 
-    private static String nightOf(List<Ev> l, long from, long exit, ZoneId z) {
+    private static Status after(List<Ev> l, long from, long exit, ZoneId z, List<long[]> ahead) {
         List<Ev> x = new ArrayList<>();
         for (Ev e : l) if (e.start < from) x.add(e);
         x.add(new Ev(REST, from)); x.add(new Ev(WORK, exit));
-        String n = compute(x, exit + MIN, z).nights.get(from);
+        return compute(x, exit + MIN, z, java.util.Collections.emptySet(), ahead);
+    }
+
+    private static String nightOf(List<Ev> l, long from, long exit, ZoneId z, List<long[]> ahead) {
+        String n = after(l, from, exit, z, ahead).nights.get(from);
         return n == null || n.contains("insuficiente") ? null : n;
     }
 
     /** null si no hay salida elegida, ya ha pasado o no hay datos. longRest: el conductor ha marcado descanso largo. */
     public static Plan plan(List<Ev> events, Status s, long exit, long now, ZoneId z, boolean longRest) {
+        return plan(events, s, exit, now, z, longRest, java.util.Collections.emptyList());
+    }
+
+    public static Plan plan(List<Ev> events, Status s, long exit, long now, ZoneId z, boolean longRest, List<long[]> ahead) {
         if (s.empty || exit <= now) return null;
         List<Ev> l = normalize(events);
         Plan p = new Plan();
@@ -571,15 +672,14 @@ public final class Engine {
         p.resting = s.act == REST && (longRest || s.elapsed >= H);
         p.from = s.act == REST ? s.actStart : now;
         p.total = exit - p.from;
-        p.name = nightOf(l, p.from, exit, z);
+        p.name = nightOf(l, p.from, exit, z, ahead);
         p.level = p.name == null ? Plan.BAD : p.name.contains("diario reducido") ? Plan.REDUCED : Plan.GOOD;
-        if (p.level == Plan.BAD) for (int h : new int[]{9, 11}) if (p.earliest < 0 && p.from + h * H > exit && nightOf(l, p.from, p.from + h * H, z) != null) p.earliest = p.from + h * H;
+        if (p.level == Plan.BAD) for (int h : new int[]{9, 11}) if (p.earliest < 0 && p.from + h * H > exit && nightOf(l, p.from, p.from + h * H, z, ahead) != null) p.earliest = p.from + h * H;
         p.number = Math.min(3, s.reducedUsed + 1);
         if (p.total >= 24 * H && p.total < 45 * H) {
-            List<Ev> x = new ArrayList<>();
-            for (Ev e : l) if (e.start < p.from) x.add(e);
-            x.add(new Ev(REST, p.from)); x.add(new Ev(WORK, exit));
-            for (Debt d : compute(x, exit + MIN, z).debts) if (d.rest == p.from) { p.owe = d.owed; p.oweBy = d.by; }
+            Status x = after(l, p.from, exit, z, ahead);
+            p.daily = x.daily.contains(p.from);
+            for (Debt d : x.debts) if (d.rest == p.from) { p.owe = d.owed; p.oweBy = d.by; }
         }
         if (!p.resting && s.dayStart >= 0 && exit - 45 * H > now && exit - 45 * H < s.dayStart + 15 * H) p.by45 = exit - 45 * H;
         if (p.resting || s.dayStart < 0) return p;

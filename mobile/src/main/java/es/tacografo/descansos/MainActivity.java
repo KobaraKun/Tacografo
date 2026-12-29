@@ -44,7 +44,10 @@ public class MainActivity extends Activity {
     private LinearLayout crew, quiet;
     private TextView crewText;
     private Switch crewSwitch, quietSwitch;
-    private LinearLayout trialBox, weekly, welcome, main, cards, info, history, exit;
+    private LinearLayout trialBox, weekly, welcome, main, cards, info, history, exit, week, more, bar;
+    private final ScrollView[] tabs = new ScrollView[4];
+    private int tab = Nav.TODAY;
+    private TextView noWeek;
     private final LinearLayout[] buttons = new LinearLayout[4], two = new LinearLayout[4];
     private View four, pair;
     private LinearLayout van;
@@ -127,7 +130,7 @@ public class MainActivity extends Activity {
         TextView or = text("O empieza desde ahora", 16, 0xFFFFFFFF, true);
         or.setPadding(0, dp(24), 0, dp(8));
         welcome.addView(or);
-        welcome.addView(grid(null));
+        welcome.addView(grid(new LinearLayout[4]));
         TextView warn = text("Si empiezas desde ahora, los límites del día y de la semana no contarán lo anterior.", 14, RingView.DIM, false);
         warn.setPadding(0, dp(14), 0, dp(20));
         welcome.addView(warn);
@@ -135,8 +138,8 @@ public class MainActivity extends Activity {
 
         main = column();
         ring = new RingView(this);
-        LinearLayout.LayoutParams rp = lp(-1, dp(222), 0);
-        rp.setMargins(0, 0, 0, dp(14));
+        LinearLayout.LayoutParams rp = lp(-1, dp(296), 0);
+        rp.setMargins(0, dp(2), 0, dp(12));
         main.addView(ring, rp);
         main.addView(four = grid(buttons));
         main.addView(pair = pair());
@@ -159,64 +162,141 @@ public class MainActivity extends Activity {
         });
         main.addView(quiet, gap(8));
         main.addView(crew, gap(8));
-        weekly = column();
-        weekly.setPadding(dp(14), dp(13), dp(14), dp(14));
-        weekly.setBackground(box(0xFF171C22));
-        main.addView(weekly, gap(8));
-        main.addView(header("Semana"));
-        info = column();
-        main.addView(info);
-        main.addView(header("Actividades"));
-        main.addView(text("Toca una jornada para abrirla y una actividad para corregirla.", 14, RingView.DIM, false));
-        history = column();
-        main.addView(history);
-        main.addView(link("Mi cuadrante", LINK, () -> rota(false)));
-        main.addView(link("+ Añadir actividad pasada", LINK, this::addPast));
-        main.addView(link("Leer tarjeta de conductor", LINK, this::readCard));
-        main.addView(link("Probar el tacógrafo por Bluetooth", LINK, () -> startActivity(new android.content.Intent(this, TacoActivity.class))));
         page.addView(main);
 
-        trialLink = link("Modo prueba", LINK, () -> new AlertDialog.Builder(this).setTitle("Modo prueba")
+        week = page("Semana");
+        noWeek = text("Aún no hay datos. Empieza una actividad o lee tu tarjeta.", 16, RingView.DIM, false);
+        week.addView(noWeek);
+        weekly = panel();
+        week.addView(weekly, gap(2));
+        info = panel();
+        week.addView(info, gap(9));
+        week.addView(header("Jornadas"));
+        week.addView(text("Toca una jornada para abrirla y una actividad para corregirla.", 14, RingView.DIM, false));
+        history = column();
+        week.addView(history);
+        week.addView(link("+ Añadir actividad pasada", LINK, this::addPast));
+
+        more = page("Más");
+        LinearLayout g = group("Tacógrafo");
+        item(g, "Leer la tarjeta", "Con el lector USB", LINK, this::readCard);
+        item(g, "Conectar por Bluetooth", "En pruebas", LINK, () -> startActivity(new android.content.Intent(this, TacoActivity.class)));
+        g = group("Avisos");
+        item(g, "Alarma", "Cuánto suena, cada cuánto se repite y probarla", LINK, this::alarmSettings);
+        item(g, "Comprobar que los avisos funcionan", "Con el móvil bloqueado, como de verdad", LINK, () -> startActivity(new android.content.Intent(this, CheckActivity.class)));
+        g = group("Mis datos");
+        item(g, "Mis vehículos", "Añadir o quitar camiones y furgones", LINK, () -> Picker.show(this, "Mis vehículos", "", "", null, true, (p, v) -> { shown = ""; refresh(); }));
+        item(g, "Servicios y horas de salida", "La hora, el furgón y el vehículo de siempre", LINK, () -> rota(true));
+        g = group("App");
+        item(g, "Buscar actualización", "Tienes la versión 1." + Update.current(this), LINK, () -> {
+            toast("Buscando…");
+            Update.run(this, false, true, r -> updated(r, true));
+        });
+        trialLink = item(g, "Modo prueba", "Para ver las cuentas sin tocar tus datos", LINK, () -> new AlertDialog.Builder(this).setTitle("Modo prueba")
                 .setMessage("Empieza vacío y puedes adelantar el reloj para ver las cuentas y los avisos. "
                         + "Tus datos reales no cambian y sus avisos siguen funcionando.\n\n"
                         + "Lo que marques en pruebas no cuenta: sal antes de trabajar.")
-                .setPositiveButton("Entrar", (d, w) -> mode(true)).setNegativeButton("Cancelar", null).show());
-        page.addView(trialLink);
-        page.addView(link("Ajustes de la alarma", LINK, this::alarmSettings));
-        page.addView(link("Revisar que los avisos funcionan", LINK,
-                () -> startActivity(new android.content.Intent(this, CheckActivity.class))));
-        page.addView(link("Borrar todo y empezar de cero", RingView.ALERT, () -> new AlertDialog.Builder(this)
-                .setTitle(Store.testing(this) ? "¿Borrar la prueba?" : "¿Borrar todas tus actividades?")
-                .setMessage(Store.testing(this) ? "Solo se borra lo que has marcado en pruebas."
-                        : "Se borran del móvil, y del reloj si está conectado. No se puede deshacer.")
-                .setPositiveButton("Borrar", (d, w) -> { if (!Store.testing(this)) Store.prefs(this).edit().remove("camiones").commit(); Store.save(this, new java.util.ArrayList<>()); refresh(); })
-                .setNegativeButton("Cancelar", null).show()));
-        page.addView(link("Información y avisos legales", LINK, () -> message("Información",
+                .setPositiveButton("Entrar", (d, w) -> { mode(true); go(Nav.TODAY); }).setNegativeButton("Cancelar", null).show());
+        item(g, "Información y avisos legales", "", LINK, () -> message("Información",
                 "Ayuda orientativa para conductor solo o en equipo (Reglamento CE 561/2006).\n\n"
                 + "Lo que vale es lo que registra el tacógrafo.\n\n"
                 + "La tarjeta solo se lee, no se escribe: no sustituye a la descarga legal.\n\n"
                 + "Las infracciones y compensaciones son un cálculo de la app, no un dato oficial. No tiene en cuenta ferry, tren "
                 + "ni las excepciones del transporte internacional o de viajeros.\n\n"
-                + "Cambia de actividad con el vehículo parado.")));
-        page.addView(link("Versión 1." + Update.current(this) + " · Buscar actualización", RingView.DIM, () -> {
-            toast("Buscando…");
-            Update.run(this, false, true, r -> updated(r, true));
-        }));
-        ScrollView sv = scroll = new ScrollView(this);
-        sv.setBackgroundColor(0xFF0F1317);
-        sv.addView(page);
+                + "Cambia de actividad con el vehículo parado."));
+        item(g, "Borrar todo y empezar de cero", "", RingView.ALERT, () -> new AlertDialog.Builder(this)
+                .setTitle(Store.testing(this) ? "¿Borrar la prueba?" : "¿Borrar todas tus actividades?")
+                .setMessage(Store.testing(this) ? "Solo se borra lo que has marcado en pruebas."
+                        : "Se borran del móvil, y del reloj si está conectado. No se puede deshacer.")
+                .setPositiveButton("Borrar", (d, w) -> { if (!Store.testing(this)) Store.prefs(this).edit().remove("camiones").commit(); Store.save(this, new java.util.ArrayList<>()); refresh(); go(Nav.TODAY); })
+                .setNegativeButton("Cancelar", null).show());
+        tabs[Nav.WEEK] = scroller(week);
+        tabs[Nav.MORE] = scroller(more);
+        scroll = tabs[Nav.TODAY] = scroller(page);
         // Tira fija: el modo prueba se ve aunque se deslice.
         trialClock = text("", 15, DARK, true);
         trialClock.setGravity(Gravity.CENTER);
         trialClock.setPadding(dp(16), dp(7), dp(16), dp(7));
         trialClock.setBackgroundColor(0xFFF2C14E);
-        trialClock.setOnClickListener(v -> scroll.smoothScrollTo(0, 0));
+        trialClock.setOnClickListener(v -> { go(Nav.TODAY); scroll.smoothScrollTo(0, 0); });
         LinearLayout root = column();
         root.setBackgroundColor(0xFF0F1317);
         root.addView(trialClock, lp(-1, -2, 0));
-        root.addView(sv, lp(-1, 0, 1));
+        android.widget.FrameLayout body = new android.widget.FrameLayout(this);
+        for (ScrollView v : tabs) if (v != null) body.addView(v, new android.widget.FrameLayout.LayoutParams(-1, -1));
+        root.addView(body, lp(-1, 0, 1));
+        root.addView(bar = Nav.bar(this, this::go), lp(-1, -2, 0));
         setContentView(root);
+        go(b == null ? getIntent().getIntExtra("tab", Nav.TODAY) : b.getInt("tab"));
         if (Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
+    }
+
+    @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); b.putInt("tab", tab); }
+
+    @SuppressWarnings("deprecation") @Override public void onBackPressed() { if (tab != Nav.TODAY) go(Nav.TODAY); else super.onBackPressed(); }
+
+    private void go(int n) {
+        if (n == Nav.SHIFTS) {
+            startActivity(new android.content.Intent(this, CuadranteActivity.class).addFlags(android.content.Intent.FLAG_ACTIVITY_NO_ANIMATION));
+            return;
+        }
+        tab = n;
+        for (int i = 0; i < tabs.length; i++) if (tabs[i] != null) tabs[i].setVisibility(i == n ? View.VISIBLE : View.GONE);
+        Nav.select(bar, n);
+    }
+
+    private ScrollView scroller(View v) {
+        ScrollView s = new ScrollView(this);
+        s.setBackgroundColor(0xFF0F1317);
+        s.addView(v);
+        return s;
+    }
+
+    private LinearLayout page(String title) {
+        LinearLayout l = column();
+        l.setPadding(dp(16), dp(14), dp(16), dp(28));
+        TextView t = text(title, 26, 0xFFFFFFFF, true);
+        t.setPadding(0, 0, 0, dp(8));
+        l.addView(t);
+        return l;
+    }
+
+    private LinearLayout panel() {
+        LinearLayout l = column();
+        l.setPadding(dp(14), dp(13), dp(14), dp(14));
+        l.setBackground(box(0xFF171C22));
+        return l;
+    }
+
+    /** Un grupo de «Más»: su nombre y las filas en una tarjeta. */
+    private LinearLayout group(String name) {
+        TextView t = text(name, 14, RingView.DIM, true);
+        t.setPadding(dp(4), dp(16), 0, dp(6));
+        more.addView(t);
+        LinearLayout l = panel();
+        l.setPadding(dp(14), dp(2), dp(14), dp(2));
+        more.addView(l);
+        return l;
+    }
+
+    private View item(LinearLayout to, String title, String sub, int color, Runnable r) {
+        LinearLayout o = column(), l = new LinearLayout(this), t = column();
+        if (to.getChildCount() > 0) {
+            View line = new View(this);
+            line.setBackgroundColor(0xFF2A313A);
+            o.addView(line, lp(-1, Math.max(1, dp(1)), 0));
+        }
+        l.setGravity(Gravity.CENTER_VERTICAL);
+        l.setMinimumHeight(dp(60));
+        l.setPadding(0, dp(8), 0, dp(8));
+        t.addView(text(title, 16, color == LINK ? 0xFFFFFFFF : color, true));
+        if (!sub.isEmpty()) t.addView(text(sub, 14, RingView.DIM, false));
+        l.addView(t, lp(0, -2, 1));
+        l.addView(text("›", 22, color, true));
+        o.addView(l);
+        o.setOnClickListener(v -> r.run());
+        to.addView(o);
+        return o;
     }
 
     private void alarmSettings() {
@@ -245,6 +325,7 @@ public class MainActivity extends Activity {
     @Override protected void onNewIntent(android.content.Intent i) {
         super.onNewIntent(i);
         if (Alerts.token(this).equals(i.getStringExtra("parar"))) Alerts.stop(this);
+        go(i.getIntExtra("tab", Nav.TODAY));
     }
 
     /** Franja del modo prueba, siempre arriba para no confundirlo con el real. */
@@ -378,23 +459,35 @@ public class MainActivity extends Activity {
         ((TextView) b.getChildAt(1)).setTextColor(on ? DARK : 0xFFFFFFFF);
     }
 
-    /** Las cuatro actividades con los simbolos del tacografo. */
+    private static final String[] SHORTER = {"Conducir", "Trabajo", "Dispon.", "Descanso"};
+
+    /** Las cuatro actividades con los simbolos del tacografo, en una fila. La marcada enseña lo que lleva. */
     private View grid(LinearLayout[] keep) {
-        LinearLayout g = column();
+        LinearLayout line = new LinearLayout(this);
         int[] order = {Engine.DRIVE, Engine.REST, Engine.WORK, Engine.AVAIL};
-        for (int row = 0; row < 2; row++) {
-            LinearLayout line = new LinearLayout(this);
-            for (int k = 0; k < 2; k++) {
-                int type = order[row * 2 + k];
-                LinearLayout c = tile(type, Engine.NAMES[type]);
-                if (keep != null) keep[type] = c;
-                LinearLayout.LayoutParams p = lp(0, dp(62), 1);
-                p.setMargins(k == 0 ? 0 : dp(4), row == 0 ? 0 : dp(8), k == 0 ? dp(4) : 0, 0);
-                line.addView(c, p);
-            }
-            g.addView(line);
+        for (int k = 0; k < 4; k++) {
+            int type = order[k];
+            LinearLayout c = keep[type] = column();
+            c.setGravity(Gravity.CENTER);
+            c.addView(icon(type, RingView.COLORS[type]), lp(dp(29), dp(29), 0));
+            TextView t = text(SHORTER[type], 14, 0xFFFFFFFF, true), e = text("", 13, DARK, false);
+            t.setGravity(Gravity.CENTER);
+            t.setMaxLines(1);
+            t.setAutoSizeTextTypeUniformWithConfiguration(10, 14, 1, TypedValue.COMPLEX_UNIT_SP);
+            LinearLayout.LayoutParams tp = lp(-1, dp(21), 0);
+            tp.topMargin = dp(4);
+            c.addView(t, tp);
+            e.setGravity(Gravity.CENTER);
+            e.setVisibility(View.INVISIBLE); // guarda su sitio: que los nombres no salten al cambiar
+            c.addView(e);
+            c.setBackground(box(CARD));
+            c.setContentDescription(Engine.NAMES[type]);
+            c.setOnClickListener(v -> { Store.switchTo(this, type); refresh(); });
+            LinearLayout.LayoutParams p = lp(0, dp(82), 1);
+            if (k > 0) p.setMarginStart(dp(7));
+            line.addView(c, p);
         }
-        return g;
+        return line;
     }
 
     /** Los dias de furgon: sin Conduccion ni Disponibilidad, para no marcar lo que no es. */
@@ -403,7 +496,7 @@ public class MainActivity extends Activity {
         for (int type : new int[]{Engine.WORK, Engine.REST}) {
             LinearLayout c = tile(type, type == Engine.WORK ? "Trabajo y furgón" : Engine.NAMES[type]);
             two[type] = c;
-            LinearLayout.LayoutParams p = lp(0, dp(62), type == Engine.WORK ? 1.25f : 1);
+            LinearLayout.LayoutParams p = lp(0, dp(72), type == Engine.WORK ? 1.25f : 1);
             p.setMargins(type == Engine.WORK ? 0 : dp(4), 0, type == Engine.WORK ? dp(4) : 0, 0);
             line.addView(c, p);
         }
@@ -469,17 +562,11 @@ public class MainActivity extends Activity {
         c.setPadding(dp(14), dp(13), dp(14), dp(14));
         c.setBackground(box(0xFF171C22));
         c.addView(text(title, 14, RingView.DIM, false));
-        c.addView(text(value, 26, bad ? RingView.ALERT : 0xFFFFFFFF, true));
+        c.addView(text(value, 24, bad ? RingView.ALERT : 0xFFFFFFFF, true));
         TextView s = text(sub, 14, RingView.DIM, false);
         s.setMinLines(2);
         c.addView(s);
-        LinearLayout bar = new LinearLayout(this);
-        bar.setBackground(box(0xFF2A313A));
-        float part = Math.max(0, Math.min(1, f));
-        View fill = new View(this);
-        fill.setBackground(box(bad ? RingView.ALERT : color));
-        bar.addView(fill, lp(0, -1, part));
-        bar.addView(new View(this), lp(0, -1, 1 - part));
+        LinearLayout bar = strip(f, bad ? RingView.ALERT : color);
         LinearLayout.LayoutParams bp = lp(-1, dp(5), 0);
         bp.setMargins(0, dp(9), 0, 0);
         c.addView(bar, bp);
@@ -512,7 +599,7 @@ public class MainActivity extends Activity {
     private void refresh() {
         long now = Store.now(this);
         List<Engine.Ev> evs = Store.load(this);
-        Engine.Status s = Engine.compute(evs, now, ZoneId.systemDefault(), Store.settled(this, Store.testing(this)));
+        Engine.Status s = Store.status(this, evs, now, Store.testing(this));
         muted.setVisibility(Alerts.enabled(this) ? View.GONE : View.VISIBLE);
         stopRing.setVisibility(Ring.on ? View.VISIBLE : View.GONE);
         noVolume.setVisibility(Alerts.alarmMuted(this) ? View.VISIBLE : View.GONE);
@@ -523,6 +610,10 @@ public class MainActivity extends Activity {
         trialClock.setText("MODO PRUEBA · " + day(now));
         welcome.setVisibility(s.empty ? View.VISIBLE : View.GONE);
         main.setVisibility(s.empty ? View.GONE : View.VISIBLE);
+        noWeek.setVisibility(s.empty ? View.VISIBLE : View.GONE);
+        weekly.setVisibility(s.empty ? View.GONE : View.VISIBLE);
+        info.setVisibility(s.empty ? View.GONE : View.VISIBLE);
+        if (s.empty) history.removeAllViews();
         if (s.empty) { shown = ""; return; }
         int how = Store.van(this, s, now, trial);
         s.van = how == 1;
@@ -536,6 +627,9 @@ public class MainActivity extends Activity {
         shown = key;
         for (int i = 0; i < 4; i++) {
             paint(buttons[i], i, s.act == i);
+            TextView e = (TextView) buttons[i].getChildAt(2);
+            e.setVisibility(s.act == i ? View.VISIBLE : View.INVISIBLE);
+            e.setText(Engine.hm(s.elapsed, false));
             if (two[i] != null) paint(two[i], i, s.act == i);
         }
         showVehicle(s, now, how, trial);
@@ -551,13 +645,36 @@ public class MainActivity extends Activity {
                 : "Con otro conductor a bordo");
         showWeekly(s, now);
         info.removeAllViews();
-        row("Días de 10 h", s.extendedUsed + " de 2", s.extendedUsed > 2);
-        row("Descansos reducidos", s.reducedUsed + " de 3", false);
-        row("Conducción esta semana", Engine.hm(s.weekDrive, false) + " de 56:00", s.weekDrive > 56 * Engine.H);
-        row("Conducción en 2 semanas", Engine.hm(s.fortDrive, false) + " de 90:00", s.fortDrive > 90 * Engine.H);
+        long hour = Engine.H;
+        meter("Conducción esta semana", Engine.hm(s.weekDrive, false) + " de 56:00", s.weekDrive / (56f * hour), Engine.DRIVE, s.weekDrive > 56 * hour);
+        meter("Conducción en 2 semanas", Engine.hm(s.fortDrive, false) + " de 90:00", s.fortDrive / (90f * hour), Engine.DRIVE, s.fortDrive > 90 * hour);
+        meter("Días de 10 h", s.extendedUsed + " de 2", s.extendedUsed / 2f, Engine.WORK, s.extendedUsed > 2);
+        meter("Descansos reducidos", s.reducedUsed + " de 3", s.reducedUsed / 3f, Engine.WORK, false);
         row("Posibles infracciones", s.faults.isEmpty() ? "Ninguna" : "" + s.faults.size(), !s.faults.isEmpty(),
                 s.faults.isEmpty() ? null : () -> showFaults(s));
         showHistory(evs, s, now);
+    }
+
+    private LinearLayout strip(float f, int color) {
+        LinearLayout l = new LinearLayout(this);
+        l.setBackground(box(0xFF2A313A));
+        float part = Math.max(0, Math.min(1, f));
+        View fill = new View(this);
+        fill.setBackground(box(color));
+        l.addView(fill, lp(0, -1, part));
+        l.addView(new View(this), lp(0, -1, 1 - part));
+        return l;
+    }
+
+    /** Un limite con su barra. */
+    private void meter(String a, String b, float f, int type, boolean bad) {
+        LinearLayout l = new LinearLayout(this);
+        l.setGravity(Gravity.CENTER_VERTICAL);
+        l.setPadding(0, info.getChildCount() == 0 ? 0 : dp(13), 0, dp(7));
+        l.addView(text(a, 16, RingView.DIM, false), lp(0, -2, 1));
+        l.addView(text(b, 16, bad ? RingView.ALERT : 0xFFFFFFFF, true));
+        info.addView(l);
+        info.addView(strip(f, bad ? RingView.ALERT : RingView.COLORS[type]), lp(-1, dp(6), 0));
     }
 
     private void weeklyLine(String t, int color) {
@@ -593,6 +710,8 @@ public class MainActivity extends Activity {
                         .append(Engine.hm(t, true)).append(" h: ").append(day(s.actStart + t));
             if (b.length() > 0) weeklyLine(b.toString(), RingView.DIM);
         }
+        for (long t : s.daily) if (t > now - 8 * 24 * Engine.H)
+            weeklyLine("El descanso del " + fmt("EEEE d", t) + " cuenta como diario: el semanal será otro más largo.", RingView.DIM);
         if (!resting && s.weeklyBy >= 0) weeklyLine("Empiézalo antes del " + day(s.weeklyBy), now > s.weeklyBy ? RingView.ALERT : RingView.DIM);
         if (owed > 0) weeklyLine("Compensa" + (s.debts.size() > 1 ? " la primera" : "") + " antes del " + dayOnly(s.debts.get(0).by) + "  ›", LINK);
         else if (s.weeklyBy < 0 && !inWeekly) weeklyLine("Añade tu último descanso semanal  ›", LINK);
@@ -701,7 +820,7 @@ public class MainActivity extends Activity {
         int color = x.level == Engine.Plan.GOOD ? green : x.level == Engine.Plan.REDUCED ? amber : RingView.ALERT;
         String total = Engine.hm(x.total, false), late = x.earliest < 0 ? "Este descanso empieza fuera de plazo."
                 : "No salgas antes " + (sameDay(x.earliest, x.exit) ? "de las " + Engine.clock(x.earliest) : "del " + fmt("EEEE", x.earliest) + " a las " + Engine.clock(x.earliest)) + ".";
-        if (x.total >= 24 * Engine.H && x.level != Engine.Plan.BAD) {
+        if (x.total >= 24 * Engine.H && x.level != Engine.Plan.BAD && !x.daily) {
             boolean full = x.total >= 45 * Engine.H;
             exitLine("Descanso semanal", full ? "completo" : "reducido", full ? green : amber);
             if (x.by45 >= 0) exitLine("Acaba antes de", hour(x.by45, now) + " para 45 h", green);
