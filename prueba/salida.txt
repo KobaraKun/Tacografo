@@ -1,88 +1,193 @@
-ming Streamed Install
+Physical size: 454x454
+Physical density: 320
+14
+Tue Dec 29 18:09:23 UTC 2026
+
+Performing Streamed Install
 Success
 
-real Performing Streamed Install
-Success
-has extras) }
-Broadcast completed: result=1, data="Favorite Id=[10] Runtime=[2]"
-12-29 18:04:02.148  2966  3422 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:04:02.149  2966  3422 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:04:02.150  2966  3422 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:04:04.322  1785  1785 E RWF     : [RwfWatchFaceService] unregisterReceiver exception java.lang.IllegalArgumentException: Receiver not registered: com.google.android.wearable.watchface.common.j@a238d88
-12-29 18:04:04.687  2966  3123 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=6, errorMessage=INTERNAL: Internal Server error, recoveryIntent=null)
-12-29 18:04:05.145  1785  1785 E RWF     : [RwfWatchFaceService] unregisterReceiver exception java.lang.IllegalArgumentException: Receiver not registered: com.google.android.wearable.watchface.common.j@5e7df20
-12-29 18:04:06.024  1785  1785 E RWF     : [RwfWatchFaceService] unregisterReceiver exception java.lang.IllegalArgumentException: Receiver not registered: com.google.android.wearable.watchface.common.j@e8fcb3a
-12-29 18:04:11.376  1785  1785 E RWF     : [RwfWatchFaceService] unregisterReceiver exception java.lang.IllegalArgumentException: Receiver not registered: com.google.android.wearable.watchface.common.j@1b689ba
-v0 Performing Streamed Install
-Success
-has extras) }
-Broadcast completed: result=1, data="Favorite Id=[11] Runtime=[2]"
-12-29 18:04:19.388  2966  3913 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:04:19.472  2966  3915 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:04:19.474  2966  3915 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:04:19.482  2966  3915 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:04:19.484  2966  3915 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:04:19.485  2966  3915 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:04:22.114  1785  1785 E RWF     : [RwfWatchFaceService] unregisterReceiver exception java.lang.IllegalArgumentException: Receiver not registered: com.google.android.wearable.watchface.common.j@31a4a73
-12-29 18:04:22.838  1785  1785 E RWF     : [RwfWatchFaceService] unregisterReceiver exception java.lang.IllegalArgumentException: Receiver not registered: com.google.android.wearable.watchface.common.j@42dcac5
-v1 Performing Streamed Install
-Success
-has extras) }
-Broadcast completed: result=1, data="Favorite Id=[12] Runtime=[2]"
-12-29 18:04:44.252  2966  4133 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:04:44.254  2966  4133 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:04:44.255  2966  4133 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:04:44.321  2966  4135 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:04:44.325  2966  4135 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:04:44.327  2966  4135 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:04:44.332  2966  4135 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:04:44.333  2966  4135 E DWF:ResourceManager: Path is empty or null : 
-v2 Performing Streamed Install
-Success
-has extras) }
-Broadcast completed: result=1, data="Favorite Id=[13] Runtime=[2]"
-12-29 18:04:59.595  2966  4226 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:04:59.596  2966  4226 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:04:59.597  2966  4226 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:04:59.662  2966  4228 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:04:59.665  2966  4228 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:04:59.669  2966  4228 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:04:59.670  2966  4228 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:04:59.671  2966  4228 E DWF:ResourceManager: Path is empty or null : 
-v3 Performing Streamed Install
-Success
-has extras) }
-Broadcast completed: result=1, data="Favorite Id=[14] Runtime=[2]"
-12-29 18:05:15.076  2966  4319 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:05:15.078  2966  4319 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:05:15.078  2966  4319 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:05:15.157  2966  4321 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:05:15.162  2966  4321 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:05:15.167  2966  4321 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:05:15.168  2966  4321 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:05:15.169  2966  4321 E DWF:ResourceManager: Path is empty or null : 
-v4 Performing Streamed Install
-Success
-has extras) }
-Broadcast completed: result=1, data="Favorite Id=[15] Runtime=[2]"
-12-29 18:05:39.701  2966  4458 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:05:39.706  2966  4458 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:05:39.707  2966  4458 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:05:39.743  2966  4460 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:05:39.750  2966  4460 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:05:39.751  2966  4460 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:05:39.753  2966  4460 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:05:39.754  2966  4460 E DWF:ResourceManager: Path is empty or null : 
-v5 Performing Streamed Install
-Success
-has extras) }
-Broadcast completed: result=1, data="Favorite Id=[16] Runtime=[2]"
-12-29 18:05:55.174  2966  4545 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:05:55.176  2966  4545 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:05:55.179  2966  4545 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:05:55.326  2966  4548 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:05:55.330  2966  4548 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:05:55.337  2966  4548 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:05:55.341  2966  4548 E DWF:ResourceManager: Path is empty or null : 
-12-29 18:05:55.347  2966  4548 E DWF:ResourceManager: Path is empty or null : 
-cierres 
+foto r-00vacio
+Starting: Intent { cmp=es.tacografo.descansos/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: es.tacografo.descansos/.MainActivity
+TotalTime: 1042
+WaitTime: 1043
+Complete
+
+BIEN cuenta 
+foto r-01conduciendo
+foto r-02hoy
+BIEN hoy 
+foto r-03semanal
+BIEN semanal 
+foto r-04menu
+foto r-05cambio
+BIEN cambia a descanso 
+Starting: Intent { cmp=es.tacografo.descansos/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: es.tacografo.descansos/.MainActivity
+TotalTime: 963
+WaitTime: 971
+Complete
+
+foto r-06descanso
+foto r-07hoy
+foto r-08semanal
+Starting: Intent { cmp=es.tacografo.descansos/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: es.tacografo.descansos/.MainActivity
+TotalTime: 747
+WaitTime: 748
+Complete
+
+foto r-09en-curso
+Starting: Intent { cmp=es.tacografo.descansos/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: es.tacografo.descansos/.MainActivity
+TotalTime: 747
+WaitTime: 749
+Complete
+
+BIEN dia de furgon 
+foto r-09b-furgon
+foto r-09c-menu
+BIEN sin conducir ['Furgón', 'Descanso', 'Voy con camión', 'v1.999', 'Trabajo y furgón 2:00. 10:59. Empezar descanso de 11 h. antes de las 05:10. ']
+foto r-09d-camion
+BIEN con camion salen los cuatro ['Conducir', 'Descanso', 'Trabajo', 'Dispon.', 'v1.999', 'Trabajo y furgón 2:00. 10:59. Empezar descanso de 11 h. antes de las 05:10. ']
+Starting: Intent { cmp=es.tacografo.descansos/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: es.tacografo.descansos/.MainActivity
+TotalTime: 790
+WaitTime: 794
+Complete
+
+BIEN vibra con la app abierta 
+foto r-10a
+foto r-10b
+foto r-10c
+foto r-10d
+topResumedActivity=ActivityRecord{b70ea95 u0 es.tacografo.descansos/.RingActivity t12} [('Parar la alarma', '[0,52][454,452]'), ('18:11', '[77,28][377,93]'), ('Pausa completa', '[42,126][412,194]'), ('Desliza para parar', '[77,324][377,368]'), ('Posponer 5 min', '[120,372][334,414]')]
+  mWakefulness=Awake
+  mHoldingDisplaySuspendBlocker=true
+
+    NotificationRecord(0x0e4572c3: pkg=es.tacografo.descansos user=UserHandle{0} id=5 tag=null importance=4 key=0|es.tacografo.descansos|5|null|10115: Notification(channel=alarma2 shortcut=null conten
+    NotificationRecord(0x0f554c17: pkg=es.tacografo.descansos user=UserHandle{0} id=1 tag=null importance=2 key=0|es.tacografo.descansos|1|null|10115: Notification(channel=actual shortcut=null content
+
+12-29 18:11:44.644   951  1006 V WindowManagerShell: Transition requested (#14): android.os.BinderProxy@9bff52c TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=12 displayId=0 isRunning=true baseIntent=Intent { flg=0x14800000 cmp=es.tacografo.descansos/.RingActivity } baseActivity=ComponentInfo{es.taco
+12-29 18:11:44.645   507  1101 I ActivityTaskManager: START u0 {flg=0x14000000 cmp=es.tacografo.descansos/.RingActivity (has extras)} with LAUNCH_SINGLE_INSTANCE from uid 10115 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-29 18:11:44.648   737   737 D SysUI   : [TaskStackChangeHelperV19]onTaskMovedToFront: topActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.RingActivity}
+12-29 18:11:44.678   507   526 V WindowManager: Sent Transition (#14) createdAt=12-29 18:11:44.639 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=12 displayId=0 isRunning=true baseIntent=Intent { flg=0x14800000 cmp=es.tacografo.descansos/.RingActivity } baseActivity=ComponentInfo{es.tacog
+12-29 18:11:44.684   507  2071 D CoreBackPreview: Window{8c25f67 u0 es.tacografo.descansos/es.tacografo.descansos.RingActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@bcc3fb2, mPriority=0, mIsAnimationCallback=false}
+12-29 18:11:44.790   737   787 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_LOAD_RECENT_TASKS_TIME took 4 ms
+12-29 18:11:44.793   737  1351 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_MERGE_ONGOING_ACTIVITIES_TIME took 3 ms
+12-29 18:11:45.022   835  4131 D WearServices: [NotificationStatsWriter]writeAtom WS_NOTIFICATION_UPDATED: NotificationUpdateAtom{packageName=es.tacografo.descansos, updateAction=1, sourceDevice=3, importance=4, transportChannel=0, alertingEffect=3, groupAlertBehavior=1, alertOnlyOnce=3, groupType=3, style=1, hiddenReason=1, cat
+12-29 18:11:45.024   737  1351 D SysUI   : [WearSdkAlertingProcessor]Not alerting: Device is off-body, item id: StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|1|null|10115, packageName=es.tacografo.descansos, id=1, revision=20, originalRevision=19, updateCount=1}
+12-29 18:11:45.075   835  4131 D WearServices: [NotificationStatsWriter]writeAtom WS_NOTIFICATION_UPDATED: NotificationUpdateAtom{packageName=es.tacografo.descansos, updateAction=1, sourceDevice=3, importance=6, transportChannel=0, alertingEffect=1, groupAlertBehavior=1, alertOnlyOnce=1, groupType=3, style=1, hiddenReason=1, cat
+12-29 18:11:45.080   737  1351 D SysUI   : [WearSdkAlertingProcessor]Not alerting: Device is off-body, item id: StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|5|null|10115, packageName=es.tacografo.descansos, id=5, revision=21, originalRevision=21, updateCount=0}
+12-29 18:11:45.085   507   526 I ActivityTaskManager: Displayed es.tacografo.descansos/.RingActivity for user 0: +447ms
+BIEN pantalla de alarma con la app abierta 
+Starting: Intent { cmp=es.tacografo.descansos/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: es.tacografo.descansos/.MainActivity
+TotalTime: 724
+WaitTime: 729
+Complete
+
+BIEN vibra en la esfera 
+foto r-11a
+foto r-11b
+foto r-11c
+foto r-11d
+topResumedActivity=ActivityRecord{844b594 u0 es.tacografo.descansos/.RingActivity t14} [('Parar la alarma', '[0,52][454,452]'), ('18:12', '[77,28][377,93]'), ('Pausa completa', '[42,126][412,194]'), ('Desliza para parar', '[77,324][377,368]'), ('Posponer 5 min', '[120,372][334,414]')]
+  mWakefulness=Awake
+  mHoldingDisplaySuspendBlocker=true
+
+    NotificationRecord(0x01cfac6d: pkg=es.tacografo.descansos user=UserHandle{0} id=5 tag=null importance=4 key=0|es.tacografo.descansos|5|null|10115: Notification(channel=alarma2 shortcut=null conten
+    NotificationRecord(0x0e34181c: pkg=es.tacografo.descansos user=UserHandle{0} id=1 tag=null importance=2 key=0|es.tacografo.descansos|1|null|10115: Notification(channel=actual shortcut=null content
+
+12-29 18:12:24.407   507  1101 I ActivityTaskManager: START u0 {flg=0x14000000 cmp=es.tacografo.descansos/.RingActivity (has extras)} with LAUNCH_SINGLE_INSTANCE from uid 10115 (BAL_ALLOW_SAW_PERMISSION) result code=0
+12-29 18:12:24.410   951  1006 V WindowManagerShell: Transition requested (#18): android.os.BinderProxy@c82775a TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 displayId=0 isRunning=true baseIntent=Intent { flg=0x14800000 cmp=es.tacografo.descansos/.RingActivity } baseActivity=ComponentInfo{es.taco
+12-29 18:12:24.428   737   737 D SysUI   : [TaskStackChangeHelperV19]onTaskMovedToFront: topActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.RingActivity}
+12-29 18:12:24.480   507   526 V WindowManager: Sent Transition (#18) createdAt=12-29 18:12:24.396 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 displayId=0 isRunning=true baseIntent=Intent { flg=0x14800000 cmp=es.tacografo.descansos/.RingActivity } baseActivity=ComponentInfo{es.tacog
+12-29 18:12:24.498   507  1309 D CoreBackPreview: Window{95871e2 u0 es.tacografo.descansos/es.tacografo.descansos.RingActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c38b3eb, mPriority=0, mIsAnimationCallback=false}
+12-29 18:12:24.530   737   787 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_LOAD_RECENT_TASKS_TIME took 2 ms
+12-29 18:12:24.725   737  1275 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_MERGE_ONGOING_ACTIVITIES_TIME took 194 ms
+12-29 18:12:24.935   507   526 I ActivityTaskManager: Displayed es.tacografo.descansos/.RingActivity for user 0: +542ms
+12-29 18:12:24.940   835  4359 D WearServices: [NotificationStatsWriter]writeAtom WS_NOTIFICATION_UPDATED: NotificationUpdateAtom{packageName=es.tacografo.descansos, updateAction=1, sourceDevice=3, importance=4, transportChannel=0, alertingEffect=3, groupAlertBehavior=1, alertOnlyOnce=3, groupType=3, style=1, hiddenReason=1, cat
+12-29 18:12:24.941   737  1275 D SysUI   : [WearSdkAlertingProcessor]Not alerting: Device is off-body, item id: StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|1|null|10115, packageName=es.tacografo.descansos, id=1, revision=25, originalRevision=24, updateCount=1}
+12-29 18:12:24.945   835  3756 D WearServices: [NotificationStatsWriter]writeAtom WS_NOTIFICATION_UPDATED: NotificationUpdateAtom{packageName=es.tacografo.descansos, updateAction=1, sourceDevice=3, importance=6, transportChannel=0, alertingEffect=1, groupAlertBehavior=1, alertOnlyOnce=1, groupType=3, style=1, hiddenReason=1, cat
+12-29 18:12:24.946   737  1275 D SysUI   : [WearSdkAlertingProcessor]Not alerting: Device is off-body, item id: StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|5|null|10115, packageName=es.tacografo.descansos, id=5, revision=26, originalRevision=26, updateCount=0}
+BIEN pantalla de alarma en la esfera 
+Starting: Intent { cmp=es.tacografo.descansos/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: es.tacografo.descansos/.MainActivity
+TotalTime: 750
+WaitTime: 755
+Complete
+
+BIEN vibra con la pantalla apagada 
+foto r-12a
+foto r-12b
+foto r-12c
+foto r-12d
+topResumedActivity=ActivityRecord{a4de803 u0 es.tacografo.descansos/.RingActivity t16} [('Parar la alarma', '[0,52][454,452]'), ('18:13', '[77,28][377,93]'), ('Pausa completa', '[42,126][412,194]'), ('Desliza para parar', '[77,324][377,368]'), ('Posponer 5 min', '[120,372][334,414]')]
+  mWakefulness=Awake
+  mHoldingDisplaySuspendBlocker=true
+
+    NotificationRecord(0x01767bc9: pkg=es.tacografo.descansos user=UserHandle{0} id=5 tag=null importance=4 key=0|es.tacografo.descansos|5|null|10115: Notification(channel=alarma2 shortcut=null conten
+    NotificationRecord(0x03bcf8e8: pkg=es.tacografo.descansos user=UserHandle{0} id=1 tag=null importance=2 key=0|es.tacografo.descansos|1|null|10115: Notification(channel=actual shortcut=null content
+
+12-29 18:13:13.854   507  1732 I ActivityTaskManager: START u0 {flg=0x14000000 cmp=es.tacografo.descansos/.RingActivity (has extras)} with LAUNCH_SINGLE_INSTANCE from uid 10115 (BAL_ALLOW_SAW_PERMISSION) result code=0
+12-29 18:13:13.856   951  1006 V WindowManagerShell: Transition requested (#22): android.os.BinderProxy@c01cec9 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=16 displayId=0 isRunning=true baseIntent=Intent { flg=0x14800000 cmp=es.tacografo.descansos/.RingActivity } baseActivity=ComponentInfo{es.taco
+12-29 18:13:13.859   737   737 D SysUI   : [TaskStackChangeHelperV19]onTaskMovedToFront: topActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.RingActivity}
+12-29 18:13:13.912   507  2080 D CoreBackPreview: Window{2824aae u0 es.tacografo.descansos/es.tacografo.descansos.RingActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1c2e1c8, mPriority=0, mIsAnimationCallback=false}
+12-29 18:13:14.393   507   526 I ActivityTaskManager: Displayed es.tacografo.descansos/.RingActivity for user 0: +509ms
+12-29 18:13:14.393   507   526 V WindowManager: Sent Transition (#22) createdAt=12-29 18:13:13.849 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=16 displayId=0 isRunning=true baseIntent=Intent { flg=0x14800000 cmp=es.tacografo.descansos/.RingActivity } baseActivity=ComponentInfo{es.tacog
+12-29 18:13:14.490   835  4359 D WearServices: [NotificationStatsWriter]writeAtom WS_NOTIFICATION_UPDATED: NotificationUpdateAtom{packageName=es.tacografo.descansos, updateAction=1, sourceDevice=3, importance=4, transportChannel=0, alertingEffect=3, groupAlertBehavior=1, alertOnlyOnce=3, groupType=3, style=1, hiddenReason=1, cat
+12-29 18:13:14.493   835  4359 D WearServices: [NotificationStatsWriter]writeAtom WS_NOTIFICATION_UPDATED: NotificationUpdateAtom{packageName=es.tacografo.descansos, updateAction=1, sourceDevice=3, importance=6, transportChannel=0, alertingEffect=1, groupAlertBehavior=1, alertOnlyOnce=1, groupType=3, style=1, hiddenReason=1, cat
+12-29 18:13:14.494   737  1351 D SysUI   : [WearSdkAlertingProcessor]Not alerting: Device is off-body, item id: StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|1|null|10115, packageName=es.tacografo.descansos, id=1, revision=30, originalRevision=29, updateCount=1}
+12-29 18:13:14.501   737  1351 D SysUI   : [WearSdkAlertingProcessor]Not alerting: Device is off-body, item id: StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|5|null|10115, packageName=es.tacografo.descansos, id=5, revision=31, originalRevision=31, updateCount=0}
+12-29 18:13:14.570   737   787 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_LOAD_RECENT_TASKS_TIME took 9 ms
+12-29 18:13:14.571   737  1351 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_MERGE_ONGOING_ACTIVITIES_TIME took 0 ms
+BIEN pantalla de alarma con la pantalla apagada 
+BIEN deslizar poco no la para 
+BIEN deslizar la para 
+foto r-13parada
+Broadcasting: Intent { act=com.google.android.wearable.app.DEBUG_SURFACE flg=0x400000 (has extras) }
+Broadcast completed: result=1, data="Favorite Id=[9] Runtime=[2]"
+
+foto r-14esfera
+Starting: Intent { cmp=es.tacografo.descansos/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: es.tacografo.descansos/.MainActivity
+TotalTime: 743
+WaitTime: 748
+Complete
+
+0 5 d.wearable.app.DEBUG_SURFACE flg=0x400000 (has extras) }
+Broadcast completed: result=1, data="Favorite Id=[9]"
+1 5 d.wearable.app.DEBUG_SURFACE flg=0x400000 (has extras) }
+Broadcast completed: result=1, data="Favorite Id=[9]"
+2 5 d.wearable.app.DEBUG_SURFACE flg=0x400000 (has extras) }
+Broadcast completed: result=1, data="Favorite Id=[9]"
+3 5 d.wearable.app.DEBUG_SURFACE flg=0x400000 (has extras) }
+Broadcast completed: result=1, data="Favorite Id=[9]"
+4 5 d.wearable.app.DEBUG_SURFACE flg=0x400000 (has extras) }
+Broadcast completed: result=1, data="Favorite Id=[9]"
+5 5 ult=2, data="set-complication failed. java.lang.IndexOutOfBoundsException: Complication slot is out of range."
+5 3 ult=2, data="set-complication failed. java.lang.IndexOutOfBoundsException: Complication slot is out of range."
+foto r-15esfera
+foto r-20esferas
+[('Instalar', '[160,0][390,17]'), ('Digital', '[160,63][390,101]'), ('Instalar', '[160,101][390,131]'), ('Diario', '[160,177][390,215]'), ('Instalar', '[160,215][390,245]'), ('Luego, mantén pulsada tu esfera para elegirla y personalizarla.', '[48,263][406,334]')]
+BIEN sin cierres 
+total 1296
+-rw-r--r-- 1 runner runner     409 Dec 29 18:07 output-metadata.json
+-rw-r--r-- 1 runner runner 1322160 Dec 29 18:07 wear-debug.apk
