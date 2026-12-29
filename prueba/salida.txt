@@ -1,25 +1,59 @@
-Performing Streamed Install
+Failure [DELETE_FAILED_INTERNAL_ERROR]
+ Performing Streamed Install
 Success
+ 31
+pulsado SÍ
+tras 5 s ['Descansos', 'Do you want to update this app?', 'UPDATE', 'CANCEL']
+confirma UPDATE
+version 36 []
+                android.title=String (SysUiServiceNotificationTitle)
+                android.text=String (SysUiServiceNotificationText)
+                android.title=String (AmbientService)
+                android.text=String (AmbientService)
+                android.title=String (Serial console enabled)
+                android.text=String (Performance is impacted. To disable, check bootloader.)
+                android.title=String (Configure AT Translated Set 2 keyboard)
+                android.text=String (Tap to select language and layout)
 
-Revision con el movil bloqueado
-  bien: suena bloqueado
-  bien: pantalla completa
-  bien: deslizar poco no la para
-  bien: deslizar la para, aunque sea muy rapido
-  bien: resultado puntual
-  bien: resultado sonido
-  bien: resultado pantalla
-Posponer y parar
-  bien: prueba del tacógrafo
-['', '', '', '', '', 'Probar el tacógrafo', '', '', '✓', '', 'Bluetooth encendido', '', '…', '', 'Buscando el tacógrafo', 'Hasta 30 segundos', 'Cancelar', '', '']
-  bien: lo dice
-  bien: hasta que la pare
-  bien: pospuesta
-  bien: vuelve a sonar
-  bien: parada
-  bien: no se repite
-Botones de la notificacion y cambio de actividad
-  bien: icono de cuenta atras
-  bien: borrado
-  bien: sin cierres
-REPASO CORRECTO: 17 comprobaciones
+12-29 15:44:32.119  2369  2409 D HeterodyneSyncer: updateFlag: com.google.android.finsky.stable, 83942005, 3, , WearRequestWifiOnInstall__enable_wear_request_wifi_on_install
+12-29 15:44:32.350   848   968 W WearServices: android.content.pm.PackageManager$NameNotFoundException: ComponentInfo{com.google.android.wearable.weather/com.google.android.wearable.weather.complications.UvProviderService}
+12-29 15:44:32.350   848   968 W WearServices: 	at android.app.ApplicationPackageManager.getServiceInfo(ApplicationPackageManager.java:627)
+12-29 15:44:32.350   848   968 W WearServices: 	at android.app.ApplicationPackageManager.getServiceInfo(ApplicationPackageManager.java:610)
+12-29 15:44:32.357   848  2319 W WearServices: [WFPackageManager]Failed to uniquely resolve watch face ComponentInfo{com.android.vending/com.google.android.finsky.checkin.CheckinReceiver} Found: 0
+12-29 15:44:32.389   848  1666 W WearServices: [WFPackageManager]Failed to uniquely resolve watch face ComponentInfo{com.google.android.gms/com.google.android.gms.trustagent.activeunlock.associated.ui.activity.ActiveUnlockSettingsActivity} Found: 0
+12-29 15:44:32.497   848   968 W WearServices: android.content.pm.PackageManager$NameNotFoundException: ComponentInfo{com.fitbit.FitbitMobile/com.fitbit.complications.offloadable.calories.OffloadableCaloriesComplicationDataSourceService}
+12-29 15:44:32.497   848   968 W WearServices: 	at android.app.ApplicationPackageManager.getServiceInfo(ApplicationPackageManager.java:627)
+12-29 15:44:32.497   848   968 W WearServices: 	at android.app.ApplicationPackageManager.getServiceInfo(ApplicationPackageManager.java:610)
+12-29 15:44:32.555   848   968 W WearServices: android.content.pm.PackageManager$NameNotFoundException: ComponentInfo{com.fitbit.FitbitMobile/com.fitbit.complications.calories.CaloriesComplicationDataSourceService}
+12-29 15:44:32.555   848   968 W WearServices: 	at android.app.ApplicationPackageManager.getServiceInfo(ApplicationPackageManager.java:627)
+12-29 15:44:32.555   848   968 W WearServices: 	at android.app.ApplicationPackageManager.getServiceInfo(ApplicationPackageManager.java:610)
+12-29 15:44:32.591   848  1666 W WearServices: [WFPackageManager]Failed to uniquely resolve watch face ComponentInfo{com.google.android.gms/com.google.android.gms.tapandpay.hce.service.TpHceService} Found: 0
+12-29 15:44:32.650   848  1666 W WearServices: [WFPackageManager]Failed to uniquely resolve watch face ComponentInfo{com.google.android.gms/com.google.android.gms.wallet.ocr.CardRecognitionShimProxyActivity} Found: 0
+12-29 15:44:32.665   848   968 W WearServices: android.content.pm.PackageManager$NameNotFoundException: ComponentInfo{com.google.android.wearable.weather/com.google.android.wearable.weather.complications.WeatherProviderService}
+12-29 15:44:32.665   848   968 W WearServices: 	at android.app.ApplicationPackageManager.getServiceInfo(ApplicationPackageManager.java:627)
+12-29 15:44:32.665   848   968 W WearServices: 	at android.app.ApplicationPackageManager.getServiceInfo(ApplicationPackageManager.java:610)
+12-29 15:44:32.710   848   968 W WearServices: android.content.pm.PackageManager$NameNotFoundException: ComponentInfo{com.google.android.wearable.weather/com.google.android.wearable.weather.complications.WeatherProviderService}
+12-29 15:44:32.710   848   968 W WearServices: 	at android.app.ApplicationPackageManager.getServiceInfo(ApplicationPackageManager.java:627)
+12-29 15:44:32.710   848   968 W WearServices: 	at android.app.ApplicationPackageManager.getServiceInfo(ApplicationPackageManager.java:610)
+12-29 15:44:32.803   848   968 W WearServices: android.content.pm.PackageManager$NameNotFoundException: ComponentInfo{com.google.android.wearable.weather/com.google.android.wearable.weather.complications.WeatherProviderService}
+12-29 15:44:32.803   848   968 W WearServices: 	at android.app.ApplicationPackageManager.getServiceInfo(ApplicationPackageManager.java:627)
+12-29 15:44:32.803   848   968 W WearServices: 	at android.app.ApplicationPackageManager.getServiceInfo(ApplicationPackageManager.java:610)
+12-29 15:44:32.895   848   968 W WearServices: android.content.pm.PackageManager$NameNotFoundException: ComponentInfo{com.google.android.wearable.weather/com.google.android.wearable.weather.complications.WeatherProviderService}
+12-29 15:44:32.895   848   968 W WearServices: 	at android.app.ApplicationPackageManager.getServiceInfo(ApplicationPackageManager.java:627)
+12-29 15:44:32.895   848   968 W WearServices: 	at android.app.ApplicationPackageManager.getServiceInfo(ApplicationPackageManager.java:610)
+12-29 15:44:32.942   848   968 W WearServices: android.content.pm.PackageManager$NameNotFoundException: ComponentInfo{com.google.android.wearable.weather/com.google.android.wearable.weather.complications.UvProviderService}
+12-29 15:44:32.942   848   968 W WearServices: 	at android.app.ApplicationPackageManager.getServiceInfo(ApplicationPackageManager.java:627)
+12-29 15:44:32.942   848   968 W WearServices: 	at android.app.ApplicationPackageManager.getServiceInfo(ApplicationPackageManager.java:610)
+12-29 15:44:33.144   523  1307 V SplashScreenExceptionList: SplashScreen checking exception for package es.tacografo.descansos (target sdk:34) -> false
+12-29 15:44:33.166   523  1307 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=es.tacografo.descansos/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-29 15:44:33.173   933  1042 D nativeloader: Configuring clns-11 for other apk . target_sdk_version=34, uses_libraries=, library_path=/data/app/~~sjQt_JBZqKdRm2gDDKgmFg==/es.tacografo.descansos-drLRBKu-HiAQ-iSyN7VHIg==/lib/x86_64, permitted_path=/data:/mnt/expand
+12-29 15:44:33.176   933  1024 V WindowManagerShell: Transition requested (#4): android.os.BinderProxy@f968def TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=5 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=es.tacografo.descansos/.MainActivity } baseActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.MainActivity} topActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.MainActivity} origActivity=null realActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.MainActivity} numActivities=1 lastActiveTime=52853 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@83370fc} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{93c1385 es.tacografo.descansos.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=454 topActivityLetterboxHeight=454 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatControlState=hidden}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 4 }
+12-29 15:44:33.202   749   749 D SysUI   : [TaskStackChangeHelperV19]onTaskMovedToFront: topActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.MainActivity}
+12-29 15:44:33.273   523   556 I ActivityManager: Start proc 2929:es.tacografo.descansos/u0a115 for next-top-activity {es.tacografo.descansos/es.tacografo.descansos.MainActivity}
+12-29 15:44:33.326   749   794 W SysUI   : [RecentTasksLauncherRepo]getRecentApps matched with a Launcher Activity in the task TaskInfo{userId=0 taskId=5 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=es.tacografo.descansos/.MainActivity } baseActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.MainActivity} topActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.MainActivity} origActivity=null realActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.MainActivity} numActivities=1 lastActiveTime=52853 supportsMultiWindow=false resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@df7af86} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{194c047 es.tacografo.descansos.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=true isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=454 topActivityLetterboxHeight=454 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatControlState=hidden}} == ActivityLauncherApp(label=Descansos, info=android.content.pm.LauncherActivityInfo@cd5b074, iconSupplier=dig@77a99d)
+12-29 15:44:33.349  2929  2929 D nativeloader: Configuring clns-6 for other apk /system/framework/com.google.android.wearable.jar. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~sjQt_JBZqKdRm2gDDKgmFg==/es.tacografo.descansos-drLRBKu-HiAQ-iSyN7VHIg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/es.tacografo.descansos
+12-29 15:44:33.350  2929  2929 W ziparchive: Unable to open '/data/app/~~sjQt_JBZqKdRm2gDDKgmFg==/es.tacografo.descansos-drLRBKu-HiAQ-iSyN7VHIg==/base.dm': No such file or directory
+12-29 15:44:33.350  2929  2929 W ziparchive: Unable to open '/data/app/~~sjQt_JBZqKdRm2gDDKgmFg==/es.tacografo.descansos-drLRBKu-HiAQ-iSyN7VHIg==/base.dm': No such file or directory
+12-29 15:44:33.375  2929  2929 D nativeloader: Configuring clns-7 for other apk /data/app/~~sjQt_JBZqKdRm2gDDKgmFg==/es.tacografo.descansos-drLRBKu-HiAQ-iSyN7VHIg==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~sjQt_JBZqKdRm2gDDKgmFg==/es.tacografo.descansos-drLRBKu-HiAQ-iSyN7VHIg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/es.tacografo.descansos
+Segmentation fault 
+
