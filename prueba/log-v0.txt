@@ -1,0 +1,461 @@
+12-29 18:00:16.812   736   736 D SysUI   : [CacheInvalidationMonitor]invalidateCaches because Packages changed: [es.tacografo.esfera.diario]
+12-29 18:00:16.812   736  1377 D SysUI   : [AllLauncherAppsProvider]Maybe invalidating cache because of reason [Packages changed: [es.tacografo.esfera.diario]]
+12-29 18:00:16.812   736  1377 D SysUI   : [LauncherIconCache]onInvalidateCache: Packages changed: [es.tacografo.esfera.diario]
+12-29 18:00:16.832  1859  1938 D WCS     : [ListenableDataApiWriter]Removing data items with node=1db5b212, path=/bridge_mode/dismissal/es.tacografo.esfera.diario, pathMatching=EXACT
+12-29 18:00:16.832  1859  1938 D WCS     : [ListenableDataApiWriter]Removing data items with node=1db5b212, path=/bridge_mode/dismissal/es.tacografo.esfera.diario, pathMatching=EXACT
+12-29 18:00:16.836   843  3312 D WearServices: [DefaultWFFlavorsMgr]Skipping as the package: es.tacografo.esfera.diario does not have AndroidX watch face(s) that support flavors.
+12-29 18:00:16.837   843  3312 I WearServices: [PermissionSyncPackageMonitor]New package installed, sending RPC for package: es.tacografo.esfera.diario
+12-29 18:00:16.837   843  3312 I WearServices: [PermissionSyncPackageMonitor]Companion is null, cannot send RPC for package: es.tacografo.esfera.diario
+12-29 18:00:16.837   843  3312 E WearServices: [SystemPackagesMonitorUpdater]Single package update for package es.tacografo.esfera.diario failed on monitor - PERMISSION_SYNC
+12-29 18:00:16.838   843  3312 D WearServices: [ListenableDataApiWriter]Removing data items with node=local, path=/complication_providers/data/provider_app/es.tacografo.esfera.diario/, pathMatching=PREFIX
+12-29 18:00:16.839   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.abstract.AbstractWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:16.839   937  1277 D ImsResolver: maybeAddedImsService, packageName: es.tacografo.esfera.diario
+12-29 18:00:16.849   843  3313 D WearServices: [BridgeModeWriter]Successfully updated DataItem for package: es.tacografo.esfera.diario
+12-29 18:00:16.849   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.accessible.AccessibleWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:16.849   843  1895 D WearServices: [WFUpdatePackageRunnable]Adding watch face: WatchFaceId[es.tacografo.esfera.diario,null]
+12-29 18:00:16.850   843  3350 I WearServices: [AvailableTilesProvider]Not updating companion, given no tiles belong to package: es.tacografo.esfera.diario
+12-29 18:00:16.852   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.adventure.AdventureWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:16.853   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.analogarc.AnalogArcWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:16.855   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.analogbold.AnalogBoldWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:16.859   843  1837 D WearServices: [ListenableDataApiWriter]Writing data items with uri=wear:/installed_apps/data/installed_apps/es.tacografo.esfera.diario
+12-29 18:00:16.859   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.analogclassic.AnalogClassicWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:16.861   843  1895 D WearServices: [WatchFaceNotifier]Compressing bitmap of size: 810000 using format: PNG and quality: 100
+12-29 18:00:16.861   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.artist.ArtistWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:16.862   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.athletica.AthleticaWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:16.863   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.bigtime.BigTimeWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:16.864   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.bolddigital.BoldDigitalWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:16.866   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.classica.ClassicaWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:16.868   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.maniinvolo.ManiInVoloWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:16.870   843  1895 D WearServices: [WatchFaceNotifier]Compressed size: 33343
+12-29 18:00:16.870   843  1895 D WearServices: [ListenableDataApiWriter]Writing data items with uri=wear:/watch_face/es.tacografo.esfera.diario/_placeholder_
+12-29 18:00:16.871   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.numerique.NumeriqueWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:16.871   843  1895 D WearServices: [ListenableDataApiReader]Fetching typed cursor data items with node local and prefix /watch_face/es.tacografo.esfera.diario/
+12-29 18:00:16.874   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.orbita.OrbitaWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:16.876   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.pacific.PacificWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:16.878   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.pilot.PilotWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:16.881   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.pilotbold.PilotBoldWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:16.882   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.rotation.RotationWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:16.885   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.shapes.ShapesWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:16.887   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.soloring.SoloRingWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:16.889   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.tidalpool.TidalPoolWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:16.892   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.timeintime.TimeInTimeWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:16.894   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.utilita.UtilitaWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:16.896   843  1734 E WearServices: [ProviderGetter]Fetched empty list of supported providers: supportedTypes = null, packageName = es.tacografo.esfera.diario, watchFaceId = null
+12-29 18:00:16.897   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.wordclock.WordClockWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:16.940   843   885 D WearServices: [DebugSurfaceReceiver]switching to watch face with watchFaceId es.tacografo.esfera.diario
+12-29 18:00:16.944   843  1734 D WearServices: [InstalledAppsHandler]Data item for package es.tacografo.esfera.diario written successfully.
+12-29 18:00:16.956  2843  3210 I DWF:DeclarativeWatchFaceRuntime: Preparing WatchFaceDocument object for package: es.tacografo.esfera.diario
+12-29 18:00:16.961  2843  3210 I DWF:BitmapManager: Using maximum bitmap cache size 200768KB
+12-29 18:00:16.990  2843  3210 I DWF:WatchFaceDocument: ##################### Complication ############################
+12-29 18:00:16.990  2843  3210 I DWF:WatchFaceDocument:   id : COMPLICATION.0 [11] (Customizable)
+12-29 18:00:16.990  2843  3210 I DWF:WatchFaceDocument:   supported types : SHORT_TEXT / RANGED_VALUE / MONOCHROMATIC_IMAGE / SMALL_IMAGE / EMPTY (SHORT_TEXT)
+12-29 18:00:16.990  2843  3210 I DWF:WatchFaceDocument: s.a@128841c
+12-29 18:00:16.990  2843  3210 I DWF:WatchFaceDocument:   bounds : x[113.000000] y[378.000000] w[77.000000] h[48.000000]
+12-29 18:00:16.990  2843  3210 I DWF:WatchFaceDocument: ##################### Complication ############################
+12-29 18:00:16.990  2843  3210 I DWF:WatchFaceDocument:   id : COMPLICATION.1 [12] (Customizable)
+12-29 18:00:16.990  2843  3210 I DWF:WatchFaceDocument:   supported types : SHORT_TEXT / RANGED_VALUE / MONOCHROMATIC_IMAGE / SMALL_IMAGE / EMPTY (EMPTY)
+12-29 18:00:16.990  2843  3210 I DWF:WatchFaceDocument: s.a@28f825
+12-29 18:00:16.990  2843  3210 I DWF:WatchFaceDocument:   bounds : x[186.000000] y[387.000000] w[77.000000] h[48.000000]
+12-29 18:00:16.991  2843  3210 I DWF:WatchFaceDocument: ##################### Complication ############################
+12-29 18:00:16.991  2843  3210 I DWF:WatchFaceDocument:   id : COMPLICATION.2 [13] (Customizable)
+12-29 18:00:16.991  2843  3210 I DWF:WatchFaceDocument:   supported types : SHORT_TEXT / RANGED_VALUE / MONOCHROMATIC_IMAGE / SMALL_IMAGE / EMPTY (SHORT_TEXT)
+12-29 18:00:16.991  2843  3210 I DWF:WatchFaceDocument: s.a@eab1dfa
+12-29 18:00:16.991  2843  3210 I DWF:WatchFaceDocument:   bounds : x[260.000000] y[378.000000] w[77.000000] h[48.000000]
+12-29 18:00:16.991  2843  3210 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:00:16.994  2843  3210 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:00:16.995  2843  3210 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:00:16.997  2843  3210 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:00:16.998  2843  3210 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:00:16.998  2843  3210 I DWF:DeclarativeWatchFaceRuntime: Found: com.google.android.clockwork.font.sandbox.impl
+12-29 18:00:17.012  2843  3210 I DWF:DeclarativeWatchFaceRuntime: Preparing WatchFaceDocument object for package: es.tacografo.esfera.diario
+12-29 18:00:17.013  2843  3210 I DWF:BitmapManager: Using maximum bitmap cache size 200768KB
+12-29 18:00:17.035  2843  3210 I DWF:WatchFaceDocument: ##################### Complication ############################
+12-29 18:00:17.035  2843  3210 I DWF:WatchFaceDocument:   id : COMPLICATION.0 [11] (Customizable)
+12-29 18:00:17.035  2843  3210 I DWF:WatchFaceDocument:   supported types : SHORT_TEXT / RANGED_VALUE / MONOCHROMATIC_IMAGE / SMALL_IMAGE / EMPTY (SHORT_TEXT)
+12-29 18:00:17.035  2843  3210 I DWF:WatchFaceDocument: s.a@37d1fc6
+12-29 18:00:17.035  2843  3210 I DWF:WatchFaceDocument:   bounds : x[113.000000] y[378.000000] w[77.000000] h[48.000000]
+12-29 18:00:17.036  2843  3210 I DWF:WatchFaceDocument: ##################### Complication ############################
+12-29 18:00:17.036  2843  3210 I DWF:WatchFaceDocument:   id : COMPLICATION.1 [12] (Customizable)
+12-29 18:00:17.036  2843  3210 I DWF:WatchFaceDocument:   supported types : SHORT_TEXT / RANGED_VALUE / MONOCHROMATIC_IMAGE / SMALL_IMAGE / EMPTY (EMPTY)
+12-29 18:00:17.036  2843  3210 I DWF:WatchFaceDocument: s.a@5190b87
+12-29 18:00:17.036  2843  3210 I DWF:WatchFaceDocument:   bounds : x[186.000000] y[387.000000] w[77.000000] h[48.000000]
+12-29 18:00:17.036  2843  3210 I DWF:WatchFaceDocument: ##################### Complication ############################
+12-29 18:00:17.036  2843  3210 I DWF:WatchFaceDocument:   id : COMPLICATION.2 [13] (Customizable)
+12-29 18:00:17.036  2843  3210 I DWF:WatchFaceDocument:   supported types : SHORT_TEXT / RANGED_VALUE / MONOCHROMATIC_IMAGE / SMALL_IMAGE / EMPTY (SHORT_TEXT)
+12-29 18:00:17.036  2843  3210 I DWF:WatchFaceDocument: s.a@e973ab4
+12-29 18:00:17.036  2843  3210 I DWF:WatchFaceDocument:   bounds : x[260.000000] y[378.000000] w[77.000000] h[48.000000]
+12-29 18:00:17.036  2843  3210 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:00:17.039  2843  3210 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:00:17.041  2843  3210 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:00:17.043  2843  3210 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:00:17.044  2843  3210 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:00:17.044  2843  3210 I DWF:DeclarativeWatchFaceRuntime: Found: com.google.android.clockwork.font.sandbox.impl
+12-29 18:00:17.053  2843  3210 I DWF:DeclarativeWatchFaceRuntime: createComplicationSlotsManager: runtime: x2.e@57f06dd
+12-29 18:00:17.054  2843  3210 I DWF:WatchFaceDocument: ########### DWF renderer 2.0.1 (20001) ###########
+12-29 18:00:17.054  2843  3210 I DWF:WatchFaceDocument: ## no_name / es.tacografo.esfera.diario 1.2 (2)
+12-29 18:00:17.054  2843  3210 I DWF:WatchFaceDocument: ## clipShape : CIRCLE
+12-29 18:00:17.054  2843  3210 I DWF:WatchFaceDocument: ## resolution : 450x450
+12-29 18:00:17.054  2843  3210 I DWF:WatchFaceDocument: ## clock type : DIGITAL
+12-29 18:00:17.054  2843  3210 I DWF:WatchFaceDocument: ############################################################
+12-29 18:00:17.054  2843  3210 I DWF:UserStyleRepositoryHelper: complication id : COMPLICATION.0, defaultProvider : 17
+12-29 18:00:17.054  2843  3210 I DWF:UserStyleRepositoryHelper: complication id : COMPLICATION.1, defaultProvider : -1
+12-29 18:00:17.054  2843  3210 I DWF:UserStyleRepositoryHelper: complication id : COMPLICATION.2, defaultProvider : 1
+12-29 18:00:17.061  2843  3210 I DWF:DeclarativeWatchFaceRuntime: Preparing WatchFaceDocument object for package: es.tacografo.esfera.diario
+12-29 18:00:17.061  2843  3210 I DWF:BitmapManager: Using maximum bitmap cache size 200768KB
+12-29 18:00:17.067  2843  2851 W tchface.runtime: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~FOBrWCI8n4lAyVRk1k90bA==/es.tacografo.esfera.diario-ddzH4D2fsGwkLN7dBAW5sQ==/base.apk' with 1 weak references
+12-29 18:00:17.087  2843  3210 I DWF:WatchFaceDocument: ##################### Complication ############################
+12-29 18:00:17.087  2843  3210 I DWF:WatchFaceDocument:   id : COMPLICATION.0 [11] (Customizable)
+12-29 18:00:17.087  2843  3210 I DWF:WatchFaceDocument:   supported types : SHORT_TEXT / RANGED_VALUE / MONOCHROMATIC_IMAGE / SMALL_IMAGE / EMPTY (SHORT_TEXT)
+12-29 18:00:17.087  2843  3210 I DWF:WatchFaceDocument: s.a@6da619e
+12-29 18:00:17.087  2843  3210 I DWF:WatchFaceDocument:   bounds : x[113.000000] y[378.000000] w[77.000000] h[48.000000]
+12-29 18:00:17.088  2843  3210 I DWF:WatchFaceDocument: ##################### Complication ############################
+12-29 18:00:17.088  2843  3210 I DWF:WatchFaceDocument:   id : COMPLICATION.1 [12] (Customizable)
+12-29 18:00:17.088  2843  3210 I DWF:WatchFaceDocument:   supported types : SHORT_TEXT / RANGED_VALUE / MONOCHROMATIC_IMAGE / SMALL_IMAGE / EMPTY (EMPTY)
+12-29 18:00:17.088  2843  3210 I DWF:WatchFaceDocument: s.a@2ede47f
+12-29 18:00:17.088  2843  3210 I DWF:WatchFaceDocument:   bounds : x[186.000000] y[387.000000] w[77.000000] h[48.000000]
+12-29 18:00:17.088  2843  3210 I DWF:WatchFaceDocument: ##################### Complication ############################
+12-29 18:00:17.088  2843  3210 I DWF:WatchFaceDocument:   id : COMPLICATION.2 [13] (Customizable)
+12-29 18:00:17.088  2843  3210 I DWF:WatchFaceDocument:   supported types : SHORT_TEXT / RANGED_VALUE / MONOCHROMATIC_IMAGE / SMALL_IMAGE / EMPTY (SHORT_TEXT)
+12-29 18:00:17.088  2843  3210 I DWF:WatchFaceDocument: s.a@4232c4c
+12-29 18:00:17.088  2843  3210 I DWF:WatchFaceDocument:   bounds : x[260.000000] y[378.000000] w[77.000000] h[48.000000]
+12-29 18:00:17.088  2843  3210 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:00:17.091  2843  3210 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:00:17.093  2843  3210 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:00:17.094  2843  3210 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:00:17.095  2843  3210 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:00:17.095  2843  3210 I DWF:DeclarativeWatchFaceRuntime: Found: com.google.android.clockwork.font.sandbox.impl
+12-29 18:00:17.102  2843  3210 I DWF:DeclarativeWatchFaceRuntime: createComplicationSlotsManager: runtime: x2.e@9413495
+12-29 18:00:17.103  2843  3210 I DWF:WatchFaceDocument: ########### DWF renderer 2.0.1 (20001) ###########
+12-29 18:00:17.103  2843  3210 I DWF:WatchFaceDocument: ## no_name / es.tacografo.esfera.diario 1.2 (2)
+12-29 18:00:17.103  2843  3210 I DWF:WatchFaceDocument: ## clipShape : CIRCLE
+12-29 18:00:17.103  2843  3210 I DWF:WatchFaceDocument: ## resolution : 450x450
+12-29 18:00:17.103  2843  3210 I DWF:WatchFaceDocument: ## clock type : DIGITAL
+12-29 18:00:17.103  2843  3210 I DWF:WatchFaceDocument: ############################################################
+12-29 18:00:17.103  2843  3210 I DWF:UserStyleRepositoryHelper: complication id : COMPLICATION.0, defaultProvider : 17
+12-29 18:00:17.103  2843  3210 I DWF:UserStyleRepositoryHelper: complication id : COMPLICATION.1, defaultProvider : -1
+12-29 18:00:17.103  2843  3210 I DWF:UserStyleRepositoryHelper: complication id : COMPLICATION.2, defaultProvider : 1
+12-29 18:00:17.113  2843  2885 I DWF:DeclarativeWatchFaceRuntime: Preparing WatchFaceDocument object for package: es.tacografo.esfera.diario
+12-29 18:00:17.113  2843  2885 I DWF:BitmapManager: Using maximum bitmap cache size 200768KB
+12-29 18:00:17.136  2843  2885 I DWF:WatchFaceDocument: ##################### Complication ############################
+12-29 18:00:17.136  2843  2885 I DWF:WatchFaceDocument:   id : COMPLICATION.0 [11] (Customizable)
+12-29 18:00:17.136  2843  2885 I DWF:WatchFaceDocument:   supported types : SHORT_TEXT / RANGED_VALUE / MONOCHROMATIC_IMAGE / SMALL_IMAGE / EMPTY (SHORT_TEXT)
+12-29 18:00:17.136  2843  2885 I DWF:WatchFaceDocument: s.a@fda7f50
+12-29 18:00:17.136  2843  2885 I DWF:WatchFaceDocument:   bounds : x[113.000000] y[378.000000] w[77.000000] h[48.000000]
+12-29 18:00:17.136  2843  2885 I DWF:WatchFaceDocument: ##################### Complication ############################
+12-29 18:00:17.136  2843  2885 I DWF:WatchFaceDocument:   id : COMPLICATION.1 [12] (Customizable)
+12-29 18:00:17.136  2843  2885 I DWF:WatchFaceDocument:   supported types : SHORT_TEXT / RANGED_VALUE / MONOCHROMATIC_IMAGE / SMALL_IMAGE / EMPTY (EMPTY)
+12-29 18:00:17.136  2843  2885 I DWF:WatchFaceDocument: s.a@ab2c549
+12-29 18:00:17.136  2843  2885 I DWF:WatchFaceDocument:   bounds : x[186.000000] y[387.000000] w[77.000000] h[48.000000]
+12-29 18:00:17.136  2843  2885 I DWF:WatchFaceDocument: ##################### Complication ############################
+12-29 18:00:17.136  2843  2885 I DWF:WatchFaceDocument:   id : COMPLICATION.2 [13] (Customizable)
+12-29 18:00:17.136  2843  2885 I DWF:WatchFaceDocument:   supported types : SHORT_TEXT / RANGED_VALUE / MONOCHROMATIC_IMAGE / SMALL_IMAGE / EMPTY (SHORT_TEXT)
+12-29 18:00:17.136  2843  2885 I DWF:WatchFaceDocument: s.a@5b06e4e
+12-29 18:00:17.136  2843  2885 I DWF:WatchFaceDocument:   bounds : x[260.000000] y[378.000000] w[77.000000] h[48.000000]
+12-29 18:00:17.136  2843  2885 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:00:17.138  2843  2885 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:00:17.140  2843  2885 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:00:17.141  2843  2885 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:00:17.142  2843  2885 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:00:17.142  2843  2885 I DWF:DeclarativeWatchFaceRuntime: Found: com.google.android.clockwork.font.sandbox.impl
+12-29 18:00:17.166   843   890 D WearServices: [CompanionFavoritesSyncMgr]Scheduling favorites sync job: (job:3/com.google.wear.services/.watchfaces.favorites.companion.CompanionFavoritesSyncJobService)
+12-29 18:00:17.175   843   891 D WearServices: [AndroidXWatchFaceEngine]switchTo= WatchFaceId[es.tacografo.esfera.diario,null], duringWfRecovery= false
+12-29 18:00:17.175   843   891 D WearServices: [AndroidXWatchFaceEngine]blockAndCreateWatchFaceWearServicesClient for WatchFaceInfo[WatchFaceId[es.tacografo.esfera.diario,null],com.google.wear.watchface.runtime]
+12-29 18:00:17.180  2843  3365 I DWF:DeclarativeWatchFaceRuntime: Preparing WatchFaceDocument object for package: es.tacografo.esfera.diario
+12-29 18:00:17.181  2843  3365 I DWF:BitmapManager: Using maximum bitmap cache size 200768KB
+12-29 18:00:17.183   843   891 D WearServices: [WallpaperCommitter]commitWallpaperChange to ComponentInfo{com.google.wear.watchface.runtime/com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime1}
+12-29 18:00:17.184   510  1060 V WallpaperManagerService: setWallpaperComponent name=ComponentInfo{com.google.wear.watchface.runtime/com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime1}, which = 3
+12-29 18:00:17.184   510  1060 V WallpaperManagerService: bindWallpaperComponentLocked: componentName=ComponentInfo{com.google.wear.watchface.runtime/com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime1}
+12-29 18:00:17.184   510  1060 D WallpaperManagerService: WPMS.bindWallpaperComponentLocked-ComponentInfo{com.google.wear.watchface.runtime/com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime1}
+12-29 18:00:17.189   510  1060 V WallpaperManagerService: WPMS.bindWallpaperComponentLocked-ComponentInfo{com.google.wear.watchface.runtime/com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime1} took to complete: 6ms
+12-29 18:00:17.203  2843  2843 I DWF:WatchFaceRenderer: WatchFaceRenderer onDestroy: headless(false), renderer: x2.x@32969d3
+12-29 18:00:17.203  2843  2843 I DWF:WatchFaceTimer: stopTimer
+12-29 18:00:17.203  2843  2843 I DWF:WatchFaceViewer: [215604344] destroy
+12-29 18:00:17.210  2843  2843 I DWF:ModelTime: unregisterReceiver
+12-29 18:00:17.210  2843  2843 I DWF:ModelLanguage: unregisterReceiver
+12-29 18:00:17.210  2843  2843 I DWF:WearHealthProvider: destroy
+12-29 18:00:17.210  2843  2843 I DWF:WearHealthProvider: Destroy: 71825702
+12-29 18:00:17.210  2843  2843 W DWF:FrameTimerVsync: FrameTimer is reset
+12-29 18:00:17.210   736  1345 D SysUI   : [AndroidXWFEngine]Initial setup to SysUiWatchFaceId[es.tacografo.esfera.disco,null]
+12-29 18:00:17.217   736  1345 W SysUI   : [AndroidXWFEngine]Cannot initialize watch face client for AndroidXSysUiWatchFace {component=SysUiWatchFaceId[es.tacografo.esfera.disco,null], favId=9, instanceId=wfId-9}
+12-29 18:00:17.221   510  2262 W InputManager-JNI: Input channel object '1cb0ced com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime0 (client)' was disposed without first being removed with the input manager!
+12-29 18:00:17.225   510   510 D WallpaperManagerService: WPMS.onServiceConnected-ComponentInfo{com.google.wear.watchface.runtime/com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime1}
+12-29 18:00:17.225   510   510 D WallpaperManagerService: WPMS.connectLocked-ComponentInfo{com.google.wear.watchface.runtime/com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime1}
+12-29 18:00:17.226   510   510 V WallpaperManagerService: WPMS.connectLocked-ComponentInfo{com.google.wear.watchface.runtime/com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime1} took to complete: 1ms
+12-29 18:00:17.228   510   510 V WallpaperManagerService: WPMS.onServiceConnected-ComponentInfo{com.google.wear.watchface.runtime/com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime1} took to complete: 3ms
+12-29 18:00:17.229  2889  2899 W nt.sandbox.impl: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~lGQNOGDyGB-yEmb6cqKbtg==/es.tacografo.esfera.disco-8Cuc7guYiByS-ZbdwXvesQ==/base.apk' with 1 weak references
+12-29 18:00:17.240  2843  3367 I DWF:DeclarativeWatchFaceRuntime: Preparing WatchFaceDocument object for package: es.tacografo.esfera.diario
+12-29 18:00:17.240  2843  3367 I DWF:BitmapManager: Using maximum bitmap cache size 200768KB
+12-29 18:00:17.250  2843  2843 D WallpaperService: Wallpaper has updated the surface:WallpaperInfo{com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime1, settings: null}
+12-29 18:00:17.254   736   736 D SysUI   : [PackageUpdateBroadcastReceiver]action: android.intent.action.PACKAGE_ADDED, packageName: es.tacografo.esfera.diario, isReplacing: false
+12-29 18:00:17.256  2843  2919 W InteractiveWatchFaceImpl: removeWatchFaceListener ignored due to null engine
+12-29 18:00:17.260  2843  3365 I DWF:WatchFaceDocument: ##################### Complication ############################
+12-29 18:00:17.260  2843  3365 I DWF:WatchFaceDocument:   id : COMPLICATION.0 [11] (Customizable)
+12-29 18:00:17.260  2843  3365 I DWF:WatchFaceDocument:   supported types : SHORT_TEXT / RANGED_VALUE / MONOCHROMATIC_IMAGE / SMALL_IMAGE / EMPTY (SHORT_TEXT)
+12-29 18:00:17.260  2843  3365 I DWF:WatchFaceDocument: s.a@716f7d6
+12-29 18:00:17.260  2843  3365 I DWF:WatchFaceDocument:   bounds : x[113.000000] y[378.000000] w[77.000000] h[48.000000]
+12-29 18:00:17.261   843   891 D WearServices: [AndroidXWatchFaceEngine]removeClientDisconnectListener for favoriteId 9
+12-29 18:00:17.262   843   891 D WearServices: [UsageStatsReporter]reportUserInteraction package=es.tacografo.esfera.diario
+12-29 18:00:17.268   843   891 D WearServices: [ActiveWFUpdateMonitor]active watch face changed to: es.tacografo.esfera.diario
+12-29 18:00:17.271   843  1734 D WearServices: [ComplicationController]setActiveWatchFace WatchFaceFavoriteId{mWatchFaceId=WatchFaceId[es.tacografo.esfera.diario,null], mFavoriteId=11, mType=AndroidxWatchFace}
+12-29 18:00:17.271   843  1734 D WearServices: [SynchronousComplicationSessionController]onComplicationDeactivated config=ComplicationConfig{id=23, watchFaceId=WatchFaceId[es.tacografo.esfera.disco,null], watchFaceSlotId=11, provider=null, type=2, configActionPending=false, enabled=true}
+12-29 18:00:17.271   843  1734 D WearServices: [SynchronousComplicationSessionController]onComplicationDeactivated config=ComplicationConfig{id=24, watchFaceId=WatchFaceId[es.tacografo.esfera.disco,null], watchFaceSlotId=12, provider=null, type=2, configActionPending=false, enabled=true}
+12-29 18:00:17.271   843  1734 D WearServices: [SynchronousComplicationSessionController]onComplicationDeactivated config=ComplicationConfig{id=25, watchFaceId=WatchFaceId[es.tacografo.esfera.disco,null], watchFaceSlotId=13, provider=null, type=2, configActionPending=false, enabled=true}
+12-29 18:00:17.271   843  1734 D WearServices: [SynchronousComplicationSessionController]onComplicationDeactivated config=ComplicationConfig{id=26, watchFaceId=WatchFaceId[es.tacografo.esfera.disco,null], watchFaceSlotId=14, provider=ComponentInfo{com.google.android.clockwork.emulator.complication.datasource/com.google.android.clockwork.emulator.complication.datasource.PlaceholderHeartRateProvider
+12-29 18:00:17.271   843  1734 D WearServices: [ComplicationRequester]cancelScheduledUpdates ComplicationConfig{id=26, watchFaceId=WatchFaceId[es.tacografo.esfera.disco,null], watchFaceSlotId=14, provider=ComponentInfo{com.google.android.clockwork.emulator.complication.datasource/com.google.android.clockwork.emulator.complication.datasource.PlaceholderHeartRateProviderService}, type=3, configActio
+12-29 18:00:17.271   843   891 D WearServices: [CompanionActiveWFClient]writing active watch face, WatchFaceId[es.tacografo.esfera.diario,null]
+12-29 18:00:17.272   736  2772 D SysUI   : [WearSdkWatchFaceBackend]WearSdk updates active watch face to SysUiWatchFaceId[es.tacografo.esfera.diario,null]
+12-29 18:00:17.272   736  1954 D SysUI   : [WearSdkWatchFaceBackend]WearSdk updates active watch face to SysUiWatchFaceId[es.tacografo.esfera.diario,null]
+12-29 18:00:17.273   736  1345 D SysUI   : [SwitchingWFEngine]Switching to watch face SysUiWatchFaceId[es.tacografo.esfera.diario,null] using flow ANDROIDX
+12-29 18:00:17.273   736  1345 D SysUI   : [AndroidXWFEngine]Initial setup to SysUiWatchFaceId[es.tacografo.esfera.diario,null]
+12-29 18:00:17.273   736   736 I SysUI   : [WFP2FavManager]WF Changed to AndroidXSysUiWatchFace {component=SysUiWatchFaceId[es.tacografo.esfera.diario,null], favId=11, instanceId=wfId-11}
+12-29 18:00:17.277   843   891 D WearServices: [AndroidXWatchFaceEngine]Ignoring onClientDisconnected for old listener (favoriteId Id = 9), with disconnectReason = 2
+12-29 18:00:17.277  2843  3365 I DWF:WatchFaceDocument: ##################### Complication ############################
+12-29 18:00:17.277  2843  3365 I DWF:WatchFaceDocument:   id : COMPLICATION.1 [12] (Customizable)
+12-29 18:00:17.277  2843  3365 I DWF:WatchFaceDocument:   supported types : SHORT_TEXT / RANGED_VALUE / MONOCHROMATIC_IMAGE / SMALL_IMAGE / EMPTY (EMPTY)
+12-29 18:00:17.277  2843  3365 I DWF:WatchFaceDocument: s.a@9ceea57
+12-29 18:00:17.277  2843  3365 I DWF:WatchFaceDocument:   bounds : x[186.000000] y[387.000000] w[77.000000] h[48.000000]
+12-29 18:00:17.279  2843  3365 I DWF:WatchFaceDocument: ##################### Complication ############################
+12-29 18:00:17.279  2843  3365 I DWF:WatchFaceDocument:   id : COMPLICATION.2 [13] (Customizable)
+12-29 18:00:17.279  2843  3365 I DWF:WatchFaceDocument:   supported types : SHORT_TEXT / RANGED_VALUE / MONOCHROMATIC_IMAGE / SMALL_IMAGE / EMPTY (SHORT_TEXT)
+12-29 18:00:17.279  2843  3365 I DWF:WatchFaceDocument: s.a@eca7944
+12-29 18:00:17.279  2843  3365 I DWF:WatchFaceDocument:   bounds : x[260.000000] y[378.000000] w[77.000000] h[48.000000]
+12-29 18:00:17.279  2843  3365 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:00:17.285  2231  2692 I Finsky  : [111] bc.a(54): Asset module storage cleared for package es.tacografo.esfera.diario.
+12-29 18:00:17.286   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.abstract.AbstractWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:17.290   843  1734 D WearServices: [ComplicationRequester]sendDeactivationNotice ComplicationConfig{id=26, watchFaceId=WatchFaceId[es.tacografo.esfera.disco,null], watchFaceSlotId=14, provider=ComponentInfo{com.google.android.clockwork.emulator.complication.datasource/com.google.android.clockwork.emulator.complication.datasource.PlaceholderHeartRateProviderService}, type=3, configActio
+12-29 18:00:17.290   843  1734 D WearServices: [SynchronousComplicationSessionController]onComplicationDeactivated config=ComplicationConfig{id=27, watchFaceId=WatchFaceId[es.tacografo.esfera.disco,null], watchFaceSlotId=15, provider=ComponentInfo{com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.complications.providers.BatteryProviderService}, type=3, configActionPe
+12-29 18:00:17.290   843  1734 D WearServices: [ComplicationRequester]cancelScheduledUpdates ComplicationConfig{id=27, watchFaceId=WatchFaceId[es.tacografo.esfera.disco,null], watchFaceSlotId=15, provider=ComponentInfo{com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.complications.providers.BatteryProviderService}, type=3, configActionPending=false, enabled=true}
+12-29 18:00:17.293   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.accessible.AccessibleWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:17.295   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.adventure.AdventureWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:17.296   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.analogarc.AnalogArcWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:17.297   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.analogbold.AnalogBoldWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:17.297   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.analogclassic.AnalogClassicWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:17.300   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.artist.ArtistWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:17.303   843  1734 D WearServices: [ComplicationRequester]sendDeactivationNotice ComplicationConfig{id=27, watchFaceId=WatchFaceId[es.tacografo.esfera.disco,null], watchFaceSlotId=15, provider=ComponentInfo{com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.complications.providers.BatteryProviderService}, type=3, configActionPending=false, enabled=true}
+12-29 18:00:17.303   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.athletica.AthleticaWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:17.306  2843  3365 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:00:17.307   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.bigtime.BigTimeWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:17.311   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.bolddigital.BoldDigitalWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:17.315   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.classica.ClassicaWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:17.316  2843  3365 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:00:17.318   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.maniinvolo.ManiInVoloWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:17.319   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.numerique.NumeriqueWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:17.320   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.orbita.OrbitaWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:17.323   843  1734 D WearServices: [ComplicationRequester]sendActivationNotice ComplicationConfig{id=32, watchFaceId=WatchFaceId[es.tacografo.esfera.diario,null], watchFaceSlotId=11, provider=ComponentInfo{com.google.android.clockwork.emulator.complication.datasource/com.google.android.clockwork.emulator.complication.datasource.PlaceholderHeartRateProviderService}, type=3, configAction
+12-29 18:00:17.323   843  1734 D WearServices: [ComplicationRequester]Scheduling job for ComplicationConfig{id=32, watchFaceId=WatchFaceId[es.tacografo.esfera.diario,null], watchFaceSlotId=11, provider=ComponentInfo{com.google.android.clockwork.emulator.complication.datasource/com.google.android.clockwork.emulator.complication.datasource.PlaceholderHeartRateProviderService}, type=3, configActionPe
+12-29 18:00:17.324   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.pacific.PacificWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:17.326  2843  3365 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:00:17.327   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.pilot.PilotWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:17.328  2843  3365 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:00:17.328  2843  3365 I DWF:DeclarativeWatchFaceRuntime: Found: com.google.android.clockwork.font.sandbox.impl
+12-29 18:00:17.331   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.pilotbold.PilotBoldWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:17.334   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.rotation.RotationWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:17.335   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.shapes.ShapesWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:17.335   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.soloring.SoloRingWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:17.339   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.tidalpool.TidalPoolWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:17.340   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.timeintime.TimeInTimeWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:17.341   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.utilita.UtilitaWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:17.342   843  2702 D WearServices: [WatchFacesRestrictionManagerImpl]Watch face (WatchFaceId[com.google.android.wearable.watchface.rwf,com.google.android.wearable.watchface.wordclock.WordClockWatchFaceService]) has the permission to skip watch face restrictions.
+12-29 18:00:17.343   843  1734 D WearServices: [SynchronousComplicationSessionController]onComplicationActivated config=ComplicationConfig{id=32, watchFaceId=WatchFaceId[es.tacografo.esfera.diario,null], watchFaceSlotId=11, provider=ComponentInfo{com.google.android.clockwork.emulator.complication.datasource/com.google.android.clockwork.emulator.complication.datasource.PlaceholderHeartRateProviderS
+12-29 18:00:17.345   843  1734 D WearServices: [ComplicationRequester]sendActivationNotice ComplicationConfig{id=34, watchFaceId=WatchFaceId[es.tacografo.esfera.diario,null], watchFaceSlotId=13, provider=ComponentInfo{com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.complications.providers.BatteryProviderService}, type=3, configActionPending=false, enabled=true}
+12-29 18:00:17.347   843  1734 D WearServices: [ComplicationRequester]Scheduling job for ComplicationConfig{id=34, watchFaceId=WatchFaceId[es.tacografo.esfera.diario,null], watchFaceSlotId=13, provider=ComponentInfo{com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.complications.providers.BatteryProviderService}, type=3, configActionPending=false, enabled=true} delay
+12-29 18:00:17.352  2843  3365 I DWF:DeclarativeWatchFaceRuntime: createComplicationSlotsManager: runtime: x2.e@5c89c29
+12-29 18:00:17.352  2843  3365 I DWF:WatchFaceDocument: ########### DWF renderer 2.0.1 (20001) ###########
+12-29 18:00:17.352  2843  3365 I DWF:WatchFaceDocument: ## no_name / es.tacografo.esfera.diario 1.2 (2)
+12-29 18:00:17.352  2843  3365 I DWF:WatchFaceDocument: ## clipShape : CIRCLE
+12-29 18:00:17.352  2843  3365 I DWF:WatchFaceDocument: ## resolution : 450x450
+12-29 18:00:17.352  2843  3365 I DWF:WatchFaceDocument: ## clock type : DIGITAL
+12-29 18:00:17.352  2843  3365 I DWF:WatchFaceDocument: ############################################################
+12-29 18:00:17.352  2843  3365 I DWF:UserStyleRepositoryHelper: complication id : COMPLICATION.0, defaultProvider : 17
+12-29 18:00:17.352  2843  3365 I DWF:UserStyleRepositoryHelper: complication id : COMPLICATION.1, defaultProvider : -1
+12-29 18:00:17.352  2843  3365 I DWF:UserStyleRepositoryHelper: complication id : COMPLICATION.2, defaultProvider : 1
+12-29 18:00:17.352  2843  3365 I DWF:DeclarativeWatchFaceRuntime: createWatchFaceFuture: headless(true), runtime: x2.e@5c89c29
+12-29 18:00:17.352  2843  3365 I DWF:WatchFaceRenderer: WatchFaceRenderer create: headless(true), renderer: x2.x@506cd4f
+12-29 18:00:17.352  2843  3365 I DWF:WatchFaceRenderer: WatchFaceRenderer uiThreadInit: headless(true), renderer: x2.x@506cd4f
+12-29 18:00:17.355  2843  3367 I DWF:WatchFaceDocument: ##################### Complication ############################
+12-29 18:00:17.355  2843  3367 I DWF:WatchFaceDocument:   id : COMPLICATION.0 [11] (Customizable)
+12-29 18:00:17.355  2843  3367 I DWF:WatchFaceDocument:   supported types : SHORT_TEXT / RANGED_VALUE / MONOCHROMATIC_IMAGE / SMALL_IMAGE / EMPTY (SHORT_TEXT)
+12-29 18:00:17.355  2843  3367 I DWF:WatchFaceDocument: s.a@525d1e5
+12-29 18:00:17.355  2843  3367 I DWF:WatchFaceDocument:   bounds : x[113.000000] y[378.000000] w[77.000000] h[48.000000]
+12-29 18:00:17.355  2843  3367 I DWF:WatchFaceDocument: ##################### Complication ############################
+12-29 18:00:17.355  2843  3367 I DWF:WatchFaceDocument:   id : COMPLICATION.1 [12] (Customizable)
+12-29 18:00:17.355  2843  3367 I DWF:WatchFaceDocument:   supported types : SHORT_TEXT / RANGED_VALUE / MONOCHROMATIC_IMAGE / SMALL_IMAGE / EMPTY (EMPTY)
+12-29 18:00:17.355  2843  3367 I DWF:WatchFaceDocument: s.a@32c54ba
+12-29 18:00:17.355  2843  3367 I DWF:WatchFaceDocument:   bounds : x[186.000000] y[387.000000] w[77.000000] h[48.000000]
+12-29 18:00:17.355  2843  3367 I DWF:WatchFaceDocument: ##################### Complication ############################
+12-29 18:00:17.355  2843  3367 I DWF:WatchFaceDocument:   id : COMPLICATION.2 [13] (Customizable)
+12-29 18:00:17.355  2843  3367 I DWF:WatchFaceDocument:   supported types : SHORT_TEXT / RANGED_VALUE / MONOCHROMATIC_IMAGE / SMALL_IMAGE / EMPTY (SHORT_TEXT)
+12-29 18:00:17.355  2843  3367 I DWF:WatchFaceDocument: s.a@d8cef6b
+12-29 18:00:17.355  2843  3367 I DWF:WatchFaceDocument:   bounds : x[260.000000] y[378.000000] w[77.000000] h[48.000000]
+12-29 18:00:17.355  2843  3367 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:00:17.356   843  1734 D WearServices: [SynchronousComplicationSessionController]onComplicationActivated config=ComplicationConfig{id=34, watchFaceId=WatchFaceId[es.tacografo.esfera.diario,null], watchFaceSlotId=13, provider=ComponentInfo{com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.complications.providers.BatteryProviderService}, type=3, configActionPen
+12-29 18:00:17.359  2843  3367 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:00:17.361   843  1734 D WearServices: [ComplicationRequester]cancelScheduledUpdates ComplicationConfig{id=32, watchFaceId=WatchFaceId[es.tacografo.esfera.diario,null], watchFaceSlotId=11, provider=ComponentInfo{com.google.android.clockwork.emulator.complication.datasource/com.google.android.clockwork.emulator.complication.datasource.PlaceholderHeartRateProviderService}, type=3, configActi
+12-29 18:00:17.362  2843  3367 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:00:17.365   843  1734 D WearServices: [ComplicationRequester]requestUpdateFromProvider ComplicationConfig{id=32, watchFaceId=WatchFaceId[es.tacografo.esfera.diario,null], watchFaceSlotId=11, provider=ComponentInfo{com.google.android.clockwork.emulator.complication.datasource/com.google.android.clockwork.emulator.complication.datasource.PlaceholderHeartRateProviderService}, type=3, configA
+12-29 18:00:17.366  2843  3367 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:00:17.367   843  1734 D WearServices: [ComplicationRequester]Scheduling job for ComplicationConfig{id=32, watchFaceId=WatchFaceId[es.tacografo.esfera.diario,null], watchFaceSlotId=11, provider=ComponentInfo{com.google.android.clockwork.emulator.complication.datasource/com.google.android.clockwork.emulator.complication.datasource.PlaceholderHeartRateProviderService}, type=3, configActionPe
+12-29 18:00:17.368  2843  3367 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:00:17.368  2843  3367 I DWF:DeclarativeWatchFaceRuntime: Found: com.google.android.clockwork.font.sandbox.impl
+12-29 18:00:17.374   843  1734 D WearServices: [ComplicationRequester]cancelScheduledUpdates ComplicationConfig{id=34, watchFaceId=WatchFaceId[es.tacografo.esfera.diario,null], watchFaceSlotId=13, provider=ComponentInfo{com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.complications.providers.BatteryProviderService}, type=3, configActionPending=false, enabled=true}
+12-29 18:00:17.376   843  1734 D WearServices: [ComplicationRequester]requestUpdateFromProvider ComplicationConfig{id=34, watchFaceId=WatchFaceId[es.tacografo.esfera.diario,null], watchFaceSlotId=13, provider=ComponentInfo{com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.complications.providers.BatteryProviderService}, type=3, configActionPending=false, enabled=true
+12-29 18:00:17.377   843  1734 D WearServices: [ComplicationRequester]Scheduling job for ComplicationConfig{id=34, watchFaceId=WatchFaceId[es.tacografo.esfera.diario,null], watchFaceSlotId=13, provider=ComponentInfo{com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.complications.providers.BatteryProviderService}, type=3, configActionPending=false, enabled=true} delay
+12-29 18:00:17.379  2843  3367 I DWF:DeclarativeWatchFaceRuntime: createComplicationSlotsManager: runtime: com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime1@5e3e199
+12-29 18:00:17.380  2843  3367 I DWF:WatchFaceDocument: ########### DWF renderer 2.0.1 (20001) ###########
+12-29 18:00:17.380  2843  3367 I DWF:WatchFaceDocument: ## no_name / es.tacografo.esfera.diario 1.2 (2)
+12-29 18:00:17.380  2843  3367 I DWF:WatchFaceDocument: ## clipShape : CIRCLE
+12-29 18:00:17.380  2843  3367 I DWF:WatchFaceDocument: ## resolution : 450x450
+12-29 18:00:17.380  2843  3367 I DWF:WatchFaceDocument: ## clock type : DIGITAL
+12-29 18:00:17.380  2843  3367 I DWF:WatchFaceDocument: ############################################################
+12-29 18:00:17.380  2843  3367 I DWF:UserStyleRepositoryHelper: complication id : COMPLICATION.0, defaultProvider : 17
+12-29 18:00:17.380  2843  3367 I DWF:UserStyleRepositoryHelper: complication id : COMPLICATION.1, defaultProvider : -1
+12-29 18:00:17.380  2843  3367 I DWF:UserStyleRepositoryHelper: complication id : COMPLICATION.2, defaultProvider : 1
+12-29 18:00:17.380  2843  3367 I DWF:DeclarativeWatchFaceRuntime: createWatchFaceFuture: headless(false), runtime: com.google.wear.watchface.runtime.DeclarativeWatchFaceRuntime1@5e3e199
+12-29 18:00:17.380  2843  2843 I DWF:DeclarativeWatchFaceRuntime: CanvasComplication loadData for: es.tacografo.esfera.diario
+12-29 18:00:17.380  2843  3367 I DWF:WatchFaceRenderer: WatchFaceRenderer create: headless(false), renderer: x2.x@619dc5e
+12-29 18:00:17.380  2843  2843 I DWF:WearComplicationProvider: [11:SHORT_TEXT] com.google.android.clockwork.emulator.complication.datasource/com.google.android.clockwork.emulator.complication.datasource.PlaceholderHeartRateProviderService NoTapAction
+12-29 18:00:17.381  2843  2843 I DWF:WearComplicationProvider: [11:TEXT] "109"
+12-29 18:00:17.381  2843  2843 I DWF:WearComplicationProvider: [11:TITLE] "BPM"
+12-29 18:00:17.381  2843  2843 I DWF:DeclarativeWatchFaceRuntime: CanvasComplication loadData for: es.tacografo.esfera.diario
+12-29 18:00:17.381  2843  2843 I DWF:WearComplicationProvider: [12:EMPTY] NoDataSource NoTapAction
+12-29 18:00:17.381  2843  2843 I DWF:WearComplicationProvider: [12:TEXT] "/EMPTY/"
+12-29 18:00:17.381  2843  2843 I DWF:WearComplicationProvider: [12:TITLE] "/EMPTY/"
+12-29 18:00:17.381  2843  2843 I DWF:DeclarativeWatchFaceRuntime: CanvasComplication loadData for: es.tacografo.esfera.diario
+12-29 18:00:17.381  2843  2843 I DWF:WearComplicationProvider: [13:SHORT_TEXT] com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.complications.providers.BatteryProviderService
+12-29 18:00:17.381  2843  2843 I DWF:WearComplicationProvider: [13:TEXT] "74"
+12-29 18:00:17.381  2843  2843 I DWF:WearComplicationProvider: [13:TITLE] "/EMPTY/"
+12-29 18:00:17.382  2843  3367 I DWF:WatchFaceRenderer: WatchFaceRenderer uiThreadInit: headless(false), renderer: x2.x@619dc5e
+12-29 18:00:17.382  2843  3367 I DWF:DeclarativeWatchFaceRuntime: update pending complication data: headless(false), runtime: androidx.activity.result.c@a3606a
+12-29 18:00:17.382  2843  3367 I DWF:WearComplicationProvider: [11:SHORT_TEXT] com.google.android.clockwork.emulator.complication.datasource/com.google.android.clockwork.emulator.complication.datasource.PlaceholderHeartRateProviderService NoTapAction
+12-29 18:00:17.382  2843  3367 I DWF:WearComplicationProvider: [11:TEXT] "109"
+12-29 18:00:17.382  2843  3367 I DWF:WearComplicationProvider: [11:TITLE] "BPM"
+12-29 18:00:17.382  2843  3367 I DWF:WearComplicationProvider: [12:EMPTY] NoDataSource NoTapAction
+12-29 18:00:17.382  2843  3367 I DWF:WearComplicationProvider: [12:TEXT] "/EMPTY/"
+12-29 18:00:17.382  2843  3367 I DWF:WearComplicationProvider: [12:TITLE] "/EMPTY/"
+12-29 18:00:17.382  2843  3367 I DWF:WearComplicationProvider: [13:SHORT_TEXT] com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.complications.providers.BatteryProviderService
+12-29 18:00:17.383  2843  3367 I DWF:WearComplicationProvider: [13:TEXT] "74"
+12-29 18:00:17.383  2843  3367 I DWF:WearComplicationProvider: [13:TITLE] "/EMPTY/"
+12-29 18:00:17.392   843  1734 D WearServices: [ComplicationDataRateLimitedEvaluator]Evaluating ComplicationData for watchFaceSlotId=11: ComplicationData{mType=3, mFields=REDACTED}
+12-29 18:00:17.429  2843  3365 I DWF:DrawableNodeFactory: Optimized group : g14
+12-29 18:00:17.432  2843  2843 I DWF:WearHealthProvider: STEPS check:true, HEART_RATE_BPM check:true
+12-29 18:00:17.432  2843  2843 I DWF:WearHealthProvider: No need to register PassiveMonitoringClient
+12-29 18:00:17.434  2843  3367 I DWF:DrawableNodeFactory: Optimized group : g14
+12-29 18:00:17.450   843  1734 D WearServices: [ComplicationDataRateLimitedEvaluator]Evaluating ComplicationData for watchFaceSlotId=13: ComplicationData{mType=3, mFields=REDACTED}
+12-29 18:00:17.458   843  1734 D WearServices: [ComplicationDataRateLimitedEvaluator]New evaluation for watchFaceSlotId=11: ComplicationData{mType=3, mFields=REDACTED}
+12-29 18:00:17.458   843  1734 D WearServices: [ComplicationDataRateLimitedEvaluator]First evaluation or previous evaluation was NO_DATA for watchFaceSlotId=11, sending data immediately
+12-29 18:00:17.461   843   853 W e.wear.services: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/ClockworkWatchFacesGoogleV2/ClockworkWatchFacesGoogleV2.apk' with 1 weak references
+12-29 18:00:17.462   843   853 W e.wear.services: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~lGQNOGDyGB-yEmb6cqKbtg==/es.tacografo.esfera.disco-8Cuc7guYiByS-ZbdwXvesQ==/base.apk' with 1 weak references
+12-29 18:00:17.463  2843  3367 I DWF:ComplicationSlotFactory: Complication Type is changed id[0] : SHORT_TEXT
+12-29 18:00:17.463  2843  3367 I DWF:ComplicationSlotNode: [] Change touchable : true
+12-29 18:00:17.464  2843  3367 I DWF:Launch: complication: COMPLICATION.0
+12-29 18:00:17.464   843  1734 D WearServices: [ComplicationDataRateLimitedEvaluator]New evaluation for watchFaceSlotId=13: ComplicationData{mType=3, mFields=REDACTED}
+12-29 18:00:17.464  2843  3365 I DWF:ComplicationSlotFactory: Complication Type is changed id[0] : 
+12-29 18:00:17.465   843  1734 D WearServices: [ComplicationDataRateLimitedEvaluator]First evaluation or previous evaluation was NO_DATA for watchFaceSlotId=13, sending data immediately
+12-29 18:00:17.465  2843  3365 I DWF:ComplicationSlotNode: [] Change touchable : true
+12-29 18:00:17.465  2843  3365 I DWF:Launch: complication: COMPLICATION.0
+12-29 18:00:17.476  2843  3367 I DWF:DrawableNodeFactory: Optimized group : g21
+12-29 18:00:17.476  2843  3367 I DWF:DrawableNodeFactory: Optimized group : g22
+12-29 18:00:17.476  2843  3367 I DWF:DrawableNodeFactory: Optimized group : g23
+12-29 18:00:17.477  2843  3367 I DWF:DrawableNodeFactory: Optimized group : g24
+12-29 18:00:17.477  2843  3367 I DWF:DrawableNodeFactory: Optimized group : g25
+12-29 18:00:17.477  2843  3367 I DWF:DrawableNodeFactory: Optimized group : g26
+12-29 18:00:17.481  2843  3367 I DWF:DrawableNodeFactory: Optimized group : g28
+12-29 18:00:17.481  2843  3365 I DWF:DrawableNodeFactory: Optimized group : g21
+12-29 18:00:17.481  2843  3365 I DWF:DrawableNodeFactory: Optimized group : g22
+12-29 18:00:17.481  2843  3365 I DWF:DrawableNodeFactory: Optimized group : g23
+12-29 18:00:17.481  2843  3365 I DWF:DrawableNodeFactory: Optimized group : g24
+12-29 18:00:17.481  2843  3365 I DWF:DrawableNodeFactory: Optimized group : g25
+12-29 18:00:17.481  2843  3365 I DWF:DrawableNodeFactory: Optimized group : g26
+12-29 18:00:17.483  2843  3367 I DWF:ComplicationSlotFactory: Complication Type is changed id[1] : EMPTY
+12-29 18:00:17.483  2843  3367 I DWF:ComplicationSlotNode: [] Change touchable : false
+12-29 18:00:17.483  2843  3365 I DWF:DrawableNodeFactory: Optimized group : g28
+12-29 18:00:17.483  2843  3367 I DWF:Launch: complication: COMPLICATION.1
+12-29 18:00:17.485  2843  3365 I DWF:ComplicationSlotFactory: Complication Type is changed id[1] : 
+12-29 18:00:17.485  2843  3365 I DWF:ComplicationSlotNode: [] Change touchable : true
+12-29 18:00:17.485  2843  3365 I DWF:Launch: complication: COMPLICATION.1
+12-29 18:00:17.496  2843  3365 I DWF:ComplicationSlotFactory: Complication Type is changed id[2] : 
+12-29 18:00:17.497  2843  3365 I DWF:ComplicationSlotNode: [] Change touchable : true
+12-29 18:00:17.497  2843  3365 I DWF:Launch: complication: COMPLICATION.2
+12-29 18:00:17.498  2843  3367 I DWF:ComplicationSlotFactory: Complication Type is changed id[2] : SHORT_TEXT
+12-29 18:00:17.498  2843  3367 I DWF:ComplicationSlotNode: [] Change touchable : true
+12-29 18:00:17.498  2843  3367 I DWF:Launch: complication: COMPLICATION.2
+12-29 18:00:17.499  2843  3367 I DWF:Model: connect: HOUR_0_23_Z
+12-29 18:00:17.499  2843  3367 I DWF:ModelTime: onConnected
+12-29 18:00:17.499  2843  3367 I DWF:ModelTime: registerReceiver
+12-29 18:00:17.499  2843  3367 I DWF:Model: connect: IS_24HOUR_MODE
+12-29 18:00:17.499  2843  3367 I DWF:Model: connect: DAY_OF_WEEK_S
+12-29 18:00:17.499  2843  3367 I DWF:Model: connect: HOUR_1_12_Z
+12-29 18:00:17.499  2843  3367 I DWF:Model: connect: TIMEZONE_ID
+12-29 18:00:17.499  2843  3367 I DWF:Model: connect: MINUTE_Z
+12-29 18:00:17.499  2843  3367 I DWF:Model: connect: DAY
+12-29 18:00:17.499  2843  3367 I DWF:Model: connect: MONTH_S
+12-29 18:00:17.499  2843  3367 I DWF:Model: connect: LANGUAGE_LOCALE_NAME
+12-29 18:00:17.499  2843  3367 I DWF:ModelLanguage: onConnected
+12-29 18:00:17.499  2843  3367 I DWF:ModelLanguage: registerReceiver
+12-29 18:00:17.500  2843  3367 I DWF:WatchFaceViewer: [222735299] loading time(res://): 106 isAmbient(false)
+12-29 18:00:17.500  2843  3365 I DWF:Model: connect: HOUR_1_12_Z
+12-29 18:00:17.500  2843  3365 I DWF:Model: connect: HOUR_0_23_Z
+12-29 18:00:17.500  2843  3365 I DWF:Model: connect: IS_24HOUR_MODE
+12-29 18:00:17.501  2843  3365 I DWF:Model: connect: MINUTE_Z
+12-29 18:00:17.501  2843  3365 I DWF:Model: connect: DAY
+12-29 18:00:17.501  2843  3365 I DWF:Model: connect: DAY_OF_WEEK_S
+12-29 18:00:17.501  2843  3365 I DWF:Model: connect: MONTH_S
+12-29 18:00:17.501  2843  3365 I DWF:WatchFaceViewer: [9557881] loading time(res://): 129 isAmbient(false)
+12-29 18:00:17.502  2843  3365 I DWF:AmbientController: Can not take offload isPreviewMode: true hasTimeRelatedChange: true
+12-29 18:00:17.503  2843  2843 I DWF:DeclarativeWatchFaceRuntime: CanvasComplication loadData for: es.tacografo.esfera.diario
+12-29 18:00:17.503  2843  2843 I DWF:WearComplicationProvider: [11:SHORT_TEXT] com.google.android.clockwork.emulator.complication.datasource/com.google.android.clockwork.emulator.complication.datasource.PlaceholderHeartRateProviderService NoTapAction
+12-29 18:00:17.503  2843  2843 I DWF:WearComplicationProvider: [11:TEXT] "75"
+12-29 18:00:17.503  2843  2843 I DWF:WearComplicationProvider: [11:TITLE] "BPM"
+12-29 18:00:17.503  2843  2843 I DWF:DeclarativeWatchFaceRuntime: CanvasComplication loadData for: es.tacografo.esfera.diario
+12-29 18:00:17.504  2843  2843 I DWF:WearComplicationProvider: [13:SHORT_TEXT] com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.complications.providers.BatteryProviderService
+12-29 18:00:17.505  2843  2843 I DWF:WearComplicationProvider: [13:TEXT] "100"
+12-29 18:00:17.505  2843  2843 I DWF:WearComplicationProvider: [13:TITLE] "/EMPTY/"
+12-29 18:00:17.505  2843  2843 I DWF:WatchFaceRenderer: State changed visible [ true ] ambient [ false ]
+12-29 18:00:17.505  2843  2843 I DWF:WatchFaceTimer: startTimer
+12-29 18:00:17.505  2843  2843 I DWF:WatchFaceTimer: stopTimer
+12-29 18:00:17.505  2843  2843 I DWF:WatchFaceViewer: [9557881] resume
+12-29 18:00:17.506  2843  3367 I DWF:AmbientController: Can not take offload isPreviewMode: false hasTimeRelatedChange: true
+12-29 18:00:17.508  2843  2843 I DWF:ComplicationSlotFactory: Complication Type is changed id[2] : SHORT_TEXT
+12-29 18:00:17.508  2843  2843 I DWF:ComplicationSlotNode: [] Change touchable : true
+12-29 18:00:17.510  2843  2843 I DWF:ComplicationSlotFactory: Complication Type is changed id[0] : SHORT_TEXT
+12-29 18:00:17.510  2843  2843 I DWF:ComplicationSlotNode: [] Change touchable : true
+12-29 18:00:17.515  2843  2843 I DWF:WatchFaceRenderer: render watch face in headless mode
+12-29 18:00:17.518  2843  2843 I DWF:WatchFaceViewer: [9557881] resume
+12-29 18:00:17.518  2843  2843 I DWF:WatchFaceViewer: [9557881] project 450.0 x 450.0, canvas 280 x 281
+12-29 18:00:17.518  2843  2843 I DWF:WatchFaceViewer: [9557881] draw: update scale: 0.622222/0.622222 translate 0.000000/0.500000
+12-29 18:00:17.536  2843  2843 I DWF:DeclarativeWatchFaceRuntime: CanvasComplication loadData for: es.tacografo.esfera.diario
+12-29 18:00:17.536  2843  2843 I DWF:WearComplicationProvider: [11:EMPTY] NoDataSource NoTapAction
+12-29 18:00:17.536  2843  2843 I DWF:WearComplicationProvider: [11:TEXT] "/EMPTY/"
+12-29 18:00:17.536  2843  2843 I DWF:WearComplicationProvider: [11:TITLE] "/EMPTY/"
+12-29 18:00:17.536  2843  2843 I DWF:ComplicationSlotFactory: Complication Type is changed id[0] : EMPTY
+12-29 18:00:17.536  2843  2843 I DWF:ComplicationSlotNode: [] Change touchable : false
+12-29 18:00:17.537  2843  2843 I DWF:DeclarativeWatchFaceRuntime: CanvasComplication loadData for: es.tacografo.esfera.diario
+12-29 18:00:17.537  2843  2843 I DWF:WearComplicationProvider: [13:EMPTY] NoDataSource NoTapAction
+12-29 18:00:17.537  2843  2843 I DWF:WearComplicationProvider: [13:TEXT] "/EMPTY/"
+12-29 18:00:17.537  2843  2843 I DWF:WearComplicationProvider: [13:TITLE] "/EMPTY/"
+12-29 18:00:17.537  2843  2843 I DWF:ComplicationSlotFactory: Complication Type is changed id[2] : EMPTY
+12-29 18:00:17.537  2843  2843 I DWF:ComplicationSlotNode: [] Change touchable : false
+12-29 18:00:17.538  2843  2843 I DWF:WatchFaceViewer: [222735299] project 450.0 x 450.0, canvas 454 x 454
+12-29 18:00:17.538  2843  2843 I DWF:WatchFaceViewer: [222735299] draw: update scale: 1.008889/1.008889 translate 0.000000/0.000000
+12-29 18:00:17.545   736  1345 D SysUI   : [WatchFaceModule]on WFReady triggered.
+12-29 18:00:17.562  2843  2843 I DWF:WatchFaceRenderer: WatchFaceRenderer onDestroy: headless(true), renderer: x2.x@506cd4f
+12-29 18:00:17.562  2843  2843 I DWF:WatchFaceTimer: stopTimer
+12-29 18:00:17.562  2843  2843 I DWF:WatchFaceViewer: [9557881] destroy
+12-29 18:00:17.565  2843  2843 W DWF:FrameTimerVsync: FrameTimer is reset
+12-29 18:00:17.571  2843  2843 I DWF:DeclarativeWatchFaceRuntime: CanvasComplication loadData for: es.tacografo.esfera.diario
+12-29 18:00:17.571  2843  2843 I DWF:WearComplicationProvider: [11:SHORT_TEXT] com.google.android.clockwork.emulator.complication.datasource/com.google.android.clockwork.emulator.complication.datasource.PlaceholderHeartRateProviderService NoTapAction
+12-29 18:00:17.571  2843  2843 I DWF:WearComplicationProvider: [11:TEXT] "94"
+12-29 18:00:17.571  2843  2843 I DWF:WearComplicationProvider: [11:TITLE] "BPM"
+12-29 18:00:17.571  2843  2843 I DWF:DeclarativeWatchFaceRuntime: CanvasComplication loadData for: es.tacografo.esfera.diario
+12-29 18:00:17.571  2843  2843 I DWF:WearComplicationProvider: [12:EMPTY] NoDataSource NoTapAction
+12-29 18:00:17.571  2843  2843 I DWF:WearComplicationProvider: [12:TEXT] "/EMPTY/"
+12-29 18:00:17.571  2843  2843 I DWF:WearComplicationProvider: [12:TITLE] "/EMPTY/"
+12-29 18:00:17.572  2843  2843 I DWF:DeclarativeWatchFaceRuntime: CanvasComplication loadData for: es.tacografo.esfera.diario
+12-29 18:00:17.572  2843  2843 I DWF:WearComplicationProvider: [13:SHORT_TEXT] com.google.android.wearable.sysui/com.google.android.clockwork.sysui.experiences.complications.providers.BatteryProviderService
+12-29 18:00:17.572  2843  2843 I DWF:WearComplicationProvider: [13:TEXT] "74"
+12-29 18:00:17.572  2843  2843 I DWF:WearComplicationProvider: [13:TITLE] "/EMPTY/"
+12-29 18:00:17.665   843   890 D WearServices: [CompanionFavoritesSyncMgr]Scheduling favorites sync job: (job:3/com.google.wear.services/.watchfaces.favorites.companion.CompanionFavoritesSyncJobService)
+12-29 18:00:17.673   736   736 D SysUI   : [WFP2Adapter]setWatchFaces currentFace= WFPFavInfo[Descansos · Diario:11:1] currentPosition= 9
+12-29 18:00:22.067   510   605 D ActivityManager: freezing 3233 com.google.android.wearable.dwf.weather
+12-29 18:00:24.009   736   736 D SysUI   : [WatchFaceOverlayModule]hasVoiceInService=true, hasDataInService=true, hasCellHw=true, simStateReady=true, mobileDataEnabled=true
+12-29 18:00:24.010   736   736 D SysUI   : [WatchFaceOverlayUi]Update status indicator icon, current icon Charging, new icon Charging.
