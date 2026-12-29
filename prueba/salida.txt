@@ -14,6 +14,8 @@ Horas
   bien: pide las horas
   bien: todas puestas
   bien: sábado aparte
+  bien: opción de furgón
+  bien: furgón puesto
   bien: semana prevista
   bien: día en la semana
 Widget
@@ -21,9 +23,18 @@ Widget
   bien: widget, mañana
 Proxima salida
   bien: la de mañana, sola
+  bien: día de furgón
+  bien: sin conducción
+  bien: cambia a camión
+  bien: vuelve conducción
+  bien: y vuelve a furgón
+  bien: jornada de furgón
   bien: salta los libres
   bien: semanal completo
+  bien: matrícula
+  bien: sale la noche anterior
+  bien: widget, esta noche
   bien: sin cuadrante
   bien: widget en día libre
   bien: sin cierres
-REPASO CORRECTO: 20 comprobaciones
+REPASO CORRECTO: 31 comprobaciones
