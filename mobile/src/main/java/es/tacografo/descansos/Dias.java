@@ -135,9 +135,21 @@ final class Dias {
         return l;
     }
 
-    /** La tarjeta manda sobre lo elegido a mano ese dia: es lo que de verdad condujo. */
-    void read(List<Card.Vehicle> fresh, Turnos t, ZoneId z) {
-        for (Card.Vehicle v : fresh) for (LocalDate d : dates(v, t, z)) if (days.containsKey(d)) days.get(d).plate = "";
+    /** La tarjeta manda sobre lo elegido a mano ese dia: es lo que de verdad condujo, y con tacografo. true si cambia el cuadrante. */
+    boolean read(List<Card.Vehicle> fresh, Turnos t, ZoneId z) {
+        boolean changed = false;
+        for (Card.Vehicle v : fresh) for (LocalDate d : dates(v, t, z)) {
+            if (days.containsKey(d)) days.get(d).plate = "";
+            changed |= t.drive(d, van(plate(v.plate)));
+        }
+        return changed;
+    }
+
+    /** Si ese dia fue con furgon: por el vehiculo, si se sabe, o por el cuadrante. */
+    boolean van(LocalDate d, Turnos t) {
+        String k = known(d);
+        Turnos.Shift s = t.on(d);
+        return letters(k).isEmpty() ? s != null && t.van(s) : van(k);
     }
 
     static String clean(String s) { return s.replace('\n', ' ').replace('|', ' ').trim(); }
@@ -166,7 +178,7 @@ final class Dias {
             if (x != null) r[2] += x.extra;
             if (s == null || s.free || !first.isAfter(today) && d.isAfter(today)) continue;
             r[0]++;
-            if (t.van(s)) r[1]++;
+            if (van(d, t)) r[1]++;
         }
         return r;
     }

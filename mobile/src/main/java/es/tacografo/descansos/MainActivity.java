@@ -454,7 +454,7 @@ public class MainActivity extends Activity {
         van.setVisibility(work == null ? View.GONE : View.VISIBLE);
         if (work == null) return;
         String plate = dias.of(work, rota), known = dias.known(work);
-        boolean named = !Dias.letters(plate).isEmpty(), furgon = how == 1 || named && dias.van(plate), sure = !known.isEmpty() || how != 0;
+        boolean named = !Dias.letters(plate).isEmpty(), furgon = named ? dias.van(plate) : how == 1, sure = !known.isEmpty() || how != 0;
         android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
         if (named) b.append(Picker.name(plate)).append(" · ");
         b.append(furgon ? "Furgón" : "Camión");

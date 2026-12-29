@@ -55,6 +55,7 @@ public class DiasTest {
         eq("varios dias", Dias.dates(two.get(0), t, Z), "[2027-01-07, 2027-01-08]");
 
         eq("mes hasta hoy", java.util.Arrays.toString(d.month(m.withDayOfMonth(1), m.plusDays(3), t)), "[4, 2, 90]");
+        Dias w2 = Dias.parse("", "", card, t, Z); t.services.get("Faro").van = true; eq("la tarjeta quita el furgon", w2.read(card, t, Z) + " " + t.van(t.on(m.plusDays(1))) + " " + t.van(t.on(m.plusDays(4))), "true false true"); t.services.get("Faro").van = false;
         eq("mes por venir", d.month(m.withDayOfMonth(1), m.minusDays(20), t)[0] > 15, true);
         // Cambiar de vehiculo cambia el dia.
         eq("ya iba en furgon", t.drive(m, true), false); eq("hoy camion", t.drive(m, false), true); eq("van 0", t.van(t.on(m)), false); eq("vuelve", t.drive(m, true) && t.on(m).van == -1, true);

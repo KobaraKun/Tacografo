@@ -82,8 +82,9 @@ final class Agenda {
         Store.prefs(c).edit().putString("camiones", b.toString()).commit();
         Turnos t = load(c);
         Dias d = dias(c, t);
-        d.read(fresh, t, ZoneId.systemDefault());
+        boolean changed = d.read(fresh, t, ZoneId.systemDefault());
         save(c, d);
+        if (changed) save(c, t);
     }
 
     private Agenda() { }
