@@ -217,14 +217,14 @@ def fecha(d):
     sh(f'am force-stop {P}; date {d}.00'); time.sleep(3)
 
 
-def jornada(horas, noche=False, camion=None):
+def jornada(horas, noche=False, camion=None, abierta=True):
     """Una jornada de otros trabajos que empezó hace esas horas, tras un descanso semanal, sin tocar el cuadrante guardado."""
     sh(f'am force-stop {P}'); time.sleep(1)
     x = sh(f'run-as {P} cat shared_prefs/estado.xml'); t = int(sh('date +%s')) * 1000; h = 3600_000
     x = re.sub(r' *<(string|long) name="(s|v)"[^\n]*\n', '', x)
     if noche: x = re.sub(r'360\|-1\|Faro Completo\|', '1410|-1|Faro Completo|n', x)
     if camion: x = x.replace('<map>', f'<map>\n<string name="camiones">{t - 6 * h}|{t - h}|{camion}</string>')
-    x = x.replace('<map>', f'<map>\n<string name="s">1:{t - 70 * h};3:{t - (60 + horas) * h};1:{t - horas * h};</string>\n<long name="v" value="{t}" />')
+    x = x.replace('<map>', f'<map>\n<string name="s">1:{t - 70 * h};3:{t - (60 + horas) * h};{f'1:{t - horas * h};' if abierta else ''}</string>\n<long name="v" value="{t}" />')
     open('/tmp/e.xml', 'w').write(x); adb('push', '/tmp/e.xml', '/data/local/tmp/e.xml')
     sh(f'chmod 644 /data/local/tmp/e.xml; run-as {P} cp /data/local/tmp/e.xml shared_prefs/estado.xml; am start -W -n {P}/.MainActivity'); time.sleep(5)
 
@@ -287,6 +287,11 @@ def turnos():
     comprueba('widget, esta noche', any(x.startswith('Esta noche: Faro Completo') for x, _, _ in nodos()))
     fecha('011715002027'); jornada(9); comprueba('pregunta otro día', busca('¿Qué llevas hoy?')); sh('input keyevent KEYCODE_BACK'); time.sleep(1); comprueba('sin cuadrante', texto_en_pantalla('^Falta el cuadrante de esa semana')); subir(); foto('13-previsto')
     fecha('011412002027'); sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); sh('input keyevent KEYCODE_HOME'); time.sleep(3); foto('14-widget-libre'); comprueba('widget en día libre', any(x.startswith('Vuelves el sábado') for x, _, _ in nodos()))
+    print('Empezar sin abrir la app')
+    fecha('011207002027'); jornada(0, abierta=False); sh('input keyevent KEYCODE_HOME'); time.sleep(2)
+    aviso = lambda: '¿Qué llevas hoy?' in sh(f'dumpsys notification --noredact | grep "android.title"')
+    comprueba('descansando no pregunta', not aviso()); sh(f'am broadcast -n {P}/.Alerts -a {P}.CAMBIAR --ei a 1'); time.sleep(3); comprueba('aviso para elegir', aviso())
+    sh(f'am start -W -n {P}/.MainActivity'); time.sleep(4); toca('JKL', False); comprueba('elegido', texto_en_pantalla('^JKL · Camión$')); comprueba('se quita el aviso', not aviso())
 
 
 partes = [x for x in sys.argv if x in ('cuentas', 'avisos', 'turnos')]
