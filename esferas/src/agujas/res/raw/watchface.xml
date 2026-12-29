@@ -26,15 +26,15 @@
 <ColorOption id="6" displayName="fondo_6" colors="#241910"/>
 </ColorConfiguration>
 <ListConfiguration id="agujas" displayName="op_agujas" defaultValue="0">
-<ListOption id="0" displayName="agujas_0"/>
-<ListOption id="1" displayName="agujas_1"/>
-<ListOption id="2" displayName="agujas_2"/>
-<ListOption id="3" displayName="agujas_3"/>
+<ListOption id="0" displayName="agujas_0" screenReaderText="agujas_0" icon="ico_agujas_0"/>
+<ListOption id="1" displayName="agujas_1" screenReaderText="agujas_1" icon="ico_agujas_1"/>
+<ListOption id="2" displayName="agujas_2" screenReaderText="agujas_2" icon="ico_agujas_2"/>
+<ListOption id="3" displayName="agujas_3" screenReaderText="agujas_3" icon="ico_agujas_3"/>
 </ListConfiguration>
 <ListConfiguration id="numeros" displayName="op_numeros" defaultValue="0">
-<ListOption id="0" displayName="numeros_0"/>
-<ListOption id="1" displayName="numeros_1"/>
-<ListOption id="2" displayName="numeros_2"/>
+<ListOption id="0" displayName="numeros_0" screenReaderText="numeros_0" icon="ico_numeros_0"/>
+<ListOption id="1" displayName="numeros_1" screenReaderText="numeros_1" icon="ico_numeros_1"/>
+<ListOption id="2" displayName="numeros_2" screenReaderText="numeros_2" icon="ico_numeros_2"/>
 </ListConfiguration>
 <BooleanConfiguration id="segundos" displayName="op_segundos" defaultValue="TRUE"/>
 <BooleanConfiguration id="auto" displayName="op_auto" defaultValue="TRUE"/>

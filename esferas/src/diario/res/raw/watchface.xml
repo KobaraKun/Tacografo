@@ -26,18 +26,18 @@
 <ColorOption id="6" displayName="fondo_6" colors="#241910"/>
 </ColorConfiguration>
 <ListConfiguration id="letra" displayName="op_letra" defaultValue="0">
-<ListOption id="0" displayName="letra_0"/>
-<ListOption id="1" displayName="letra_1"/>
-<ListOption id="2" displayName="letra_2"/>
-<ListOption id="3" displayName="letra_3"/>
-<ListOption id="4" displayName="letra_4"/>
-<ListOption id="5" displayName="letra_5"/>
+<ListOption id="0" displayName="letra_0" screenReaderText="letra_0" icon="ico_letra_0"/>
+<ListOption id="1" displayName="letra_1" screenReaderText="letra_1" icon="ico_letra_1"/>
+<ListOption id="2" displayName="letra_2" screenReaderText="letra_2" icon="ico_letra_2"/>
+<ListOption id="3" displayName="letra_3" screenReaderText="letra_3" icon="ico_letra_3"/>
+<ListOption id="4" displayName="letra_4" screenReaderText="letra_4" icon="ico_letra_4"/>
+<ListOption id="5" displayName="letra_5" screenReaderText="letra_5" icon="ico_letra_5"/>
 </ListConfiguration>
 <ListConfiguration id="aguja" displayName="op_aguja" defaultValue="0">
-<ListOption id="0" displayName="aguja_0"/>
-<ListOption id="1" displayName="aguja_1"/>
-<ListOption id="2" displayName="aguja_2"/>
-<ListOption id="3" displayName="aguja_3"/>
+<ListOption id="0" displayName="aguja_0" screenReaderText="aguja_0" icon="ico_pasos"/>
+<ListOption id="1" displayName="aguja_1" screenReaderText="aguja_1" icon="ico_pila"/>
+<ListOption id="2" displayName="aguja_2" screenReaderText="aguja_2" icon="ico_pulso"/>
+<ListOption id="3" displayName="aguja_3" screenReaderText="aguja_3" icon="ico_crono"/>
 </ListConfiguration>
 <BooleanConfiguration id="arco" displayName="op_arco" defaultValue="TRUE"/>
 </UserConfigurations>
@@ -48,6 +48,490 @@
 <Fill color="[CONFIGURATION.fondo.0]"/>
 </Rectangle>
 </PartDraw>
+<ComplicationSlot x="0" y="0" width="450" height="450" slotId="3" displayName="hueco_3" supportedTypes="RANGED_VALUE GOAL_PROGRESS EMPTY">
+<DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
+<BoundingOval x="0" y="0" width="450" height="450"/>
+<Complication type="RANGED_VALUE">
+<Group name="g24" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-125" endAngle="125">
+<Stroke color="#3A4650" thickness="19.8" cap="BUTT"/>
+</Arc>
+</PartDraw>
+<Group name="g19" x="0" y="0" width="450" height="450">
+<BooleanConfiguration id="arco">
+<BooleanOption id="TRUE">
+<Group name="g18" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Transform target="alpha" value="(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN])) &gt; 0.004 ? 255 : 0"/>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-125" endAngle="-124">
+<Stroke color="[CONFIGURATION.color.0]" thickness="19.8" cap="BUTT"/>
+<Transform target="endAngle" value="-125 + 250 * clamp((([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN])), 0, 1)"/>
+</Arc>
+</PartDraw>
+</Group>
+</BooleanOption>
+</BooleanConfiguration>
+</Group>
+<PartDraw x="0" y="0" width="450" height="450" >
+<Line startX="77.2" startY="328.5" endX="91.8" endY="318.2">
+<Stroke color="#FFFFFF" thickness="4.0" cap="ROUND"/>
+</Line>
+<Line startX="47.3" startY="256.3" endX="57.1" endY="254.6">
+<Stroke color="#7B858F" thickness="2.0" cap="ROUND"/>
+</Line>
+<Line startX="50.8" startY="178.3" endX="68.0" endY="182.9">
+<Stroke color="#FFFFFF" thickness="4.0" cap="ROUND"/>
+</Line>
+<Line startX="86.8" startY="109.0" endX="94.4" endY="115.4">
+<Stroke color="#7B858F" thickness="2.0" cap="ROUND"/>
+</Line>
+<Line startX="148.8" startY="61.5" endX="156.3" endY="77.7">
+<Stroke color="#FFFFFF" thickness="4.0" cap="ROUND"/>
+</Line>
+<Line startX="225.0" startY="44.6" endX="225.0" endY="54.5">
+<Stroke color="#7B858F" thickness="2.0" cap="ROUND"/>
+</Line>
+<Line startX="301.2" startY="61.5" endX="293.7" endY="77.7">
+<Stroke color="#FFFFFF" thickness="4.0" cap="ROUND"/>
+</Line>
+<Line startX="363.2" startY="109.0" endX="355.6" endY="115.4">
+<Stroke color="#7B858F" thickness="2.0" cap="ROUND"/>
+</Line>
+<Line startX="399.2" startY="178.3" endX="382.0" endY="182.9">
+<Stroke color="#FFFFFF" thickness="4.0" cap="ROUND"/>
+</Line>
+<Line startX="402.7" startY="256.3" endX="392.9" endY="254.6">
+<Stroke color="#7B858F" thickness="2.0" cap="ROUND"/>
+</Line>
+<Line startX="372.8" startY="328.5" endX="358.2" endY="318.2">
+<Stroke color="#FFFFFF" thickness="4.0" cap="ROUND"/>
+</Line>
+</PartDraw>
+<Condition>
+<Expressions>
+<Expression name="c0">[COMPLICATION.RANGED_VALUE_MAX] &gt;= 1000 &amp;&amp; [COMPLICATION.RANGED_VALUE_MAX] &lt;= 1005</Expression>
+<Expression name="c1">[COMPLICATION.RANGED_VALUE_MAX] &gt;= 1000 &amp;&amp; [COMPLICATION.RANGED_VALUE_MAX] % 5000 == 0</Expression>
+<Expression name="c2">[COMPLICATION.RANGED_VALUE_MAX] &gt;= 1000</Expression>
+</Expressions>
+<Compare expression="c0">
+<Group name="g20" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Ellipse x="224.0" y="224.0" width="2.0" height="2.0">
+<Fill color="#000000"/>
+</Ellipse>
+</PartDraw>
+</Group>
+</Compare>
+<Compare expression="c1">
+<Group name="g21" x="0" y="0" width="450" height="450">
+<PartText x="61" y="266" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s<Parameter expression="round(([COMPLICATION.RANGED_VALUE_MIN] + ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) * 0 / 5) / 1000)"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="55" y="175" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s<Parameter expression="round(([COMPLICATION.RANGED_VALUE_MIN] + ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) * 1 / 5) / 1000)"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="134" y="81" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s<Parameter expression="round(([COMPLICATION.RANGED_VALUE_MIN] + ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) * 2 / 5) / 1000)"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="256" y="81" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s<Parameter expression="round(([COMPLICATION.RANGED_VALUE_MIN] + ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) * 3 / 5) / 1000)"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="335" y="175" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s<Parameter expression="round(([COMPLICATION.RANGED_VALUE_MIN] + ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) * 4 / 5) / 1000)"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="329" y="266" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s<Parameter expression="round(([COMPLICATION.RANGED_VALUE_MIN] + ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) * 5 / 5) / 1000)"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Compare>
+<Compare expression="c2">
+<Group name="g22" x="0" y="0" width="450" height="450">
+<PartText x="61" y="266" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s,%s<Parameter expression="floor(([COMPLICATION.RANGED_VALUE_MIN] + ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) * 0 / 5) / 1000)"/><Parameter expression="floor((([COMPLICATION.RANGED_VALUE_MIN] + ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) * 0 / 5) % 1000) / 100)"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="55" y="175" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s,%s<Parameter expression="floor(([COMPLICATION.RANGED_VALUE_MIN] + ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) * 1 / 5) / 1000)"/><Parameter expression="floor((([COMPLICATION.RANGED_VALUE_MIN] + ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) * 1 / 5) % 1000) / 100)"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="134" y="81" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s,%s<Parameter expression="floor(([COMPLICATION.RANGED_VALUE_MIN] + ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) * 2 / 5) / 1000)"/><Parameter expression="floor((([COMPLICATION.RANGED_VALUE_MIN] + ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) * 2 / 5) % 1000) / 100)"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="256" y="81" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s,%s<Parameter expression="floor(([COMPLICATION.RANGED_VALUE_MIN] + ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) * 3 / 5) / 1000)"/><Parameter expression="floor((([COMPLICATION.RANGED_VALUE_MIN] + ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) * 3 / 5) % 1000) / 100)"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="335" y="175" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s,%s<Parameter expression="floor(([COMPLICATION.RANGED_VALUE_MIN] + ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) * 4 / 5) / 1000)"/><Parameter expression="floor((([COMPLICATION.RANGED_VALUE_MIN] + ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) * 4 / 5) % 1000) / 100)"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="329" y="266" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s,%s<Parameter expression="floor(([COMPLICATION.RANGED_VALUE_MIN] + ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) * 5 / 5) / 1000)"/><Parameter expression="floor((([COMPLICATION.RANGED_VALUE_MIN] + ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) * 5 / 5) % 1000) / 100)"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Compare>
+<Default>
+<Group name="g23" x="0" y="0" width="450" height="450">
+<PartText x="61" y="266" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s<Parameter expression="round(([COMPLICATION.RANGED_VALUE_MIN] + ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) * 0 / 5))"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="55" y="175" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s<Parameter expression="round(([COMPLICATION.RANGED_VALUE_MIN] + ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) * 1 / 5))"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="134" y="81" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s<Parameter expression="round(([COMPLICATION.RANGED_VALUE_MIN] + ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) * 2 / 5))"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="256" y="81" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s<Parameter expression="round(([COMPLICATION.RANGED_VALUE_MIN] + ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) * 3 / 5))"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="335" y="175" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s<Parameter expression="round(([COMPLICATION.RANGED_VALUE_MIN] + ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) * 4 / 5))"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="329" y="266" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s<Parameter expression="round(([COMPLICATION.RANGED_VALUE_MIN] + ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) * 5 / 5))"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Default>
+</Condition>
+<PartImage x="213" y="46" width="24" height="179" pivotX="0.5" pivotY="1.0" tintColor="[CONFIGURATION.color.0]">
+<Transform target="angle" value="-125 + 250 * clamp((([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN])), 0, 1)"/>
+<Image resource="aguja_diario"/>
+</PartImage>
+<PartDraw x="0" y="0" width="450" height="450" >
+<Ellipse x="168.5" y="168.5" width="113.0" height="113.0">
+<Fill color="#2B333B"/>
+</Ellipse>
+<Ellipse x="171.5" y="171.5" width="107.0" height="107.0">
+<Fill color="#12161A"/>
+</Ellipse>
+</PartDraw>
+<Condition>
+<Expressions>
+<Expression name="c0">[COMPLICATION.MONOCHROMATIC_IMAGE] != null</Expression>
+</Expressions>
+<Compare expression="c0">
+<Group name="g14" x="0" y="0" width="450" height="450">
+<PartImage x="210" y="184" width="30" height="30" tintColor="[CONFIGURATION.color.0]">
+<Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+</PartImage>
+</Group>
+</Compare>
+<Default>
+<Group name="g15" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Ellipse x="224.0" y="224.0" width="2.0" height="2.0">
+<Fill color="#12161A"/>
+</Ellipse>
+</PartDraw>
+</Group>
+</Default>
+</Condition>
+<PartText x="173" y="211" width="103" height="43">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="33" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+<Condition>
+<Expressions>
+<Expression name="c0">[COMPLICATION.TITLE] != null</Expression>
+</Expressions>
+<Compare expression="c0">
+<Group name="g16" x="0" y="0" width="450" height="450">
+<PartText x="183" y="249" width="83" height="21">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="texto" size="16" color="#B4BCC6"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Compare>
+<Default>
+<Group name="g17" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Ellipse x="224.0" y="224.0" width="2.0" height="2.0">
+<Fill color="#12161A"/>
+</Ellipse>
+</PartDraw>
+</Group>
+</Default>
+</Condition>
+</Group>
+</Complication>
+<Complication type="GOAL_PROGRESS">
+<Group name="g35" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-125" endAngle="125">
+<Stroke color="#3A4650" thickness="19.8" cap="BUTT"/>
+</Arc>
+</PartDraw>
+<Group name="g30" x="0" y="0" width="450" height="450">
+<BooleanConfiguration id="arco">
+<BooleanOption id="TRUE">
+<Group name="g29" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Transform target="alpha" value="(([COMPLICATION.GOAL_PROGRESS_VALUE] - 0) / ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] - 0)) &gt; 0.004 ? 255 : 0"/>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-125" endAngle="-124">
+<Stroke color="[CONFIGURATION.color.0]" thickness="19.8" cap="BUTT"/>
+<Transform target="endAngle" value="-125 + 250 * clamp((([COMPLICATION.GOAL_PROGRESS_VALUE] - 0) / ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] - 0)), 0, 1)"/>
+</Arc>
+</PartDraw>
+</Group>
+</BooleanOption>
+</BooleanConfiguration>
+</Group>
+<PartDraw x="0" y="0" width="450" height="450" >
+<Line startX="77.2" startY="328.5" endX="91.8" endY="318.2">
+<Stroke color="#FFFFFF" thickness="4.0" cap="ROUND"/>
+</Line>
+<Line startX="47.3" startY="256.3" endX="57.1" endY="254.6">
+<Stroke color="#7B858F" thickness="2.0" cap="ROUND"/>
+</Line>
+<Line startX="50.8" startY="178.3" endX="68.0" endY="182.9">
+<Stroke color="#FFFFFF" thickness="4.0" cap="ROUND"/>
+</Line>
+<Line startX="86.8" startY="109.0" endX="94.4" endY="115.4">
+<Stroke color="#7B858F" thickness="2.0" cap="ROUND"/>
+</Line>
+<Line startX="148.8" startY="61.5" endX="156.3" endY="77.7">
+<Stroke color="#FFFFFF" thickness="4.0" cap="ROUND"/>
+</Line>
+<Line startX="225.0" startY="44.6" endX="225.0" endY="54.5">
+<Stroke color="#7B858F" thickness="2.0" cap="ROUND"/>
+</Line>
+<Line startX="301.2" startY="61.5" endX="293.7" endY="77.7">
+<Stroke color="#FFFFFF" thickness="4.0" cap="ROUND"/>
+</Line>
+<Line startX="363.2" startY="109.0" endX="355.6" endY="115.4">
+<Stroke color="#7B858F" thickness="2.0" cap="ROUND"/>
+</Line>
+<Line startX="399.2" startY="178.3" endX="382.0" endY="182.9">
+<Stroke color="#FFFFFF" thickness="4.0" cap="ROUND"/>
+</Line>
+<Line startX="402.7" startY="256.3" endX="392.9" endY="254.6">
+<Stroke color="#7B858F" thickness="2.0" cap="ROUND"/>
+</Line>
+<Line startX="372.8" startY="328.5" endX="358.2" endY="318.2">
+<Stroke color="#FFFFFF" thickness="4.0" cap="ROUND"/>
+</Line>
+</PartDraw>
+<Condition>
+<Expressions>
+<Expression name="c0">[COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] &gt;= 1000 &amp;&amp; [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] &lt;= 1005</Expression>
+<Expression name="c1">[COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] &gt;= 1000 &amp;&amp; [COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] % 5000 == 0</Expression>
+<Expression name="c2">[COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] &gt;= 1000</Expression>
+</Expressions>
+<Compare expression="c0">
+<Group name="g31" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Ellipse x="224.0" y="224.0" width="2.0" height="2.0">
+<Fill color="#000000"/>
+</Ellipse>
+</PartDraw>
+</Group>
+</Compare>
+<Compare expression="c1">
+<Group name="g32" x="0" y="0" width="450" height="450">
+<PartText x="61" y="266" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s<Parameter expression="round((0 + ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] - 0) * 0 / 5) / 1000)"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="55" y="175" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s<Parameter expression="round((0 + ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] - 0) * 1 / 5) / 1000)"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="134" y="81" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s<Parameter expression="round((0 + ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] - 0) * 2 / 5) / 1000)"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="256" y="81" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s<Parameter expression="round((0 + ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] - 0) * 3 / 5) / 1000)"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="335" y="175" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s<Parameter expression="round((0 + ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] - 0) * 4 / 5) / 1000)"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="329" y="266" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s<Parameter expression="round((0 + ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] - 0) * 5 / 5) / 1000)"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Compare>
+<Compare expression="c2">
+<Group name="g33" x="0" y="0" width="450" height="450">
+<PartText x="61" y="266" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s,%s<Parameter expression="floor((0 + ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] - 0) * 0 / 5) / 1000)"/><Parameter expression="floor(((0 + ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] - 0) * 0 / 5) % 1000) / 100)"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="55" y="175" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s,%s<Parameter expression="floor((0 + ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] - 0) * 1 / 5) / 1000)"/><Parameter expression="floor(((0 + ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] - 0) * 1 / 5) % 1000) / 100)"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="134" y="81" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s,%s<Parameter expression="floor((0 + ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] - 0) * 2 / 5) / 1000)"/><Parameter expression="floor(((0 + ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] - 0) * 2 / 5) % 1000) / 100)"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="256" y="81" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s,%s<Parameter expression="floor((0 + ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] - 0) * 3 / 5) / 1000)"/><Parameter expression="floor(((0 + ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] - 0) * 3 / 5) % 1000) / 100)"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="335" y="175" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s,%s<Parameter expression="floor((0 + ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] - 0) * 4 / 5) / 1000)"/><Parameter expression="floor(((0 + ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] - 0) * 4 / 5) % 1000) / 100)"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="329" y="266" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s,%s<Parameter expression="floor((0 + ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] - 0) * 5 / 5) / 1000)"/><Parameter expression="floor(((0 + ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] - 0) * 5 / 5) % 1000) / 100)"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Compare>
+<Default>
+<Group name="g34" x="0" y="0" width="450" height="450">
+<PartText x="61" y="266" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s<Parameter expression="round((0 + ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] - 0) * 0 / 5))"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="55" y="175" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s<Parameter expression="round((0 + ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] - 0) * 1 / 5))"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="134" y="81" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s<Parameter expression="round((0 + ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] - 0) * 2 / 5))"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="256" y="81" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s<Parameter expression="round((0 + ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] - 0) * 3 / 5))"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="335" y="175" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s<Parameter expression="round((0 + ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] - 0) * 4 / 5))"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="329" y="266" width="59" height="27">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s<Parameter expression="round((0 + ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] - 0) * 5 / 5))"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Default>
+</Condition>
+<PartImage x="213" y="46" width="24" height="179" pivotX="0.5" pivotY="1.0" tintColor="[CONFIGURATION.color.0]">
+<Transform target="angle" value="-125 + 250 * clamp((([COMPLICATION.GOAL_PROGRESS_VALUE] - 0) / ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] - 0)), 0, 1)"/>
+<Image resource="aguja_diario"/>
+</PartImage>
+<PartDraw x="0" y="0" width="450" height="450" >
+<Ellipse x="168.5" y="168.5" width="113.0" height="113.0">
+<Fill color="#2B333B"/>
+</Ellipse>
+<Ellipse x="171.5" y="171.5" width="107.0" height="107.0">
+<Fill color="#12161A"/>
+</Ellipse>
+</PartDraw>
+<Condition>
+<Expressions>
+<Expression name="c0">[COMPLICATION.MONOCHROMATIC_IMAGE] != null</Expression>
+</Expressions>
+<Compare expression="c0">
+<Group name="g25" x="0" y="0" width="450" height="450">
+<PartImage x="210" y="184" width="30" height="30" tintColor="[CONFIGURATION.color.0]">
+<Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+</PartImage>
+</Group>
+</Compare>
+<Default>
+<Group name="g26" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Ellipse x="224.0" y="224.0" width="2.0" height="2.0">
+<Fill color="#12161A"/>
+</Ellipse>
+</PartDraw>
+</Group>
+</Default>
+</Condition>
+<PartText x="173" y="211" width="103" height="43">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="33" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+<Condition>
+<Expressions>
+<Expression name="c0">[COMPLICATION.TITLE] != null</Expression>
+</Expressions>
+<Compare expression="c0">
+<Group name="g27" x="0" y="0" width="450" height="450">
+<PartText x="183" y="249" width="83" height="21">
+<Text align="CENTER" ellipsis="FALSE" maxLines="1">
+<Font family="texto" size="16" color="#B4BCC6"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Compare>
+<Default>
+<Group name="g28" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Ellipse x="224.0" y="224.0" width="2.0" height="2.0">
+<Fill color="#12161A"/>
+</Ellipse>
+</PartDraw>
+</Group>
+</Default>
+</Condition>
+</Group>
+</Complication>
+<Complication type="EMPTY">
 <Group name="g13" x="0" y="0" width="450" height="450">
 <ListConfiguration id="aguja">
 <ListOption id="0">
@@ -523,7 +1007,9 @@
 </ListOption>
 </ListConfiguration>
 </Group>
-<Group name="g14" x="0" y="0" width="450" height="450">
+</Complication>
+</ComplicationSlot>
+<Group name="g36" x="0" y="0" width="450" height="450">
 <ListConfiguration id="letra">
 <ListOption id="0">
 <DigitalClock x="106" y="276" width="238" height="88">
@@ -585,7 +1071,7 @@
 <Expression name="c1">[COMPLICATION.TITLE] != null</Expression>
 </Expressions>
 <Compare expression="c0">
-<Group name="g15" x="0" y="0" width="450" height="450">
+<Group name="g37" x="0" y="0" width="450" height="450">
 <PartImage x="27" y="1" width="24" height="24" tintColor="[CONFIGURATION.color.1]">
 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
 </PartImage>
@@ -597,7 +1083,7 @@
 </Group>
 </Compare>
 <Compare expression="c1">
-<Group name="g16" x="0" y="0" width="450" height="450">
+<Group name="g38" x="0" y="0" width="450" height="450">
 <PartText x="0" y="4" width="77" height="21">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="media" size="16" color="[CONFIGURATION.color.1]"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
@@ -611,7 +1097,7 @@
 </Group>
 </Compare>
 <Default>
-<Group name="g17" x="0" y="0" width="450" height="450">
+<Group name="g39" x="0" y="0" width="450" height="450">
 <PartText x="0" y="10" width="77" height="28">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="media" size="22" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
@@ -628,7 +1114,7 @@
 <Expression name="c1">[COMPLICATION.TITLE] != null</Expression>
 </Expressions>
 <Compare expression="c0">
-<Group name="g15" x="0" y="0" width="450" height="450">
+<Group name="g37" x="0" y="0" width="450" height="450">
 <PartImage x="27" y="1" width="24" height="24" tintColor="[CONFIGURATION.color.1]">
 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
 </PartImage>
@@ -640,7 +1126,7 @@
 </Group>
 </Compare>
 <Compare expression="c1">
-<Group name="g16" x="0" y="0" width="450" height="450">
+<Group name="g38" x="0" y="0" width="450" height="450">
 <PartText x="0" y="4" width="77" height="21">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="media" size="16" color="[CONFIGURATION.color.1]"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
@@ -654,7 +1140,7 @@
 </Group>
 </Compare>
 <Default>
-<Group name="g17" x="0" y="0" width="450" height="450">
+<Group name="g39" x="0" y="0" width="450" height="450">
 <PartText x="0" y="10" width="77" height="28">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="media" size="22" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
@@ -686,7 +1172,7 @@
 <Expression name="c1">[COMPLICATION.TITLE] != null</Expression>
 </Expressions>
 <Compare expression="c0">
-<Group name="g18" x="0" y="0" width="450" height="450">
+<Group name="g40" x="0" y="0" width="450" height="450">
 <PartImage x="27" y="1" width="24" height="24" tintColor="[CONFIGURATION.color.1]">
 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
 </PartImage>
@@ -698,7 +1184,7 @@
 </Group>
 </Compare>
 <Compare expression="c1">
-<Group name="g19" x="0" y="0" width="450" height="450">
+<Group name="g41" x="0" y="0" width="450" height="450">
 <PartText x="0" y="4" width="77" height="21">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="media" size="16" color="[CONFIGURATION.color.1]"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
@@ -712,7 +1198,7 @@
 </Group>
 </Compare>
 <Default>
-<Group name="g20" x="0" y="0" width="450" height="450">
+<Group name="g42" x="0" y="0" width="450" height="450">
 <PartText x="0" y="10" width="77" height="28">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="media" size="22" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
@@ -729,7 +1215,7 @@
 <Expression name="c1">[COMPLICATION.TITLE] != null</Expression>
 </Expressions>
 <Compare expression="c0">
-<Group name="g18" x="0" y="0" width="450" height="450">
+<Group name="g40" x="0" y="0" width="450" height="450">
 <PartImage x="27" y="1" width="24" height="24" tintColor="[CONFIGURATION.color.1]">
 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
 </PartImage>
@@ -741,7 +1227,7 @@
 </Group>
 </Compare>
 <Compare expression="c1">
-<Group name="g19" x="0" y="0" width="450" height="450">
+<Group name="g41" x="0" y="0" width="450" height="450">
 <PartText x="0" y="4" width="77" height="21">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="media" size="16" color="[CONFIGURATION.color.1]"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
@@ -755,7 +1241,7 @@
 </Group>
 </Compare>
 <Default>
-<Group name="g20" x="0" y="0" width="450" height="450">
+<Group name="g42" x="0" y="0" width="450" height="450">
 <PartText x="0" y="10" width="77" height="28">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="media" size="22" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
@@ -776,13 +1262,13 @@
 </PartImage>
 </Complication>
 <Complication type="EMPTY">
-<Group name="g29" x="0" y="0" width="450" height="450">
+<Group name="g51" x="0" y="0" width="450" height="450">
 <Condition>
 <Expressions>
 <Expression name="c0">[WEATHER.IS_AVAILABLE]</Expression>
 </Expressions>
 <Compare expression="c0">
-<Group name="g27" x="0" y="0" width="450" height="450">
+<Group name="g49" x="0" y="0" width="450" height="450">
 <Condition>
 <Expressions>
 <Expression name="c0">([WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8) &amp;&amp; ![WEATHER.IS_DAY]</Expression>
@@ -792,42 +1278,42 @@
 <Expression name="c4">[WEATHER.CONDITION] == 9</Expression>
 </Expressions>
 <Compare expression="c0">
-<Group name="g21" x="0" y="0" width="450" height="450">
+<Group name="g43" x="0" y="0" width="450" height="450">
 <PartImage x="25" y="-1" width="28" height="28" tintColor="#C9D6F2">
 <Image resource="luna"/>
 </PartImage>
 </Group>
 </Compare>
 <Compare expression="c1">
-<Group name="g22" x="0" y="0" width="450" height="450">
+<Group name="g44" x="0" y="0" width="450" height="450">
 <PartImage x="25" y="-1" width="28" height="28" tintColor="#F2C14E">
 <Image resource="sol"/>
 </PartImage>
 </Group>
 </Compare>
 <Compare expression="c2">
-<Group name="g23" x="0" y="0" width="450" height="450">
+<Group name="g45" x="0" y="0" width="450" height="450">
 <PartImage x="25" y="-1" width="28" height="28" tintColor="#6FB1FF">
 <Image resource="lluvia"/>
 </PartImage>
 </Group>
 </Compare>
 <Compare expression="c3">
-<Group name="g24" x="0" y="0" width="450" height="450">
+<Group name="g46" x="0" y="0" width="450" height="450">
 <PartImage x="25" y="-1" width="28" height="28" tintColor="#FFFFFF">
 <Image resource="nieve"/>
 </PartImage>
 </Group>
 </Compare>
 <Compare expression="c4">
-<Group name="g25" x="0" y="0" width="450" height="450">
+<Group name="g47" x="0" y="0" width="450" height="450">
 <PartImage x="25" y="-1" width="28" height="28" tintColor="#F2C14E">
 <Image resource="tormenta"/>
 </PartImage>
 </Group>
 </Compare>
 <Default>
-<Group name="g26" x="0" y="0" width="450" height="450">
+<Group name="g48" x="0" y="0" width="450" height="450">
 <PartImage x="25" y="-1" width="28" height="28" tintColor="#C3CAD2">
 <Image resource="nube"/>
 </PartImage>
@@ -842,7 +1328,7 @@
 </Group>
 </Compare>
 <Default>
-<Group name="g28" x="0" y="0" width="450" height="450">
+<Group name="g50" x="0" y="0" width="450" height="450">
 <PartImage x="25" y="-1" width="28" height="28" tintColor="#7B858F">
 <Image resource="nube"/>
 </PartImage>
@@ -868,7 +1354,7 @@
 <Expression name="c1">[COMPLICATION.TITLE] != null</Expression>
 </Expressions>
 <Compare expression="c0">
-<Group name="g30" x="0" y="0" width="450" height="450">
+<Group name="g52" x="0" y="0" width="450" height="450">
 <PartImage x="27" y="1" width="24" height="24" tintColor="[CONFIGURATION.color.1]">
 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
 </PartImage>
@@ -880,7 +1366,7 @@
 </Group>
 </Compare>
 <Compare expression="c1">
-<Group name="g31" x="0" y="0" width="450" height="450">
+<Group name="g53" x="0" y="0" width="450" height="450">
 <PartText x="0" y="4" width="77" height="21">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="media" size="16" color="[CONFIGURATION.color.1]"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
@@ -894,7 +1380,7 @@
 </Group>
 </Compare>
 <Default>
-<Group name="g32" x="0" y="0" width="450" height="450">
+<Group name="g54" x="0" y="0" width="450" height="450">
 <PartText x="0" y="10" width="77" height="28">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="media" size="22" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
@@ -911,7 +1397,7 @@
 <Expression name="c1">[COMPLICATION.TITLE] != null</Expression>
 </Expressions>
 <Compare expression="c0">
-<Group name="g30" x="0" y="0" width="450" height="450">
+<Group name="g52" x="0" y="0" width="450" height="450">
 <PartImage x="27" y="1" width="24" height="24" tintColor="[CONFIGURATION.color.1]">
 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
 </PartImage>
@@ -923,7 +1409,7 @@
 </Group>
 </Compare>
 <Compare expression="c1">
-<Group name="g31" x="0" y="0" width="450" height="450">
+<Group name="g53" x="0" y="0" width="450" height="450">
 <PartText x="0" y="4" width="77" height="21">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="media" size="16" color="[CONFIGURATION.color.1]"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
@@ -937,7 +1423,7 @@
 </Group>
 </Compare>
 <Default>
-<Group name="g32" x="0" y="0" width="450" height="450">
+<Group name="g54" x="0" y="0" width="450" height="450">
 <PartText x="0" y="10" width="77" height="28">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="media" size="22" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
