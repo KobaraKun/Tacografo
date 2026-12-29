@@ -28,5 +28,6 @@ android {
 dependencies {
     implementation 'com.google.android.gms:play-services-wearable:18.2.0'
     implementation 'androidx.core:core:1.13.1'
+    implementation platform('org.jetbrains.kotlin:kotlin-bom:1.9.24') // una sola version para las librerias que lo usan
     implementation 'com.google.mlkit:text-recognition:16.0.1' // lee la foto del cuadrante en el movil, con el modelo dentro
 }
