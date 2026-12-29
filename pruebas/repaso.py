@@ -49,12 +49,12 @@ def busca(t):
 
 
 def toca(t, desplaza=True):
-    for i in range(9 if desplaza else 4):
+    for i in range(16 if desplaza else 4):
         p = busca(t)
         if p:
             sh(f'input tap {p[0]} {p[1]}'); time.sleep(1.2); return
         bajar() if desplaza else time.sleep(1)
-        if i == 4 and desplaza: subir()
+        if i == 8 and desplaza: subir()  # la pagina es larga y, si va lento, cada gesto baja menos
     foto('fallo'); raise SystemExit(f'No encuentro "{t}"')
 
 
@@ -75,7 +75,7 @@ def anillo():
     falla('anillo', 'no se ve')
 
 
-def texto_en_pantalla(t, vueltas=7):
+def texto_en_pantalla(t, vueltas=9):
     subir()
     for _ in range(vueltas):
         for x, _, _ in nodos():
