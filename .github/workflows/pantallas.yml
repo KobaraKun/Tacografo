@@ -26,9 +26,7 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
-        with: { api-level: 34, arch: x86_64, target: google_apis, profile: pixel_6, script: python3 -u pruebas/firma.py mobile > prueba/salida.txt 2>&1 || true }
-      - uses: reactivecircus/android-emulator-runner@v2
-        with: { api-level: 34, arch: x86_64, target: android-wear, profile: wearos_large_round, script: python3 -u pruebas/firma.py wear >> prueba/salida.txt 2>&1 || true }
+        with: { api-level: 34, arch: x86_64, target: android-wear, profile: wearos_large_round, script: python3 -u pruebas/firma.py wear > prueba/salida.txt 2>&1 || true }
       - run: |
           git config user.name capturas; git config user.email capturas@users.noreply.github.com
           rm -f prueba/*.png; cp capturas/* prueba/ || true; git add -f prueba && git commit -m "Capturas [skip ci]" && git push

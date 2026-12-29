@@ -19,11 +19,16 @@ threading.Thread(target=http.server.ThreadingHTTPServer(('', 8000), functools.pa
 open('sitio/version.txt', 'w').write('1000\n')
 time.sleep(20); print(adb('install', '-r', f'{M}-999.apk'))
 sh(f'pm grant {P} android.permission.POST_NOTIFICATIONS; appops set {P} REQUEST_INSTALL_PACKAGES allow; svc power stayon true; input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard')
+for _ in range(20):
+    if ' 0% packet loss' in sh('ping -c 1 -W 3 10.0.2.2'): break
+    time.sleep(6)
+print('red', sh('ping -c 1 -W 3 10.0.2.2')[-160:], sh('dumpsys connectivity | grep -i "active default"'), flush=True)
 for caso, apk in (('ajena', f'{M}-ajena.apk'), ('propia', f'{M}-1000.apk')):
     shutil.copy(apk, f'sitio/{F}'); sh(f'am force-stop {P}; am start -W -n {P}/.MainActivity')
     for _ in range(8):
         time.sleep(4); b = toca('(?i)^(sí|actualizar)$')
         if b: break
+        if M == 'wear': sh(f'input keyevent KEYCODE_HOME; sleep 1; am start -W -n {P}/.MainActivity')
     print(caso, 'pulsado', b); time.sleep(3); foto(caso + '1'); time.sleep(10); foto(caso + '2')
     print(caso, 'pantalla', [n[0] for n in nodos()], '| delante', re.findall(r'topResumedActivity.*', sh('dumpsys activity activities'))[:1])
     print(caso, 'confirmar', toca('(?i)^(update|install|actualizar|instalar|ok|yes|sí)$')); time.sleep(15); foto(caso + '3')
