@@ -7,8 +7,6 @@ android {
     defaultConfig {
         minSdk 34
         targetSdk 34
-        versionCode 2 // subirlo al cambiar una esfera, y tambien Caras.VERSION en la app del reloj
-        versionName "1.${versionCode}"
     }
     signingConfigs {
         propia {
@@ -17,7 +15,10 @@ android {
         }
     }
     flavorDimensions 'esfera'
-    productFlavors { ['disco', 'gigante', 'agujas', 'cuadro', 'aros', 'digital', 'diario'].each { e -> create(e) { dimension 'esfera'; applicationId "es.tacografo.esfera.$e" } } }
+    productFlavors { 
+        // Subir la version de la que cambie, aqui y en Caras de la app del reloj
+        [disco: 2, gigante: 2, agujas: 2, cuadro: 3, aros: 3, digital: 2, diario: 2].each { e, v -> create(e) { dimension 'esfera'; applicationId "es.tacografo.esfera.$e"; versionCode v; versionName "1.$v" } }
+    }
     buildTypes {
         debug { minifyEnabled true }
         release { signingConfig signingConfigs.propia; minifyEnabled true; shrinkResources false } // minify quita el codigo vacio

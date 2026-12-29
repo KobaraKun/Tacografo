@@ -17,9 +17,9 @@ import android.widget.Toast;
 
 /** Pagina con las esferas propias: se descargan y se instalan desde aqui. */
 final class Caras extends ScrollView {
-    /** La versionCode de esferas/build.gradle. */
-    static final int VERSION = 2;
     private static final String[][] ALL = {{"disco", "Disco"}, {"gigante", "Gigante"}, {"agujas", "Agujas"}, {"cuadro", "Cuadro"}, {"aros", "Aros"}, {"digital", "Digital"}, {"diario", "Diario"}};
+    /** La version de cada una en esferas/build.gradle. */
+    private static final int[] VERSION = {2, 2, 2, 3, 3, 2, 2};
     private static final int[] PICTURES = {R.drawable.cara_disco, R.drawable.cara_gigante, R.drawable.cara_agujas, R.drawable.cara_cuadro, R.drawable.cara_aros, R.drawable.cara_digital, R.drawable.cara_diario};
     private final TextView[] state = new TextView[ALL.length];
     private final float k;
@@ -84,7 +84,7 @@ final class Caras extends ScrollView {
         if (busy) return;
         for (int i = 0; i < ALL.length; i++) {
             int v = installed(getContext(), ALL[i][0]);
-            set(i, v == 0 ? "Instalar" : v < VERSION ? "Actualizar" : "Instalada", v == 0 || v < VERSION ? RingView.COLORS[Engine.AVAIL] : RingView.COLORS[Engine.REST]);
+            set(i, v == 0 ? "Instalar" : v < VERSION[i] ? "Actualizar" : "Instalada", v < VERSION[i] ? RingView.COLORS[Engine.AVAIL] : RingView.COLORS[Engine.REST]);
         }
     }
     private void set(int i, String s, int color) { if (!s.contentEquals(state[i].getText())) { state[i].setText(s); state[i].setTextColor(color); } }
@@ -92,7 +92,7 @@ final class Caras extends ScrollView {
     private void install(int i) {
         Context c = getContext().getApplicationContext();
         if (busy) return;
-        if (installed(c, ALL[i][0]) >= VERSION) { toast("Mantén pulsada tu esfera para elegirla"); return; }
+        if (installed(c, ALL[i][0]) >= VERSION[i]) { toast("Mantén pulsada tu esfera para elegirla"); return; }
         if (!c.getPackageManager().canRequestPackageInstalls()) {
             toast(Update.askPermission(getContext()) ? "Permite a Descansos instalar apps" : "Este reloj no tiene ese ajuste");
             return;

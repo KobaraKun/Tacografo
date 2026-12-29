@@ -28,6 +28,7 @@
 <ListOption id="4" displayName="letra_4"/>
 <ListOption id="5" displayName="letra_5"/>
 </ListConfiguration>
+<BooleanConfiguration id="verde" displayName="op_verde" defaultValue="TRUE"/>
 </UserConfigurations>
 <Scene backgroundColor="#000000">
 <PartDraw x="0" y="0" width="450" height="450" >
@@ -40,6 +41,46 @@
 <DefaultProviderPolicy primaryProvider="es.tacografo.descansos/es.tacografo.descansos.Esfera" primaryProviderType="RANGED_VALUE" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
 <BoundingOval x="0" y="0" width="450" height="450"/>
 <Complication type="RANGED_VALUE">
+<Group name="g4" x="0" y="0" width="450" height="450">
+<BooleanConfiguration id="verde">
+<BooleanOption id="TRUE">
+<Condition>
+<Expressions>
+<Expression name="c0">[COMPLICATION.RANGED_VALUE_MAX] == 1003</Expression>
+</Expressions>
+<Compare expression="c0">
+<Group name="g1" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Arc centerX="225.0" centerY="225.0" width="404.4" height="404.4" startAngle="0" endAngle="360">
+<Stroke color="#2B333B" thickness="23.8" cap="ROUND"/>
+</Arc>
+</PartDraw>
+<PartDraw x="0" y="0" width="450" height="450" >
+<Transform target="alpha" value="[COMPLICATION.RANGED_VALUE_VALUE] &gt; [COMPLICATION.RANGED_VALUE_MIN] ? 255 : 0"/>
+<Arc centerX="225.0" centerY="225.0" width="404.4" height="404.4" startAngle="0" endAngle="1">
+<Stroke color="#4CD08A" thickness="23.8" cap="ROUND"/>
+<Transform target="endAngle" value="clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.002, 0.9999) * 360"/>
+</Arc>
+</PartDraw>
+<PartDraw x="0" y="0" width="450" height="450" >
+<Ellipse x="142.7" y="240.9" width="11.9" height="11.9">
+<Fill color="#4CD08A"/>
+</Ellipse>
+</PartDraw>
+<PartText x="162" y="234" width="85" height="26">
+<Text align="START" ellipsis="FALSE" maxLines="1">
+<Font family="texto" size="20" color="#B4BCC6"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="234" y="233" width="69" height="27">
+<Text align="END" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</Compare>
+<Default>
+<Group name="g2" x="0" y="0" width="450" height="450">
 <PartDraw x="0" y="0" width="450" height="450" >
 <Arc centerX="225.0" centerY="225.0" width="404.4" height="404.4" startAngle="0" endAngle="360">
 <Stroke color="#2B333B" thickness="23.8" cap="ROUND"/>
@@ -67,6 +108,43 @@
 <Font family="normal" size="21" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
 </Text>
 </PartText>
+</Group>
+</Default>
+</Condition>
+</BooleanOption>
+<BooleanOption id="FALSE">
+<Group name="g3" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Arc centerX="225.0" centerY="225.0" width="404.4" height="404.4" startAngle="0" endAngle="360">
+<Stroke color="#2B333B" thickness="23.8" cap="ROUND"/>
+</Arc>
+</PartDraw>
+<PartDraw x="0" y="0" width="450" height="450" >
+<Transform target="alpha" value="[COMPLICATION.RANGED_VALUE_VALUE] &gt; [COMPLICATION.RANGED_VALUE_MIN] ? 255 : 0"/>
+<Arc centerX="225.0" centerY="225.0" width="404.4" height="404.4" startAngle="0" endAngle="1">
+<Stroke color="[CONFIGURATION.aros.0]" thickness="23.8" cap="ROUND"/>
+<Transform target="endAngle" value="clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.002, 0.9999) * 360"/>
+</Arc>
+</PartDraw>
+<PartDraw x="0" y="0" width="450" height="450" >
+<Ellipse x="142.7" y="240.9" width="11.9" height="11.9">
+<Fill color="[CONFIGURATION.aros.0]"/>
+</Ellipse>
+</PartDraw>
+<PartText x="162" y="234" width="85" height="26">
+<Text align="START" ellipsis="FALSE" maxLines="1">
+<Font family="texto" size="20" color="#B4BCC6"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
+</Text>
+</PartText>
+<PartText x="234" y="233" width="69" height="27">
+<Text align="END" ellipsis="FALSE" maxLines="1">
+<Font family="normal" size="21" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
+</Text>
+</PartText>
+</Group>
+</BooleanOption>
+</BooleanConfiguration>
+</Group>
 </Complication>
 </ComplicationSlot>
 <ComplicationSlot x="0" y="0" width="450" height="450" slotId="1" displayName="hueco_1" supportedTypes="RANGED_VALUE EMPTY">
@@ -140,7 +218,7 @@
 <Font family="media" size="18" color="#B4BCC6"><Upper><Template>%s %s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/><Parameter expression="[MONTH_S]"/></Template></Upper></Font>
 </Text>
 </PartText>
-<Group name="g1" x="0" y="0" width="450" height="450">
+<Group name="g5" x="0" y="0" width="450" height="450">
 <ListConfiguration id="letra">
 <ListOption id="0">
 <DigitalClock x="111" y="154" width="228" height="85">
