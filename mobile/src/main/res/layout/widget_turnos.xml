@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/todo" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center_vertical" android:padding="14dp" android:background="@drawable/widget_fondo">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+        <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_camion" android:tint="#6FB1FF" android:importantForAccessibility="no"/>
+        <TextView android:id="@+id/hoy" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="8dp" android:textSize="15sp" android:textColor="#B4BCC6" android:maxLines="1" android:text="Mis turnos"/>
+        <TextView android:id="@+id/ruta" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="15sp" android:textStyle="bold" android:textColor="#6FB1FF"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:gravity="center_vertical">
+        <TextView android:id="@+id/servicio" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="22sp" android:textStyle="bold" android:textColor="#FFFFFF" android:maxLines="1" android:ellipsize="end" android:text="Tu servicio de hoy"/>
+        <TextView android:id="@+id/hora" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:textSize="22sp" android:textStyle="bold" android:textColor="#FFFFFF"/>
+    </LinearLayout>
+    <TextView android:id="@+id/luego" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textSize="15sp" android:textColor="#C3CAD2" android:maxLines="1" android:ellipsize="end"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="9dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:layout_gravity="bottom">
+        <TextView android:id="@+id/d0" android:text="L\n1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="14sp" android:textStyle="bold" android:textColor="#FFFFFF" android:background="@drawable/dia"/>
+        <TextView android:id="@+id/d1" android:text="M\n2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="5dp" android:gravity="center" android:textSize="14sp" android:textStyle="bold" android:textColor="#FFFFFF" android:background="@drawable/dia"/>
+        <TextView android:id="@+id/d2" android:text="X\n3" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="5dp" android:gravity="center" android:textSize="14sp" android:textStyle="bold" android:textColor="#FFFFFF" android:background="@drawable/dia"/>
+        <TextView android:id="@+id/d3" android:text="J\n4" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="5dp" android:gravity="center" android:textSize="14sp" android:textStyle="bold" android:textColor="#FFFFFF" android:background="@drawable/dia"/>
+        <TextView android:id="@+id/d4" android:text="V\n5" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="5dp" android:gravity="center" android:textSize="14sp" android:textStyle="bold" android:textColor="#FFFFFF" android:background="@drawable/dia"/>
+        <TextView android:id="@+id/d5" android:text="S\n6" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="5dp" android:gravity="center" android:textSize="14sp" android:textStyle="bold" android:textColor="#FFFFFF" android:background="@drawable/dia"/>
+        <TextView android:id="@+id/d6" android:text="D\n7" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="5dp" android:gravity="center" android:textSize="14sp" android:textStyle="bold" android:textColor="#FFFFFF" android:background="@drawable/dia"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

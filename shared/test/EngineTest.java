@@ -85,6 +85,15 @@ public class EngineTest {
         pl = day(T0 - 60 * h, R, 60 * 60, W, 5 * 60, R, 10); at = T0 + 5 * h + 10 * Engine.MIN; s = Engine.compute(pl, at, z);
         p = Engine.plan(pl, s, T0 + 24 * h, at, z, false); eq("pausa corta, sigue la jornada", p.resting, false); eq("pausa corta, hora", p.by, T0 + 13 * h);
         eq("salida pasada", Engine.plan(pl, s, at, at, z, false) == null, true);
+        {   // un solo dia libre: sabado hasta las 15:00 y lunes a las 6:00
+            long sab = java.time.LocalDate.of(2027, 1, 30).atTime(6, 0).atZone(z).toInstant().toEpochMilli(), mon = sab + 48 * h;
+            List<Ev> w = new ArrayList<>(List.of(new Ev(W, sab - 200 * h), new Ev(R, sab - 190 * h)));
+            for (int i = 5; i >= 0; i--) { w.add(new Ev(W, sab - i * 24 * h)); if (i > 0) w.add(new Ev(R, sab - i * 24 * h + 9 * h)); }
+            Status q = Engine.compute(w, sab + 9 * h, z); p = Engine.plan(w, q, mon, sab + 9 * h, z, false);
+            eq("semanal de 39 h", p.total, 39 * h); eq("deberia 6 h", p.owe, 6 * h); eq("hasta el lunes 22", java.time.Instant.ofEpochMilli(p.oweBy).atZone(z).toLocalDate().toString(), "2027-02-22"); eq("ya no da para 45", p.by45, -1L);
+            q = Engine.compute(w, sab + 2 * h, z); p = Engine.plan(w, q, mon, sab + 2 * h, z, false); eq("aun da para 45", p.by45, sab + 3 * h);
+            p = Engine.plan(w, q, mon + 24 * h, sab + 2 * h, z, false); eq("dos dias libres", p.owe, 0L);
+        }
         // El corto de mas no se lleva la compensacion del que si se debe.
         s = run(sat, R, 1800, W, 780, R, 45 * 60, W, 380, R, 40 * 60, W, 280, R, 26 * 60, W, 60); eq("solo debe el primero", s.debts.size(), 1); eq("solo debe 15", s.owed(), 15 * h);
         // Un hueco largo sin registrar puede tapar un semanal: no se juzga.

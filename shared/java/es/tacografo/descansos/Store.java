@@ -26,7 +26,8 @@ final class Store {
     static List<Engine.Ev> load(Context c) { return testing(c) ? Engine.decode(trial(c).getString("s", "")) : real(c); }
     static String stamp(Context c) { return (testing(c) ? "p" + trial(c).getLong("v", 0) : "r" + version(c)) + settled(c, testing(c))
             + (testing(c) ? trial(c) : prefs(c)).getLong("callado", -1)
-            + "/" + (testing(c) ? trial(c) : prefs(c)).getLong("salida", 0) + exitName(c, testing(c)); }
+            + "/" + (testing(c) ? trial(c) : prefs(c)).getLong("salida", 0) + exitName(c, testing(c))
+            + prefs(c).getString("salidas", "").hashCode(); }
 
     /** Descanso largo: el que empezo a esa hora no hace sonar nada. */
     static boolean quiet(Context c, long rest, boolean trial) { return (trial ? trial(c) : prefs(c)).getLong("callado", -1) == rest; }
@@ -92,9 +93,49 @@ final class Store {
         return at > 0 && (s.empty || s.dayStart <= p.getLong("salidaPuesta", 0)) ? at : 0;
     }
 
+    /** La proxima salida: la elegida a mano y, si no, la del cuadrante. */
+    static final class Exit {
+        long at; String name = "", route = "";
+        /** Sin hora puesta (at es el inicio del dia), supuesta por el giro de las rutas, sacada del cuadrante. */
+        boolean untimed, expected, auto;
+    }
+
+    /** null si no se sabe. En el reloj, "salidas" llega del movil. */
+    static Exit next(Context c, Engine.Status s, long now, boolean trial) {
+        long chosen = exit(c, s, trial);
+        Exit e = new Exit();
+        if (chosen <= now) {
+            java.time.ZoneId z = java.time.ZoneId.systemDefault();
+            boolean open = !s.empty && s.dayStart >= 0;
+            // Lo que empieza hasta 5 h despues de abrir la jornada es esta misma jornada, que se ha adelantado.
+            long from = open ? Math.max(now, s.dayStart + 5 * Engine.H) : now;
+            java.time.LocalDate day = java.time.Instant.ofEpochMilli(open ? s.dayStart : now).atZone(z).toLocalDate();
+            for (String x : prefs(c).getString("salidas", "").split("\n")) {
+                String[] p = x.split("\\|", 5);
+                if (p.length < 5) continue;
+                long at = Long.parseLong(p[0]);
+                java.time.LocalDate d = java.time.Instant.ofEpochMilli(at).atZone(z).toLocalDate();
+                e.untimed = p[1].equals("0");
+                if (e.untimed ? (open ? !d.isAfter(day) : d.isBefore(day)) : at <= from) continue;
+                e.at = at; e.route = p[2]; e.expected = p[3].equals("1"); e.name = p[4]; e.auto = true;
+                return e;
+            }
+            e.untimed = false;
+        }
+        if (chosen == 0) return null;
+        e.at = chosen;
+        e.name = exitName(c, trial);
+        return e;
+    }
+
     static Engine.Plan plan(Context c, List<Engine.Ev> l, Engine.Status s, long now, boolean trial) {
-        long at = exit(c, s, trial);
-        return at == 0 ? null : Engine.plan(l, s, at, now, java.time.ZoneId.systemDefault(), s.act == Engine.REST && quiet(c, s.actStart, trial));
+        Exit e = next(c, s, now, trial);
+        return e == null || e.untimed ? null : Engine.plan(l, s, e.at, now, java.time.ZoneId.systemDefault(), s.act == Engine.REST && quiet(c, s.actStart, trial));
+    }
+
+    static String nextName(Context c, Engine.Status s, long now, boolean trial) {
+        Exit e = next(c, s, now, trial);
+        return e == null ? "" : e.name;
     }
 
     static void save(Context c, List<Engine.Ev> list) { save(c, list, testing(c)); }

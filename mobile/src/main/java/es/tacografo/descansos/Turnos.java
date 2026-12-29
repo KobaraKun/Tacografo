@@ -1,0 +1,140 @@
+package es.tacografo.descansos;
+
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+
+/** El cuadrante guardado: que toca cada dia y a que hora sale cada servicio. Sin Android, para poder probarlo. */
+final class Turnos {
+    static final class Shift {
+        final LocalDate date; String route = "", service = ""; boolean free;
+        /** Hora puesta solo para este dia; -1 si vale la del servicio. */
+        int minute = -1;
+        /** No sale de un cuadrante: se supone por el giro de las rutas. */
+        boolean expected;
+        Shift(LocalDate date) { this.date = date; }
+        boolean same(Shift o) { return o != null && free == o.free && service.equals(o.service); }
+        String title() { return free ? service.isEmpty() ? "Libre" : service : service.isEmpty() ? "Por saber" : service; }
+    }
+
+    /** Hora normal y hora de los sabados; -1 si no esta puesta. */
+    static final class Hours { int normal = -1, saturday = -1; }
+
+    /** Dias libres habituales de cada ruta (lunes = 0), hasta que los cuadrantes guardados digan otra cosa. */
+    private static final int[][] FREE = {{}, {3, 4}, {1, 2, 6}, {6}, {5, 6}};
+
+    final TreeMap<LocalDate, Shift> days = new TreeMap<>();
+    final Map<String, Hours> services = new LinkedHashMap<>();
+
+    static Turnos parse(String days, String services) {
+        Turnos t = new Turnos();
+        for (String x : days.split("\n")) {
+            String[] p = x.split("\\|", 5);
+            if (p.length < 5) continue;
+            try {
+                Shift s = new Shift(LocalDate.parse(p[0]));
+                s.route = p[1]; s.free = p[2].equals("1"); s.minute = Integer.parseInt(p[3]); s.service = p[4];
+                t.days.put(s.date, s);
+            } catch (RuntimeException ignored) { }
+        }
+        for (String x : services.split("\n")) {
+            String[] p = x.split("\\|", 3);
+            if (p.length < 3) continue;
+            try {
+                Hours h = new Hours();
+                h.normal = Integer.parseInt(p[0]); h.saturday = Integer.parseInt(p[1]);
+                t.services.put(p[2], h);
+            } catch (RuntimeException ignored) { }
+        }
+        return t;
+    }
+
+    private static String clean(String s) { return s.replace('\n', ' ').replace('|', ' ').trim(); }
+
+    String days() {
+        StringBuilder b = new StringBuilder();
+        for (Shift s : days.values()) b.append(s.date).append('|').append(clean(s.route)).append('|').append(s.free ? 1 : 0).append('|').append(s.minute).append('|').append(clean(s.service)).append('\n');
+        return b.toString();
+    }
+
+    String services() {
+        StringBuilder b = new StringBuilder();
+        for (Map.Entry<String, Hours> e : services.entrySet()) b.append(e.getValue().normal).append('|').append(e.getValue().saturday).append('|').append(clean(e.getKey())).append('\n');
+        return b.toString();
+    }
+
+    static LocalDate monday(LocalDate d) { return d.minusDays(d.getDayOfWeek().getValue() - 1); }
+
+    private static int route(String r) { return r.matches("[1-4]") ? r.charAt(0) - '0' : 0; }
+
+    private boolean free(int route, int day) {
+        double yes = 0, all = 1.5;
+        for (int x : FREE[route]) if (x == day) yes = 1.5;
+        for (Shift s : days.values()) if (route(s.route) == route && s.date.getDayOfWeek().getValue() - 1 == day) { all++; if (s.free) yes++; }
+        return yes * 2 > all;
+    }
+
+    /** Lo que toca ese dia; null si no se sabe nada. Sin cuadrante, las rutas giran cada semana: 4, 1, 2, 3. */
+    Shift on(LocalDate d) {
+        Shift s = days.get(d);
+        if (s != null) return s;
+        Map.Entry<LocalDate, Shift> e = days.floorEntry(monday(d).plusDays(6));
+        if (e == null || route(e.getValue().route) == 0) return null;
+        long weeks = (monday(d).toEpochDay() - monday(e.getKey()).toEpochDay()) / 7;
+        if (weeks > 8) return null;
+        int r = (int) ((route(e.getValue().route) - 1 + weeks) % 4) + 1;
+        s = new Shift(d);
+        s.route = "" + r; s.expected = true; s.free = free(r, d.getDayOfWeek().getValue() - 1);
+        return s;
+    }
+
+    int minute(Shift s) {
+        if (s.free) return -1;
+        if (s.minute >= 0) return s.minute;
+        Hours h = services.get(s.service);
+        return h == null ? -1 : s.date.getDayOfWeek() == DayOfWeek.SATURDAY && h.saturday >= 0 ? h.saturday : h.normal;
+    }
+
+    /** Mete las semanas leidas. La hora puesta a mano para un dia se conserva si el servicio no cambia. */
+    void merge(List<Shift> in) {
+        for (Shift s : in) {
+            Shift old = days.get(s.date);
+            if (s.same(old) && s.minute < 0) s.minute = old.minute;
+            days.put(s.date, s);
+            if (!s.free && !s.service.isEmpty()) services.computeIfAbsent(s.service, k -> new Hours());
+        }
+        if (!days.isEmpty()) days.headMap(days.lastKey().minusWeeks(30)).clear();
+    }
+
+    /** Servicios que salen en el cuadrante desde hace un mes o que ya tienen hora. */
+    List<String> used(LocalDate today) {
+        List<String> r = new ArrayList<>();
+        for (Shift s : days.tailMap(today.minusWeeks(4)).values()) if (!s.free && !s.service.isEmpty() && !r.contains(s.service)) r.add(s.service);
+        for (Map.Entry<String, Hours> e : services.entrySet()) if (e.getValue().normal >= 0 && !r.contains(e.getKey())) r.add(e.getKey());
+        r.sort(String::compareToIgnoreCase);
+        return r;
+    }
+
+    boolean missingHours(LocalDate today) {
+        for (Shift s : days.tailMap(today).values()) if (!s.free && minute(s) < 0) return true;
+        return false;
+    }
+
+    /** Proximas salidas para Store: "milisegundos|1 si la hora es segura|ruta|1 si es previsto|servicio". Sin hora, va el inicio del dia. */
+    String exits(LocalDate today, ZoneId z) {
+        StringBuilder b = new StringBuilder();
+        for (LocalDate d = today.minusDays(1); d.isBefore(today.plusDays(36)); d = d.plusDays(1)) {
+            Shift s = on(d);
+            if (s == null || s.free) continue;
+            int m = minute(s);
+            b.append((m < 0 ? d.atStartOfDay(z) : d.atTime(m / 60, m % 60).atZone(z)).toInstant().toEpochMilli()).append('|').append(m < 0 ? 0 : 1).append('|')
+                    .append(clean(s.route)).append('|').append(s.expected ? 1 : 0).append('|').append(clean(s.service)).append('\n');
+        }
+        return b.toString();
+    }
+}

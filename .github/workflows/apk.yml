@@ -13,6 +13,7 @@ jobs:
       matrix:
         include:
           - { parte: cuentas, modulo: mobile, sistema: google_apis, aparato: pixel_6, guion: repaso.py cuentas }
+          - { parte: turnos, modulo: mobile, sistema: google_apis, aparato: pixel_6, guion: repaso.py turnos }
           - { parte: avisos, modulo: mobile, sistema: google_apis, aparato: pixel_6, guion: repaso.py avisos }
           - { parte: reloj, modulo: wear, sistema: android-wear, aparato: wearos_large_round, guion: reloj.py }
     steps:
@@ -45,8 +46,8 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - name: Comprobar los cálculos
         run: |
-          javac -encoding UTF-8 -d /tmp/t shared/java/es/tacografo/descansos/Engine.java mobile/src/main/java/es/tacografo/descansos/{Ccid,Card}.java $(find shared/test -name '*.java')
-          java -cp /tmp/t EngineTest && java -cp /tmp/t es.tacografo.descansos.CardTest
+          javac -encoding UTF-8 -d /tmp/t shared/java/es/tacografo/descansos/Engine.java mobile/src/main/java/es/tacografo/descansos/{Ccid,Card,Turnos,Cuadrante}.java $(find shared/test -name '*.java')
+          java -cp /tmp/t EngineTest && java -cp /tmp/t es.tacografo.descansos.CardTest && java -cp /tmp/t es.tacografo.descansos.TurnosTest
       - name: Preparar la firma
         env: { FIRMA: '${{ secrets.FIRMA }}' }
         run: |

@@ -234,7 +234,7 @@ public class Alerts extends BroadcastReceiver {
     static void schedule(Context c) {
         long now = System.currentTimeMillis();
         Engine.Status s = Engine.compute(Store.real(c), now, ZoneId.systemDefault(), Store.settled(c, false));
-        if (!s.empty) Engine.planMarks(s, Store.plan(c, Store.real(c), s, now, false), Store.exitName(c, false));
+        if (!s.empty) Engine.planMarks(s, Store.plan(c, Store.real(c), s, now, false), Store.nextName(c, s, now, false));
         showNow(c, s);
         Esfera.update(c);
         AlarmManager am = c.getSystemService(AlarmManager.class);
