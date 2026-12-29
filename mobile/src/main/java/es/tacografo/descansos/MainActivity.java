@@ -80,7 +80,7 @@ public class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        if (b == null && getIntent().getBooleanExtra("parar", false)) Alerts.stop(this);
+        if (b == null && Alerts.token(this).equals(getIntent().getStringExtra("parar"))) Alerts.stop(this);
         LinearLayout page = column();
         page.setPadding(dp(16), dp(10), dp(16), dp(32));
 
@@ -232,7 +232,7 @@ public class MainActivity extends Activity {
 
     @Override protected void onNewIntent(android.content.Intent i) {
         super.onNewIntent(i);
-        if (i.getBooleanExtra("parar", false)) Alerts.stop(this);
+        if (Alerts.token(this).equals(i.getStringExtra("parar"))) Alerts.stop(this);
     }
 
     /** Franja del modo prueba, siempre arriba para no confundirlo con el real. */
@@ -660,7 +660,9 @@ public class MainActivity extends Activity {
             long t = at(day, r.minute);
             boolean on = t == set && r.name.equals(Store.exitName(this, Store.testing(this)));
             LinearLayout c = choice(r.name, on, () -> setExit(d, t, r.name));
-            c.addView(truck(on ? LINK : RingView.DIM), 0, lp(dp(24), dp(24), 0));
+            LinearLayout.LayoutParams tp = lp(dp(24), dp(24), 0);
+            tp.setMarginEnd(dp(8));
+            c.addView(truck(on ? LINK : RingView.DIM), 0, tp);
             c.addView(text(r.time(), 18, 0xFFFFFFFF, true));
             l.addView(c, gap(8));
         }

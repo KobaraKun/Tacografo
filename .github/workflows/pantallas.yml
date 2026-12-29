@@ -11,14 +11,24 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
-      - run: sed -i 's/^        versionCode(.*/        versionCode 999/' wear/build.gradle mobile/build.gradle && gradle :wear:assembleDebug :mobile:assembleDebug
+      - run: |
+          sed -i 's#https://github.com/KobaraKun/Tacografo/releases/latest/download/#http://10.0.2.2:8000/#' shared/java/es/tacografo/descansos/Update.java
+          sed -i 's#<application #<application android:usesCleartextTraffic="true" #' mobile/src/main/AndroidManifest.xml wear/src/main/AndroidManifest.xml
+          for v in 999 1000; do
+            sed -i "s/^        versionCode.*/        versionCode $v/" wear/build.gradle mobile/build.gradle
+            gradle :wear:assembleDebug :mobile:assembleDebug
+            for m in mobile wear; do cp $m/build/outputs/apk/debug/$m-debug.apk $m-$v.apk; done
+          done
+          keytool -genkeypair -keystore ajena.p12 -storetype PKCS12 -storepass ajena123 -alias x -keyalg RSA -keysize 2048 -dname CN=Ajena
+          S=$(ls $ANDROID_HOME/build-tools/*/apksigner | tail -1)
+          for m in mobile wear; do $S sign --ks ajena.p12 --ks-pass pass:ajena123 --out $m-ajena.apk $m-1000.apk; done
       - run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
-        with: { api-level: 34, arch: x86_64, target: google_apis, profile: pixel_6, script: python3 -u pruebas/rutas.py mobile > prueba/salida.txt 2>&1 || true }
+        with: { api-level: 34, arch: x86_64, target: google_apis, profile: pixel_6, script: python3 -u pruebas/firma.py mobile > prueba/salida.txt 2>&1 || true }
       - uses: reactivecircus/android-emulator-runner@v2
-        with: { api-level: 34, arch: x86_64, target: android-wear, profile: wearos_large_round, script: python3 -u pruebas/rutas.py wear >> prueba/salida.txt 2>&1 || true }
+        with: { api-level: 34, arch: x86_64, target: android-wear, profile: wearos_large_round, script: python3 -u pruebas/firma.py wear >> prueba/salida.txt 2>&1 || true }
       - run: |
           git config user.name capturas; git config user.email capturas@users.noreply.github.com
           rm -f prueba/*.png; cp capturas/* prueba/ || true; git add -f prueba && git commit -m "Capturas [skip ci]" && git push

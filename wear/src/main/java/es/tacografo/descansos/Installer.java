@@ -9,34 +9,30 @@ import android.os.Build;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.net.HttpURLConnection;
 
 /** En el reloj no hay instalador de archivos: se usa la sesion de instalacion, que tambien pide confirmacion. */
 final class Installer {
     static void install(Context c) throws IOException { install(c, "descansos-reloj.apk", c.getPackageName()); }
 
     static void install(Context c, String file, String pkg) throws IOException {
+        java.io.File f = Signed.download(c, file, pkg);
         PackageInstaller pi = c.getPackageManager().getPackageInstaller();
         PackageInstaller.SessionParams p = new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
         p.setAppPackageName(pkg);
         int id = pi.createSession(p);
-        HttpURLConnection h = null;
         try (PackageInstaller.Session s = pi.openSession(id)) {
-            h = Update.open(file);
-            long size = h.getContentLengthLong(), got = 0;
-            try (InputStream in = h.getInputStream(); OutputStream out = s.openWrite("apk", 0, size > 0 ? size : -1)) {
+            try (InputStream in = new java.io.FileInputStream(f); OutputStream out = s.openWrite("apk", 0, f.length())) {
                 byte[] b = new byte[32_768];
-                for (int n; (n = in.read(b)) > 0; got += n) out.write(b, 0, n);
+                for (int n; (n = in.read(b)) > 0; ) out.write(b, 0, n);
                 s.fsync(out);
             }
-            if (size > 0 && got != size) throw new IOException("Descarga incompleta");
             Intent i = new Intent(c, Result.class).putExtra("esfera", !pkg.equals(c.getPackageName()));
             s.commit(PendingIntent.getBroadcast(c, 9, i, PendingIntent.FLAG_UPDATE_CURRENT
                     | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0)).getIntentSender());
         } catch (IOException | RuntimeException e) {
             try { pi.abandonSession(id); } catch (RuntimeException ignored) { }
             throw e;
-        } finally { if (h != null) h.disconnect(); }
+        } finally { f.delete(); }
     }
 
     public static class Result extends BroadcastReceiver {

@@ -127,6 +127,14 @@ public class Alerts extends BroadcastReceiver {
         }
     }
 
+    /** Solo nuestra notificacion lo sabe: asi otra app no puede callar la alarma abriendo esta. */
+    static synchronized String token(Context c) {
+        android.content.SharedPreferences p = c.getSharedPreferences("alarma", Context.MODE_PRIVATE);
+        String t = p.getString("clave", null);
+        if (t == null) p.edit().putString("clave", t = java.util.UUID.randomUUID().toString()).commit();
+        return t;
+    }
+
     /** El usuario la para: se calla aqui y en el otro dispositivo. */
     static void stop(Context c) { hush(c); Sync.stop(c, () -> { }); }
 
@@ -187,7 +195,7 @@ public class Alerts extends BroadcastReceiver {
         Notification.Builder b = icon(c, base(c, now && !shown ? CH_ALERT : CH_NOW).setContentTitle(title)
                 .setContentText(!again ? text : text + " · Vuelve a sonar en " + every + " min")
                 .setCategory(Notification.CATEGORY_ALARM).setAutoCancel(true).setOngoing(now).setDeleteIntent(stop)
-                .setContentIntent(PendingIntent.getActivity(c, 32, new Intent(c, MainActivity.class).putExtra("parar", true)
+                .setContentIntent(PendingIntent.getActivity(c, 32, new Intent(c, MainActivity.class).putExtra("parar", token(c))
                         .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), f)), Store.load(c), Store.now(c));
         if (now || again) b.addAction(new Notification.Action.Builder(null, "PARAR", stop).build());
         if (now && every > 0) b.addAction(new Notification.Action.Builder(null, "Posponer " + every + " min",
