@@ -26,11 +26,13 @@ final class Signed {
         if (!dir.isDirectory() && !dir.mkdirs()) throw new Update.Stop("No queda espacio. Borra algo y vuelve a intentarlo.");
         HttpURLConnection h = Update.open(name);
         long size = h.getContentLengthLong(), got = 0;
+        Update.progress = 0;
         try (InputStream in = h.getInputStream(); OutputStream out = new FileOutputStream(f)) {
             byte[] b = new byte[32_768];
             for (int n; (n = in.read(b)) > 0; got += n) {
                 if (got + n > MAX) throw new Update.Stop("El archivo no es el esperado. No se ha instalado nada.");
                 out.write(b, 0, n);
+                if (size > 0) Update.progress = (int) Math.min(100, (got + n) * 100 / size);
             }
         } finally { h.disconnect(); }
         if (size > 0 && got != size) throw new IOException("Descarga incompleta");

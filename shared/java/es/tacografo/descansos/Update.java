@@ -28,6 +28,8 @@ public class Update extends JobService {
     private static volatile boolean busy;
     /** Por que fallo la ultima vez, para decirselo al conductor. */
     static volatile String why = "";
+    /** Tanto por ciento descargado. */
+    static volatile int progress;
 
     /** Resultado de una comprobacion. */
     static final int NONE = 0, STARTED = 1, NEEDS_PERMISSION = 2, WAIT_DRIVING = 3, FAILED = 4, AVAILABLE = 5;

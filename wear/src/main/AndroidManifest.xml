@@ -19,6 +19,7 @@
         <package android:name="es.tacografo.esfera.gigante"/>
         <package android:name="es.tacografo.esfera.agujas"/>
         <package android:name="es.tacografo.esfera.cuadro"/>
+        <package android:name="es.tacografo.esfera.diario"/>
         <package android:name="es.tacografo.esfera.aros"/>
         <package android:name="es.tacografo.esfera.digital"/>
     </queries>
@@ -50,35 +51,35 @@
             <intent-filter><action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST"/></intent-filter>
             <meta-data android:name="android.support.wearable.complications.SUPPORTED_TYPES" android:value="RANGED_VALUE,SHORT_TEXT,LONG_TEXT"/>
             <meta-data android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS" android:value="600"/>
-            <meta-data android:name="android.support.wearable.complications.SAFE_WATCH_FACES" android:value="es.tacografo.esfera.disco,es.tacografo.esfera.gigante,es.tacografo.esfera.agujas,es.tacografo.esfera.cuadro,es.tacografo.esfera.aros,es.tacografo.esfera.digital"/>
+            <meta-data android:name="android.support.wearable.complications.SAFE_WATCH_FACES" android:value="es.tacografo.esfera.disco,es.tacografo.esfera.gigante,es.tacografo.esfera.agujas,es.tacografo.esfera.cuadro,es.tacografo.esfera.aros,es.tacografo.esfera.digital,es.tacografo.esfera.diario"/>
         </service>
         <service android:name=".Hoy" android:exported="true" android:label="Descansos: conducción de hoy" android:icon="@drawable/ic_reloj"
             android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
             <intent-filter><action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST"/></intent-filter>
             <meta-data android:name="android.support.wearable.complications.SUPPORTED_TYPES" android:value="RANGED_VALUE,SHORT_TEXT"/>
             <meta-data android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS" android:value="600"/>
-            <meta-data android:name="android.support.wearable.complications.SAFE_WATCH_FACES" android:value="es.tacografo.esfera.disco,es.tacografo.esfera.gigante,es.tacografo.esfera.agujas,es.tacografo.esfera.cuadro,es.tacografo.esfera.aros,es.tacografo.esfera.digital"/>
+            <meta-data android:name="android.support.wearable.complications.SAFE_WATCH_FACES" android:value="es.tacografo.esfera.disco,es.tacografo.esfera.gigante,es.tacografo.esfera.agujas,es.tacografo.esfera.cuadro,es.tacografo.esfera.aros,es.tacografo.esfera.digital,es.tacografo.esfera.diario"/>
         </service>
         <service android:name=".Semana" android:exported="true" android:label="Descansos: conducción de la semana" android:icon="@drawable/ic_reloj"
             android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
             <intent-filter><action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST"/></intent-filter>
             <meta-data android:name="android.support.wearable.complications.SUPPORTED_TYPES" android:value="RANGED_VALUE,SHORT_TEXT"/>
             <meta-data android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS" android:value="600"/>
-            <meta-data android:name="android.support.wearable.complications.SAFE_WATCH_FACES" android:value="es.tacografo.esfera.disco,es.tacografo.esfera.gigante,es.tacografo.esfera.agujas,es.tacografo.esfera.cuadro,es.tacografo.esfera.aros,es.tacografo.esfera.digital"/>
+            <meta-data android:name="android.support.wearable.complications.SAFE_WATCH_FACES" android:value="es.tacografo.esfera.disco,es.tacografo.esfera.gigante,es.tacografo.esfera.agujas,es.tacografo.esfera.cuadro,es.tacografo.esfera.aros,es.tacografo.esfera.digital,es.tacografo.esfera.diario"/>
         </service>
         <service android:name=".Seguida" android:exported="true" android:label="Descansos: conducción seguida" android:icon="@drawable/ic_reloj"
             android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
             <intent-filter><action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST"/></intent-filter>
             <meta-data android:name="android.support.wearable.complications.SUPPORTED_TYPES" android:value="RANGED_VALUE,SHORT_TEXT"/>
             <meta-data android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS" android:value="600"/>
-            <meta-data android:name="android.support.wearable.complications.SAFE_WATCH_FACES" android:value="es.tacografo.esfera.disco,es.tacografo.esfera.gigante,es.tacografo.esfera.agujas,es.tacografo.esfera.cuadro,es.tacografo.esfera.aros,es.tacografo.esfera.digital"/>
+            <meta-data android:name="android.support.wearable.complications.SAFE_WATCH_FACES" android:value="es.tacografo.esfera.disco,es.tacografo.esfera.gigante,es.tacografo.esfera.agujas,es.tacografo.esfera.cuadro,es.tacografo.esfera.aros,es.tacografo.esfera.digital,es.tacografo.esfera.diario"/>
         </service>
         <service android:name=".Disco" android:exported="true" android:label="Descansos: disco de 24 horas" android:icon="@drawable/ic_reloj"
             android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
             <intent-filter><action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST"/></intent-filter>
             <meta-data android:name="android.support.wearable.complications.SUPPORTED_TYPES" android:value="LARGE_IMAGE"/>
             <meta-data android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS" android:value="600"/>
-            <meta-data android:name="android.support.wearable.complications.SAFE_WATCH_FACES" android:value="es.tacografo.esfera.disco,es.tacografo.esfera.gigante,es.tacografo.esfera.agujas,es.tacografo.esfera.cuadro,es.tacografo.esfera.aros,es.tacografo.esfera.digital"/>
+            <meta-data android:name="android.support.wearable.complications.SAFE_WATCH_FACES" android:value="es.tacografo.esfera.disco,es.tacografo.esfera.gigante,es.tacografo.esfera.agujas,es.tacografo.esfera.cuadro,es.tacografo.esfera.aros,es.tacografo.esfera.digital,es.tacografo.esfera.diario"/>
         </service>
         <service android:name=".Update" android:exported="true" android:permission="android.permission.BIND_JOB_SERVICE"/>
         <receiver android:name=".Installer$Result" android:exported="false"/>
