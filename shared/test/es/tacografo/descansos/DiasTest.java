@@ -53,6 +53,15 @@ public class DiasTest {
 
         // Lo elegido vale hasta que la tarjeta dice otra cosa.
         d.day(m.plusDays(1)).plate = "JKL"; eq("manda lo elegido", d.known(m.plusDays(1)), "JKL"); d.read(card, t, Z); eq("y luego la tarjeta", d.known(m.plusDays(1)), "1234 BCD");
+        // Editar un vehiculo lo cambia en todas partes.
+        Dias f = Dias.parse("2027-01-04|BCX|60|\n", "BCX|0\nFGH|1", new ArrayList<>(), t, Z);
+        f.edit("BCX", "BCZ", false, java.util.Arrays.asList("Faro"), t, m.plusDays(1));
+        eq("cambia la lista", names(f, m.plusDays(4)), "BCZ,FGH*,"); eq("y el dia", f.known(m) + f.days.get(m).extra, "BCZ60"); eq("y el servicio", t.services.get("Faro").plate + t.services.get("Mar").plate, "BCZFGH");
+        f.edit("BCZ", "9876 BCZ", true, java.util.Arrays.asList("Faro"), t, m.plusDays(1));
+        eq("entera y furgon", names(f, m.plusDays(4)) + t.services.get("Faro").van, "9876 BCZ*,FGH*,true"); eq("se guarda", names(Dias.parse(f.days(), f.own(), new ArrayList<>(), t, Z), m.plusDays(4)), "9876 BCZ*,FGH*,");
+        f.edit("", "BCZ", false, new ArrayList<>(), t, m.plusDays(1)); eq("repetido no se duplica", names(f, m.plusDays(4)), "9876 BCZ,FGH*,"); eq("deja de ser el de siempre", t.services.get("Faro").plate, "");
+        f.drop("FGH", t); eq("fuera", names(f, m.plusDays(4)) + t.services.get("Mar").plate, "9876 BCZ,"); eq("el dia se queda", f.known(m), "9876 BCZ");
+        t.services.get("Mar").plate = "FGH"; t.services.get("Faro").van = false;
         // La tarjeta puesta varios dias: los libres no cuentan.
         List<Card.Vehicle> two = new ArrayList<>(); two.add(use(m.plusDays(3).atTime(8, 0), m.plusDays(6).atTime(3, 0), "1234 BCD"));
         eq("varios dias", Dias.dates(two.get(0), t, Z), "[2027-01-07, 2027-01-08]");

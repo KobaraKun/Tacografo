@@ -103,18 +103,17 @@ final class Picker {
             r.addView(q, lp(0, -2, 1));
             if (on) r.addView(text("✓", 20, LINK, true));
             r.setContentDescription((v.van ? "Furgón " : "Camión ") + v.plate + (on ? ", elegido" : ""));
-            if (service != null) r.setOnClickListener(x -> close(v.plate, v.van));
+            r.setOnClickListener(x -> close(v.plate, v.van));
             l.addView(r, gap(9));
         }
         if (list.isEmpty()) l.addView(text("Añade tus vehículos una vez y luego los eliges con un toque. Al leer la tarjeta, los camiones salen solos.", 15, DIM, false), gap(10));
         link(l, "+ Añadir vehículo", this::add);
-        if (service == null) link(l, "Listo", () -> dialog.dismiss());
-        else if (fixed) link(l, "Cambia cada día", () -> close("", false));
+        if (fixed) link(l, "Cambia cada día", () -> close("", false));
         else {
             link(l, "Un camión, sin apuntar cuál", () -> close(Dias.NONE, false));
             link(l, "Un furgón, sin apuntar cuál", () -> close(Dias.NONE, true));
         }
-        if (!list.isEmpty()) link(l, "Quitar uno de la lista", () -> remove(list));
+        link(l, "Editar mis vehículos", () -> { dialog.dismiss(); a.startActivity(new android.content.Intent(a, VehiculosActivity.class)); });
         dialog.show();
         dialog.getWindow().setBackgroundDrawable(new ColorDrawable(0));
     }
@@ -148,16 +147,5 @@ final class Picker {
         dias.add(p, van);
         Agenda.save(a, dias);
         close(p, van);
-    }
-
-    private void remove(List<Dias.Vehicle> list) {
-        String[] n = new String[list.size()];
-        for (int i = 0; i < n.length; i++) n[i] = name(list.get(i).plate).toString();
-        new AlertDialog.Builder(a).setTitle("¿Cuál quitas?").setItems(n, (d, i) -> {
-            dias.hide(list.get(i).plate);
-            Agenda.save(a, dias);
-            dialog.dismiss();
-            Toast.makeText(a, "Quitado de la lista. Los días apuntados se quedan.", Toast.LENGTH_LONG).show();
-        }).setNegativeButton("Cancelar", null).show();
     }
 }

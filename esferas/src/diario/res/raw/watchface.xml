@@ -44,7 +44,13 @@
 <ListOption id="0" displayName="tam_0" screenReaderText="tam_0" icon="ico_tam_0"/>
 <ListOption id="1" displayName="tam_1" screenReaderText="tam_1" icon="ico_tam_1"/>
 </ListConfiguration>
-<BooleanConfiguration id="arco" displayName="op_arco" defaultValue="TRUE"/>
+<ListConfiguration id="barra" displayName="op_barra" defaultValue="0">
+<ListOption id="0" displayName="barra_0" screenReaderText="barra_0" icon="ico_barra_0"/>
+<ListOption id="1" displayName="barra_1" screenReaderText="barra_1" icon="ico_barra_1"/>
+<ListOption id="2" displayName="barra_2" screenReaderText="barra_2" icon="ico_barra_2"/>
+<ListOption id="3" displayName="barra_3" screenReaderText="barra_3" icon="ico_barra_3"/>
+<ListOption id="4" displayName="barra_4" screenReaderText="barra_4" icon="ico_barra_4"/>
+</ListConfiguration>
 <BooleanConfiguration id="reposo" displayName="op_reposo" defaultValue="TRUE"/>
 </UserConfigurations>
 <Scene backgroundColor="#000000">
@@ -54,7 +60,7 @@
 <Fill color="[CONFIGURATION.fondo.0]"/>
 </Rectangle>
 </PartDraw>
-<Group name="g22" x="0" y="0" width="450" height="450">
+<Group name="g44" x="0" y="0" width="450" height="450">
 <ListConfiguration id="aguja">
 <ListOption id="0">
 <Group name="g1" x="0" y="0" width="450" height="450">
@@ -108,16 +114,16 @@
 <Font family="media" size="19" color="#B4BCC6"><Upper><Template>%s %s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/><Parameter expression="[MONTH_S]"/></Template></Upper></Font>
 </Text>
 </PartText>
-<Group name="g5" x="0" y="0" width="450" height="450">
+<Group name="g9" x="0" y="0" width="450" height="450">
 <PartDraw x="0" y="0" width="450" height="450" >
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-125" endAngle="125">
 <Stroke color="#3A4650" thickness="19.8" cap="BUTT"/>
 </Arc>
 </PartDraw>
-<Group name="g4" x="0" y="0" width="450" height="450">
-<BooleanConfiguration id="arco">
-<BooleanOption id="TRUE">
+<Group name="g8" x="0" y="0" width="450" height="450">
+<ListConfiguration id="barra">
+<ListOption id="0">
 <Group name="g3" x="0" y="0" width="450" height="450">
 <PartDraw x="0" y="0" width="450" height="450" >
 <Variant mode="AMBIENT" target="alpha" value="0"/>
@@ -128,8 +134,121 @@
 </Arc>
 </PartDraw>
 </Group>
-</BooleanOption>
-</BooleanConfiguration>
+</ListOption>
+<ListOption id="1">
+<Group name="g4" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Transform target="alpha" value="[STEP_COUNT] / 10000 &gt; 0.004 ? 255 : 0"/>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-125" endAngle="-124">
+<Stroke color="[CONFIGURATION.color.0]" thickness="19.8" cap="BUTT"/>
+<Transform target="endAngle" value="-125 + 250 * clamp([STEP_COUNT] / 10000, 0, 1)"/>
+</Arc>
+</PartDraw>
+</Group>
+</ListOption>
+<ListOption id="2">
+<Group name="g5" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-125" endAngle="125">
+<Stroke color="[CONFIGURATION.color.0]" thickness="19.8" cap="BUTT"/>
+</Arc>
+</PartDraw>
+</Group>
+</ListOption>
+<ListOption id="3">
+<Group name="g6" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-125.0" endAngle="125">
+<Stroke color="#53CF88" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-115.0" endAngle="125">
+<Stroke color="#60CE83" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-105.0" endAngle="125">
+<Stroke color="#6DCD7E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-95.0" endAngle="125">
+<Stroke color="#7ACC79" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-85.0" endAngle="125">
+<Stroke color="#88CB74" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-75.0" endAngle="125">
+<Stroke color="#95C970" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-65.0" endAngle="125">
+<Stroke color="#A2C86B" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-55.0" endAngle="125">
+<Stroke color="#B0C766" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-45.0" endAngle="125">
+<Stroke color="#BDC661" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-35.0" endAngle="125">
+<Stroke color="#CAC55C" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-25.0" endAngle="125">
+<Stroke color="#D7C358" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-15.0" endAngle="125">
+<Stroke color="#E5C253" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-5.0" endAngle="125">
+<Stroke color="#F2C14E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="5.0" endAngle="125">
+<Stroke color="#F3B84E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="15.0" endAngle="125">
+<Stroke color="#F4AE4E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="25.0" endAngle="125">
+<Stroke color="#F5A54E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="35.0" endAngle="125">
+<Stroke color="#F69C4E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="45.0" endAngle="125">
+<Stroke color="#F7934E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="55.0" endAngle="125">
+<Stroke color="#F8894E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="65.0" endAngle="125">
+<Stroke color="#F9804D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="75.0" endAngle="125">
+<Stroke color="#FA774D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="85.0" endAngle="125">
+<Stroke color="#FB6D4D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="95.0" endAngle="125">
+<Stroke color="#FC644D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="105.0" endAngle="125">
+<Stroke color="#FD5B4D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="115.0" endAngle="125">
+<Stroke color="#FE524D" thickness="19.8" cap="BUTT"/>
+</Arc>
+</PartDraw>
+</Group>
+</ListOption>
+<ListOption id="4">
+<Group name="g7" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Ellipse x="224.0" y="224.0" width="2.0" height="2.0">
+<Fill color="#000000"/>
+</Ellipse>
+</PartDraw>
+</Group>
+</ListOption>
+</ListConfiguration>
 </Group>
 <PartDraw x="0" y="0" width="450" height="450" >
 <Line startX="77.2" startY="328.5" endX="91.8" endY="318.2">
@@ -293,7 +412,7 @@
 <Font family="media" size="19" color="#B4BCC6"><Upper><Template>%s %s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/><Parameter expression="[MONTH_S]"/></Template></Upper></Font>
 </Text>
 </PartText>
-<Group name="g9" x="0" y="0" width="450" height="450">
+<Group name="g17" x="0" y="0" width="450" height="450">
 <PartDraw x="0" y="0" width="450" height="450" >
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-125" endAngle="125">
@@ -303,10 +422,10 @@
 <Stroke color="#FF4D4D" thickness="19.8" cap="BUTT"/>
 </Arc>
 </PartDraw>
-<Group name="g8" x="0" y="0" width="450" height="450">
-<BooleanConfiguration id="arco">
-<BooleanOption id="TRUE">
-<Group name="g7" x="0" y="0" width="450" height="450">
+<Group name="g16" x="0" y="0" width="450" height="450">
+<ListConfiguration id="barra">
+<ListOption id="0">
+<Group name="g11" x="0" y="0" width="450" height="450">
 <PartDraw x="0" y="0" width="450" height="450" >
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Transform target="alpha" value="[BATTERY_PERCENT] / 100 &gt; 0.004 ? 255 : 0"/>
@@ -316,8 +435,121 @@
 </Arc>
 </PartDraw>
 </Group>
-</BooleanOption>
-</BooleanConfiguration>
+</ListOption>
+<ListOption id="1">
+<Group name="g12" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Transform target="alpha" value="[BATTERY_PERCENT] / 100 &gt; 0.004 ? 255 : 0"/>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-125" endAngle="-124">
+<Stroke color="[CONFIGURATION.color.0]" thickness="19.8" cap="BUTT"/>
+<Transform target="endAngle" value="-125 + 250 * clamp([BATTERY_PERCENT] / 100, 0, 1)"/>
+</Arc>
+</PartDraw>
+</Group>
+</ListOption>
+<ListOption id="2">
+<Group name="g13" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-125" endAngle="125">
+<Stroke color="[CONFIGURATION.color.0]" thickness="19.8" cap="BUTT"/>
+</Arc>
+</PartDraw>
+</Group>
+</ListOption>
+<ListOption id="3">
+<Group name="g14" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-125.0" endAngle="125">
+<Stroke color="#53CF88" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-115.0" endAngle="125">
+<Stroke color="#60CE83" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-105.0" endAngle="125">
+<Stroke color="#6DCD7E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-95.0" endAngle="125">
+<Stroke color="#7ACC79" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-85.0" endAngle="125">
+<Stroke color="#88CB74" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-75.0" endAngle="125">
+<Stroke color="#95C970" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-65.0" endAngle="125">
+<Stroke color="#A2C86B" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-55.0" endAngle="125">
+<Stroke color="#B0C766" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-45.0" endAngle="125">
+<Stroke color="#BDC661" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-35.0" endAngle="125">
+<Stroke color="#CAC55C" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-25.0" endAngle="125">
+<Stroke color="#D7C358" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-15.0" endAngle="125">
+<Stroke color="#E5C253" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-5.0" endAngle="125">
+<Stroke color="#F2C14E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="5.0" endAngle="125">
+<Stroke color="#F3B84E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="15.0" endAngle="125">
+<Stroke color="#F4AE4E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="25.0" endAngle="125">
+<Stroke color="#F5A54E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="35.0" endAngle="125">
+<Stroke color="#F69C4E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="45.0" endAngle="125">
+<Stroke color="#F7934E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="55.0" endAngle="125">
+<Stroke color="#F8894E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="65.0" endAngle="125">
+<Stroke color="#F9804D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="75.0" endAngle="125">
+<Stroke color="#FA774D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="85.0" endAngle="125">
+<Stroke color="#FB6D4D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="95.0" endAngle="125">
+<Stroke color="#FC644D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="105.0" endAngle="125">
+<Stroke color="#FD5B4D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="115.0" endAngle="125">
+<Stroke color="#FE524D" thickness="19.8" cap="BUTT"/>
+</Arc>
+</PartDraw>
+</Group>
+</ListOption>
+<ListOption id="4">
+<Group name="g15" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Ellipse x="224.0" y="224.0" width="2.0" height="2.0">
+<Fill color="#000000"/>
+</Ellipse>
+</PartDraw>
+</Group>
+</ListOption>
+</ListConfiguration>
 </Group>
 <PartDraw x="0" y="0" width="450" height="450" >
 <Line startX="77.2" startY="328.5" endX="91.8" endY="318.2">
@@ -354,7 +586,7 @@
 <Stroke color="#FFFFFF" thickness="4.0" cap="ROUND"/>
 </Line>
 </PartDraw>
-<Group name="g6" x="0" y="0" width="450" height="450">
+<Group name="g10" x="0" y="0" width="450" height="450">
 <ListConfiguration id="tam">
 <ListOption id="0">
 <PartImage x="213" y="46" width="24" height="179" pivotX="0.5" pivotY="1.0" tintColor="[CONFIGURATION.color.0]">
@@ -481,7 +713,7 @@
 <Font family="media" size="19" color="#B4BCC6"><Upper><Template>%s %s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/><Parameter expression="[MONTH_S]"/></Template></Upper></Font>
 </Text>
 </PartText>
-<Group name="g13" x="0" y="0" width="450" height="450">
+<Group name="g25" x="0" y="0" width="450" height="450">
 <PartDraw x="0" y="0" width="450" height="450" >
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-125" endAngle="125">
@@ -491,10 +723,10 @@
 <Stroke color="#FF4D4D" thickness="19.8" cap="BUTT"/>
 </Arc>
 </PartDraw>
-<Group name="g12" x="0" y="0" width="450" height="450">
-<BooleanConfiguration id="arco">
-<BooleanOption id="TRUE">
-<Group name="g11" x="0" y="0" width="450" height="450">
+<Group name="g24" x="0" y="0" width="450" height="450">
+<ListConfiguration id="barra">
+<ListOption id="0">
+<Group name="g19" x="0" y="0" width="450" height="450">
 <PartDraw x="0" y="0" width="450" height="450" >
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Transform target="alpha" value="(round([HEART_RATE]) - 40) / 150 &gt; 0.004 ? 255 : 0"/>
@@ -504,8 +736,121 @@
 </Arc>
 </PartDraw>
 </Group>
-</BooleanOption>
-</BooleanConfiguration>
+</ListOption>
+<ListOption id="1">
+<Group name="g20" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Transform target="alpha" value="(round([HEART_RATE]) - 40) / 150 &gt; 0.004 ? 255 : 0"/>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-125" endAngle="-124">
+<Stroke color="[CONFIGURATION.color.0]" thickness="19.8" cap="BUTT"/>
+<Transform target="endAngle" value="-125 + 250 * clamp((round([HEART_RATE]) - 40) / 150, 0, 1)"/>
+</Arc>
+</PartDraw>
+</Group>
+</ListOption>
+<ListOption id="2">
+<Group name="g21" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-125" endAngle="125">
+<Stroke color="[CONFIGURATION.color.0]" thickness="19.8" cap="BUTT"/>
+</Arc>
+</PartDraw>
+</Group>
+</ListOption>
+<ListOption id="3">
+<Group name="g22" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-125.0" endAngle="125">
+<Stroke color="#53CF88" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-115.0" endAngle="125">
+<Stroke color="#60CE83" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-105.0" endAngle="125">
+<Stroke color="#6DCD7E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-95.0" endAngle="125">
+<Stroke color="#7ACC79" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-85.0" endAngle="125">
+<Stroke color="#88CB74" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-75.0" endAngle="125">
+<Stroke color="#95C970" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-65.0" endAngle="125">
+<Stroke color="#A2C86B" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-55.0" endAngle="125">
+<Stroke color="#B0C766" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-45.0" endAngle="125">
+<Stroke color="#BDC661" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-35.0" endAngle="125">
+<Stroke color="#CAC55C" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-25.0" endAngle="125">
+<Stroke color="#D7C358" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-15.0" endAngle="125">
+<Stroke color="#E5C253" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-5.0" endAngle="125">
+<Stroke color="#F2C14E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="5.0" endAngle="125">
+<Stroke color="#F3B84E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="15.0" endAngle="125">
+<Stroke color="#F4AE4E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="25.0" endAngle="125">
+<Stroke color="#F5A54E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="35.0" endAngle="125">
+<Stroke color="#F69C4E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="45.0" endAngle="125">
+<Stroke color="#F7934E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="55.0" endAngle="125">
+<Stroke color="#F8894E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="65.0" endAngle="125">
+<Stroke color="#F9804D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="75.0" endAngle="125">
+<Stroke color="#FA774D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="85.0" endAngle="125">
+<Stroke color="#FB6D4D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="95.0" endAngle="125">
+<Stroke color="#FC644D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="105.0" endAngle="125">
+<Stroke color="#FD5B4D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="115.0" endAngle="125">
+<Stroke color="#FE524D" thickness="19.8" cap="BUTT"/>
+</Arc>
+</PartDraw>
+</Group>
+</ListOption>
+<ListOption id="4">
+<Group name="g23" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Ellipse x="224.0" y="224.0" width="2.0" height="2.0">
+<Fill color="#000000"/>
+</Ellipse>
+</PartDraw>
+</Group>
+</ListOption>
+</ListConfiguration>
 </Group>
 <PartDraw x="0" y="0" width="450" height="450" >
 <Line startX="77.2" startY="328.5" endX="91.8" endY="318.2">
@@ -542,7 +887,7 @@
 <Stroke color="#FFFFFF" thickness="4.0" cap="ROUND"/>
 </Line>
 </PartDraw>
-<Group name="g10" x="0" y="0" width="450" height="450">
+<Group name="g18" x="0" y="0" width="450" height="450">
 <ListConfiguration id="tam">
 <ListOption id="0">
 <PartImage x="213" y="46" width="24" height="179" pivotX="0.5" pivotY="1.0" tintColor="[CONFIGURATION.color.0]">
@@ -669,17 +1014,17 @@
 <Font family="media" size="19" color="#B4BCC6"><Upper><Template>%s %s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/><Parameter expression="[MONTH_S]"/></Template></Upper></Font>
 </Text>
 </PartText>
-<Group name="g17" x="0" y="0" width="450" height="450">
+<Group name="g33" x="0" y="0" width="450" height="450">
 <PartDraw x="0" y="0" width="450" height="450" >
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-125" endAngle="125">
 <Stroke color="#3A4650" thickness="19.8" cap="BUTT"/>
 </Arc>
 </PartDraw>
-<Group name="g16" x="0" y="0" width="450" height="450">
-<BooleanConfiguration id="arco">
-<BooleanOption id="TRUE">
-<Group name="g15" x="0" y="0" width="450" height="450">
+<Group name="g32" x="0" y="0" width="450" height="450">
+<ListConfiguration id="barra">
+<ListOption id="0">
+<Group name="g27" x="0" y="0" width="450" height="450">
 <PartDraw x="0" y="0" width="450" height="450" >
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Transform target="alpha" value="[SECOND] / 60 &gt; 0.004 ? 255 : 0"/>
@@ -689,8 +1034,121 @@
 </Arc>
 </PartDraw>
 </Group>
-</BooleanOption>
-</BooleanConfiguration>
+</ListOption>
+<ListOption id="1">
+<Group name="g28" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Transform target="alpha" value="[SECOND] / 60 &gt; 0.004 ? 255 : 0"/>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-125" endAngle="-124">
+<Stroke color="[CONFIGURATION.color.0]" thickness="19.8" cap="BUTT"/>
+<Transform target="endAngle" value="-125 + 250 * clamp([SECOND] / 60, 0, 1)"/>
+</Arc>
+</PartDraw>
+</Group>
+</ListOption>
+<ListOption id="2">
+<Group name="g29" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-125" endAngle="125">
+<Stroke color="[CONFIGURATION.color.0]" thickness="19.8" cap="BUTT"/>
+</Arc>
+</PartDraw>
+</Group>
+</ListOption>
+<ListOption id="3">
+<Group name="g30" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-125.0" endAngle="125">
+<Stroke color="#53CF88" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-115.0" endAngle="125">
+<Stroke color="#60CE83" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-105.0" endAngle="125">
+<Stroke color="#6DCD7E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-95.0" endAngle="125">
+<Stroke color="#7ACC79" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-85.0" endAngle="125">
+<Stroke color="#88CB74" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-75.0" endAngle="125">
+<Stroke color="#95C970" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-65.0" endAngle="125">
+<Stroke color="#A2C86B" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-55.0" endAngle="125">
+<Stroke color="#B0C766" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-45.0" endAngle="125">
+<Stroke color="#BDC661" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-35.0" endAngle="125">
+<Stroke color="#CAC55C" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-25.0" endAngle="125">
+<Stroke color="#D7C358" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-15.0" endAngle="125">
+<Stroke color="#E5C253" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-5.0" endAngle="125">
+<Stroke color="#F2C14E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="5.0" endAngle="125">
+<Stroke color="#F3B84E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="15.0" endAngle="125">
+<Stroke color="#F4AE4E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="25.0" endAngle="125">
+<Stroke color="#F5A54E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="35.0" endAngle="125">
+<Stroke color="#F69C4E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="45.0" endAngle="125">
+<Stroke color="#F7934E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="55.0" endAngle="125">
+<Stroke color="#F8894E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="65.0" endAngle="125">
+<Stroke color="#F9804D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="75.0" endAngle="125">
+<Stroke color="#FA774D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="85.0" endAngle="125">
+<Stroke color="#FB6D4D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="95.0" endAngle="125">
+<Stroke color="#FC644D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="105.0" endAngle="125">
+<Stroke color="#FD5B4D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="115.0" endAngle="125">
+<Stroke color="#FE524D" thickness="19.8" cap="BUTT"/>
+</Arc>
+</PartDraw>
+</Group>
+</ListOption>
+<ListOption id="4">
+<Group name="g31" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Ellipse x="224.0" y="224.0" width="2.0" height="2.0">
+<Fill color="#000000"/>
+</Ellipse>
+</PartDraw>
+</Group>
+</ListOption>
+</ListConfiguration>
 </Group>
 <PartDraw x="0" y="0" width="450" height="450" >
 <Line startX="77.2" startY="328.5" endX="91.8" endY="318.2">
@@ -727,7 +1185,7 @@
 <Stroke color="#FFFFFF" thickness="4.0" cap="ROUND"/>
 </Line>
 </PartDraw>
-<Group name="g14" x="0" y="0" width="450" height="450">
+<Group name="g26" x="0" y="0" width="450" height="450">
 <ListConfiguration id="tam">
 <ListOption id="0">
 <PartImage x="213" y="46" width="24" height="179" pivotX="0.5" pivotY="1.0" tintColor="[CONFIGURATION.color.0]">
@@ -805,13 +1263,140 @@
 </Group>
 </ListOption>
 <ListOption id="4">
-<Group name="g21" x="0" y="0" width="450" height="450">
+<Group name="g43" x="0" y="0" width="450" height="450">
 <PartDraw x="0" y="0" width="450" height="450" >
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-125" endAngle="125">
 <Stroke color="#3A4650" thickness="19.8" cap="BUTT"/>
 </Arc>
 </PartDraw>
+<Group name="g42" x="0" y="0" width="450" height="450">
+<ListConfiguration id="barra">
+<ListOption id="0">
+<Group name="g37" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-125" endAngle="-124">
+<Stroke color="[CONFIGURATION.color.0]" thickness="19.8" cap="BUTT"/>
+<Transform target="endAngle" value="-124.9 + 249.9 * ([HOUR_0_11] + [MINUTE] / 60) / 12"/>
+</Arc>
+</PartDraw>
+</Group>
+</ListOption>
+<ListOption id="1">
+<Group name="g38" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-125" endAngle="-124">
+<Stroke color="[CONFIGURATION.color.0]" thickness="19.8" cap="BUTT"/>
+<Transform target="endAngle" value="-124.9 + 249.9 * [MINUTE] / 60"/>
+</Arc>
+</PartDraw>
+</Group>
+</ListOption>
+<ListOption id="2">
+<Group name="g39" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-125" endAngle="125">
+<Stroke color="[CONFIGURATION.color.0]" thickness="19.8" cap="BUTT"/>
+</Arc>
+</PartDraw>
+</Group>
+</ListOption>
+<ListOption id="3">
+<Group name="g40" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-125.0" endAngle="125">
+<Stroke color="#53CF88" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-115.0" endAngle="125">
+<Stroke color="#60CE83" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-105.0" endAngle="125">
+<Stroke color="#6DCD7E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-95.0" endAngle="125">
+<Stroke color="#7ACC79" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-85.0" endAngle="125">
+<Stroke color="#88CB74" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-75.0" endAngle="125">
+<Stroke color="#95C970" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-65.0" endAngle="125">
+<Stroke color="#A2C86B" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-55.0" endAngle="125">
+<Stroke color="#B0C766" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-45.0" endAngle="125">
+<Stroke color="#BDC661" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-35.0" endAngle="125">
+<Stroke color="#CAC55C" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-25.0" endAngle="125">
+<Stroke color="#D7C358" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-15.0" endAngle="125">
+<Stroke color="#E5C253" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-5.0" endAngle="125">
+<Stroke color="#F2C14E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="5.0" endAngle="125">
+<Stroke color="#F3B84E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="15.0" endAngle="125">
+<Stroke color="#F4AE4E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="25.0" endAngle="125">
+<Stroke color="#F5A54E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="35.0" endAngle="125">
+<Stroke color="#F69C4E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="45.0" endAngle="125">
+<Stroke color="#F7934E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="55.0" endAngle="125">
+<Stroke color="#F8894E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="65.0" endAngle="125">
+<Stroke color="#F9804D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="75.0" endAngle="125">
+<Stroke color="#FA774D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="85.0" endAngle="125">
+<Stroke color="#FB6D4D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="95.0" endAngle="125">
+<Stroke color="#FC644D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="105.0" endAngle="125">
+<Stroke color="#FD5B4D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="115.0" endAngle="125">
+<Stroke color="#FE524D" thickness="19.8" cap="BUTT"/>
+</Arc>
+</PartDraw>
+</Group>
+</ListOption>
+<ListOption id="4">
+<Group name="g41" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Ellipse x="224.0" y="224.0" width="2.0" height="2.0">
+<Fill color="#000000"/>
+</Ellipse>
+</PartDraw>
+</Group>
+</ListOption>
+</ListConfiguration>
+</Group>
 <PartDraw x="0" y="0" width="450" height="450" >
 <Line startX="77.2" startY="328.5" endX="91.8" endY="318.2">
 <Stroke color="#FFFFFF" thickness="4.0" cap="ROUND"/>
@@ -981,10 +1566,10 @@
 <Font family="media" size="15" color="#B4BCC6"><Upper><Template>%s<Parameter expression="[MONTH_S]"/></Template></Upper></Font>
 </Text>
 </PartText>
-<Group name="g20" x="0" y="0" width="450" height="450">
+<Group name="g36" x="0" y="0" width="450" height="450">
 <BooleanConfiguration id="reposo">
 <BooleanOption id="TRUE">
-<Group name="g18" x="0" y="0" width="450" height="450">
+<Group name="g34" x="0" y="0" width="450" height="450">
 <Variant mode="AMBIENT" target="alpha" value="150"/>
 <PartImage x="210" y="296" width="30" height="30" tintColor="[CONFIGURATION.color.0]">
 <Image resource="pasos"/>
@@ -997,7 +1582,7 @@
 </Group>
 </BooleanOption>
 <BooleanOption id="FALSE">
-<Group name="g19" x="0" y="0" width="450" height="450">
+<Group name="g35" x="0" y="0" width="450" height="450">
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <PartImage x="210" y="296" width="30" height="30" tintColor="[CONFIGURATION.color.0]">
 <Image resource="pasos"/>
@@ -1081,17 +1666,17 @@
 <Font family="media" size="19" color="#B4BCC6"><Upper><Template>%s %s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/><Parameter expression="[MONTH_S]"/></Template></Upper></Font>
 </Text>
 </PartText>
-<Group name="g36" x="0" y="0" width="450" height="450">
+<Group name="g62" x="0" y="0" width="450" height="450">
 <PartDraw x="0" y="0" width="450" height="450" >
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-125" endAngle="125">
 <Stroke color="#3A4650" thickness="19.8" cap="BUTT"/>
 </Arc>
 </PartDraw>
-<Group name="g31" x="0" y="0" width="450" height="450">
-<BooleanConfiguration id="arco">
-<BooleanOption id="TRUE">
-<Group name="g30" x="0" y="0" width="450" height="450">
+<Group name="g57" x="0" y="0" width="450" height="450">
+<ListConfiguration id="barra">
+<ListOption id="0">
+<Group name="g52" x="0" y="0" width="450" height="450">
 <PartDraw x="0" y="0" width="450" height="450" >
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Transform target="alpha" value="(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN])) &gt; 0.004 ? 255 : 0"/>
@@ -1101,8 +1686,121 @@
 </Arc>
 </PartDraw>
 </Group>
-</BooleanOption>
-</BooleanConfiguration>
+</ListOption>
+<ListOption id="1">
+<Group name="g53" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Transform target="alpha" value="(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN])) &gt; 0.004 ? 255 : 0"/>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-125" endAngle="-124">
+<Stroke color="[CONFIGURATION.color.0]" thickness="19.8" cap="BUTT"/>
+<Transform target="endAngle" value="-125 + 250 * clamp((([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN])), 0, 1)"/>
+</Arc>
+</PartDraw>
+</Group>
+</ListOption>
+<ListOption id="2">
+<Group name="g54" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-125" endAngle="125">
+<Stroke color="[CONFIGURATION.color.0]" thickness="19.8" cap="BUTT"/>
+</Arc>
+</PartDraw>
+</Group>
+</ListOption>
+<ListOption id="3">
+<Group name="g55" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-125.0" endAngle="125">
+<Stroke color="#53CF88" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-115.0" endAngle="125">
+<Stroke color="#60CE83" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-105.0" endAngle="125">
+<Stroke color="#6DCD7E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-95.0" endAngle="125">
+<Stroke color="#7ACC79" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-85.0" endAngle="125">
+<Stroke color="#88CB74" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-75.0" endAngle="125">
+<Stroke color="#95C970" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-65.0" endAngle="125">
+<Stroke color="#A2C86B" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-55.0" endAngle="125">
+<Stroke color="#B0C766" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-45.0" endAngle="125">
+<Stroke color="#BDC661" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-35.0" endAngle="125">
+<Stroke color="#CAC55C" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-25.0" endAngle="125">
+<Stroke color="#D7C358" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-15.0" endAngle="125">
+<Stroke color="#E5C253" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-5.0" endAngle="125">
+<Stroke color="#F2C14E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="5.0" endAngle="125">
+<Stroke color="#F3B84E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="15.0" endAngle="125">
+<Stroke color="#F4AE4E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="25.0" endAngle="125">
+<Stroke color="#F5A54E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="35.0" endAngle="125">
+<Stroke color="#F69C4E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="45.0" endAngle="125">
+<Stroke color="#F7934E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="55.0" endAngle="125">
+<Stroke color="#F8894E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="65.0" endAngle="125">
+<Stroke color="#F9804D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="75.0" endAngle="125">
+<Stroke color="#FA774D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="85.0" endAngle="125">
+<Stroke color="#FB6D4D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="95.0" endAngle="125">
+<Stroke color="#FC644D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="105.0" endAngle="125">
+<Stroke color="#FD5B4D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="115.0" endAngle="125">
+<Stroke color="#FE524D" thickness="19.8" cap="BUTT"/>
+</Arc>
+</PartDraw>
+</Group>
+</ListOption>
+<ListOption id="4">
+<Group name="g56" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Ellipse x="224.0" y="224.0" width="2.0" height="2.0">
+<Fill color="#000000"/>
+</Ellipse>
+</PartDraw>
+</Group>
+</ListOption>
+</ListConfiguration>
 </Group>
 <PartDraw x="0" y="0" width="450" height="450" >
 <Line startX="77.2" startY="328.5" endX="91.8" endY="318.2">
@@ -1139,7 +1837,7 @@
 <Stroke color="#FFFFFF" thickness="4.0" cap="ROUND"/>
 </Line>
 </PartDraw>
-<Group name="g29" x="0" y="0" width="450" height="450">
+<Group name="g51" x="0" y="0" width="450" height="450">
 <ListConfiguration id="tam">
 <ListOption id="0">
 <PartImage x="213" y="46" width="24" height="179" pivotX="0.5" pivotY="1.0" tintColor="[CONFIGURATION.color.0]">
@@ -1162,7 +1860,7 @@
 <Expression name="c2">[COMPLICATION.RANGED_VALUE_MAX] &gt;= 1000</Expression>
 </Expressions>
 <Compare expression="c0">
-<Group name="g32" x="0" y="0" width="450" height="450">
+<Group name="g58" x="0" y="0" width="450" height="450">
 <PartDraw x="0" y="0" width="450" height="450" >
 <Ellipse x="224.0" y="224.0" width="2.0" height="2.0">
 <Fill color="#000000"/>
@@ -1171,7 +1869,7 @@
 </Group>
 </Compare>
 <Compare expression="c1">
-<Group name="g33" x="0" y="0" width="450" height="450">
+<Group name="g59" x="0" y="0" width="450" height="450">
 <PartText x="61" y="266" width="59" height="27">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="normal" size="21" color="#FFFFFF"><Template>%s<Parameter expression="round(([COMPLICATION.RANGED_VALUE_MIN] + ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) * 0 / 5) / 1000)"/></Template></Font>
@@ -1205,7 +1903,7 @@
 </Group>
 </Compare>
 <Compare expression="c2">
-<Group name="g34" x="0" y="0" width="450" height="450">
+<Group name="g60" x="0" y="0" width="450" height="450">
 <PartText x="61" y="266" width="59" height="27">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="normal" size="21" color="#FFFFFF"><Template>%s,%s<Parameter expression="floor(([COMPLICATION.RANGED_VALUE_MIN] + ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) * 0 / 5) / 1000)"/><Parameter expression="floor((([COMPLICATION.RANGED_VALUE_MIN] + ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) * 0 / 5) % 1000) / 100)"/></Template></Font>
@@ -1239,7 +1937,7 @@
 </Group>
 </Compare>
 <Default>
-<Group name="g35" x="0" y="0" width="450" height="450">
+<Group name="g61" x="0" y="0" width="450" height="450">
 <PartText x="61" y="266" width="59" height="27">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="normal" size="21" color="#FFFFFF"><Template>%s<Parameter expression="round(([COMPLICATION.RANGED_VALUE_MIN] + ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]) * 0 / 5))"/></Template></Font>
@@ -1292,14 +1990,14 @@
 <Expression name="c0">[COMPLICATION.MONOCHROMATIC_IMAGE] != null</Expression>
 </Expressions>
 <Compare expression="c0">
-<Group name="g25" x="0" y="0" width="450" height="450">
+<Group name="g47" x="0" y="0" width="450" height="450">
 <PartImage x="210" y="184" width="30" height="30" tintColor="[CONFIGURATION.color.0]">
 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
 </PartImage>
 </Group>
 </Compare>
 <Default>
-<Group name="g26" x="0" y="0" width="450" height="450">
+<Group name="g48" x="0" y="0" width="450" height="450">
 <PartDraw x="0" y="0" width="450" height="450" >
 <Ellipse x="224.0" y="224.0" width="2.0" height="2.0">
 <Fill color="#12161A"/>
@@ -1318,7 +2016,7 @@
 <Expression name="c0">[COMPLICATION.TITLE] != null</Expression>
 </Expressions>
 <Compare expression="c0">
-<Group name="g27" x="0" y="0" width="450" height="450">
+<Group name="g49" x="0" y="0" width="450" height="450">
 <PartText x="183" y="249" width="83" height="21">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="texto" size="16" color="#B4BCC6"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
@@ -1327,7 +2025,7 @@
 </Group>
 </Compare>
 <Default>
-<Group name="g28" x="0" y="0" width="450" height="450">
+<Group name="g50" x="0" y="0" width="450" height="450">
 <PartDraw x="0" y="0" width="450" height="450" >
 <Ellipse x="224.0" y="224.0" width="2.0" height="2.0">
 <Fill color="#12161A"/>
@@ -1401,17 +2099,17 @@
 <Font family="media" size="19" color="#B4BCC6"><Upper><Template>%s %s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/><Parameter expression="[MONTH_S]"/></Template></Upper></Font>
 </Text>
 </PartText>
-<Group name="g48" x="0" y="0" width="450" height="450">
+<Group name="g78" x="0" y="0" width="450" height="450">
 <PartDraw x="0" y="0" width="450" height="450" >
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-125" endAngle="125">
 <Stroke color="#3A4650" thickness="19.8" cap="BUTT"/>
 </Arc>
 </PartDraw>
-<Group name="g43" x="0" y="0" width="450" height="450">
-<BooleanConfiguration id="arco">
-<BooleanOption id="TRUE">
-<Group name="g42" x="0" y="0" width="450" height="450">
+<Group name="g73" x="0" y="0" width="450" height="450">
+<ListConfiguration id="barra">
+<ListOption id="0">
+<Group name="g68" x="0" y="0" width="450" height="450">
 <PartDraw x="0" y="0" width="450" height="450" >
 <Variant mode="AMBIENT" target="alpha" value="0"/>
 <Transform target="alpha" value="(([COMPLICATION.GOAL_PROGRESS_VALUE] - 0) / ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] - 0)) &gt; 0.004 ? 255 : 0"/>
@@ -1421,8 +2119,121 @@
 </Arc>
 </PartDraw>
 </Group>
-</BooleanOption>
-</BooleanConfiguration>
+</ListOption>
+<ListOption id="1">
+<Group name="g69" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Transform target="alpha" value="(([COMPLICATION.GOAL_PROGRESS_VALUE] - 0) / ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] - 0)) &gt; 0.004 ? 255 : 0"/>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-125" endAngle="-124">
+<Stroke color="[CONFIGURATION.color.0]" thickness="19.8" cap="BUTT"/>
+<Transform target="endAngle" value="-125 + 250 * clamp((([COMPLICATION.GOAL_PROGRESS_VALUE] - 0) / ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] - 0)), 0, 1)"/>
+</Arc>
+</PartDraw>
+</Group>
+</ListOption>
+<ListOption id="2">
+<Group name="g70" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-125" endAngle="125">
+<Stroke color="[CONFIGURATION.color.0]" thickness="19.8" cap="BUTT"/>
+</Arc>
+</PartDraw>
+</Group>
+</ListOption>
+<ListOption id="3">
+<Group name="g71" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-125.0" endAngle="125">
+<Stroke color="#53CF88" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-115.0" endAngle="125">
+<Stroke color="#60CE83" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-105.0" endAngle="125">
+<Stroke color="#6DCD7E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-95.0" endAngle="125">
+<Stroke color="#7ACC79" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-85.0" endAngle="125">
+<Stroke color="#88CB74" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-75.0" endAngle="125">
+<Stroke color="#95C970" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-65.0" endAngle="125">
+<Stroke color="#A2C86B" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-55.0" endAngle="125">
+<Stroke color="#B0C766" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-45.0" endAngle="125">
+<Stroke color="#BDC661" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-35.0" endAngle="125">
+<Stroke color="#CAC55C" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-25.0" endAngle="125">
+<Stroke color="#D7C358" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-15.0" endAngle="125">
+<Stroke color="#E5C253" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="-5.0" endAngle="125">
+<Stroke color="#F2C14E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="5.0" endAngle="125">
+<Stroke color="#F3B84E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="15.0" endAngle="125">
+<Stroke color="#F4AE4E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="25.0" endAngle="125">
+<Stroke color="#F5A54E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="35.0" endAngle="125">
+<Stroke color="#F69C4E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="45.0" endAngle="125">
+<Stroke color="#F7934E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="55.0" endAngle="125">
+<Stroke color="#F8894E" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="65.0" endAngle="125">
+<Stroke color="#F9804D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="75.0" endAngle="125">
+<Stroke color="#FA774D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="85.0" endAngle="125">
+<Stroke color="#FB6D4D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="95.0" endAngle="125">
+<Stroke color="#FC644D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="105.0" endAngle="125">
+<Stroke color="#FD5B4D" thickness="19.8" cap="BUTT"/>
+</Arc>
+<Arc centerX="225.0" centerY="225.0" width="388.5" height="388.5" startAngle="115.0" endAngle="125">
+<Stroke color="#FE524D" thickness="19.8" cap="BUTT"/>
+</Arc>
+</PartDraw>
+</Group>
+</ListOption>
+<ListOption id="4">
+<Group name="g72" x="0" y="0" width="450" height="450">
+<PartDraw x="0" y="0" width="450" height="450" >
+<Ellipse x="224.0" y="224.0" width="2.0" height="2.0">
+<Fill color="#000000"/>
+</Ellipse>
+</PartDraw>
+</Group>
+</ListOption>
+</ListConfiguration>
 </Group>
 <PartDraw x="0" y="0" width="450" height="450" >
 <Line startX="77.2" startY="328.5" endX="91.8" endY="318.2">
@@ -1459,7 +2270,7 @@
 <Stroke color="#FFFFFF" thickness="4.0" cap="ROUND"/>
 </Line>
 </PartDraw>
-<Group name="g41" x="0" y="0" width="450" height="450">
+<Group name="g67" x="0" y="0" width="450" height="450">
 <ListConfiguration id="tam">
 <ListOption id="0">
 <PartImage x="213" y="46" width="24" height="179" pivotX="0.5" pivotY="1.0" tintColor="[CONFIGURATION.color.0]">
@@ -1482,7 +2293,7 @@
 <Expression name="c2">[COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] &gt;= 1000</Expression>
 </Expressions>
 <Compare expression="c0">
-<Group name="g44" x="0" y="0" width="450" height="450">
+<Group name="g74" x="0" y="0" width="450" height="450">
 <PartDraw x="0" y="0" width="450" height="450" >
 <Ellipse x="224.0" y="224.0" width="2.0" height="2.0">
 <Fill color="#000000"/>
@@ -1491,7 +2302,7 @@
 </Group>
 </Compare>
 <Compare expression="c1">
-<Group name="g45" x="0" y="0" width="450" height="450">
+<Group name="g75" x="0" y="0" width="450" height="450">
 <PartText x="61" y="266" width="59" height="27">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="normal" size="21" color="#FFFFFF"><Template>%s<Parameter expression="round((0 + ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] - 0) * 0 / 5) / 1000)"/></Template></Font>
@@ -1525,7 +2336,7 @@
 </Group>
 </Compare>
 <Compare expression="c2">
-<Group name="g46" x="0" y="0" width="450" height="450">
+<Group name="g76" x="0" y="0" width="450" height="450">
 <PartText x="61" y="266" width="59" height="27">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="normal" size="21" color="#FFFFFF"><Template>%s,%s<Parameter expression="floor((0 + ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] - 0) * 0 / 5) / 1000)"/><Parameter expression="floor(((0 + ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] - 0) * 0 / 5) % 1000) / 100)"/></Template></Font>
@@ -1559,7 +2370,7 @@
 </Group>
 </Compare>
 <Default>
-<Group name="g47" x="0" y="0" width="450" height="450">
+<Group name="g77" x="0" y="0" width="450" height="450">
 <PartText x="61" y="266" width="59" height="27">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="normal" size="21" color="#FFFFFF"><Template>%s<Parameter expression="round((0 + ([COMPLICATION.GOAL_PROGRESS_TARGET_VALUE] - 0) * 0 / 5))"/></Template></Font>
@@ -1612,14 +2423,14 @@
 <Expression name="c0">[COMPLICATION.MONOCHROMATIC_IMAGE] != null</Expression>
 </Expressions>
 <Compare expression="c0">
-<Group name="g37" x="0" y="0" width="450" height="450">
+<Group name="g63" x="0" y="0" width="450" height="450">
 <PartImage x="210" y="184" width="30" height="30" tintColor="[CONFIGURATION.color.0]">
 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
 </PartImage>
 </Group>
 </Compare>
 <Default>
-<Group name="g38" x="0" y="0" width="450" height="450">
+<Group name="g64" x="0" y="0" width="450" height="450">
 <PartDraw x="0" y="0" width="450" height="450" >
 <Ellipse x="224.0" y="224.0" width="2.0" height="2.0">
 <Fill color="#12161A"/>
@@ -1638,7 +2449,7 @@
 <Expression name="c0">[COMPLICATION.TITLE] != null</Expression>
 </Expressions>
 <Compare expression="c0">
-<Group name="g39" x="0" y="0" width="450" height="450">
+<Group name="g65" x="0" y="0" width="450" height="450">
 <PartText x="183" y="249" width="83" height="21">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="texto" size="16" color="#B4BCC6"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
@@ -1647,7 +2458,7 @@
 </Group>
 </Compare>
 <Default>
-<Group name="g40" x="0" y="0" width="450" height="450">
+<Group name="g66" x="0" y="0" width="450" height="450">
 <PartDraw x="0" y="0" width="450" height="450" >
 <Ellipse x="224.0" y="224.0" width="2.0" height="2.0">
 <Fill color="#12161A"/>
@@ -1670,7 +2481,7 @@
 <Expression name="c1">[COMPLICATION.TITLE] != null</Expression>
 </Expressions>
 <Compare expression="c0">
-<Group name="g49" x="0" y="0" width="450" height="450">
+<Group name="g79" x="0" y="0" width="450" height="450">
 <PartImage x="27" y="1" width="24" height="24" tintColor="[CONFIGURATION.color.1]">
 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
 </PartImage>
@@ -1682,7 +2493,7 @@
 </Group>
 </Compare>
 <Compare expression="c1">
-<Group name="g50" x="0" y="0" width="450" height="450">
+<Group name="g80" x="0" y="0" width="450" height="450">
 <PartText x="0" y="4" width="77" height="21">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="media" size="16" color="[CONFIGURATION.color.1]"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
@@ -1696,7 +2507,7 @@
 </Group>
 </Compare>
 <Default>
-<Group name="g51" x="0" y="0" width="450" height="450">
+<Group name="g81" x="0" y="0" width="450" height="450">
 <PartText x="0" y="10" width="77" height="28">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="media" size="22" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
@@ -1713,7 +2524,7 @@
 <Expression name="c1">[COMPLICATION.TITLE] != null</Expression>
 </Expressions>
 <Compare expression="c0">
-<Group name="g49" x="0" y="0" width="450" height="450">
+<Group name="g79" x="0" y="0" width="450" height="450">
 <PartImage x="27" y="1" width="24" height="24" tintColor="[CONFIGURATION.color.1]">
 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
 </PartImage>
@@ -1725,7 +2536,7 @@
 </Group>
 </Compare>
 <Compare expression="c1">
-<Group name="g50" x="0" y="0" width="450" height="450">
+<Group name="g80" x="0" y="0" width="450" height="450">
 <PartText x="0" y="4" width="77" height="21">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="media" size="16" color="[CONFIGURATION.color.1]"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
@@ -1739,7 +2550,7 @@
 </Group>
 </Compare>
 <Default>
-<Group name="g51" x="0" y="0" width="450" height="450">
+<Group name="g81" x="0" y="0" width="450" height="450">
 <PartText x="0" y="10" width="77" height="28">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="media" size="22" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
@@ -1771,7 +2582,7 @@
 <Expression name="c1">[COMPLICATION.TITLE] != null</Expression>
 </Expressions>
 <Compare expression="c0">
-<Group name="g52" x="0" y="0" width="450" height="450">
+<Group name="g82" x="0" y="0" width="450" height="450">
 <PartImage x="27" y="1" width="24" height="24" tintColor="[CONFIGURATION.color.1]">
 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
 </PartImage>
@@ -1783,7 +2594,7 @@
 </Group>
 </Compare>
 <Compare expression="c1">
-<Group name="g53" x="0" y="0" width="450" height="450">
+<Group name="g83" x="0" y="0" width="450" height="450">
 <PartText x="0" y="4" width="77" height="21">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="media" size="16" color="[CONFIGURATION.color.1]"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
@@ -1797,7 +2608,7 @@
 </Group>
 </Compare>
 <Default>
-<Group name="g54" x="0" y="0" width="450" height="450">
+<Group name="g84" x="0" y="0" width="450" height="450">
 <PartText x="0" y="10" width="77" height="28">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="media" size="22" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
@@ -1814,7 +2625,7 @@
 <Expression name="c1">[COMPLICATION.TITLE] != null</Expression>
 </Expressions>
 <Compare expression="c0">
-<Group name="g52" x="0" y="0" width="450" height="450">
+<Group name="g82" x="0" y="0" width="450" height="450">
 <PartImage x="27" y="1" width="24" height="24" tintColor="[CONFIGURATION.color.1]">
 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
 </PartImage>
@@ -1826,7 +2637,7 @@
 </Group>
 </Compare>
 <Compare expression="c1">
-<Group name="g53" x="0" y="0" width="450" height="450">
+<Group name="g83" x="0" y="0" width="450" height="450">
 <PartText x="0" y="4" width="77" height="21">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="media" size="16" color="[CONFIGURATION.color.1]"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
@@ -1840,7 +2651,7 @@
 </Group>
 </Compare>
 <Default>
-<Group name="g54" x="0" y="0" width="450" height="450">
+<Group name="g84" x="0" y="0" width="450" height="450">
 <PartText x="0" y="10" width="77" height="28">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="media" size="22" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
@@ -1861,13 +2672,13 @@
 </PartImage>
 </Complication>
 <Complication type="EMPTY">
-<Group name="g63" x="0" y="0" width="450" height="450">
+<Group name="g93" x="0" y="0" width="450" height="450">
 <Condition>
 <Expressions>
 <Expression name="c0">[WEATHER.IS_AVAILABLE]</Expression>
 </Expressions>
 <Compare expression="c0">
-<Group name="g61" x="0" y="0" width="450" height="450">
+<Group name="g91" x="0" y="0" width="450" height="450">
 <Condition>
 <Expressions>
 <Expression name="c0">([WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8) &amp;&amp; ![WEATHER.IS_DAY]</Expression>
@@ -1877,42 +2688,42 @@
 <Expression name="c4">[WEATHER.CONDITION] == 9</Expression>
 </Expressions>
 <Compare expression="c0">
-<Group name="g55" x="0" y="0" width="450" height="450">
+<Group name="g85" x="0" y="0" width="450" height="450">
 <PartImage x="25" y="-1" width="28" height="28" tintColor="#C9D6F2">
 <Image resource="luna"/>
 </PartImage>
 </Group>
 </Compare>
 <Compare expression="c1">
-<Group name="g56" x="0" y="0" width="450" height="450">
+<Group name="g86" x="0" y="0" width="450" height="450">
 <PartImage x="25" y="-1" width="28" height="28" tintColor="#F2C14E">
 <Image resource="sol"/>
 </PartImage>
 </Group>
 </Compare>
 <Compare expression="c2">
-<Group name="g57" x="0" y="0" width="450" height="450">
+<Group name="g87" x="0" y="0" width="450" height="450">
 <PartImage x="25" y="-1" width="28" height="28" tintColor="#6FB1FF">
 <Image resource="lluvia"/>
 </PartImage>
 </Group>
 </Compare>
 <Compare expression="c3">
-<Group name="g58" x="0" y="0" width="450" height="450">
+<Group name="g88" x="0" y="0" width="450" height="450">
 <PartImage x="25" y="-1" width="28" height="28" tintColor="#FFFFFF">
 <Image resource="nieve"/>
 </PartImage>
 </Group>
 </Compare>
 <Compare expression="c4">
-<Group name="g59" x="0" y="0" width="450" height="450">
+<Group name="g89" x="0" y="0" width="450" height="450">
 <PartImage x="25" y="-1" width="28" height="28" tintColor="#F2C14E">
 <Image resource="tormenta"/>
 </PartImage>
 </Group>
 </Compare>
 <Default>
-<Group name="g60" x="0" y="0" width="450" height="450">
+<Group name="g90" x="0" y="0" width="450" height="450">
 <PartImage x="25" y="-1" width="28" height="28" tintColor="#C3CAD2">
 <Image resource="nube"/>
 </PartImage>
@@ -1927,7 +2738,7 @@
 </Group>
 </Compare>
 <Default>
-<Group name="g62" x="0" y="0" width="450" height="450">
+<Group name="g92" x="0" y="0" width="450" height="450">
 <PartImage x="25" y="-1" width="28" height="28" tintColor="#7B858F">
 <Image resource="nube"/>
 </PartImage>
@@ -1953,7 +2764,7 @@
 <Expression name="c1">[COMPLICATION.TITLE] != null</Expression>
 </Expressions>
 <Compare expression="c0">
-<Group name="g64" x="0" y="0" width="450" height="450">
+<Group name="g94" x="0" y="0" width="450" height="450">
 <PartImage x="27" y="1" width="24" height="24" tintColor="[CONFIGURATION.color.1]">
 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
 </PartImage>
@@ -1965,7 +2776,7 @@
 </Group>
 </Compare>
 <Compare expression="c1">
-<Group name="g65" x="0" y="0" width="450" height="450">
+<Group name="g95" x="0" y="0" width="450" height="450">
 <PartText x="0" y="4" width="77" height="21">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="media" size="16" color="[CONFIGURATION.color.1]"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
@@ -1979,7 +2790,7 @@
 </Group>
 </Compare>
 <Default>
-<Group name="g66" x="0" y="0" width="450" height="450">
+<Group name="g96" x="0" y="0" width="450" height="450">
 <PartText x="0" y="10" width="77" height="28">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="media" size="22" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
@@ -1996,7 +2807,7 @@
 <Expression name="c1">[COMPLICATION.TITLE] != null</Expression>
 </Expressions>
 <Compare expression="c0">
-<Group name="g64" x="0" y="0" width="450" height="450">
+<Group name="g94" x="0" y="0" width="450" height="450">
 <PartImage x="27" y="1" width="24" height="24" tintColor="[CONFIGURATION.color.1]">
 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
 </PartImage>
@@ -2008,7 +2819,7 @@
 </Group>
 </Compare>
 <Compare expression="c1">
-<Group name="g65" x="0" y="0" width="450" height="450">
+<Group name="g95" x="0" y="0" width="450" height="450">
 <PartText x="0" y="4" width="77" height="21">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="media" size="16" color="[CONFIGURATION.color.1]"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font>
@@ -2022,7 +2833,7 @@
 </Group>
 </Compare>
 <Default>
-<Group name="g66" x="0" y="0" width="450" height="450">
+<Group name="g96" x="0" y="0" width="450" height="450">
 <PartText x="0" y="10" width="77" height="28">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="media" size="22" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font>
@@ -2043,10 +2854,10 @@
 </PartImage>
 </Complication>
 </ComplicationSlot>
-<Group name="g24" x="0" y="0" width="450" height="450">
+<Group name="g46" x="0" y="0" width="450" height="450">
 <BooleanConfiguration id="reposo">
 <BooleanOption id="FALSE">
-<Group name="g23" x="0" y="0" width="450" height="450">
+<Group name="g45" x="0" y="0" width="450" height="450">
 <PartDraw x="0" y="0" width="450" height="450" alpha="0">
 <Variant mode="AMBIENT" target="alpha" value="255"/>
 <Rectangle x="99.1" y="375.7" width="251.8" height="74.3">

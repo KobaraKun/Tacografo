@@ -303,6 +303,12 @@ def turnos():
     comprueba('widget, esta noche', any(x.startswith('Esta noche: Faro Completo') for x, _, _ in nodos()))
     fecha('011715002027'); jornada(9); comprueba('pregunta otro día', busca('¿Qué llevas hoy?')); sh('input keyevent KEYCODE_BACK'); time.sleep(1); comprueba('sin cuadrante', texto_en_pantalla('^Falta el cuadrante de esa semana')); subir(); foto('13-previsto')
     fecha('011412002027'); sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); sh('input keyevent KEYCODE_HOME'); time.sleep(3); foto('14-widget-libre'); comprueba('widget en día libre', any(x.startswith('Vuelves el sábado') for x, _, _ in nodos()))
+    print('Mis vehiculos')
+    sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); pestana('Más'); toca('Mis vehículos'); comprueba('la lista', texto_en_pantalla('^BCD 1234$|^XYZ$')); foto('15-vehiculos')
+    toca('XYZ'); foto('15b-ficha'); toca('XYZ', False); sh('input keyevent KEYCODE_MOVE_END'); [sh('input keyevent KEYCODE_DEL') for _ in range(3)]; [(sh(f'input text {x}'), time.sleep(.6)) for x in 'xyw']
+    sh('input keyevent KEYCODE_BACK'); time.sleep(1); toca('Camión'); toca('2ª Faro y Hotel Ribera'); foto('15c-cambiado'); toca('Guardar'); comprueba('matrícula cambiada', texto_en_pantalla('^XYW$') and texto_en_pantalla('^El de siempre en 2ª Faro y Hotel Ribera$')); foto('15d-lista')
+    toca('Añadir vehículo'); toca('Las letras o entera', False); [(sh(f'input text {x}'), time.sleep(.6)) for x in 'fgh']; sh('input keyevent KEYCODE_BACK'); time.sleep(1); toca('Furgón'); toca('Guardar'); comprueba('añadido', texto_en_pantalla('^FGH$'))
+    subir(); toca('XYW'); toca('Quitar de la lista'); toca('Quitar', False); comprueba('quitado', not texto_en_pantalla('^XYW$')); sh('input keyevent KEYCODE_BACK')
     print('Empezar sin abrir la app')
     fecha('011207002027'); jornada(0, abierta=False); sh('input keyevent KEYCODE_HOME'); time.sleep(2)
     aviso = lambda: '¿Qué llevas hoy?' in sh(f'dumpsys notification --noredact | grep "android.title"')

@@ -36,7 +36,12 @@
     <string name="op_tam">Tamaño de la aguja</string>
     <string name="tam_0">Pequeña</string>
     <string name="tam_1">Grande</string>
-    <string name="op_arco">Arco de color</string>
+    <string name="op_barra">Barra</string>
+    <string name="barra_0">Se llena con la hora</string>
+    <string name="barra_1">Se llena con los minutos</string>
+    <string name="barra_2">Entera, de tu color</string>
+    <string name="barra_3">De verde a rojo</string>
+    <string name="barra_4">Gris</string>
     <string name="op_reposo">Funciones en reposo</string>
     <string name="hueco_0">Dato izquierda</string>
     <string name="hueco_1">Dato centro</string>

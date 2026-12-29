@@ -185,7 +185,7 @@ public class MainActivity extends Activity {
         item(g, "Alarma", "Cuánto suena, cada cuánto se repite y probarla", LINK, this::alarmSettings);
         item(g, "Comprobar que los avisos funcionan", "Con el móvil bloqueado, como de verdad", LINK, () -> startActivity(new android.content.Intent(this, CheckActivity.class)));
         g = group("Mis datos");
-        item(g, "Mis vehículos", "Añadir o quitar camiones y furgones", LINK, () -> Picker.show(this, "Mis vehículos", "", "", null, true, (p, v) -> { shown = ""; refresh(); }));
+        item(g, "Mis vehículos", "Añadir, cambiar o quitar camiones y furgones", LINK, () -> startActivity(new android.content.Intent(this, VehiculosActivity.class)));
         item(g, "Servicios y horas de salida", "La hora, el furgón y el vehículo de siempre", LINK, () -> rota(true));
         g = group("App");
         item(g, "Buscar actualización", "Tienes la versión 1." + Update.current(this), LINK, () -> {
