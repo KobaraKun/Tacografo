@@ -18,8 +18,12 @@ def nodos():
         sh('rm -f /sdcard/u.xml; uiautomator dump /sdcard/u.xml')
         x = sh('cat /sdcard/u.xml')
         if '<hierarchy' in x:
-            try: return [(n.get('text') or '', n.get('content-desc') or '', [int(v) for v in re.findall(r'\d+', n.get('bounds'))])
-                         for n in ET.fromstring(x[x.index('<?xml'):]).iter('node')]
+            try:
+                l = [(n.get('text') or '', n.get('content-desc') or '', [int(v) for v in re.findall(r'\d+', n.get('bounds'))])
+                     for n in ET.fromstring(x[x.index('<?xml'):]).iter('node')]
+                w = [b for t, _, b in l if t == 'Wait'] if any(t.endswith("isn't responding") and 'Descansos' not in t for t, _, _ in l) else []
+                if not w: return l
+                b = w[0]; sh(f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}'); print('  (el Android virtual se ha atascado)'); time.sleep(3)  # su pantalla de inicio, no la app
             except ET.ParseError: pass
         time.sleep(1)
     raise SystemExit('No se puede leer la pantalla')
