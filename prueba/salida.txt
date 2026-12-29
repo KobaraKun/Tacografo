@@ -1,99 +1,14 @@
 Performing Streamed Install
 Success
 
-
-Stopping: es.tacografo.descansos
-Starting: Intent { cmp=es.tacografo.descansos/.PruebaLector (has extras) }
+Foto del cuadrante
+  bien: foto en el móvil
+Starting: Intent { act=android.intent.action.SEND typ=image/jpeg flg=0x1 cmp=es.tacografo.descansos/.CuadranteActivity (has extras) }
 Status: ok
 LaunchState: COLD
-Activity: es.tacografo.descansos/.PruebaLector
-TotalTime: 1651
-WaitTime: 1692
+Activity: es.tacografo.descansos/.CuadranteActivity
+TotalTime: 2873
+WaitTime: 2936
 Complete
 
-
-Stopping: es.tacografo.descansos
-Starting: Intent { cmp=es.tacografo.descansos/.PruebaLector (has extras) }
-Status: ok
-LaunchState: COLD
-Activity: es.tacografo.descansos/.PruebaLector
-TotalTime: 1230
-WaitTime: 1232
-Complete
-
---------- beginning of main
-empieza cuadrante-a.jpg
-== cuadrante-a.jpg ADRIAN ms 25648 palabras 255
-ADRIAN 2027-01-04 R4: Mar-Sendero Norte | Mar-Sendero Norte | Mar-Sendero Norte | Mar-Sendero Norte | Mar-Sendero Norte | LIBRE | LIBRE | 
-ADRIAN 2027-01-11 R1: 2ª Faro y Hotel Ribera | 1ª Faro y Molino | 2ª Faro y Hotel Ribera | LIBRE | LIBRE | 2ª Faro y Hotel Ribera | Faro Completo | 
-== cuadrante-a.jpg Bruno ms 22517 palabras 255
-Bruno 2027-01-04 R2: 1ª Faro y Molino | LIBRE | LIBRE | 2ª Faro y Hotel Ribera | 2ª Faro y Hotel Ribera | 1ª Faro y Molino | LIBRE | 
-Bruno 2027-01-11 R3: Naranjo | 2ª Faro y Hotel Ribera | 1ª Faro y Molino | 1ª Faro y Molino | 1ª Faro y Molino | Pequeños Norte | LIBRE | 
-== cuadrante-a.jpg mateo ms 16083 palabras 255
-mateo 2027-01-04 R3: Naranjo | 2ª Faro y Hotel Ribera | 1ª Faro y Molino | 1ª Faro y Molino | 1ª Faro y Molino | Pequeños Norte | LIBRE | 
-mateo 2027-01-11 R4: Mar-Sendero Norte | Mar-Sendero Norte | Mar-Sendero Norte | Mar-Sendero Norte | Mar-Sendero Norte | LIBRE | LIBRE | 
-== cuadrante-a.jpg CARLOS ms 14054 palabras 255
-CARLOS 2027-01-04 R1: 2ª Faro y Hotel Ribera | 1ª Faro y Molino | 2ª Faro y Hotel Ribera | LIBRE | LIBRE | 2ª Faro y Hotel Ribera | Faro Completo | 
-CARLOS 2027-01-11 R2: 1ª Faro y Molino | LIBRE | LIBRE | 2ª Faro y Hotel Ribera | 2ª Faro y Hotel Ribera | 1ª Faro y Molino | LIBRE | 
-== cuadrante-a.jpg PABLO ms 12423 palabras 255
-PABLO 2027-01-04 R: ?? | ?? | ?? | ?? | ?? | CAP | ?? | 
-PABLO 2027-01-11 R: ?? | ?? | ?? | ?? | ?? | CAP | ?? | 
-== cuadrante-a.jpg NICO ms 12897 palabras 255
-NICO 2027-01-04 R2 NARANJO: LIBRE | Naranjo | Naranjo | Naranjo | Naranjo | Naranjo | LIBRE | 
-NICO 2027-01-11 R2 NARANJO: LIBRE | Naranjo | Naranjo | Naranjo | Naranjo | Naranjo | LIBRE | 
-== cuadrante-a.jpg IVAN ms 13318 palabras 255
-IVAN 2027-01-04 R4 NORTE: Norte | Norte | Norte | LIBREVacaciones | LIBREVacaciones | LIBRE | LIBRE | 
-IVAN 2027-01-11 R4 NORTE: Norte | Norte | Norte | LIBREVacaciones | LIBREVacaciones | LIBRE | LIBRE | 
-empieza cuadrante-b.jpg
-== cuadrante-b.jpg ADRIAN ms 14383 palabras 267
-ADRIAN 2026-12-21 R2: 1ª Faro y Molino | LIBRE | LIBRE | 2ª Faro y Hotel Ribera | LIBRE | 1ª Faro y Molino | LIBRE | 
-ADRIAN 2026-12-28 R3: Naranjo | 2ª Faro y Hotel Ribera | 1ª Faro y Molino | 1ª Faro y Molino | 1ª Faro y Molino | Pequeños Norte | LIBRE | 
-== cuadrante-b.jpg Bruno ms 14708 palabras 267
-Bruno 2026-12-21 R4: Mar Sendero Norte | Mar Sendero Norte | Mar Sendero Norte | Mar Sendero Norte | Mar Sendero Norte | LIBRE | LIBRE | 
-Bruno 2026-12-28 R1: 2ª Faro y Hotel Ribera | 1ª Faro y Molino | 2ª Faro y Hotel Ribera | LIBRE | LIBRE | 2ª Faro y Hotel Ribera | Faro Completo | 
-== cuadrante-b.jpg mateo ms 14498 palabras 267
-mateo 2026-12-21 R1: 2ª Faro y Hotel Ribera | 1ª Faro y Molino | 2ª Faro y Hotel Ribera | LIBRE | LIBRE | 2ª Faro y Hotel Ribera | Faro Completo | 
-mateo 2026-12-28 R2: 1ª Faro y Molino | LIBRE | LIBRE | 2ª Faro y Hotel Ribera | 2ª Faro y Hotel Ribera | 1ª Faro y Molino | LIBRE | 
-== cuadrante-b.jpg CARLOS ms 14136 palabras 267
-CARLOS 2026-12-21 R3: Naranjo | 2ª Faro y Hotel Ribera | 1ª Faro y Molino | 1ª Faro y Molino | 1ª Faro y Molino | Pequeños Norte | LIBRE | 
-CARLOS 2026-12-28 R4: Mar Sendero Norte | Mar Sendero Norte | Mar Sendero Norte | Mar Sendero Norte | Mar Sendero Norte | LIBRE | LIBRE | 
-== cuadrante-b.jpg PABLO ms 13366 palabras 267
-PABLO 2026-12-21 R: ?? | ?? | ?? | ?? | ?? | CAP | ?? | 
-PABLO 2026-12-28 R: ?? | ?? | ?? | ?? | ?? | CAP | ?? | 
-== cuadrante-b.jpg NICO ms 13198 palabras 267
-NICO 2026-12-21 R2 NARANJO: LIBRE | Naranjo | Naranjo | Naranjo | Naranjo | Naranjo | LIBRE | 
-NICO 2026-12-28 R2 NARANJO: LIBRE | Naranjo | Naranjo | Naranjo | Naranjo | Naranjo | LIBRE | 
-== cuadrante-b.jpg IVAN ms 12677 palabras 267
-IVAN 2026-12-21 R4 NORTE: Norte | Norte | Norte | LIBREVacaciones | LIBREVacaciones | LIBRE | LIBRE | 
-IVAN 2026-12-28 R4 NORTE: Norte | Norte | Norte | LIBREVacaciones | LIBREVacaciones | LIBRE | LIBRE | 
-
-) node, yielding 3 partitions for the whole graph.
-12-29 12:08:28.935  6172  6624 I tflite  : Replacing 44 out of 46 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 3 partitions for the whole graph.
-12-29 12:08:29.593  6172  6624 I tflite  : Replacing 44 out of 46 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 3 partitions for the whole graph.
-12-29 12:08:30.186  6172  6624 I tflite  : Replacing 44 out of 46 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 3 partitions for the whole graph.
-12-29 12:08:30.801  6172  6624 I tflite  : Replacing 44 out of 46 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 3 partitions for the whole graph.
-12-29 12:08:36.781  6172  6625 I tflite  : Replacing 44 out of 46 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 3 partitions for the whole graph.
-12-29 12:08:37.368  6172  6625 I tflite  : Replacing 44 out of 46 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 3 partitions for the whole graph.
-12-29 12:08:37.964  6172  6625 I tflite  : Replacing 44 out of 46 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 3 partitions for the whole graph.
-12-29 12:08:38.635  6172  6625 I tflite  : Replacing 44 out of 46 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 3 partitions for the whole graph.
-12-29 12:08:39.237  6172  6625 I tflite  : Replacing 44 out of 46 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 3 partitions for the whole graph.
-
-cierres False 
-total 27800
--rw-r--r-- 1 runner runner 28462722 Dec 29 12:03 mobile-debug.apk
--rw-r--r-- 1 runner runner      411 Dec 29 12:03 output-metadata.json
-11626128  Stored 11626128   0% 1981-01-01 01:01 373295b5  lib/x86_64/libmlkit_google_ocr_pipeline.so
-11064544  Stored 11064544   0% 1981-01-01 01:01 5a02f1b7  lib/arm64-v8a/libmlkit_google_ocr_pipeline.so
- 9434000  Defl:N  3567082  62% 1981-01-01 01:01 fce2c8d5  classes.dex
-  404460  Stored   404460   0% 1981-01-01 01:01 fd248471  resources.arsc
-  340760  Stored   340760   0% 1981-01-01 01:01 9e027a15  assets/mlkit-google-ocr-models/taser/detector/rpn_text_detector_mobile_space_to_depth_quantized_mbv2_v1.tflite
-  315520  Stored   315520   0% 1981-01-01 01:01 394e5f6d  assets/mlkit-google-ocr-models/gocr/gocr_models/line_recognition_legacy_mobile/tflite_langid.tflite
-  309568  Defl:N   188106  39% 1981-01-01 01:01 56d84482  assets/mlkit-google-ocr-models/gocr/gocr_models/line_recognition_legacy_mobile/Latn_ctc/optical/lstm_model.fb
-  270376  Defl:N   133844  51% 1981-01-01 01:01 f8cd2e62  classes3.dex
-  129612  Stored   129612   0% 1981-01-01 01:01 8c83cb60  assets/mlkit-google-ocr-models/gocr/layout/line_clustering_custom_ops/model.tflite
-  161448  Defl:N   123253  24% 1981-01-01 01:01 437c9c5c  assets/mlkit-google-ocr-models/taser/segmenter/tflite_script_detector_0.3.lstm_model
-  114384  Stored   114384   0% 1981-01-01 01:01 2c61a068  assets/mlkit-google-ocr-models/gocr/layout/line_splitting_custom_ops/model.tflite
-  137128  Defl:N    41153  70% 1981-01-01 01:01 8c82c5a0  classes2.dex
-mobile/build/intermediates/merged_manifests/debug/processDebugManifest/AndroidManifest.xml:0
-mobile/build/intermediates/merged_manifest/debug/processDebugMainManifest/AndroidManifest.xml:0
-
+FALLO en dos semanas: 
