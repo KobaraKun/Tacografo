@@ -166,6 +166,9 @@ public final class Engine {
 
     public static final class Status {
         public boolean empty;
+        /** Hoy va con furgon, sin tacografo: lo pone quien dibuja, no cambia ninguna cuenta. */
+        public boolean van;
+        public String name() { return van && act == WORK ? "Trabajo y furgón" : NAMES[act]; }
         public int act; public long actStart, elapsed;
         public long cont, dayDrive, dayLimit, dayStart, weekDrive, fortDrive;
         public boolean first15, split;

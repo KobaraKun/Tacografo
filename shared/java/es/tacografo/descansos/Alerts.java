@@ -235,6 +235,7 @@ public class Alerts extends BroadcastReceiver {
         long now = System.currentTimeMillis();
         Engine.Status s = Engine.compute(Store.real(c), now, ZoneId.systemDefault(), Store.settled(c, false));
         if (!s.empty) Engine.planMarks(s, Store.plan(c, Store.real(c), s, now, false), Store.nextName(c, s, now, false));
+        s.van = Store.van(c, s, now, false) == 1;
         showNow(c, s);
         Esfera.update(c);
         AlarmManager am = c.getSystemService(AlarmManager.class);
@@ -266,7 +267,7 @@ public class Alerts extends BroadcastReceiver {
         // Mueve la barra cada 5 min, sin despertar el movil si esta dormido.
         am.set(AlarmManager.RTC, System.currentTimeMillis() + 5 * Engine.MIN, tick);
         Notification.Builder b = base(c, CH_NOW)
-                .setContentTitle(s.pauseDone ? "Descanso · pausa hecha" : Engine.NAMES[s.act])
+                .setContentTitle(s.pauseDone ? "Descanso · pausa hecha" : s.name())
                 .setContentText(s.mainLabel.replace("Empezar descanso", "Descanso")
                         + (s.complete ? " desde las " : s.over ? " · era a las " : s.goal || s.mainLabel.startsWith("Límite") ? " a las " : " antes de las ")
                         + Engine.clock(s.mainAt))
@@ -274,8 +275,8 @@ public class Alerts extends BroadcastReceiver {
         long total = s.mainAt - s.mainFrom, done = System.currentTimeMillis() - s.mainFrom;
         b.setProgress(1000, total <= 0 ? 1000 : (int) Math.max(0, Math.min(1000, done * 1000 / total)), false);
         for (int type : new int[]{Engine.DRIVE, Engine.REST, Engine.WORK, Engine.AVAIL})
-            if (type != s.act) b.addAction(new Notification.Action.Builder(Icon.createWithResource(c, ICONS[type]),
-                    Engine.NAMES[type], self(c, SWITCH, 10 + type, type)).build());
+            if (type != s.act && !(s.van && (type == Engine.DRIVE || type == Engine.AVAIL))) b.addAction(new Notification.Action.Builder(Icon.createWithResource(c, ICONS[type]),
+                    s.van && type == Engine.WORK ? "Trabajo y furgón" : Engine.NAMES[type], self(c, SWITCH, 10 + type, type)).build());
         if (s.mainAt > System.currentTimeMillis())
             b.setWhen(s.mainAt).setShowWhen(true).setUsesChronometer(true).setChronometerCountDown(true);
         manager(c).notify(ID_NOW, icon(c, b, Store.real(c), System.currentTimeMillis()).build());

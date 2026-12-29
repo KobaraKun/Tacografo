@@ -41,9 +41,23 @@ public class TurnosTest {
         t.on(m).minute = 333;
         t.merge(week(m, "4", "Mar", "", "Mar", "Mar", "Mar", "", "")); eq("se queda la hora", t.minute(t.on(m)), 333); eq("cambia el martes", t.on(m.plusDays(1)).free, true);
         String[] x = t.exits(m.plusDays(8), z).split("\n");
-        eq("primera salida", x[0], m.plusDays(7).atTime(7, 0).atZone(z).toInstant().toEpochMilli() + "|1|1|0|2ª Faro");
-        eq("salta los libres", x[3], m.plusDays(12).atTime(5, 0).atZone(z).toInstant().toEpochMilli() + "|1|1|0|1ª Faro");
-        eq("prevista sin hora", x[5], m.plusDays(14).atStartOfDay(z).toInstant().toEpochMilli() + "|0|2|1|");
+        eq("primera salida", x[0], m.plusDays(7).atTime(7, 0).atZone(z).toInstant().toEpochMilli() + "|1|1|0|2ª Faro|0");
+        eq("salta los libres", x[3], m.plusDays(12).atTime(5, 0).atZone(z).toInstant().toEpochMilli() + "|1|1|0|1ª Faro|0");
+        eq("prevista sin hora", x[5], m.plusDays(14).atStartOfDay(z).toInstant().toEpochMilli() + "|0|2|1||0");
+        // Noche anterior: el lunes del cuadrante sale el domingo; a las 0:10 ya es el lunes. Y furgon, con cambio de un solo dia.
+        Turnos v = new Turnos();
+        v.merge(week(m, "4", "Mar", "Mar", "Noche", "Mar", "Mar", "", ""));
+        Turnos.Hours q = v.services.get("Noche"), f = v.services.get("Mar");
+        q.normal = 23 * 60 + 30; q.before = true; f.normal = 420; f.van = true;
+        v.on(m.plusDays(1)).van = 0;
+        v = Turnos.parse(v.days(), v.services());
+        eq("la noche antes", v.start(v.on(m.plusDays(2))), m.plusDays(1).atTime(23, 30)); eq("de quien es la noche", v.at(m.plusDays(1).atTime(23, 10)).service, "Noche");
+        eq("furgon", v.van(v.on(m)), true); eq("ese dia camion", v.van(v.on(m.plusDays(1))), false); eq("noche en camion", v.van(v.on(m.plusDays(2))), false);
+        x = v.exits(m, z).split("\n"); eq("furgon 1", x[0].endsWith("|Mar|1"), true); eq("furgon cambiado 2", x[1].endsWith("|Mar|2"), true); eq("camion 0", x[2].endsWith("|Noche|0"), true);
+        eq("sale el martes", x[2].split("\\|")[0], m.plusDays(1).atTime(23, 30).atZone(z).toInstant().toEpochMilli() + "");
+        v.on(m.plusDays(2)).minute = 10; eq("a las 0:10 es el mismo dia", v.start(v.on(m.plusDays(2))), m.plusDays(2).atTime(0, 10));
+        v.merge(week(m, "4", "Mar", "Mar", "Noche", "Mar", "Mar", "", "")); eq("el cambio se queda", v.van(v.on(m.plusDays(1))), false);
+        eq("formato de la 1.34", Turnos.parse("2027-01-04|4|0|-1|Mar", "420|-1|Mar").minute(Turnos.parse("2027-01-04|4|0|-1|Mar", "420|-1|Mar").on(m)), 420);
         eq("basura", Turnos.parse("x|y\n\n2027-99-99|1|0|-1|a", "a|b|c").days.size(), 0);
         eq("mismo servicio", Cuadrante.same("1ª Faro y Molino", "1a Faro y Mollno"), true); eq("otro numero", Cuadrante.same("1ª Faro y Molino", "2ª Faro y Molino"), false); eq("otro servicio", Cuadrante.same("Norte", "Pequeños Norte"), false);
         for (String s : new String[]{"1a Faro", "1° Faro", "1º Faro", "19 Faro", "1 Faro", "1ª Faro"}) eq("ordinal " + s, Cuadrante.tidy(s), "1ª Faro");

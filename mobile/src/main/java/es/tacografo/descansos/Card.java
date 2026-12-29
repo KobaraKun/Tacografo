@@ -17,8 +17,15 @@ final class Card {
     static final class Result {
         List<Engine.Ev> events = new ArrayList<>();
         int days; boolean crew;
+        List<Vehicle> vehicles = new ArrayList<>();
         /** Desde aqui la tarjeta ya no sabe nada. */
         long end;
+    }
+
+    /** Un camion usado con la tarjeta puesta, de cuando a cuando. */
+    static final class Vehicle {
+        final long first, last; final String plate;
+        Vehicle(long first, long last, String plate) { this.first = first; this.last = last; this.plate = plate; }
     }
 
     private static final class Day {
@@ -48,19 +55,39 @@ final class Card {
 
     Result readAll(long now, Progress p) throws IOException {
         TreeMap<Long, Day> days = new TreeMap<>();
+        TreeMap<Long, Vehicle> used = new TreeMap<>();
         boolean any = false;
         for (byte[] app : APPS) {
             if (!select(4, app)) continue;
             if (!select(2, new byte[]{5, 1})) continue;
-            byte[] id = read(0, 7);
+            byte[] id = read(0, 9);
             if (id[0] != 1) throw new IOException("Esta tarjeta no es de conductor");
             any = true;
             if (!select(2, new byte[]{5, 4})) continue;
             activities(u16(id, 5), now - Engine.KEEP, days, p);
+            // La matricula es un extra: si esta parte no se deja leer, lo demas vale igual.
+            try { if (select(2, new byte[]{5, 5})) vehicles(u16(id, 7), app[1] == 'T' ? 31 : 48, now - Engine.KEEP, used); }
+            catch (IOException ignored) { }
         }
         if (!any) throw new IOException("No parece una tarjeta de tacógrafo");
         if (days.isEmpty()) throw new IOException("La tarjeta no tiene actividades de los últimos 56 días");
-        return build(new ArrayList<>(days.values()));
+        Result r = build(new ArrayList<>(days.values()));
+        for (Vehicle v : used.values()) // la del camion en el que sigue la tarjeta aun no tiene final
+            r.vehicles.add(v == used.lastEntry().getValue() && v.last <= v.first ? new Vehicle(v.first, Math.max(v.first, r.end), v.plate) : v);
+        return r;
+    }
+
+    /** Fichas de km (3+3), primer y ultimo uso (4+4), pais (1), matricula (1+13) y contador (2); en la 2.ª generacion, tambien el bastidor (17). */
+    private void vehicles(int count, int size, long from, TreeMap<Long, Vehicle> out) throws IOException {
+        int pos = u16(read(0, 2), 0);
+        if (count < 1 || pos >= count) return;
+        for (int n = 0; n < count; n++, pos = Math.floorMod(pos - 1, count)) {
+            byte[] b = read(2 + pos * size, 29);
+            long first = ((long) u16(b, 6) << 16 | u16(b, 8)) * 1000, last = ((long) u16(b, 10) << 16 | u16(b, 12)) * 1000;
+            if (first == 0 || first == 0xFFFFFFFFL * 1000 || Math.max(first, last) < from) return;
+            String plate = new String(b, 16, 13, java.nio.charset.StandardCharsets.ISO_8859_1).replaceAll("[^\\p{L}\\p{N} -]", " ").replaceAll("\\s+", " ").trim();
+            if (!plate.isEmpty()) out.put(first, new Vehicle(first, last == 0xFFFFFFFFL * 1000 ? first : Math.max(first, last), plate));
+        }
     }
 
     /** El fichero es circular: se recorre desde el dia mas reciente hacia atras, leyendo solo lo necesario. */
@@ -146,7 +173,31 @@ final class Card {
             l.remove(tail);
             l.add(new Engine.Ev(atEnd.type, tail.start, atEnd.crew));
         }
-        return Engine.normalize(l);
+        return Engine.normalize(fill(Engine.normalize(l), Engine.normalize(local)));
+    }
+
+    /** Dias sin tarjeta entre dos con ella, como los de furgon: si en la app se marco trabajo, vale lo marcado. Si no, queda el hueco. */
+    private static List<Engine.Ev> fill(List<Engine.Ev> l, List<Engine.Ev> local) {
+        List<Engine.Ev> out = new ArrayList<>();
+        for (int i = 0; i < l.size(); i++) {
+            Engine.Ev u = l.get(i);
+            out.add(u);
+            if (u.type != Engine.UNKNOWN || i + 1 == l.size()) continue;
+            long end = l.get(i + 1).start;
+            Engine.Ev at = null, next = null;
+            boolean work = false;
+            List<Engine.Ev> in = new ArrayList<>();
+            for (Engine.Ev e : local) {
+                if (e.start <= u.start) at = e;
+                else if (e.start < end) { if (next == null) next = e; in.add(e); work |= e.type != Engine.REST && e.type != Engine.UNKNOWN; }
+            }
+            if (!work) continue;
+            // Si en la app el fin de la jornada anterior se marco un poco tarde, manda la tarjeta: ya se descansaba.
+            boolean late = at != null && at.type != Engine.REST && next.type == Engine.REST && next.start - u.start < Engine.H;
+            out.set(out.size() - 1, at == null ? u : new Engine.Ev(late ? Engine.REST : at.type, u.start, at.crew));
+            out.addAll(in);
+        }
+        return out;
     }
 
     static List<Engine.Ev> gapsAsRest(List<Engine.Ev> in) {

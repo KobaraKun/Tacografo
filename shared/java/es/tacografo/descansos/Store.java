@@ -98,6 +98,8 @@ final class Store {
         long at; String name = "", route = "";
         /** Sin hora puesta (at es el inicio del dia), supuesta por el giro de las rutas, sacada del cuadrante. */
         boolean untimed, expected, auto;
+        /** 0: camion; 1: furgon, sin tacografo; 2: suele ser furgon, pero ese dia va con camion. */
+        int van;
     }
 
     /** null si no se sabe. En el reloj, "salidas" llega del movil. */
@@ -111,7 +113,7 @@ final class Store {
             long from = open ? Math.max(now, s.dayStart + 5 * Engine.H) : now;
             java.time.LocalDate day = java.time.Instant.ofEpochMilli(open ? s.dayStart : now).atZone(z).toLocalDate();
             for (String x : prefs(c).getString("salidas", "").split("\n")) {
-                String[] p = x.split("\\|", 5);
+                String[] p = x.split("\\|", 6);
                 if (p.length < 5) continue;
                 long at = Long.parseLong(p[0]);
                 java.time.LocalDate d = java.time.Instant.ofEpochMilli(at).atZone(z).toLocalDate();
@@ -126,6 +128,28 @@ final class Store {
         e.at = chosen;
         e.name = exitName(c, trial);
         return e;
+    }
+
+    /** La salida del cuadrante a la que corresponde la jornada en marcha o, descansando, la de hoy; null si no hay. */
+    static Exit current(Context c, Engine.Status s, long now) {
+        long ref = !s.empty && s.dayStart >= 0 ? s.dayStart : now;
+        Exit e = null;
+        for (String x : prefs(c).getString("salidas", "").split("\n")) {
+            String[] p = x.split("\\|", 6);
+            if (p.length < 6) continue;
+            long at = Long.parseLong(p[0]);
+            if (at > ref + 5 * Engine.H || at <= ref - 20 * Engine.H || e != null && at < e.at) continue;
+            e = new Exit();
+            e.at = at; e.untimed = p[1].equals("0"); e.route = p[2]; e.name = p[4]; e.auto = true;
+            e.van = Integer.parseInt(p[5]);
+        }
+        return e;
+    }
+
+    /** Como va hoy, segun el cuadrante (ver Exit.van). Con conduccion ya marcada manda lo marcado. */
+    static int van(Context c, Engine.Status s, long now, boolean trial) {
+        Exit e = trial ? null : current(c, s, now);
+        return e == null || e.van == 1 && (s.act == Engine.DRIVE || s.act == Engine.AVAIL) && !s.empty ? 0 : e.van;
     }
 
     static Engine.Plan plan(Context c, List<Engine.Ev> l, Engine.Status s, long now, boolean trial) {
