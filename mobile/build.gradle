@@ -16,7 +16,10 @@ android {
             storePassword System.getenv('FIRMA_PASS'); keyAlias 'app'; keyPassword System.getenv('FIRMA_PASS')
         }
     }
-    buildTypes { release { signingConfig signingConfigs.propia; minifyEnabled false } }
+    buildTypes {
+        release { signingConfig signingConfigs.propia; minifyEnabled false; ndk { abiFilters 'arm64-v8a' } }
+        debug { ndk { abiFilters 'arm64-v8a', 'x86_64' } }
+    }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     sourceSets { main { java.srcDir '../shared/java'; res.srcDir '../shared/res' } }
     lint { checkReleaseBuilds false }
@@ -25,4 +28,5 @@ android {
 dependencies {
     implementation 'com.google.android.gms:play-services-wearable:18.2.0'
     implementation 'androidx.core:core:1.13.1'
+    implementation 'com.google.mlkit:text-recognition:16.0.1' // lee la foto del cuadrante en el movil, con el modelo dentro
 }
