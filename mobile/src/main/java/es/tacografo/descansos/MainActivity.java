@@ -171,6 +171,7 @@ public class MainActivity extends Activity {
         main.addView(link("Mi cuadrante", LINK, () -> rota(false)));
         main.addView(link("+ Añadir actividad pasada", LINK, this::addPast));
         main.addView(link("Leer tarjeta de conductor", LINK, this::readCard));
+        main.addView(link("Probar el tacógrafo por Bluetooth", LINK, () -> startActivity(new android.content.Intent(this, TacoActivity.class))));
         page.addView(main);
 
         trialLink = link("Modo prueba", LINK, () -> new AlertDialog.Builder(this).setTitle("Modo prueba")
@@ -659,7 +660,7 @@ public class MainActivity extends Activity {
         if (x == null) { verdict("Esa hora ya ha pasado. Toca para elegir otra.", RingView.DIM); return; }
         int color = x.level == Engine.Plan.GOOD ? green : x.level == Engine.Plan.REDUCED ? amber : RingView.ALERT;
         String total = Engine.hm(x.total, false), late = x.earliest < 0 ? "Este descanso empieza fuera de plazo."
-                : "No salgas antes de las " + hour(x.earliest, x.exit) + ".";
+                : "No salgas antes " + (sameDay(x.earliest, x.exit) ? "de las " + Engine.clock(x.earliest) : "del " + fmt("EEEE", x.earliest) + " a las " + Engine.clock(x.earliest)) + ".";
         if (x.total >= 24 * Engine.H && x.level != Engine.Plan.BAD) {
             boolean full = x.total >= 45 * Engine.H;
             exitLine("Descanso semanal", full ? "completo" : "reducido", full ? green : amber);
