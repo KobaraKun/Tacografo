@@ -25,7 +25,7 @@ public class Alerts extends BroadcastReceiver {
     static final String FIRE = "es.tacografo.descansos.AVISO", SWITCH = "es.tacografo.descansos.CAMBIAR",
             TICK = "es.tacografo.descansos.REFRESCO", GONE = "es.tacografo.descansos.QUITADA",
             HUSH = "es.tacografo.descansos.PARAR", SNOOZE = "es.tacografo.descansos.POSPONER", REPEAT = "es.tacografo.descansos.REPETIR", CHECK = "es.tacografo.descansos.REVISAR";
-    private static final String CH_ALERT = "alarma2", CH_QUIET = "descansos", CH_NOW = "actual";
+    static final String CH_ALERT = "alarma2", CH_QUIET = "descansos", CH_NOW = "actual";
     private static final int ID_NOW = 1, ID_ALERT = 2, ID_UPDATE = 3, ID_TEST = 4;
     static final int ID_RING = 5, ID_WAIT = 6;
 
@@ -282,7 +282,7 @@ public class Alerts extends BroadcastReceiver {
         manager(c).notify(ID_NOW, icon(c, b, Store.real(c), System.currentTimeMillis()).build());
     }
 
-    private static NotificationManager manager(Context c) {
+    static NotificationManager manager(Context c) {
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         nm.deleteNotificationChannel("avisos"); // los de versiones anteriores
         nm.deleteNotificationChannel("alarma");
@@ -297,7 +297,7 @@ public class Alerts extends BroadcastReceiver {
         return nm;
     }
 
-    private static Notification.Builder base(Context c, String channel) {
+    static Notification.Builder base(Context c, String channel) {
         // Local: cada dispositivo avisa por su cuenta, asi no llegan dobles al reloj.
         return new Notification.Builder(c, channel).setSmallIcon(R.drawable.ic_reloj).setLocalOnly(true)
                 .setGroup(channel) // que Android no junte el aviso con la cuenta atras

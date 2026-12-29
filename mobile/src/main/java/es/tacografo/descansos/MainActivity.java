@@ -48,8 +48,10 @@ public class MainActivity extends Activity {
     private final LinearLayout[] buttons = new LinearLayout[4], two = new LinearLayout[4];
     private View four, pair;
     private LinearLayout van;
-    private TextView vanTitle, vanText;
-    private Store.Exit today;
+    private TextView vanTitle, vanText, vanSub, vanGo;
+    private Dias dias;
+    private java.time.LocalDate work;
+    private long asked = -1;
     private List<Card.Vehicle> trucks;
     private Turnos rota;
     private String shown = "";
@@ -416,12 +418,50 @@ public class MainActivity extends Activity {
         l.addView(truck(LINK), lp(dp(26), dp(26), 0));
         LinearLayout t = column();
         t.setPadding(dp(12), 0, dp(10), 0);
-        t.addView(vanTitle = text("", 16, 0xFFFFFFFF, true));
         t.addView(vanText = text("", 14, RingView.DIM, false));
+        t.addView(vanTitle = text("", 17, 0xFFFFFFFF, true));
+        t.addView(vanSub = text("Lo que conduzcas cuenta como otros trabajos.", 14, RingView.DIM, false));
         l.addView(t, lp(0, -2, 1));
-        l.addView(text("Cambiar", 15, LINK, true));
-        l.setOnClickListener(v -> { if (today != null) { Agenda.swapVan(this, today); shown = ""; refresh(); } });
+        l.addView(vanGo = text("", 15, LINK, true));
+        l.setOnClickListener(v -> { if (work != null) vehicle(work); });
         return l;
+    }
+
+    private void vehicle(java.time.LocalDate day) {
+        Turnos t = Agenda.load(this);
+        Turnos.Shift s = t.on(day);
+        Turnos.Hours q = s == null || s.free ? null : t.services.get(s.service);
+        Picker.show(this, "¿Qué llevas hoy?", Agenda.dias(this, t).of(day, t), q == null ? "" : q.plate, s == null ? "" : s.service, false,
+                (plate, van) -> { Agenda.choose(this, day, plate, van); shown = ""; refresh(); });
+    }
+
+    /** Al empezar la jornada, una sola vez. Si ya va conduciendo, espera a que pare. */
+    private void ask(Engine.Status s, long now) {
+        if (asked == s.dayStart || s.dayStart < 0 || Store.testing(this) || !hasWindowFocus() || Ring.on || s.act == Engine.DRIVE && s.elapsed > 2 * Engine.MIN) return;
+        asked = s.dayStart;
+        java.time.LocalDate d = Ask.asked(this, s.dayStart) ? null : Ask.day(this, s);
+        if (d == null) return;
+        Ask.asking(this, s.dayStart);
+        vehicle(d);
+    }
+
+    /** Lo que lleva hoy: lo elegido, lo que dice la tarjeta o lo de siempre en ese servicio. */
+    private void showVehicle(Engine.Status s, long now, int how, boolean trial) {
+        rota = Agenda.load(this);
+        dias = Agenda.dias(this, rota);
+        Store.Exit e = trial ? null : Store.current(this, s, now);
+        work = trial ? null : s.dayStart >= 0 ? rota.day(Agenda.local(s.dayStart)) : e == null ? null : rota.day(Agenda.local(e.at));
+        van.setVisibility(work == null ? View.GONE : View.VISIBLE);
+        if (work == null) return;
+        String plate = dias.of(work, rota), known = dias.known(work);
+        boolean named = !Dias.letters(plate).isEmpty(), furgon = named ? dias.van(plate) : how == 1, sure = !known.isEmpty() || how != 0;
+        android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
+        if (named) b.append(Picker.name(plate)).append(" · ");
+        b.append(furgon ? "Furgón" : "Camión");
+        vanText.setText(named || sure ? named && known.isEmpty() ? "Hoy, como siempre" : "Hoy llevas" : "Toca para elegir la matrícula");
+        vanTitle.setText(named || sure ? b : "¿Qué llevas hoy?");
+        vanGo.setText(named || sure ? "Cambiar" : "Elegir");
+        vanSub.setVisibility(how == 1 ? View.VISIBLE : View.GONE);
     }
 
     private void card(boolean left, String title, String value, String sub, float f, int color, boolean bad) {
@@ -488,19 +528,19 @@ public class MainActivity extends Activity {
         s.van = how == 1;
         ring.set(s, now);
         // Lo demas solo cambia con el minuto o al tocar algo.
+        ask(s, now);
+        android.content.SharedPreferences q = Store.prefs(this);
         String key = now / Engine.MIN + "/" + s.elapsed / Engine.MIN + "/" + Store.stamp(this);
+        for (String x : new String[]{"dias", "vehiculos", "turnos", "servicios", "camiones"}) key += "/" + q.getString(x, "").hashCode();
         if (key.equals(shown)) return;
         shown = key;
         for (int i = 0; i < 4; i++) {
             paint(buttons[i], i, s.act == i);
             if (two[i] != null) paint(two[i], i, s.act == i);
         }
-        today = trial ? null : Store.current(this, s, now);
+        showVehicle(s, now, how, trial);
         four.setVisibility(s.van ? View.GONE : View.VISIBLE);
         pair.setVisibility(s.van ? View.VISIBLE : View.GONE);
-        van.setVisibility(how == 0 ? View.GONE : View.VISIBLE);
-        vanTitle.setText(how == 1 ? "Hoy vas con furgón" : "Hoy vas con camión");
-        vanText.setText(how == 1 ? "Lo que conduzcas cuenta como otros trabajos." : "Marca la conducción como siempre.");
         showCards(evs, s, now);
         showExit(evs, s, now);
         crew.setVisibility(s.dayStart >= 0 ? View.VISIBLE : View.GONE);
@@ -883,7 +923,6 @@ public class MainActivity extends Activity {
     private void showHistory(List<Engine.Ev> evs, Engine.Status s, long now) {
         history.removeAllViews();
         trucks = Agenda.trucks(this);
-        rota = Agenda.load(this);
         List<Engine.Block> all = Engine.blocks(evs, s, now);
         boolean latest = true;
         for (int i = 0; i < Math.min(all.size(), blocksShown); i++) {
@@ -918,13 +957,16 @@ public class MainActivity extends Activity {
         return l;
     }
 
-    /** Matriculas que apunta la tarjeta en esa jornada o, si no condujo con ella y el cuadrante lo dice, «Furgón». */
+    /** Las letras de lo que llevo en esa jornada: lo que apunta la tarjeta, lo elegido o, si el cuadrante lo dice, «Furgón». */
     private String tag(Engine.Block b) {
         if (Store.testing(this)) return "";
         java.util.Set<String> l = new java.util.LinkedHashSet<>();
-        for (Card.Vehicle v : trucks) if (v.first < b.to && v.last > b.from) l.add(v.plate);
+        for (Card.Vehicle v : trucks) if (v.first < b.to && v.last > b.from) l.add(Dias.letters(Dias.plate(v.plate)));
         if (!l.isEmpty()) return String.join("\n", l);
-        Turnos.Shift s = b.total[Engine.DRIVE] > 0 ? null : rota.at(Instant.ofEpochMilli(b.from).atZone(ZoneId.systemDefault()).toLocalDateTime());
+        java.time.LocalDateTime at = Agenda.local(b.from);
+        String known = Dias.letters(dias.known(rota.day(at)));
+        if (!known.isEmpty()) return known;
+        Turnos.Shift s = b.total[Engine.DRIVE] > 0 ? null : rota.at(at);
         return s != null && rota.van(s) ? "Furgón" : "";
     }
 
@@ -946,7 +988,7 @@ public class MainActivity extends Activity {
         arrow.setContentDescription(unfolded ? "Plegar" : "Desplegar");
         String tag = tag(b);
         if (!tag.isEmpty()) {
-            boolean furgon = tag.equals("Furgón");
+            boolean furgon = tag.equals("Furgón") || dias.van(tag);
             TextView g = text(tag, 14, furgon ? RingView.COLORS[Engine.WORK] : LINK, true);
             g.setPadding(dp(9), dp(4), dp(9), dp(4));
             g.setGravity(Gravity.END);
@@ -1194,7 +1236,9 @@ public class MainActivity extends Activity {
                     .setPositiveButton("Permitir", (d, w) -> { if (!Update.askPermission(this)) toast("No se puede abrir ese ajuste"); })
                     .setNegativeButton("Ahora no", null).show();
         } else if (r == Update.STARTED) offered = false;
-        else if (asked) toast(r == Update.NONE ? "Ya tienes la última versión" : "No se ha podido comprobar");
+        else if (asked && r == Update.FAILED) new AlertDialog.Builder(this).setTitle("No se ha podido actualizar").setMessage(Update.why)
+                .setPositiveButton("Reintentar", (d, w) -> { toast("Descargando…"); Update.run(this, true, true, x -> updated(x, true)); }).setNegativeButton("Cerrar", null).show();
+        else if (asked) toast("Ya tienes la última versión");
     }
 
     private boolean offered;
@@ -1202,6 +1246,6 @@ public class MainActivity extends Activity {
     private void toast(String s) { Toast.makeText(this, s, Toast.LENGTH_LONG).show(); }
 
     @Override public void onRequestPermissionsResult(int c, String[] p, int[] r) { Alerts.schedule(this); }
-    @Override protected void onResume() { super.onResume(); Sync.pull(this); autoUpdate(); Alerts.schedule(this); h.post(tick); }
-    @Override protected void onPause() { h.removeCallbacks(tick); super.onPause(); }
+    @Override protected void onResume() { super.onResume(); Ask.open = true; Sync.pull(this); autoUpdate(); Alerts.schedule(this); h.post(tick); }
+    @Override protected void onPause() { Ask.open = false; h.removeCallbacks(tick); super.onPause(); }
 }

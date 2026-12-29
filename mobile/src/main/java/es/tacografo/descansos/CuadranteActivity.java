@@ -30,7 +30,10 @@ public class CuadranteActivity extends Activity {
     private static final DateTimeFormatter LONG = DateTimeFormatter.ofPattern("EEEE d 'de' MMMM", ES), MONTH = DateTimeFormatter.ofPattern("d MMM", ES);
     private static final int WHITE = 0xFFFFFFFF, DIM = RingView.DIM, LINK = RingView.COLORS[Engine.AVAIL], GREEN = RingView.COLORS[Engine.REST],
             AMBER = RingView.COLORS[Engine.WORK], DARK = 0xFF101418, CARD = 0xFF171C22, ITEM = 0xFF20262D;
-    private static final int WEEKS = 0, READING = 1, REVIEW = 2, HOURS = 3;
+    private static final int WEEKS = 0, READING = 1, REVIEW = 2, HOURS = 3, MONTHS = 4;
+    private static final DateTimeFormatter WHOLE = DateTimeFormatter.ofPattern("MMMM yyyy", ES);
+    /** Un color por servicio en el mes, para reconocerlo de un vistazo. */
+    private static final int[] TINT = {0xFFC58AF9, 0xFF6FD3F2, 0xFFF2A65A, 0xFF5CC9B0, 0xFFF29CA3, 0xFF7FA8FF, 0xFFD6C46A, 0xFFB5D67A};
 
     private LinearLayout page;
     private ScrollView scroll;
@@ -38,6 +41,8 @@ public class CuadranteActivity extends Activity {
     private int screen = WEEKS;
     private List<Turnos.Shift> draft;
     private boolean fixing;
+    private LocalDate month = LocalDate.now().withDayOfMonth(1);
+    private Dias dias;
 
     private int dp(float v) { return Math.round(v * getResources().getDisplayMetrics().density); }
 
@@ -125,7 +130,7 @@ public class CuadranteActivity extends Activity {
         if (u instanceof Uri && "content".equals(((Uri) u).getScheme())) withName(() -> read((Uri) u));
     }
 
-    @Override protected void onResume() { super.onResume(); if (screen == WEEKS) show(); }
+    @Override protected void onResume() { super.onResume(); if (screen == WEEKS || screen == MONTHS) show(); }
 
     @SuppressWarnings("deprecation") @Override public void onBackPressed() {
         if (screen == WEEKS || getIntent().getBooleanExtra("horas", false)) { super.onBackPressed(); return; }
@@ -137,10 +142,12 @@ public class CuadranteActivity extends Activity {
 
     private void show() {
         t = Agenda.load(this);
+        dias = Agenda.dias(this, t);
         page.removeAllViews();
         if (screen == WEEKS) weeks();
         else if (screen == READING) reading();
         else if (screen == REVIEW) review();
+        else if (screen == MONTHS) month();
         else hours();
     }
 
@@ -172,6 +179,7 @@ public class CuadranteActivity extends Activity {
             TextView v = text("También puedes compartirla desde WhatsApp: Compartir → Descansos. Se lee en el móvil, sin subirla a ningún sitio.", 14, DIM, false);
             v.setPadding(0, dp(12), 0, dp(6));
             page.addView(v);
+            page.addView(link("Ver el mes entero", () -> go(MONTHS)));
             nameRow();
             return;
         }
@@ -206,7 +214,7 @@ public class CuadranteActivity extends Activity {
                 v.setBackground(g);
                 v.setContentDescription(LONG.format(d) + ": " + (s[i] == null ? "sin datos" : s[i].title()));
                 Turnos.Shift now = s[i];
-                v.setOnClickListener(x -> edit(d, now));
+                v.setOnClickListener(x -> sheet(d));
                 LinearLayout.LayoutParams p = lp(0, dp(48), 1);
                 if (i > 0) p.setMarginStart(dp(5));
                 r.addView(v, p);
@@ -225,7 +233,8 @@ public class CuadranteActivity extends Activity {
         }
         l.addView(text("Toca un día para verlo", 14, DIM, false));
         page.addView(l, gap(12));
-        page.addView(button("Leer otra foto", true, this::pick), gap(16));
+        page.addView(button("Ver el mes entero", true, () -> { month = today.withDayOfMonth(1); go(MONTHS); }), gap(16));
+        page.addView(button("Leer otra foto", false, this::pick), gap(10));
         page.addView(link("Hora de salida de cada servicio", () -> go(HOURS)), gap(6));
         android.appwidget.AppWidgetManager wm = android.appwidget.AppWidgetManager.getInstance(this);
         android.content.ComponentName wc = new android.content.ComponentName(this, Widget.class);
@@ -270,6 +279,183 @@ public class CuadranteActivity extends Activity {
         new TimePickerDialog(this, (v, h, x) -> done.accept(h * 60 + x), m / 60, m % 60, true).show();
     }
 
+    // ---- El mes entero y la ficha de cada dia
+
+    private static String big(String s) { return s.substring(0, 1).toUpperCase(ES) + s.substring(1); }
+
+    /** Minutos extra: «1 h», «1 h 30 min». */
+    static String extra(int m) { return m == 0 ? "0 h" : (m >= 60 ? m / 60 + " h" : "") + (m >= 60 && m % 60 > 0 ? " " : "") + (m % 60 > 0 ? m % 60 + " min" : ""); }
+
+    private int tint(String service) {
+        int i = 0;
+        for (String x : t.services.keySet()) { if (x.equals(service)) return TINT[i % TINT.length]; i++; }
+        return WHITE;
+    }
+
+    private TextView arrow(String s, String what, int by) {
+        TextView v = text(s, 30, LINK, true);
+        v.setGravity(Gravity.CENTER);
+        v.setContentDescription(what);
+        v.setOnClickListener(x -> { month = month.plusMonths(by); show(); });
+        return v;
+    }
+
+    private void month() {
+        LocalDate today = LocalDate.now(), end = month.plusMonths(1);
+        LinearLayout h = row();
+        h.addView(text(big(WHOLE.format(month)), 24, WHITE, true), lp(0, -2, 1));
+        h.addView(arrow("‹", "Mes anterior", -1), lp(dp(50), dp(50), 0));
+        h.addView(arrow("›", "Mes siguiente", 1), lp(dp(50), dp(50), 0));
+        page.addView(h);
+        LinearLayout r = new LinearLayout(this);
+        for (String x : LETTER) { TextView v = text(x, 14, DIM, false); v.setGravity(Gravity.CENTER); r.addView(v, lp(0, -2, 1)); }
+        page.addView(r, gap(4));
+        for (LocalDate m = Turnos.monday(month); m.isBefore(end); m = m.plusWeeks(1)) {
+            r = new LinearLayout(this);
+            for (int i = 0; i < 7; i++) {
+                LinearLayout.LayoutParams p = lp(0, -1, 1);
+                if (i > 0) p.setMarginStart(dp(4));
+                LocalDate d = m.plusDays(i);
+                r.addView(d.getMonth() == month.getMonth() ? cell(d, today) : new View(this), p);
+            }
+            page.addView(r, gap(5));
+        }
+        int[] n = dias.month(month, today, t);
+        LinearLayout c = card();
+        sum(c, month.isAfter(today) ? "Días de trabajo" : "Días trabajados", "" + n[0], WHITE);
+        sum(c, "Días de furgón", "" + n[1], n[1] > 0 ? AMBER : WHITE);
+        sum(c, "Horas extra apuntadas", extra(n[2]), WHITE);
+        page.addView(c, gap(14));
+        page.addView(text("Toca un día para el vehículo, las horas extra o una nota.", 14, DIM, false), gap(12));
+        page.addView(button("Ver por semanas", false, () -> go(WEEKS)), gap(14));
+    }
+
+    private void sum(LinearLayout c, String a, String b, int color) {
+        LinearLayout l = row();
+        l.setMinimumHeight(dp(38));
+        l.addView(text(a, 16, DIM, false), lp(0, -2, 1));
+        l.addView(text(b, 17, color, true));
+        c.addView(l);
+    }
+
+    private TextView small(String s, float size, int color, boolean bold) {
+        TextView v = text(s, size, color, bold);
+        v.setGravity(Gravity.CENTER);
+        v.setMaxLines(1);
+        return v;
+    }
+
+    private View cell(LocalDate d, LocalDate today) {
+        Turnos.Shift s = t.on(d);
+        Dias.Day x = dias.days.get(d);
+        boolean free = s != null && s.free, sure = s != null && !s.expected;
+        String plate = d.isAfter(today) ? dias.known(d) : dias.of(d, t), l = Dias.letters(plate);
+        LinearLayout c = new LinearLayout(this);
+        c.setOrientation(LinearLayout.VERTICAL);
+        c.setGravity(Gravity.CENTER_HORIZONTAL);
+        c.setPadding(dp(1), dp(5), dp(1), dp(5));
+        c.setMinimumHeight(dp(66));
+        GradientDrawable g = box(free ? GREEN & 0xFFFFFF | (sure ? 0x55000000 : 0x2A000000) : sure ? ITEM : CARD, 10);
+        if (d.equals(today)) g.setStroke(dp(2), LINK);
+        c.setBackground(g);
+        c.addView(small(d.getDayOfMonth() + (x != null && !x.note.isEmpty() ? " •" : ""), 15, free ? GREEN : sure ? WHITE : DIM, true));
+        if (s != null) c.addView(small(free ? "Libre" : s.service.isEmpty() ? "R" + s.route : Dias.brief(s.service), 11, free ? GREEN : s.service.isEmpty() ? DIM : tint(s.service), true));
+        if (!l.isEmpty()) c.addView(small(l, 12, dias.van(plate) ? AMBER : 0xFFC9D1DA, false));
+        else if (s != null && t.van(s)) c.addView(small("Furgón", 11, AMBER, false));
+        if (x != null && x.extra > 0) c.addView(small("+" + x.extra / 60 + (x.extra % 60 > 0 ? ":" + String.format(Locale.ROOT, "%02d", x.extra % 60) : " h"), 12, GREEN, true));
+        c.setContentDescription(LONG.format(d) + ": " + (s == null ? "sin datos" : s.title()) + (l.isEmpty() ? "" : ", " + l) + (x != null && x.extra > 0 ? ", " + extra(x.extra) + " extra" : ""));
+        c.setOnClickListener(v -> sheet(d));
+        return c;
+    }
+
+    private LinearLayout field(String label, View value) {
+        LinearLayout r = row(), q = new LinearLayout(this);
+        r.setPadding(dp(14), dp(9), dp(8), dp(9));
+        r.setMinimumHeight(dp(64));
+        r.setBackground(box(ITEM, 14));
+        q.setOrientation(LinearLayout.VERTICAL);
+        q.addView(text(label, 14, DIM, false));
+        q.addView(value);
+        r.addView(q, lp(0, -2, 1));
+        return r;
+    }
+
+    /** Un dia: que vehiculo, cuantas horas extra y una nota. */
+    private void sheet(LocalDate d) {
+        Turnos.Shift now = t.on(d);
+        Dias.Day old = dias.days.getOrDefault(d, new Dias.Day());
+        int m = now == null ? -1 : t.minute(now);
+        String[] plate = {dias.of(d, t), null};
+        boolean[] van = {now != null && t.van(now)};
+        int[] extra = {old.extra};
+        LinearLayout l = new LinearLayout(this);
+        l.setOrientation(LinearLayout.VERTICAL);
+        l.setPadding(dp(18), dp(18), dp(18), dp(10));
+        l.setBackground(box(CARD, 16));
+        ScrollView sv = new ScrollView(this);
+        sv.addView(l);
+        AlertDialog q = new AlertDialog.Builder(this).setView(sv).create();
+        l.addView(text(big(LONG.format(d)), 20, WHITE, true));
+        l.addView(text(now == null ? "Sin datos" : now.title() + (now.free ? "" : m < 0 ? " · sin hora" : " · " + hm(m) + (t.before(now) ? " de la noche anterior" : "")) + (now.expected ? " · previsto" : ""), 15, DIM, false));
+
+        TextView what = text("", 18, WHITE, true);
+        Runnable paint = () -> {
+            String s = Dias.letters(plate[0]);
+            android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder(s.isEmpty() ? "" : Picker.name(plate[0]));
+            if (s.isEmpty()) b.append(van[0] ? "Furgón" : plate[0].equals(Dias.NONE) ? "Camión" : "Elegir"); else if (van[0]) b.append(" · Furgón");
+            what.setText(b);
+        };
+        paint.run();
+        LinearLayout r = field("Vehículo", what);
+        r.addView(text("›", 24, LINK, true));
+        r.setPadding(dp(14), dp(9), dp(16), dp(9));
+        Turnos.Hours h = now == null || now.free ? null : t.services.get(now.service);
+        r.setOnClickListener(v -> Picker.show(this, "¿Qué llevas ese día?", plate[0], h == null ? "" : h.plate, now == null ? "" : now.service, false,
+                (p, f) -> { plate[0] = plate[1] = p; van[0] = f; paint.run(); }));
+        l.addView(r, gap(14));
+
+        TextView hours = text(extra(extra[0]), 18, WHITE, true);
+        r = field("Horas extra", hours);
+        for (int by : new int[]{-30, 30}) {
+            TextView b = text(by < 0 ? "−" : "+", 28, LINK, true);
+            b.setGravity(Gravity.CENTER);
+            b.setContentDescription(by < 0 ? "Quitar media hora" : "Añadir media hora");
+            b.setOnClickListener(v -> { extra[0] = Math.max(0, Math.min(16 * 60, extra[0] + by)); hours.setText(extra(extra[0])); });
+            r.addView(b, lp(dp(52), dp(48), 0));
+        }
+        l.addView(r, gap(9));
+
+        EditText note = new EditText(this);
+        note.setHint("Escribe lo que quieras");
+        note.setHintTextColor(DIM);
+        note.setTextColor(WHITE);
+        note.setTextSize(17);
+        note.setBackground(null);
+        note.setPadding(0, dp(2), 0, 0);
+        note.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES | android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE);
+        note.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(200)});
+        note.setText(old.note);
+        l.addView(field("Nota", note), gap(9));
+
+        l.addView(button("Guardar", true, () -> {
+            if (plate[1] != null) Agenda.choose(this, d, plate[1], van[0]);
+            Dias x = Agenda.dias(this, Agenda.load(this));
+            x.day(d).extra = extra[0];
+            x.day(d).note = Dias.clean(note.getText().toString());
+            Agenda.save(this, x);
+            q.dismiss();
+            show();
+        }), gap(14));
+        TextView e = link("Cambiar el servicio o la hora", () -> { q.dismiss(); edit(d, now); });
+        e.setGravity(Gravity.CENTER);
+        l.addView(e, gap(2));
+        q.show();
+        q.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));
+        // Los campos de un dialogo no sacan el teclado si no se le dice.
+        q.getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | android.view.WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM);
+        q.getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN | android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+    }
+
     /** Un dia suelto: cambiar el servicio, librar o salir a otra hora. */
     private void edit(LocalDate d, Turnos.Shift now) {
         Turnos.Shift s = new Turnos.Shift(d);
@@ -281,7 +467,6 @@ public class CuadranteActivity extends Activity {
         r.add(() -> service(s, () -> keep(s)));
         if (!s.free) { n.add("Marcar libre"); r.add(() -> { s.free = true; s.service = ""; s.minute = -1; s.van = -1; keep(s); }); }
         if (!s.free && !s.service.isEmpty()) { n.add("Salir a otra hora solo este día"); r.add(() -> time(m, x -> { s.minute = x; keep(s); })); }
-        if (!s.free && !s.service.isEmpty()) { boolean v = t.van(s); n.add(v ? "Ese día voy con camión" : "Ese día voy con furgón"); r.add(() -> { s.van = v ? 0 : 1; keep(s); }); }
         if (s.minute >= 0) { n.add("Volver a la hora de siempre"); r.add(() -> { s.minute = -1; keep(s); }); }
         String day = LONG.format(d), what = now == null ? "Sin datos" : s.title() + (s.free ? "" : m < 0 ? " · sin hora" : " · " + hm(m) + (t.before(s) ? " de la noche anterior" : "")) + (t.van(s) ? " · furgón" : "") + (now.expected ? " · previsto" : "");
         new AlertDialog.Builder(this).setTitle(day.substring(0, 1).toUpperCase(ES) + day.substring(1) + "\n" + what)
@@ -447,13 +632,31 @@ public class CuadranteActivity extends Activity {
             });
             c.addView(r);
             c.addView(toggle("Sale la noche anterior", "El lunes del cuadrante empieza el domingo", h.before, on -> h.before = on));
-            c.addView(toggle("Con furgón", "Sin tacógrafo", h.van, on -> h.van = on));
+            c.addView(toggle("Con furgón", "Sin tacógrafo", h.van, on -> { h.van = on; if (dias.van(h.plate) != on) h.plate = ""; }));
+            c.addView(always(s, h));
             page.addView(c, gap(10));
         }
         if (l.isEmpty()) note("Primero lee la foto del cuadrante.");
         TextView v = text("Si los sábados sale a otra hora, toca el servicio otra vez y ponla.", 14, DIM, false);
         page.addView(v, gap(12));
         page.addView(button("Listo", true, () -> { if (getIntent().getBooleanExtra("horas", false)) finish(); else go(WEEKS); }), gap(16));
+    }
+
+    /** El vehiculo de siempre en un servicio: sale el primero al elegir y, si no se elige otro, es el que se apunta. */
+    private View always(String s, Turnos.Hours h) {
+        LinearLayout o = new LinearLayout(this), l = row();
+        o.setOrientation(LinearLayout.VERTICAL);
+        View line = new View(this);
+        line.setBackgroundColor(0xFF2A313A);
+        o.addView(line, lp(-1, dp(1), 0));
+        l.setMinimumHeight(dp(52));
+        l.addView(text("Vehículo de siempre", 15, WHITE, true), lp(0, -2, 1));
+        TextView v = text("", 17, h.plate.isEmpty() ? DIM : dias.van(h.plate) ? AMBER : LINK, true);
+        v.setText(h.plate.isEmpty() ? "Cambia  ›" : Dias.letters(h.plate) + "  ›");
+        l.addView(v);
+        l.setOnClickListener(x -> Picker.show(this, s, h.plate, h.plate, s, true, (p, van) -> { h.plate = p; if (!p.isEmpty()) h.van = van; saveHours(); }));
+        o.addView(l);
+        return o;
     }
 
     private View toggle(String title, String sub, boolean on, Consumer<Boolean> set) {

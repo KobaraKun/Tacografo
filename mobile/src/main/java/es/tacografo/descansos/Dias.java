@@ -1,0 +1,195 @@
+package es.tacografo.descansos;
+
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.TreeMap;
+
+/** Lo que el conductor apunta de cada dia (vehiculo, horas extra y nota) y la lista de vehiculos. Sin Android, para poder probarlo. */
+final class Dias {
+    /** Va sin apuntar matricula: ya ha contestado y no se le pregunta mas. */
+    static final String NONE = "-";
+    private static final int TRUCK = 0, VAN = 1, HIDDEN = 2;
+
+    static final class Day {
+        String plate = "", note = ""; int extra;
+        boolean blank() { return plate.isEmpty() && note.isEmpty() && extra == 0; }
+    }
+
+    static final class Vehicle {
+        final String plate; final boolean van; int uses; LocalDate last;
+        Vehicle(String plate, boolean van) { this.plate = plate; this.van = van; }
+    }
+
+    final TreeMap<LocalDate, Day> days = new TreeMap<>();
+    /** Los que ha puesto o quitado el conductor; los demas salen de la tarjeta. */
+    private final Map<String, Integer> own = new LinkedHashMap<>();
+    /** Matricula que apunto la tarjeta cada dia. */
+    private final TreeMap<LocalDate, String> card = new TreeMap<>();
+
+    static Dias parse(String days, String own, List<Card.Vehicle> used, Turnos t, ZoneId z) {
+        Dias r = new Dias();
+        for (String x : days.split("\n")) {
+            String[] p = x.split("\\|", 4);
+            if (p.length < 4) continue;
+            try {
+                Day d = new Day();
+                d.plate = p[1]; d.extra = Integer.parseInt(p[2]); d.note = p[3];
+                r.days.put(LocalDate.parse(p[0]), d);
+            } catch (RuntimeException ignored) { }
+        }
+        for (String x : own.split("\n")) {
+            String[] p = x.split("\\|", 2);
+            if (p.length == 2 && !p[0].isEmpty()) r.own.put(p[0], p[1].equals("1") ? VAN : p[1].equals("2") ? HIDDEN : TRUCK);
+        }
+        for (Card.Vehicle v : used) for (LocalDate d : dates(v, t, z)) r.card.put(d, plate(v.plate));
+        return r;
+    }
+
+    /** Dias de trabajo que cubre un uso de la tarjeta: puede durar mas de una noche si no se saca. */
+    static List<LocalDate> dates(Card.Vehicle v, Turnos t, ZoneId z) {
+        List<LocalDate> l = new ArrayList<>();
+        LocalDate a = t.day(at(v.first, z)), b = at(Math.max(v.first, v.last - 1), z).toLocalDate();
+        l.add(a);
+        for (LocalDate d = a.plusDays(1); !d.isAfter(b) && l.size() < 40; d = d.plusDays(1)) {
+            // Acabar de madrugada no es otro dia de trabajo.
+            if (d.equals(b) && at(v.last, z).getHour() < 5) break;
+            Turnos.Shift s = t.on(d);
+            if (s == null || !s.free) l.add(d);
+        }
+        return l;
+    }
+
+    private static LocalDateTime at(long ms, ZoneId z) { return Instant.ofEpochMilli(ms).atZone(z).toLocalDateTime(); }
+
+    /** Siempre igual escrita: «1234 BCD». Vale tambien solo con las letras. */
+    static String plate(String s) {
+        String x = s.toUpperCase(Locale.ROOT).replaceAll("[^\\p{L}\\p{N}]", "");
+        return x.matches("[0-9]{4}[A-Z]{3}") ? x.substring(0, 4) + " " + x.substring(4) : x.length() > 12 ? x.substring(0, 12) : x;
+    }
+
+    /** Lo que se enseña en grande: las letras; las matriculas de otro formato, enteras. */
+    static String letters(String plate) { return plate.equals(NONE) ? "" : plate.matches("[0-9]{4} [A-Z]{3}") ? plate.substring(5) : plate; }
+    static String digits(String plate) { return plate.matches("[0-9]{4} [A-Z]{3}") ? plate.substring(0, 4) : ""; }
+
+    /** «BCD» y «1234 BCD» son el mismo si uno se apunto solo con las letras. */
+    static boolean same(String a, String b) { return a.equals(b) || !a.isEmpty() && letters(a).equals(letters(b)) && (digits(a).isEmpty() || digits(b).isEmpty()); }
+
+    Day day(LocalDate d) { return days.computeIfAbsent(d, k -> new Day()); }
+
+    /** Lo que se sabe seguro de ese dia: lo elegido o lo que apunto la tarjeta; "" si nada. */
+    String known(LocalDate d) {
+        Day x = days.get(d);
+        return x != null && !x.plate.isEmpty() ? x.plate : card.getOrDefault(d, "");
+    }
+
+    /** Lo seguro y, si no lo hay, el de siempre en ese servicio. */
+    String of(LocalDate d, Turnos t) {
+        String k = known(d);
+        if (!k.isEmpty()) return k;
+        Turnos.Shift s = t.on(d);
+        Turnos.Hours h = s == null || s.free ? null : t.services.get(s.service);
+        return h == null || h.plate.isEmpty() || t.van(s) != h.van ? "" : h.plate;
+    }
+
+    boolean van(String plate) {
+        for (Map.Entry<String, Integer> e : own.entrySet()) if (same(e.getKey(), plate)) return e.getValue() == VAN;
+        return false;
+    }
+
+    void add(String plate, boolean van) {
+        own.keySet().removeIf(k -> same(k, plate));
+        own.put(plate, van ? VAN : TRUCK);
+    }
+
+    void hide(String plate) {
+        own.keySet().removeIf(k -> same(k, plate));
+        own.put(plate, HIDDEN);
+    }
+
+    /** Los que se pueden elegir; delante, los que mas ha llevado en los dos ultimos meses. */
+    List<Vehicle> list(LocalDate today) {
+        List<Vehicle> l = new ArrayList<>();
+        List<String> names = new ArrayList<>(card.values());
+        for (Map.Entry<String, Integer> e : own.entrySet()) if (e.getValue() != HIDDEN) names.add(e.getKey());
+        names.sort((a, b) -> b.length() - a.length()); // la entera antes que solo las letras
+        for (String n : names) {
+            boolean skip = false;
+            for (Map.Entry<String, Integer> e : own.entrySet()) skip |= e.getValue() == HIDDEN && same(e.getKey(), n);
+            for (Vehicle v : l) skip |= same(v.plate, n);
+            if (!skip) l.add(new Vehicle(n, van(n)));
+        }
+        java.util.TreeSet<LocalDate> all = new java.util.TreeSet<>(days.keySet());
+        all.addAll(card.keySet());
+        for (LocalDate d : all.headSet(today)) for (Vehicle v : l) if (same(v.plate, known(d))) {
+            v.last = d;
+            if (d.isAfter(today.minusDays(61))) v.uses++;
+        }
+        l.sort((a, b) -> a.uses != b.uses ? b.uses - a.uses : a.plate.compareTo(b.plate));
+        return l;
+    }
+
+    /** La tarjeta manda sobre lo elegido a mano ese dia: es lo que de verdad condujo, y con tacografo. true si cambia el cuadrante. */
+    boolean read(List<Card.Vehicle> fresh, Turnos t, ZoneId z) {
+        boolean changed = false;
+        for (Card.Vehicle v : fresh) for (LocalDate d : dates(v, t, z)) {
+            if (days.containsKey(d)) days.get(d).plate = "";
+            changed |= t.drive(d, van(plate(v.plate)));
+        }
+        return changed;
+    }
+
+    /** Si ese dia fue con furgon: por el vehiculo, si se sabe, o por el cuadrante. */
+    boolean van(LocalDate d, Turnos t) {
+        String k = known(d);
+        Turnos.Shift s = t.on(d);
+        return letters(k).isEmpty() ? s != null && t.van(s) : van(k);
+    }
+
+    static String clean(String s) { return s.replace('\n', ' ').replace('|', ' ').trim(); }
+
+    String days() {
+        StringBuilder b = new StringBuilder();
+        if (!days.isEmpty()) days.headMap(days.lastKey().minusYears(2)).clear();
+        for (Map.Entry<LocalDate, Day> e : days.entrySet()) if (!e.getValue().blank())
+            b.append(e.getKey()).append('|').append(e.getValue().plate).append('|').append(e.getValue().extra).append('|').append(clean(e.getValue().note)).append('\n');
+        return b.toString();
+    }
+
+    String own() {
+        StringBuilder b = new StringBuilder();
+        for (Map.Entry<String, Integer> e : own.entrySet()) b.append(e.getKey()).append('|').append(e.getValue()).append('\n');
+        return b.toString();
+    }
+
+    /** Resumen del mes: dias trabajados hasta hoy (o previstos, si aun no ha llegado), de ellos con furgon, y minutos extra. */
+    int[] month(LocalDate first, LocalDate today, Turnos t) {
+        int[] r = new int[3];
+        LocalDate end = first.plusMonths(1);
+        for (LocalDate d = first; d.isBefore(end); d = d.plusDays(1)) {
+            Turnos.Shift s = t.on(d);
+            Day x = days.get(d);
+            if (x != null) r[2] += x.extra;
+            if (s == null || s.free || !first.isAfter(today) && d.isAfter(today)) continue;
+            r[0]++;
+            if (van(d, t)) r[1]++;
+        }
+        return r;
+    }
+
+    /** Nombre de un servicio en una casilla pequeña: «1ª Faro y Molino» es «1ª Faro»; «Pequeños Mar», «P. Mar». */
+    static String brief(String s) {
+        if (s.length() <= 8) return s;
+        String[] w = s.split("[\\s-]+");
+        if (w.length > 1 && w[0].length() <= 3) return w[0] + (s.charAt(w[0].length()) == '-' ? "-" : " ") + cut(w[1], 7 - w[0].length());
+        return w.length > 1 ? w[0].charAt(0) + ". " + cut(w[w.length - 1], 5) : cut(s, 8);
+    }
+
+    private static String cut(String s, int n) { return s.length() <= n ? s : s.substring(0, n - 1) + "."; }
+}

@@ -35,6 +35,14 @@ final class Installer {
         } finally { f.delete(); }
     }
 
+    private static String why(int st) {
+        return st == PackageInstaller.STATUS_FAILURE_ABORTED ? "Se ha cancelado. Abre Descansos y acepta."
+                : st == PackageInstaller.STATUS_FAILURE_STORAGE ? "No queda espacio en el reloj"
+                : st == PackageInstaller.STATUS_FAILURE_BLOCKED ? "El reloj no deja instalarla"
+                : st == PackageInstaller.STATUS_FAILURE_CONFLICT ? "Choca con la versión instalada"
+                : "Fallo " + st + ". Abre Descansos y prueba otra vez.";
+    }
+
     public static class Result extends BroadcastReceiver {
         @SuppressWarnings("deprecation")
         @Override public void onReceive(Context c, Intent i) {
@@ -47,7 +55,7 @@ final class Installer {
                 Alerts.update(c, face ? "Esfera lista" : "Versión nueva lista", "Toca para instalarla", ask);
                 try { c.startActivity(ask.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (RuntimeException ignored) { }
             } else Alerts.update(c, i.getBooleanExtra("esfera", false) ? "No se ha podido instalar la esfera" : "No se ha podido actualizar",
-                    "Abre Descansos para volver a intentarlo", null);
+                    why(st), null);
         }
     }
 

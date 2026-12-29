@@ -32,22 +32,31 @@ final class Agenda {
     static void refresh(Context c) {
         if (!Store.prefs(c).getString("turnos", "").isEmpty()) publish(c, load(c));
         Widget.update(c);
+        Ask.check(c);
     }
 
-    /** Cambia entre furgon y camion solo el dia de esa salida. */
-    static void swapVan(Context c, Store.Exit e) {
-        Turnos t = load(c);
-        java.time.LocalDateTime at = java.time.Instant.ofEpochMilli(e.at).atZone(ZoneId.systemDefault()).toLocalDateTime();
-        for (int i = 0; i < 2; i++) {
-            Turnos.Shift s = t.on(at.toLocalDate().plusDays(i));
-            if (s == null || s.free || !(e.untimed ? i == 0 : at.equals(t.start(s)))) continue;
-            s.van = e.van == 1 ? 0 : 1;
-            t.days.put(s.date, s);
-            s.expected = false;
-            save(c, t);
-            return;
-        }
+    // ---- Lo de cada dia: vehiculo, horas extra y nota
+
+    static Dias dias(Context c, Turnos t) {
+        SharedPreferences p = Store.prefs(c);
+        return Dias.parse(p.getString("dias", ""), p.getString("vehiculos", ""), trucks(c), t, ZoneId.systemDefault());
     }
+
+    static void save(Context c, Dias d) {
+        Store.prefs(c).edit().putString("dias", d.days()).putString("vehiculos", d.own()).commit();
+        Ask.done(c);
+    }
+
+    /** Lo que lleva ese dia. Con furgon o camion cambian los botones y las cuentas, tambien en el reloj. */
+    static void choose(Context c, LocalDate day, String plate, boolean van) {
+        Turnos t = load(c);
+        Dias d = dias(c, t);
+        d.day(day).plate = plate;
+        save(c, d);
+        if (t.drive(day, van)) save(c, t);
+    }
+
+    static java.time.LocalDateTime local(long ms) { return java.time.Instant.ofEpochMilli(ms).atZone(ZoneId.systemDefault()).toLocalDateTime(); }
 
     // ---- Camiones que apunta la tarjeta: "desde|hasta|matricula"
 
@@ -63,10 +72,19 @@ final class Agenda {
     static void addTrucks(Context c, java.util.List<Card.Vehicle> in) {
         java.util.TreeMap<Long, Card.Vehicle> m = new java.util.TreeMap<>();
         for (Card.Vehicle v : trucks(c)) if (v.last > System.currentTimeMillis() - Store.KEEP) m.put(v.first, v);
-        for (Card.Vehicle v : in) m.put(v.first, v);
+        java.util.List<Card.Vehicle> fresh = new java.util.ArrayList<>();
+        for (Card.Vehicle v : in) {
+            Card.Vehicle old = m.put(v.first, v);
+            if (old == null || old.last != v.last) fresh.add(v);
+        }
         StringBuilder b = new StringBuilder();
         for (Card.Vehicle v : m.values()) b.append(v.first).append('|').append(v.last).append('|').append(v.plate.replace('|', ' ')).append('\n');
         Store.prefs(c).edit().putString("camiones", b.toString()).commit();
+        Turnos t = load(c);
+        Dias d = dias(c, t);
+        boolean changed = d.read(fresh, t, ZoneId.systemDefault());
+        save(c, d);
+        if (changed) save(c, t);
     }
 
     private Agenda() { }

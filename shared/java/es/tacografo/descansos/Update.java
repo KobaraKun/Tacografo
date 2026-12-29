@@ -26,6 +26,8 @@ public class Update extends JobService {
     private static final String BASE = "https://github.com/KobaraKun/Tacografo/releases/latest/download/";
     private static final long EVERY = 6 * Engine.H;
     private static volatile boolean busy;
+    /** Por que fallo la ultima vez, para decirselo al conductor. */
+    static volatile String why = "";
 
     /** Resultado de una comprobacion. */
     static final int NONE = 0, STARTED = 1, NEEDS_PERMISSION = 2, WAIT_DRIVING = 3, FAILED = 4, AVAILABLE = 5;
@@ -59,7 +61,7 @@ public class Update extends JobService {
         busy = true;
         new Thread(() -> {
             int r;
-            try { r = work(c, install, asked); } catch (Exception e) { r = FAILED; }
+            try { r = work(c, install, asked); } catch (Exception e) { r = FAILED; why = reason(e); android.util.Log.w("Descansos", "Actualizar", e); }
             busy = false;
             int res = r;
             h.post(() -> done.accept(res));
@@ -67,7 +69,7 @@ public class Update extends JobService {
     }
 
     private static int work(Context c, boolean install, boolean asked) throws IOException {
-        if (latest() <= current(c)) return NONE;
+        if (Update.<Integer>retry(Update::latest) <= current(c)) return NONE;
         // Conduciendo no se ofrece sola; si lo pide el usuario, si.
         Engine.Status s = Engine.compute(Store.real(c), System.currentTimeMillis(), ZoneId.systemDefault());
         if (!asked && !s.empty && s.act == Engine.DRIVE) return WAIT_DRIVING;
@@ -75,6 +77,33 @@ public class Update extends JobService {
         if (!c.getPackageManager().canRequestPackageInstalls()) return NEEDS_PERMISSION;
         Installer.install(c);
         return STARTED;
+    }
+
+    /** Un fallo que no se arregla repitiendo. */
+    static final class Stop extends IOException { Stop(String s) { super(s); } }
+
+    static String reason(Exception e) {
+        String m = "" + e.getMessage();
+        if (e instanceof Stop) return m;
+        if (m.contains("ENOSPC") || m.contains("No space")) return "No queda espacio. Borra algo y vuelve a intentarlo.";
+        if (e instanceof java.net.UnknownHostException || e instanceof java.net.ConnectException || e instanceof java.net.NoRouteToHostException) return "No hay conexión a internet.";
+        if (e instanceof java.net.SocketTimeoutException) return "La conexión va muy lenta. Prueba con wifi.";
+        if (m.startsWith("HTTP ")) return "GitHub no responde (" + m + "). Prueba dentro de un rato.";
+        if (e instanceof IOException) return "Se ha cortado la descarga. Prueba con wifi.";
+        return "Ha fallado algo (" + e.getClass().getSimpleName() + ").";
+    }
+
+    interface Job<T> { T run() throws IOException; }
+
+    /** Hasta tres intentos: en ruta la conexion se corta a menudo. */
+    static <T> T retry(Job<T> j) throws IOException {
+        for (int i = 1; ; i++) {
+            try { return j.run(); }
+            catch (IOException e) {
+                if (i == 3 || e instanceof Stop || reason(e).startsWith("No queda")) throw e;
+                try { Thread.sleep(i * 3000L); } catch (InterruptedException x) { throw e; }
+            }
+        }
     }
 
     static HttpURLConnection open(String file) throws IOException {
