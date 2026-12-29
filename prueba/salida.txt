@@ -7,8 +7,8 @@ Starting: Intent { cmp=es.tacografo.descansos/.PruebaLector (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: es.tacografo.descansos/.PruebaLector
-TotalTime: 1211
-WaitTime: 1215
+TotalTime: 1651
+WaitTime: 1692
 Complete
 
 
@@ -17,593 +17,83 @@ Starting: Intent { cmp=es.tacografo.descansos/.PruebaLector (has extras) }
 Status: ok
 LaunchState: COLD
 Activity: es.tacografo.descansos/.PruebaLector
-TotalTime: 1082
-WaitTime: 1087
+TotalTime: 1230
+WaitTime: 1232
 Complete
 
 --------- beginning of main
 empieza cuadrante-a.jpg
-== cuadrante-a.jpg ADRIAN,Bruno,mateo,CARLOS,PABLO,NICO,IVAN ms 14012 palabras 255
-W	cuadrante-a.jpg	Semana	29	54	72	64
-W	cuadrante-a.jpg	1	76	54	80	64
-W	cuadrante-a.jpg	RUTA	37	95	65	105
-W	cuadrante-a.jpg	1	68	95	72	105
-W	cuadrante-a.jpg	RUTA	36	138	64	148
-W	cuadrante-a.jpg	2	67	138	73	148
-W	cuadrante-a.jpg	RUTA	36	181	64	191
-W	cuadrante-a.jpg	3	67	181	73	191
-W	cuadrante-a.jpg	RUTA	36	223	64	234
-W	cuadrante-a.jpg	4	66	223	73	233
-W	cuadrante-a.jpg	RUTA	12	289	40	301
-W	cuadrante-a.jpg	2	43	289	49	301
-W	cuadrante-a.jpg	Naranjo	55	289	96	302
-W	cuadrante-a.jpg	RUTA	19	320	47	330
-W	cuadrante-a.jpg	4	49	320	56	330
-W	cuadrante-a.jpg	Norte	62	320	91	330
-W	cuadrante-a.jpg	Semana	28	362	72	372
-W	cuadrante-a.jpg	2	75	362	81	372
-W	cuadrante-a.jpg	RUTA	37	403	65	413
-W	cuadrante-a.jpg	1	68	403	72	413
-W	cuadrante-a.jpg	RUTA	36	446	64	456
-W	cuadrante-a.jpg	2	67	446	73	456
-W	cuadrante-a.jpg	RUTA	36	489	64	499
-W	cuadrante-a.jpg	3	67	489	73	499
-W	cuadrante-a.jpg	RUTA	39	529	68	543
-W	cuadrante-a.jpg	4	66	529	73	542
-W	cuadrante-a.jpg	RUTA	12	596	40	609
-W	cuadrante-a.jpg	2	43	597	49	609
-W	cuadrante-a.jpg	Naranjo	55	597	96	610
-W	cuadrante-a.jpg	RUTA	19	628	48	638
-W	cuadrante-a.jpg	4	49	628	56	638
-W	cuadrante-a.jpg	Norte	62	628	91	638
-W	cuadrante-a.jpg	TRANSPORTISTA	115	54	205	64
-W	cuadrante-a.jpg	CARLOS	139	95	182	105
-W	cuadrante-a.jpg	BRUNO	141	138	180	148
-W	cuadrante-a.jpg	MATEO	142	180	179	191
-W	cuadrante-a.jpg	ADRIAN	139	224	181	233
-W	cuadrante-a.jpg	PABLO	144	260	178	270
-W	cuadrante-a.jpg	NICO	147	290	174	300
-W	cuadrante-a.jpg	IVAN	148	320	173	329
-W	cuadrante-a.jpg	TRANSPORTISTA	115	362	205	372
-W	cuadrante-a.jpg	ADRIAN	139	403	181	412
-W	cuadrante-a.jpg	CARLOS	139	445	182	456
-W	cuadrante-a.jpg	BRUNO	141	489	179	499
-W	cuadrante-a.jpg	MATEO	142	532	179	542
-W	cuadrante-a.jpg	PABLO	144	568	178	578
-W	cuadrante-a.jpg	NICO	147	597	173	608
-W	cuadrante-a.jpg	VAN	148	628	173	637
-W	cuadrante-a.jpg	Lunes	249	44	282	56
-W	cuadrante-a.jpg	04-ene	247	63	285	75
-W	cuadrante-a.jpg	29	213	82	228	98
-W	cuadrante-a.jpg	Faro	237	82	265	98
-W	cuadrante-a.jpg	y	269	82	276	98
-W	cuadrante-a.jpg	Hotel	284	82	317	98
-W	cuadrante-a.jpg	Ribera	245	104	288	117
-W	cuadrante-a.jpg	19	236	126	248	140
-W	cuadrante-a.jpg	Faro	256	126	287	141
-W	cuadrante-a.jpg	y	289	127	296	141
-W	cuadrante-a.jpg	Molino	244	147	289	159
-W	cuadrante-a.jpg	Naranjo	240	180	293	194
-W	cuadrante-a.jpg	Norte	249	234	285	245
-W	cuadrante-a.jpg	Descanso	233	289	299	303
-W	cuadrante-a.jpg	Norte	248	318	285	331
-W	cuadrante-a.jpg	Lunes	249	352	282	365
-W	cuadrante-a.jpg	11-ene	249	371	283	383
-W	cuadrante-a.jpg	29	213	390	228	406
-W	cuadrante-a.jpg	Faro	237	390	265	406
-W	cuadrante-a.jpg	y	277	390	281	406
-W	cuadrante-a.jpg	Hotel	284	390	317	406
-W	cuadrante-a.jpg	Ribera	244	412	288	425
-W	cuadrante-a.jpg	1	236	434	244	447
-W	cuadrante-a.jpg	Faro	256	434	285	449
-W	cuadrante-a.jpg	y	289	436	296	449
-W	cuadrante-a.jpg	Molino	244	455	289	468
-W	cuadrante-a.jpg	Naranjo	240	488	293	502
-W	cuadrante-a.jpg	ACTUALIZACIÓN	310	6	457	27
-W	cuadrante-a.jpg	RUTAS	468	6	526	27
-W	cuadrante-a.jpg	SEMANA	532	6	610	27
-W	cuadrante-a.jpg	1Y	617	6	640	27
-W	cuadrante-a.jpg	2	647	6	653	27
-W	cuadrante-a.jpg	Norte	249	541	285	553
-W	cuadrante-a.jpg	Descanso	233	597	299	610
-W	cuadrante-a.jpg	Martes	352	45	389	56
-W	cuadrante-a.jpg	Norte	249	627	285	638
-W	cuadrante-a.jpg	05-ene	352	63	391	75
-W	cuadrante-a.jpg	19	342	82	354	96
-W	cuadrante-a.jpg	Faro	362	83	391	97
-W	cuadrante-a.jpg	y	395	84	402	97
-W	cuadrante-a.jpg	Molino	350	104	395	116
-W	cuadrante-a.jpg	Descanso	339	137	405	149
-W	cuadrante-a.jpg	29	318	168	334	183
-W	cuadrante-a.jpg	Faro	342	168	371	183
-W	cuadrante-a.jpg	y	375	168	382	183
-W	cuadrante-a.jpg	Hotel	395	168	421	184
-W	cuadrante-a.jpg	Ribera	350	190	394	203
-W	cuadrante-a.jpg	Norte	354	234	391	246
-W	cuadrante-a.jpg	Naranjo	346	289	398	304
-W	cuadrante-a.jpg	Norte	354	318	390	331
-W	cuadrante-a.jpg	Martes	352	352	390	365
-W	cuadrante-a.jpg	Mar-Sendero-Mar-Sendero-Mar-Sendero-	229	210	529	227
-W	cuadrante-a.jpg	Mar-Sendero-Mar-Sendero	545	210	733	227
-W	cuadrante-a.jpg	12-ene	354	371	389	383
-W	cuadrante-a.jpg	19	342	390	354	404
-W	cuadrante-a.jpg	Faro	362	391	391	405
-W	cuadrante-a.jpg	y	395	393	402	405
-W	cuadrante-a.jpg	Molino	350	411	394	425
-W	cuadrante-a.jpg	Descanso	339	444	405	457
-W	cuadrante-a.jpg	29	318	476	334	490
-W	cuadrante-a.jpg	Faroy	342	476	382	491
-W	cuadrante-a.jpg	Hotel	390	477	422	492
-W	cuadrante-a.jpg	Ribera	350	497	394	511
-W	cuadrante-a.jpg	Norte	355	542	390	553
-W	cuadrante-a.jpg	Miércoles	450	44	502	56
-W	cuadrante-a.jpg	06-ene	458	63	497	75
-W	cuadrante-a.jpg	Naranjo	346	597	399	612
-W	cuadrante-a.jpg	29	425	82	440	98
-W	cuadrante-a.jpg	Faro	448	82	477	98
-W	cuadrante-a.jpg	y	481	82	488	98
-W	cuadrante-a.jpg	Hotel	496	82	527	98
-W	cuadrante-a.jpg	Norte	354	626	390	639
-W	cuadrante-a.jpg	Ribera	456	104	500	117
-W	cuadrante-a.jpg	Descanso	445	137	510	149
-W	cuadrante-a.jpg	19	448	169	460	182
-W	cuadrante-a.jpg	Faro	468	170	497	183
-W	cuadrante-a.jpg	y	500	171	508	183
-W	cuadrante-a.jpg	Molino	455	189	500	203
-W	cuadrante-a.jpg	Norte	460	234	496	245
-W	cuadrante-a.jpg	Naranjo	452	290	505	304
-W	cuadrante-a.jpg	Norte	460	318	496	331
-W	cuadrante-a.jpg	Miércoles	450	352	502	365
-W	cuadrante-a.jpg	13-ene	460	371	495	382
-W	cuadrante-a.jpg	29	425	390	440	406
-W	cuadrante-a.jpg	Faro	448	390	477	406
-W	cuadrante-a.jpg	y	481	390	488	406
-W	cuadrante-a.jpg	Hotel	496	390	528	406
-W	cuadrante-a.jpg	Ribera	456	411	499	425
-W	cuadrante-a.jpg	Descanso	444	444	511	458
-W	cuadrante-a.jpg	19	448	477	460	489
-W	cuadrante-a.jpg	Faro	467	477	497	491
-W	cuadrante-a.jpg	y	500	479	508	492
-W	cuadrante-a.jpg	Molino	456	498	501	510
-W	cuadrante-a.jpg	Norte	460	542	496	553
-W	cuadrante-a.jpg	Jueves	564	44	600	55
-W	cuadrante-a.jpg	Naranjo	452	597	505	612
-W	cuadrante-a.jpg	07-ene	565	63	602	75
-W	cuadrante-a.jpg	Norte	460	626	496	638
-W	cuadrante-a.jpg	Descanso	551	93	616	106
-W	cuadrante-a.jpg	1	553	168	561	181
-W	cuadrante-a.jpg	Faro	573	169	603	184
-W	cuadrante-a.jpg	y	606	171	613	184
-W	cuadrante-a.jpg	2°	531	126	546	141
-W	cuadrante-a.jpg	Faro	554	126	583	141
-W	cuadrante-a.jpg	y	587	126	594	141
-W	cuadrante-a.jpg	Hotel29	602	126	651	141
-W	cuadrante-a.jpg	Faro	660	126	688	141
-W	cuadrante-a.jpg	y	693	126	699	141
-W	cuadrante-a.jpg	Hotel	707	126	738	141
-W	cuadrante-a.jpg	Ribera	562	147	606	160
-W	cuadrante-a.jpg	Ribera	667	147	711	160
-W	cuadrante-a.jpg	Molino	561	190	606	203
-W	cuadrante-a.jpg	Norte	566	234	602	245
-W	cuadrante-a.jpg	Naranjo	557	289	610	304
-W	cuadrante-a.jpg	VAC	570	319	596	330
-W	cuadrante-a.jpg	Jueves	564	352	601	365
-W	cuadrante-a.jpg	14-ene	565	371	602	382
-W	cuadrante-a.jpg	Descanso	551	401	616	414
-W	cuadrante-a.jpg	19	553	476	566	489
-W	cuadrante-a.jpg	Faro	573	477	603	492
-W	cuadrante-a.jpg	y	606	479	614	492
-W	cuadrante-a.jpg	Molino	561	498	607	511
-W	cuadrante-a.jpg	Viernes	667	44	708	57
-W	cuadrante-a.jpg	08-ene	670	63	707	75
-W	cuadrante-a.jpg	Descanso	657	93	722	106
-W	cuadrante-a.jpg	Norte	566	541	602	554
-W	cuadrante-a.jpg	Naranjo	558	598	610	612
-W	cuadrante-a.jpg	1	659	168	667	181
-W	cuadrante-a.jpg	Faro	679	169	709	183
-W	cuadrante-a.jpg	y	712	171	720	184
-W	cuadrante-a.jpg	Mar-Sendero-Mar-Sendero-Mar-Sendero-Mar-Sendero-Mar-Sendero	229	519	733	535
-W	cuadrante-a.jpg	VAC	570	627	596	638
-W	cuadrante-a.jpg	Molino	667	189	712	203
-W	cuadrante-a.jpg	Norte	672	234	708	245
-W	cuadrante-a.jpg	Naranjo	663	289	716	304
-W	cuadrante-a.jpg	29	532	433	546	449
-W	cuadrante-a.jpg	Faro	554	433	583	449
-W	cuadrante-a.jpg	y	587	433	594	449
-W	cuadrante-a.jpg	Hotel2°	602	433	651	449
-W	cuadrante-a.jpg	Faro	660	433	688	449
-W	cuadrante-a.jpg	y	693	433	699	449
-W	cuadrante-a.jpg	Hotel	707	433	739	449
-W	cuadrante-a.jpg	Ribera	562	455	606	468
-W	cuadrante-a.jpg	Ribera	667	455	711	468
-W	cuadrante-a.jpg	VAC	676	319	702	330
-W	cuadrante-a.jpg	Viemes	667	352	709	364
-W	cuadrante-a.jpg	15-ene	671	371	707	383
-W	cuadrante-a.jpg	Descanso	656	401	722	414
-W	cuadrante-a.jpg	1°	659	476	672	490
-W	cuadrante-a.jpg	Faro	679	477	709	492
-W	cuadrante-a.jpg	y	712	479	720	492
-W	cuadrante-a.jpg	Molino	667	498	712	510
-W	cuadrante-a.jpg	Norte	672	542	708	553
-W	cuadrante-a.jpg	Naranjo	663	597	716	612
-W	cuadrante-a.jpg	VAC	676	627	702	638
-W	cuadrante-a.jpg	Sábado	773	43	817	57
-W	cuadrante-a.jpg	09-ene	776	63	814	75
-W	cuadrante-a.jpg	29	742	82	757	98
-W	cuadrante-a.jpg	Faro	766	82	794	98
-W	cuadrante-a.jpg	y	798	82	805	98
-W	cuadrante-a.jpg	Hotel	813	82	844	98
-W	cuadrante-a.jpg	Ribera	774	104	817	116
-W	cuadrante-a.jpg	19	765	125	777	138
-W	cuadrante-a.jpg	Faro	785	126	814	140
-W	cuadrante-a.jpg	y	818	128	825	140
-W	cuadrante-a.jpg	Molino	773	146	817	159
-W	cuadrante-a.jpg	Pequeños	763	170	828	184
-W	cuadrante-a.jpg	Norte	777	190	813	203
-W	cuadrante-a.jpg	Descanso	762	222	829	235
-W	cuadrante-a.jpg	CAP	782	260	809	271
-W	cuadrante-a.jpg	Naranjo	769	289	822	304
-W	cuadrante-a.jpg	Descanso	763	318	829	331
-W	cuadrante-a.jpg	Sábado	773	352	817	365
-W	cuadrante-a.jpg	16-ene	777	371	813	382
-W	cuadrante-a.jpg	29	742	390	757	404
-W	cuadrante-a.jpg	Faro	765	390	794	405
-W	cuadrante-a.jpg	y	805	390	810	405
-W	cuadrante-a.jpg	Hotel	813	390	844	405
-W	cuadrante-a.jpg	Ribera	773	412	817	424
-W	cuadrante-a.jpg	19	765	432	777	448
-W	cuadrante-a.jpg	Faro	789	433	820	450
-W	cuadrante-a.jpg	y	818	434	824	450
-W	cuadrante-a.jpg	Molino	773	455	818	467
-W	cuadrante-a.jpg	Pequeños	763	478	828	492
-W	cuadrante-a.jpg	Norte	778	499	813	511
-W	cuadrante-a.jpg	Descanso	762	530	829	543
-W	cuadrante-a.jpg	CAP	782	568	809	579
-W	cuadrante-a.jpg	Naranjo	769	597	822	612
-W	cuadrante-a.jpg	Descanso	763	626	829	639
-W	cuadrante-a.jpg	Domingo	875	44	924	58
-W	cuadrante-a.jpg	10-ene	882	63	919	75
-W	cuadrante-a.jpg	Faro	853	91	882	107
-W	cuadrante-a.jpg	Completo	886	92	949	108
-W	cuadrante-a.jpg	Descanso	868	137	934	149
-W	cuadrante-a.jpg	Descanso	868	179	934	192
-W	cuadrante-a.jpg	Descanso	868	222	934	235
-W	cuadrante-a.jpg	Descanso	868	289	934	302
-W	cuadrante-a.jpg	Descanso	868	318	934	331
-W	cuadrante-a.jpg	Domingo	875	352	924	367
-W	cuadrante-a.jpg	17-ene	883	371	918	382
-W	cuadrante-a.jpg	Faro	853	400	882	415
-W	cuadrante-a.jpg	Completo	886	400	949	416
-W	cuadrante-a.jpg	Descanso	868	444	934	458
-W	cuadrante-a.jpg	Descanso	867	487	934	500
-W	cuadrante-a.jpg	Descanso	868	530	934	543
-W	cuadrante-a.jpg	Descanso	868	597	934	610
-W	cuadrante-a.jpg	Descanso	868	626	934	639
-ADRIAN 2027-01-04 R4: Norte | Mar-Sendero-Mar-Sendero-Mar-Sendero-Norte | Norte | Norte | Mar-Sendero-Mar-Sendero Norte | LIBRE | LIBRE | 
+== cuadrante-a.jpg ADRIAN ms 25648 palabras 255
+ADRIAN 2027-01-04 R4: Mar-Sendero Norte | Mar-Sendero Norte | Mar-Sendero Norte | Mar-Sendero Norte | Mar-Sendero Norte | LIBRE | LIBRE | 
 ADRIAN 2027-01-11 R1: 2ª Faro y Hotel Ribera | 1ª Faro y Molino | 2ª Faro y Hotel Ribera | LIBRE | LIBRE | 2ª Faro y Hotel Ribera | Faro Completo | 
-Bruno 2027-01-04 R2: 1ª Faro y Molino | LIBRE | LIBRE | 2ª Faro y Hotel29 Ribera | Faro y Hotel Ribera | 1ª Faro y Molino | LIBRE | 
-Bruno 2027-01-11 R3: Naranjo | 2ª Faroy Hotel Ribera | 1ª Faro y Molino | 1ª Faro y Molino | 1ª Faro y Molino | Pequeños Norte | LIBRE | 
+== cuadrante-a.jpg Bruno ms 22517 palabras 255
+Bruno 2027-01-04 R2: 1ª Faro y Molino | LIBRE | LIBRE | 2ª Faro y Hotel Ribera | 2ª Faro y Hotel Ribera | 1ª Faro y Molino | LIBRE | 
+Bruno 2027-01-11 R3: Naranjo | 2ª Faro y Hotel Ribera | 1ª Faro y Molino | 1ª Faro y Molino | 1ª Faro y Molino | Pequeños Norte | LIBRE | 
+== cuadrante-a.jpg mateo ms 16083 palabras 255
 mateo 2027-01-04 R3: Naranjo | 2ª Faro y Hotel Ribera | 1ª Faro y Molino | 1ª Faro y Molino | 1ª Faro y Molino | Pequeños Norte | LIBRE | 
-mateo 2027-01-11 R4: Norte | Norte | Mar-Sendero-Mar-Sendero-Mar-Sendero-Mar-Sendero-Mar-Sendero Norte | Norte | Norte | LIBRE | LIBRE | 
+mateo 2027-01-11 R4: Mar-Sendero Norte | Mar-Sendero Norte | Mar-Sendero Norte | Mar-Sendero Norte | Mar-Sendero Norte | LIBRE | LIBRE | 
+== cuadrante-a.jpg CARLOS ms 14054 palabras 255
 CARLOS 2027-01-04 R1: 2ª Faro y Hotel Ribera | 1ª Faro y Molino | 2ª Faro y Hotel Ribera | LIBRE | LIBRE | 2ª Faro y Hotel Ribera | Faro Completo | 
-CARLOS 2027-01-11 R2: 1ª Faro y Molino | LIBRE | LIBRE | 2ª Faro y Hotel2° Ribera | Faro y Hotel Ribera | 1ª Faro y Molino | LIBRE | 
+CARLOS 2027-01-11 R2: 1ª Faro y Molino | LIBRE | LIBRE | 2ª Faro y Hotel Ribera | 2ª Faro y Hotel Ribera | 1ª Faro y Molino | LIBRE | 
+== cuadrante-a.jpg PABLO ms 12423 palabras 255
 PABLO 2027-01-04 R: ?? | ?? | ?? | ?? | ?? | CAP | ?? | 
 PABLO 2027-01-11 R: ?? | ?? | ?? | ?? | ?? | CAP | ?? | 
+== cuadrante-a.jpg NICO ms 12897 palabras 255
 NICO 2027-01-04 R2 NARANJO: LIBRE | Naranjo | Naranjo | Naranjo | Naranjo | Naranjo | LIBRE | 
 NICO 2027-01-11 R2 NARANJO: LIBRE | Naranjo | Naranjo | Naranjo | Naranjo | Naranjo | LIBRE | 
+== cuadrante-a.jpg IVAN ms 13318 palabras 255
 IVAN 2027-01-04 R4 NORTE: Norte | Norte | Norte | LIBREVacaciones | LIBREVacaciones | LIBRE | LIBRE | 
+IVAN 2027-01-11 R4 NORTE: Norte | Norte | Norte | LIBREVacaciones | LIBREVacaciones | LIBRE | LIBRE | 
 empieza cuadrante-b.jpg
-== cuadrante-b.jpg ADRIAN,Bruno,mateo,CARLOS,PABLO,NICO,IVAN ms 16753 palabras 267
-W	cuadrante-b.jpg	|Semana	28	54	87	69
-W	cuadrante-b.jpg	52	91	54	106	69
-W	cuadrante-b.jpg	TRANSPOR	110	54	194	69
-W	cuadrante-b.jpg	RUTA	44	109	82	119
-W	cuadrante-b.jpg	1	87	109	94	119
-W	cuadrante-b.jpg	MATEO	127	108	176	120
-W	cuadrante-b.jpg	RUTA	45	164	82	174
-W	cuadrante-b.jpg	2	87	164	94	174
-W	cuadrante-b.jpg	ADRIAN	124	164	179	174
-W	cuadrante-b.jpg	RUTA	44	218	82	229
-W	cuadrante-b.jpg	3	86	218	93	229
-W	cuadrante-b.jpg	CARLOs	122	217	181	230
-W	cuadrante-b.jpg	RUTA	45	274	82	284
-W	cuadrante-b.jpg	4	86	274	94	284
-W	cuadrante-b.jpg	RUTA	45	329	82	339
-W	cuadrante-b.jpg	2	87	329	94	339
-W	cuadrante-b.jpg	Naranjo	41	344	96	359
-W	cuadrante-b.jpg	RUTA	44	360	82	373
-W	cuadrante-b.jpg	4	86	361	94	373
-W	cuadrante-b.jpg	Norte	51	377	87	388
-W	cuadrante-b.jpg	BRUNO	126	274	178	284
-W	cuadrante-b.jpg	RUTA	44	524	82	535
-W	cuadrante-b.jpg	2	86	525	93	535
-W	cuadrante-b.jpg	PABLO	128	311	176	321
-W	cuadrante-b.jpg	NICO	135	337	169	347
-W	cuadrante-b.jpg	|Semana	28	417	87	432
-W	cuadrante-b.jpg	53	91	417	107	432
-W	cuadrante-b.jpg	TRANSPOR	110	417	195	432
-W	cuadrante-b.jpg	IVAN	136	370	168	380
-W	cuadrante-b.jpg	RUTA	50	468	89	483
-W	cuadrante-b.jpg	1	87	468	94	483
-W	cuadrante-b.jpg	BRUNO	126	470	178	480
-W	cuadrante-b.jpg	RUTA	44	689	82	700
-W	cuadrante-b.jpg	2	86	690	93	700
-W	cuadrante-b.jpg	Naranjo	41	705	95	720
-W	cuadrante-b.jpg	RUTA	51	721	88	734
-W	cuadrante-b.jpg	4	86	721	94	734
-W	cuadrante-b.jpg	Norte	51	739	87	749
-W	cuadrante-b.jpg	MATEO	127	525	177	535
-W	cuadrante-b.jpg	RUTA	45	580	82	590
-W	cuadrante-b.jpg	3	87	580	94	590
-W	cuadrante-b.jpg	ADRIAN	124	579	179	591
-W	cuadrante-b.jpg	PABLO	128	672	176	682
-W	cuadrante-b.jpg	NICO	135	698	169	708
-W	cuadrante-b.jpg	Lunes	211	45	255	57
-W	cuadrante-b.jpg	IVAN	136	731	168	741
-W	cuadrante-b.jpg	21-dic	214	67	254	80
-W	cuadrante-b.jpg	2a	202	89	217	102
-W	cuadrante-b.jpg	Faro	222	89	254	104
-W	cuadrante-b.jpg	y	258	90	266	104
-W	cuadrante-b.jpg	Hotel	217	107	252	119
-W	cuadrante-b.jpg	Ribera	212	124	258	137
-W	cuadrante-b.jpg	1a	203	153	217	166
-W	cuadrante-b.jpg	Faroy	222	153	266	168
-W	cuadrante-b.jpg	Molino	211	171	257	183
-W	cuadrante-b.jpg	Naranjo	208	217	262	232
-W	cuadrante-b.jpg	Norte	215	367	253	382
-W	cuadrante-b.jpg	Lunes	211	406	257	420
-W	cuadrante-b.jpg	28-dic	214	430	255	441
-W	cuadrante-b.jpg	ACTUALIZACIÓN	264	14	385	26
-W	cuadrante-b.jpg	RUTAS	391	14	440	26
-W	cuadrante-b.jpg	SEMANA	446	14	510	26
-W	cuadrante-b.jpg	52	514	14	530	26
-W	cuadrante-b.jpg	Y	535	14	544	26
-W	cuadrante-b.jpg	53	549	14	564	26
-W	cuadrante-b.jpg	2a	203	450	217	464
-W	cuadrante-b.jpg	Faro	222	450	254	464
-W	cuadrante-b.jpg	y	258	451	266	465
-W	cuadrante-b.jpg	Hotel	217	468	252	480
-W	cuadrante-b.jpg	Ribera	211	485	258	499
-W	cuadrante-b.jpg	1a	203	513	217	527
-W	cuadrante-b.jpg	Faro	222	514	255	529
-W	cuadrante-b.jpg	y	258	516	266	529
-W	cuadrante-b.jpg	Molino	212	531	258	544
-W	cuadrante-b.jpg	Naranjo	208	578	262	593
-W	cuadrante-b.jpg	Descanso	207	332	271	348
-W	cuadrante-b.jpg	Naranjo	296	333	345	349
-W	cuadrante-b.jpg	Mar	225	613	245	628
-W	cuadrante-b.jpg	Martes	291	44	340	57
-W	cuadrante-b.jpg	Miércoles	363	44	431	57
-W	cuadrante-b.jpg	Norte	216	651	253	663
-W	cuadrante-b.jpg	22-dic	296	67	337	79
-W	cuadrante-b.jpg	1a	285	97	299	111
-W	cuadrante-b.jpg	Faro	304	98	336	113
-W	cuadrante-b.jpg	y	340	99	349	113
-W	cuadrante-b.jpg	Molino	293	116	338	128
-W	cuadrante-b.jpg	Norte	216	729	253	741
-W	cuadrante-b.jpg	2a	284	199	299	212
-W	cuadrante-b.jpg	Faroy	303	199	349	214
-W	cuadrante-b.jpg	Descanso	282	163	351	175
-W	cuadrante-b.jpg	Descanso	364	163	433	175
-W	cuadrante-b.jpg	Hotel	299	217	334	229
-W	cuadrante-b.jpg	Norte	297	368	335	380
-W	cuadrante-b.jpg	Martes	291	406	341	420
-W	cuadrante-b.jpg	29-dic	296	430	337	441
-W	cuadrante-b.jpg	RUTA	45	635	82	645
-W	cuadrante-b.jpg	4	86	635	94	645
-W	cuadrante-b.jpg	CARLOSs	122	633	182	648
-W	cuadrante-b.jpg	Sendero-	202	633	267	648
-W	cuadrante-b.jpg	Sendero-	284	633	349	648
-W	cuadrante-b.jpg	1ª	285	459	299	473
-W	cuadrante-b.jpg	Faro	304	460	336	474
-W	cuadrante-b.jpg	y	341	460	348	474
-W	cuadrante-b.jpg	Molino	294	477	339	489
-W	cuadrante-b.jpg	22	284	560	299	574
-W	cuadrante-b.jpg	Faro	303	560	336	575
-W	cuadrante-b.jpg	y	340	562	349	575
-W	cuadrante-b.jpg	Hotel	299	578	334	590
-W	cuadrante-b.jpg	Ribera	293	596	338	608
-W	cuadrante-b.jpg	Mar	308	614	328	629
-W	cuadrante-b.jpg	23-dic	378	68	419	79
-W	cuadrante-b.jpg	Norte	297	651	335	664
-W	cuadrante-b.jpg	Descanso	207	694	273	711
-W	cuadrante-b.jpg	Naranjo	276	694	343	711
-W	cuadrante-b.jpg	2a	366	88	381	102
-W	cuadrante-b.jpg	Faroy	386	89	430	104
-W	cuadrante-b.jpg	Hotel	380	107	416	119
-W	cuadrante-b.jpg	Ribera	376	125	422	137
-W	cuadrante-b.jpg	Norte	298	729	335	741
-W	cuadrante-b.jpg	1ª	367	207	381	224
-W	cuadrante-b.jpg	Faro	386	207	418	224
-W	cuadrante-b.jpg	y	423	207	430	224
-W	cuadrante-b.jpg	Molino	375	225	421	239
-W	cuadrante-b.jpg	Descanso	290	523	354	538
-W	cuadrante-b.jpg	Descanso	364	523	432	538
-W	cuadrante-b.jpg	Ribera	293	235	338	247
-W	cuadrante-b.jpg	Mar-	225	253	250	268
-W	cuadrante-b.jpg	Mar-	300	252	333	267
-W	cuadrante-b.jpg	Mar	382	252	414	267
-W	cuadrante-b.jpg	Mar	472	253	491	267
-W	cuadrante-b.jpg	Sendero-	202	271	267	287
-W	cuadrante-b.jpg	Sendero-	284	271	349	287
-W	cuadrante-b.jpg	Sendero-	366	271	431	287
-W	cuadrante-b.jpg	Sendero-	448	271	513	287
-W	cuadrante-b.jpg	Sendero-	530	271	595	287
-W	cuadrante-b.jpg	Descanso	617	271	684	287
-W	cuadrante-b.jpg	Descanso	698	271	764	287
-W	cuadrante-b.jpg	Norte	216	291	253	302
-W	cuadrante-b.jpg	Norte	298	291	335	302
-W	cuadrante-b.jpg	Norte	380	291	417	302
-W	cuadrante-b.jpg	Norte	461	290	499	302
-W	cuadrante-b.jpg	Norte	380	368	417	380
-W	cuadrante-b.jpg	Miércoles	363	406	430	419
-W	cuadrante-b.jpg	30-dic	377	430	418	441
-W	cuadrante-b.jpg	2a	366	450	381	463
-W	cuadrante-b.jpg	Faro	385	450	418	465
-W	cuadrante-b.jpg	y	422	452	430	465
-W	cuadrante-b.jpg	Hotel	380	468	416	480
-W	cuadrante-b.jpg	Ribera	375	485	422	499
-W	cuadrante-b.jpg	1ª	367	569	381	584
-W	cuadrante-b.jpg	Faro	386	569	418	584
-W	cuadrante-b.jpg	y	423	569	430	584
-W	cuadrante-b.jpg	Molino	376	587	421	599
-W	cuadrante-b.jpg	Jueves	454	45	504	57
-W	cuadrante-b.jpg	Naranjo	371	334	425	350
-W	cuadrante-b.jpg	Naranjo	452	334	507	350
-W	cuadrante-b.jpg	24-dic	459	68	500	79
-W	cuadrante-b.jpg	Naranjo	371	696	424	710
-W	cuadrante-b.jpg	Norte	380	730	417	741
-W	cuadrante-b.jpg	2a	448	144	463	158
-W	cuadrante-b.jpg	Faro	468	144	500	158
-W	cuadrante-b.jpg	y	504	145	511	159
-W	cuadrante-b.jpg	Descanso	446	106	515	120
-W	cuadrante-b.jpg	Descanso	521	107	597	121
-W	cuadrante-b.jpg	Hotel	463	162	498	174
-W	cuadrante-b.jpg	Ribera	458	180	504	192
-W	cuadrante-b.jpg	1ª	449	207	463	224
-W	cuadrante-b.jpg	Faro	468	207	500	224
-W	cuadrante-b.jpg	y	505	207	512	224
-W	cuadrante-b.jpg	Molino	458	226	503	238
-W	cuadrante-b.jpg	VAC	464	369	495	380
-W	cuadrante-b.jpg	Jueves	453	407	504	419
-W	cuadrante-b.jpg	31-dic	459	429	500	441
-W	cuadrante-b.jpg	Ribera	458	541	504	553
-W	cuadrante-b.jpg	Viernes	534	44	587	57
-W	cuadrante-b.jpg	1ª	449	569	463	584
-W	cuadrante-b.jpg	Faro	468	569	500	584
-W	cuadrante-b.jpg	y	505	569	512	584
-W	cuadrante-b.jpg	Molino	457	587	502	599
-W	cuadrante-b.jpg	25-dic	541	68	582	79
-W	cuadrante-b.jpg	Norte	462	651	499	663
-W	cuadrante-b.jpg	Descanso	528	163	597	175
-W	cuadrante-b.jpg	Naranjo	453	696	507	711
-W	cuadrante-b.jpg	VAC	464	730	495	741
-W	cuadrante-b.jpg	Mar	546	252	578	267
-W	cuadrante-b.jpg	Norte	544	291	581	302
-W	cuadrante-b.jpg	Descanso	446	469	515	480
-W	cuadrante-b.jpg	Descanso	528	469	597	480
-W	cuadrante-b.jpg	Naranjo	534	332	590	350
-W	cuadrante-b.jpg	2a	452	501	465	516
-W	cuadrante-b.jpg	Faroy	470	501	519	518
-W	cuadrante-b.jpg	2a	529	504	544	520
-W	cuadrante-b.jpg	Faro	549	505	581	521
-W	cuadrante-b.jpg	y	586	507	593	522
-W	cuadrante-b.jpg	Hotel	462	523	498	535
-W	cuadrante-b.jpg	1ª	531	207	545	224
-W	cuadrante-b.jpg	Faro	556	207	587	224
-W	cuadrante-b.jpg	y	587	207	594	224
-W	cuadrante-b.jpg	Pequeños	609	207	679	224
-W	cuadrante-b.jpg	Molino	539	225	584	238
-W	cuadrante-b.jpg	Norte	626	226	662	238
-W	cuadrante-b.jpg	VAC	546	368	577	380
-W	cuadrante-b.jpg	Viernes	534	406	587	419
-W	cuadrante-b.jpg	01-ene	540	430	584	442
-W	cuadrante-b.jpg	Hotel	545	523	580	535
-W	cuadrante-b.jpg	Ribera	540	541	586	553
-W	cuadrante-b.jpg	sábado	616	43	667	57
-W	cuadrante-b.jpg	26-dic	623	68	664	79
-W	cuadrante-b.jpg	2a	612	89	627	102
-W	cuadrante-b.jpg	Faro	631	89	663	104
-W	cuadrante-b.jpg	y	668	91	676	104
-W	cuadrante-b.jpg	Norte	543	651	581	664
-W	cuadrante-b.jpg	Hotel	626	107	662	119
-W	cuadrante-b.jpg	Naranjo	534	693	590	711
-W	cuadrante-b.jpg	Ribera	621	125	668	137
-W	cuadrante-b.jpg	VAC	546	729	577	741
-W	cuadrante-b.jpg	1a	613	152	627	166
-W	cuadrante-b.jpg	Faro	631	153	663	168
-W	cuadrante-b.jpg	y	668	154	676	168
-W	cuadrante-b.jpg	Molino	622	171	667	183
-W	cuadrante-b.jpg	CAP	628	310	659	321
-W	cuadrante-b.jpg	02-ene	621	430	666	442
-W	cuadrante-b.jpg	2a	616	449	629	464
-W	cuadrante-b.jpg	Faroy	635	450	679	466
-W	cuadrante-b.jpg	Hotel	626	468	662	480
-W	cuadrante-b.jpg	Ribera	621	485	667	498
-W	cuadrante-b.jpg	1ª	531	569	545	584
-W	cuadrante-b.jpg	Faro	550	569	581	584
-W	cuadrante-b.jpg	y	587	569	594	584
-W	cuadrante-b.jpg	Pequeños	603	569	679	584
-W	cuadrante-b.jpg	Molino	540	587	585	599
-W	cuadrante-b.jpg	Norte	626	588	663	599
-W	cuadrante-b.jpg	Domingo	692	43	759	58
-W	cuadrante-b.jpg	1a	616	509	629	524
-W	cuadrante-b.jpg	Faro	634	510	666	526
-W	cuadrante-b.jpg	y	670	512	675	526
-W	cuadrante-b.jpg	Molino	621	532	667	544
-W	cuadrante-b.jpg	27-dic	705	67	746	79
-W	cuadrante-b.jpg	NaranjoDescanso	623	334	762	348
-W	cuadrante-b.jpg	Faro	710	98	741	110
-W	cuadrante-b.jpg	Completo	692	116	758	131
-W	cuadrante-b.jpg	Descanso	610	368	679	383
-W	cuadrante-b.jpg	Descanso	685	368	761	383
-W	cuadrante-b.jpg	y	668	517	675	529
-W	cuadrante-b.jpg	Descanso	691	163	761	174
-W	cuadrante-b.jpg	sábado	616	405	668	418
-W	cuadrante-b.jpg	Domingo	692	405	759	419
-W	cuadrante-b.jpg	03-ene	702	431	748	441
-W	cuadrante-b.jpg	Mar-	382	613	413	628
-W	cuadrante-b.jpg	Mar-	471	613	493	627
-W	cuadrante-b.jpg	Mar	546	613	578	627
-W	cuadrante-b.jpg	Sendero-	366	633	431	648
-W	cuadrante-b.jpg	Sendero-	439	633	513	648
-W	cuadrante-b.jpg	Sendero-	521	633	595	648
-W	cuadrante-b.jpg	Descanso	619	633	682	648
-W	cuadrante-b.jpg	Descanso	700	633	765	648
-W	cuadrante-b.jpg	Norte	380	651	417	663
-W	cuadrante-b.jpg	CAP	628	671	660	682
-W	cuadrante-b.jpg	Descanso	691	217	761	231
-W	cuadrante-b.jpg	Faro	710	459	741	471
-W	cuadrante-b.jpg	Completo	692	475	759	492
-W	cuadrante-b.jpg	Descanso	691	523	761	536
-W	cuadrante-b.jpg	Descanso	691	578	761	591
-W	cuadrante-b.jpg	Naranjo	614	696	685	712
-W	cuadrante-b.jpg	Descanso	700	696	760	712
-W	cuadrante-b.jpg	Descanso	610	728	679	744
-W	cuadrante-b.jpg	Descanso	685	728	761	744
-ADRIAN 2026-12-21 R2: 1ª Faroy Molino | LIBRE | LIBRE | 2ª Faro y Hotel Ribera | LIBRE | 1ª Faroy Molino | LIBRE | 
-ADRIAN 2026-12-28 R3: Naranjo | 2ª Faro y Hotel Ribera | 1ª Faroy Molino | 1ª Faroy Molino | 1ª Faroy Molino | Pequeños Norte | LIBRE | 
-Bruno 2026-12-21 R4: Mar-Sendero-Norte | Mar-Sendero-Norte | Mar-Sendero-Norte | Mar-Sendero-Norte | Mar-Sendero-Norte | LIBRE | LIBRE | 
+== cuadrante-b.jpg ADRIAN ms 14383 palabras 267
+ADRIAN 2026-12-21 R2: 1ª Faro y Molino | LIBRE | LIBRE | 2ª Faro y Hotel Ribera | LIBRE | 1ª Faro y Molino | LIBRE | 
+ADRIAN 2026-12-28 R3: Naranjo | 2ª Faro y Hotel Ribera | 1ª Faro y Molino | 1ª Faro y Molino | 1ª Faro y Molino | Pequeños Norte | LIBRE | 
+== cuadrante-b.jpg Bruno ms 14708 palabras 267
+Bruno 2026-12-21 R4: Mar Sendero Norte | Mar Sendero Norte | Mar Sendero Norte | Mar Sendero Norte | Mar Sendero Norte | LIBRE | LIBRE | 
 Bruno 2026-12-28 R1: 2ª Faro y Hotel Ribera | 1ª Faro y Molino | 2ª Faro y Hotel Ribera | LIBRE | LIBRE | 2ª Faro y Hotel Ribera | Faro Completo | 
+== cuadrante-b.jpg mateo ms 14498 palabras 267
 mateo 2026-12-21 R1: 2ª Faro y Hotel Ribera | 1ª Faro y Molino | 2ª Faro y Hotel Ribera | LIBRE | LIBRE | 2ª Faro y Hotel Ribera | Faro Completo | 
 mateo 2026-12-28 R2: 1ª Faro y Molino | LIBRE | LIBRE | 2ª Faro y Hotel Ribera | 2ª Faro y Hotel Ribera | 1ª Faro y Molino | LIBRE | 
-CARLOS 2026-12-21 R3: Naranjo | 2ª Faroy Hotel Ribera | 1ª Faro y Molino | 1ª Faro y Molino | 1ª Faro y Molino | Pequeños Norte | LIBRE | 
-CARLOS 2026-12-28 R4: Mar Sendero-Norte | Mar Sendero-Norte | Mar Sendero-Norte | Mar Sendero-Norte | Mar Sendero-Norte | LIBRE | LIBRE | 
+== cuadrante-b.jpg CARLOS ms 14136 palabras 267
+CARLOS 2026-12-21 R3: Naranjo | 2ª Faro y Hotel Ribera | 1ª Faro y Molino | 1ª Faro y Molino | 1ª Faro y Molino | Pequeños Norte | LIBRE | 
+CARLOS 2026-12-28 R4: Mar Sendero Norte | Mar Sendero Norte | Mar Sendero Norte | Mar Sendero Norte | Mar Sendero Norte | LIBRE | LIBRE | 
+== cuadrante-b.jpg PABLO ms 13366 palabras 267
 PABLO 2026-12-21 R: ?? | ?? | ?? | ?? | ?? | CAP | ?? | 
 PABLO 2026-12-28 R: ?? | ?? | ?? | ?? | ?? | CAP | ?? | 
-NICO 2026-12-21 R2 NARANJO: LIBRE | Naranjo | Naranjo | Naranjo | Naranjo | ?? | LIBRE | 
+== cuadrante-b.jpg NICO ms 13198 palabras 267
+NICO 2026-12-21 R2 NARANJO: LIBRE | Naranjo | Naranjo | Naranjo | Naranjo | Naranjo | LIBRE | 
 NICO 2026-12-28 R2 NARANJO: LIBRE | Naranjo | Naranjo | Naranjo | Naranjo | Naranjo | LIBRE | 
+== cuadrante-b.jpg IVAN ms 12677 palabras 267
 IVAN 2026-12-21 R4 NORTE: Norte | Norte | Norte | LIBREVacaciones | LIBREVacaciones | LIBRE | LIBRE | 
 IVAN 2026-12-28 R4 NORTE: Norte | Norte | Norte | LIBREVacaciones | LIBREVacaciones | LIBRE | LIBRE | 
 
-ervice}
-12-29 12:00:16.085   522  1006 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10131. pid: 5400
-12-29 12:00:16.246   522   929 I ActivityManager: Process com.google.android.gms.ui (pid 4316) has died: fg  SVC 
-12-29 12:00:16.247   522   929 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.UiIntentOperationService in 1000ms for start-requested
-12-29 12:00:16.886   522  2652 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.home.service.START pkg=com.google.android.gms } U=0: not found
-12-29 12:00:16.922   522  2274 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@1c58ce3
-12-29 12:00:17.262   522   550 I ActivityManager: Start proc 5573:com.google.android.gms.ui/u0a131 for service {com.google.android.gms/com.google.android.gms.chimera.UiIntentOperationService}
-12-29 12:00:17.491   522   948 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10131. pid: 5573
-12-29 12:00:18.761  5400  5534 I native  : I0000 00:00:1798545618.761023    5534 permission-checker.cc:82] Creating PermissionChecker based on ACL with config_version 1 having 12 permissions defined.
-12-29 12:00:18.761  5400  5534 W native  : W0000 00:00:1798545618.761802    5534 words-map.cc:36] INVALID_ARGUMENT: Empty URI
-12-29 12:00:18.761  5400  5534 W native  : W0000 00:00:1798545618.761869    5534 words-map.cc:40] WordsMap was not properly initialized
+) node, yielding 3 partitions for the whole graph.
+12-29 12:08:28.935  6172  6624 I tflite  : Replacing 44 out of 46 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 3 partitions for the whole graph.
+12-29 12:08:29.593  6172  6624 I tflite  : Replacing 44 out of 46 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 3 partitions for the whole graph.
+12-29 12:08:30.186  6172  6624 I tflite  : Replacing 44 out of 46 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 3 partitions for the whole graph.
+12-29 12:08:30.801  6172  6624 I tflite  : Replacing 44 out of 46 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 3 partitions for the whole graph.
+12-29 12:08:36.781  6172  6625 I tflite  : Replacing 44 out of 46 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 3 partitions for the whole graph.
+12-29 12:08:37.368  6172  6625 I tflite  : Replacing 44 out of 46 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 3 partitions for the whole graph.
+12-29 12:08:37.964  6172  6625 I tflite  : Replacing 44 out of 46 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 3 partitions for the whole graph.
+12-29 12:08:38.635  6172  6625 I tflite  : Replacing 44 out of 46 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 3 partitions for the whole graph.
+12-29 12:08:39.237  6172  6625 I tflite  : Replacing 44 out of 46 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 3 partitions for the whole graph.
 
 cierres False 
-total 27764
--rw-r--r-- 1 runner runner 28424642 Dec 29 11:57 mobile-debug.apk
--rw-r--r-- 1 runner runner      411 Dec 29 11:57 output-metadata.json
+total 27800
+-rw-r--r-- 1 runner runner 28462722 Dec 29 12:03 mobile-debug.apk
+-rw-r--r-- 1 runner runner      411 Dec 29 12:03 output-metadata.json
 11626128  Stored 11626128   0% 1981-01-01 01:01 373295b5  lib/x86_64/libmlkit_google_ocr_pipeline.so
 11064544  Stored 11064544   0% 1981-01-01 01:01 5a02f1b7  lib/arm64-v8a/libmlkit_google_ocr_pipeline.so
  9434000  Defl:N  3567082  62% 1981-01-01 01:01 fce2c8d5  classes.dex
-  402840  Stored   402840   0% 1981-01-01 01:01 6cd8203c  resources.arsc
+  404460  Stored   404460   0% 1981-01-01 01:01 fd248471  resources.arsc
   340760  Stored   340760   0% 1981-01-01 01:01 9e027a15  assets/mlkit-google-ocr-models/taser/detector/rpn_text_detector_mobile_space_to_depth_quantized_mbv2_v1.tflite
   315520  Stored   315520   0% 1981-01-01 01:01 394e5f6d  assets/mlkit-google-ocr-models/gocr/gocr_models/line_recognition_legacy_mobile/tflite_langid.tflite
   309568  Defl:N   188106  39% 1981-01-01 01:01 56d84482  assets/mlkit-google-ocr-models/gocr/gocr_models/line_recognition_legacy_mobile/Latn_ctc/optical/lstm_model.fb
+  270376  Defl:N   133844  51% 1981-01-01 01:01 f8cd2e62  classes3.dex
   129612  Stored   129612   0% 1981-01-01 01:01 8c83cb60  assets/mlkit-google-ocr-models/gocr/layout/line_clustering_custom_ops/model.tflite
   161448  Defl:N   123253  24% 1981-01-01 01:01 437c9c5c  assets/mlkit-google-ocr-models/taser/segmenter/tflite_script_detector_0.3.lstm_model
   114384  Stored   114384   0% 1981-01-01 01:01 2c61a068  assets/mlkit-google-ocr-models/gocr/layout/line_splitting_custom_ops/model.tflite
-  217420  Defl:N   108383  50% 1981-01-01 01:01 bca426e8  classes3.dex
-  136212  Defl:N    40823  70% 1981-01-01 01:01 bc75dfbb  classes2.dex
+  137128  Defl:N    41153  70% 1981-01-01 01:01 8c82c5a0  classes2.dex
 mobile/build/intermediates/merged_manifests/debug/processDebugManifest/AndroidManifest.xml:0
 mobile/build/intermediates/merged_manifest/debug/processDebugMainManifest/AndroidManifest.xml:0
 
