@@ -7,8 +7,8 @@ def foto(n): open(f'capturas/{n}.png', 'wb').write(subprocess.run(['adb', 'exec-
 time.sleep(25); sh('input keyevent KEYCODE_WAKEUP; setprop persist.sys.timezone Europe/Madrid; settings put system time_12_24 24; settings put system screen_off_timeout 1800000; dumpsys battery unplug; dumpsys battery set level 74'); sh('input keyevent KEYCODE_HOME')
 def pon(n): return sh(f'am broadcast -a com.google.android.wearable.app.DEBUG_SURFACE --es operation set-watchface --es watchFaceId es.tacografo.esfera.{n}').strip()[-80:]
 print(adb('install', '-r', '/tmp/v/disco.apk')[-30:])
-for v in ('bat', 'pas', 'pasg', 'seis', 'diez', 'cuenta', 'pulso', 'real'):
-    pon('disco'); time.sleep(4); sh('pm uninstall es.tacografo.esfera.diario'); print(v, adb('install', '-r', f'/tmp/v/{v}.apk').strip()[-40:]); sh('logcat -c'); print(pon('diario')); time.sleep(10); foto(f'd-{v}')
+for v in ('bat', 'batg', 'pas', 'grande', 'c0', 'c1', 'real'):
+    pon('disco'); time.sleep(4); sh('pm uninstall es.tacografo.esfera.diario; pm uninstall es.tacografo.esfera.cuadro'); print(v, adb('install', '-r', f'/tmp/v/{v}.apk').strip()[-40:]); sh('logcat -c'); print(pon('cuadro' if v in ('c0', 'c1') else 'diario')); time.sleep(10); foto(f'd-{v}')
     x = sh('logcat -d'); print('\n'.join([l[:300] for l in x.splitlines() if re.search(r'(?i)(watchface.*(error|exception|fail|invalid)|DWF.*(fail|wrong|unable|null))', l) and ' D ' not in l][-8:]), flush=True)
     if v in ():
         sh('input keyevent KEYCODE_SLEEP'); time.sleep(6); foto(f'd-{v}-reposo'); sh('input keyevent KEYCODE_WAKEUP'); time.sleep(3)

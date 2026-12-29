@@ -33,6 +33,10 @@
 <ListOption id="4" displayName="letra_4" screenReaderText="letra_4" icon="ico_letra_4"/>
 <ListOption id="5" displayName="letra_5" screenReaderText="letra_5" icon="ico_letra_5"/>
 </ListConfiguration>
+<ListConfiguration id="tam" displayName="op_tam" defaultValue="0">
+<ListOption id="0" displayName="tam_0" screenReaderText="tam_0" icon="ico_tam_0"/>
+<ListOption id="1" displayName="tam_1" screenReaderText="tam_1" icon="ico_tam_1"/>
+</ListConfiguration>
 <BooleanConfiguration id="auto" displayName="op_auto" defaultValue="TRUE"/>
 </UserConfigurations>
 <Scene backgroundColor="#000000">
@@ -86,6 +90,28 @@
 <Stroke color="#7B858F" thickness="2.0" cap="ROUND"/>
 </Line>
 </PartDraw>
+<ComplicationSlot x="0" y="0" width="450" height="450" slotId="0" displayName="hueco_0" supportedTypes="RANGED_VALUE EMPTY">
+<DefaultProviderPolicy primaryProvider="es.tacografo.descansos/es.tacografo.descansos.Seguida" primaryProviderType="RANGED_VALUE" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
+<BoundingOval x="0" y="0" width="450" height="450"/>
+<Complication type="RANGED_VALUE">
+<Group name="g1" x="0" y="0" width="450" height="450">
+<ListConfiguration id="tam">
+<ListOption id="0">
+<PartImage x="213" y="46" width="24" height="179" pivotX="0.5" pivotY="1.0" tintColor="[CONFIGURATION.color.0]">
+<Transform target="angle" value="-125 + 250 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.002, 0.9999)"/>
+<Image resource="aguja_corta"/>
+</PartImage>
+</ListOption>
+<ListOption id="1">
+<PartImage x="213" y="46" width="24" height="179" pivotX="0.5" pivotY="1.0" tintColor="[CONFIGURATION.color.0]">
+<Transform target="angle" value="-125 + 250 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.002, 0.9999)"/>
+<Image resource="aguja_larga"/>
+</PartImage>
+</ListOption>
+</ListConfiguration>
+</Group>
+</Complication>
+</ComplicationSlot>
 <PartText x="82" y="290" width="50" height="35">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="normal" size="27" color="#FFFFFF">0</Font>
@@ -111,16 +137,6 @@
 <Font family="normal" size="27" color="#FFFFFF">4</Font>
 </Text>
 </PartText>
-<ComplicationSlot x="0" y="0" width="450" height="450" slotId="0" displayName="hueco_0" supportedTypes="RANGED_VALUE EMPTY">
-<DefaultProviderPolicy primaryProvider="es.tacografo.descansos/es.tacografo.descansos.Seguida" primaryProviderType="RANGED_VALUE" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
-<BoundingOval x="0" y="0" width="450" height="450"/>
-<Complication type="RANGED_VALUE">
-<PartImage x="213" y="46" width="24" height="179" pivotX="0.5" pivotY="1.0" tintColor="[CONFIGURATION.color.0]">
-<Transform target="angle" value="-125 + 250 * clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / ([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN]), 0.002, 0.9999)"/>
-<Image resource="aguja_cuadro"/>
-</PartImage>
-</Complication>
-</ComplicationSlot>
 <PartDraw x="0" y="0" width="450" height="450" >
 <Ellipse x="163.5" y="163.5" width="122.9" height="122.9">
 <Fill color="#2B333B"/>
@@ -133,7 +149,7 @@
 <DefaultProviderPolicy primaryProvider="es.tacografo.descansos/es.tacografo.descansos.Esfera" primaryProviderType="RANGED_VALUE" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
 <BoundingOval x="2" y="2" width="119" height="119"/>
 <Complication type="RANGED_VALUE">
-<Group name="g8" x="0" y="0" width="450" height="450">
+<Group name="g9" x="0" y="0" width="450" height="450">
 <BooleanConfiguration id="auto">
 <BooleanOption id="TRUE">
 <Condition>
@@ -145,42 +161,42 @@
 <Expression name="c4">[COMPLICATION.RANGED_VALUE_MAX] == 1005</Expression>
 </Expressions>
 <Compare expression="c0">
-<Group name="g1" x="0" y="0" width="450" height="450">
+<Group name="g2" x="0" y="0" width="450" height="450">
 <PartImage x="50" y="18" width="24" height="24" tintColor="#FF7A59">
 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
 </PartImage>
 </Group>
 </Compare>
 <Compare expression="c1">
-<Group name="g2" x="0" y="0" width="450" height="450">
+<Group name="g3" x="0" y="0" width="450" height="450">
 <PartImage x="50" y="18" width="24" height="24" tintColor="#F2C14E">
 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
 </PartImage>
 </Group>
 </Compare>
 <Compare expression="c2">
-<Group name="g3" x="0" y="0" width="450" height="450">
+<Group name="g4" x="0" y="0" width="450" height="450">
 <PartImage x="50" y="18" width="24" height="24" tintColor="#6FB1FF">
 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
 </PartImage>
 </Group>
 </Compare>
 <Compare expression="c3">
-<Group name="g4" x="0" y="0" width="450" height="450">
+<Group name="g5" x="0" y="0" width="450" height="450">
 <PartImage x="50" y="18" width="24" height="24" tintColor="#4CD08A">
 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
 </PartImage>
 </Group>
 </Compare>
 <Compare expression="c4">
-<Group name="g5" x="0" y="0" width="450" height="450">
+<Group name="g6" x="0" y="0" width="450" height="450">
 <PartImage x="50" y="18" width="24" height="24" tintColor="#FF4D4D">
 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
 </PartImage>
 </Group>
 </Compare>
 <Default>
-<Group name="g6" x="0" y="0" width="450" height="450">
+<Group name="g7" x="0" y="0" width="450" height="450">
 <PartImage x="50" y="18" width="24" height="24" tintColor="#B4BCC6">
 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
 </PartImage>
@@ -189,7 +205,7 @@
 </Condition>
 </BooleanOption>
 <BooleanOption id="FALSE">
-<Group name="g7" x="0" y="0" width="450" height="450">
+<Group name="g8" x="0" y="0" width="450" height="450">
 <PartImage x="50" y="18" width="24" height="24" tintColor="[CONFIGURATION.color.0]">
 <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
 </PartImage>
@@ -209,7 +225,7 @@
 </PartText>
 </Complication>
 </ComplicationSlot>
-<Group name="g9" x="0" y="0" width="450" height="450">
+<Group name="g10" x="0" y="0" width="450" height="450">
 <ListConfiguration id="letra">
 <ListOption id="0">
 <DigitalClock x="106" y="276" width="238" height="88">

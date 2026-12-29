@@ -96,7 +96,7 @@ COLORES = [('Coral', O), ('Verde', R), ('Azul', B), ('Amarillo', W), ('Naranja',
 FONDOS = [('Negro', '#000000'), ('Grafito', '#1C2127'), ('Azul noche', '#0B1A33'), ('Bosque', '#0C2418'), ('Vino', '#2A0D16'), ('Morado', '#1D1233'), ('Café', '#241910')]
 def color(): return f'<ColorConfiguration id="color" displayName="{res("op_color", "Color")}" defaultValue="0">' + ''.join(f'<ColorOption id="{i}" displayName="{res(f"color_{i}", t)}" colors="{c} {"#FFFFFF" if c == "#FFFFFF" else c}"/>' for i, (t, c) in enumerate(COLORES)) + '</ColorConfiguration>'
 def fondo(): return f'<ColorConfiguration id="fondo" displayName="{res("op_fondo", "Fondo")}" defaultValue="0">' + ''.join(f'<ColorOption id="{i}" displayName="{res(f"fondo_{i}", t)}" colors="{c}"/>' for i, (t, c) in enumerate(FONDOS)) + '</ColorConfiguration>'
-ICONOS = {'letra': ['ico_letra_%d' % i for i in range(6)], 'agujas': ['ico_agujas_%d' % i for i in range(4)], 'numeros': ['ico_numeros_%d' % i for i in range(3)], 'aguja': ['ico_pasos', 'ico_pila', 'ico_pulso', 'ico_crono']}
+ICONOS = {'letra': ['ico_letra_%d' % i for i in range(6)], 'agujas': ['ico_agujas_%d' % i for i in range(4)], 'numeros': ['ico_numeros_%d' % i for i in range(3)], 'aguja': ['ico_pasos', 'ico_pila', 'ico_pulso', 'ico_crono'], 'tam': ['ico_tam_0', 'ico_tam_1']}
 def opciones(id_, nombre, casos, defecto=0): # sin dibujo, el editor del movil enseña circulos vacios
     return f'<ListConfiguration id="{id_}" displayName="{res("op_" + id_, nombre)}" defaultValue="{defecto}">' + ''.join(f'<ListOption id="{i}" displayName="{res(f"{id_}_{i}", t)}" screenReaderText="{id_}_{i}" icon="{ICONOS[id_][i]}"/>' for i, t in enumerate(casos)) + '</ListConfiguration>'
 def interruptor(id_, nombre, si_=True): return f'<BooleanConfiguration id="{id_}" displayName="{res("op_" + id_, nombre)}" defaultValue="{"TRUE" if si_ else "FALSE"}"/>'
@@ -141,14 +141,17 @@ def agujas():
         lista('agujas', [manecillas(k) for k, _ in MANILLAS]) + logico('segundos', seg) + dibuja(bola(227, 227, 10, C0) + bola(227, 227, 3.5, '#000000'))
 def grupo_en(c): return c
 
+TAM = lambda: opciones('tam', 'Tamaño de la aguja', ['Pequeña', 'Grande'])
+def aguja(gira, extra=''):
+    """Pequeña: acaba antes de los numeros. Grande: llega a las marcas, y los numeros se pintan encima."""
+    return lista('tam', [f'<PartImage x="{e(215)}" y="{e(46)}" width="{e(24)}" height="{e(181)}" pivotX="0.5" pivotY="1.0" tintColor="{C0}">{extra}<Transform target="angle" value="{q(gira)}"/><Image resource="{t}"/></PartImage>' for t in ('aguja_corta', 'aguja_larga')])
 def cuadro_camion():
     a = lambda v: -125 + 250 * v
     dial = dibuja(arco(196, -125, 125, '#3A4650', 20, cap='BUTT') + arco(196, a(.78), a(.93), W, 20, cap='BUTT') + arco(196, a(.93), 125, ROJO, 20, cap='BUTT'), amb(110))
     dial += dibuja(''.join(raya(a(i / 9), 182, 164 if i % 2 == 0 else 172, '#FFFFFF' if i % 2 == 0 else '#7B858F', 4 if i % 2 == 0 else 2) for i in range(10)))
-    dial += ''.join(texto(punto(a(i / 4.5), 145)[0], punto(a(i / 4.5), 145)[1] + 9.5, 27, str(i), letra='normal', w=50) for i in range(5))
-    aguja = f'<PartImage x="{e(215)}" y="{e(46)}" width="{e(24)}" height="{e(181)}" pivotX="0.5" pivotY="1.0" tintColor="{C0}"><Transform target="angle" value="{q("-125 + 250 * " + PARTE)}"/><Image resource="aguja_cuadro"/></PartImage>'
+    nums = ''.join(texto(punto(a(i / 4.5), 145)[0], punto(a(i / 4.5), 145)[1] + 9.5, 27, str(i), letra='normal', w=50) for i in range(5))
     barra = dibuja(caja(143, 394, 167, 9, 3, '#2B333B') + caja(143, 394, 1, 9, 3, C0, ancho=f'{PARTE} * {167 * K:.1f}') + ''.join(f'<Rectangle x="{n(143 + i * 19 - 4)}" y="{n(392)}" width="{n(4)}" height="{n(13)}"><Fill color="[CONFIGURATION.fondo.0]"/></Rectangle>' for i in range(1, 9)), '', 0, 0)
-    return color() + fondo() + LETRA() + AUTO(), FONDO + dial + hueco(0, 'Aguja de conducción', TODO, {'RANGED_VALUE': aguja}, ('Seguida', 'RANGED_VALUE'), NADA) + \
+    return color() + fondo() + LETRA() + TAM() + AUTO(), FONDO + dial + hueco(0, 'Aguja de conducción', TODO, {'RANGED_VALUE': aguja('-125 + 250 * ' + PARTE)}, ('Seguida', 'RANGED_VALUE'), NADA) + nums + \
         dibuja(bola(227, 227, 62, '#2B333B') + bola(227, 227, 59, '#12161A')) + \
         hueco(1, 'Cuenta atrás', ovalo(62, 62, 60), {'RANGED_VALUE': segun(lambda c: icono(62, 30, 24, c)) + texto(62, 73, 40, TEXTO, letra='normal', w=112) + texto(62, 97, 17, TITULO, DIM, w=96)}, ('Esfera', 'RANGED_VALUE'), NADA, 165, 165, 124, 124) + \
         hora(227, 347, 68, w=240) + texto(227, 378, 20, FECHA, DIM, w=200, mayus=True) + \
@@ -198,9 +201,9 @@ def diario():
         cifras = lambda l: ''.join(texto(donde(i)[0], donde(i)[1] + 8, 19 if largo else 21 if chicas else 24, t, letra='normal', w=60) for i, t in enumerate(l))
         gira = f'-125 + 250 * clamp({parte}, 0, 1)'
         lleno = dibuja(arco(196, -125, -124, C0, 20, cap='BUTT', fin=gira), amb(0) + f'<Transform target="alpha" value="{q(parte + " > 0.004 ? 255 : 0")}"/>')
-        aguja = f'<PartImage x="{e(215)}" y="{e(46)}" width="{e(24)}" height="{e(181)}" pivotX="0.5" pivotY="1.0" tintColor="{C0}">{"" if quieto else amb(0)}<Transform target="angle" value="{q(gira)}"/><Image resource="aguja_diario"/></PartImage>'
+        flecha = aguja(gira, '' if quieto else amb(0))
         arriba = dibuja(arco(196, -125, 125, '#3A4650', 20, cap='BUTT') + (arco(196, *rojo, ROJO, 20, cap='BUTT') if rojo else ''), amb(0)) + logico('arco', lleno)
-        return grupo(arriba + rayas + (numeros(cifras) if callable(numeros) else cifras(numeros)) + aguja + dibuja(bola(227, 227, 57, '#2B333B') + bola(227, 227, 54, '#12161A')) + centro)
+        return grupo(arriba + rayas + flecha + (numeros(cifras) if callable(numeros) else cifras(numeros)) + dibuja(bola(227, 227, 57, '#2B333B') + bola(227, 227, 54, '#12161A')) + centro)
     def medio(nombre, valor, pie): return fijo(227, 199, 30, nombre, C0) + texto(227, 243, 33, valor, letra='normal', w=104) + texto(227, 264, 16, pie, DIM, 'texto', 90)
     def dato(v, ini, fin):
         """La aguja con la funcion que se elija: la escala sale de su minimo y su maximo."""
@@ -211,14 +214,16 @@ def diario():
         numeros = lambda c: si([(f'{fin} >= 1000 && {fin} <= 1005', grupo(dibuja(bola(227, 227, 1, '#000000')))), (f'{fin} >= 1000 && {fin} % 5000 == 0', grupo(c(miles))), (f'{fin} >= 1000', grupo(c(medios)))], grupo(c([('%s', f'round({paso(i)})') for i in range(6)])))
         centro = si([('[COMPLICATION.MONOCHROMATIC_IMAGE] != null', grupo(icono(227, 201, 30, C0)))], grupo(dibuja(bola(227, 227, 1, '#12161A')))) + texto(227, 246, 33, TEXTO, letra='normal', w=104) + \
             si([('[COMPLICATION.TITLE] != null', grupo(texto(227, 267, 16, TITULO, DIM, 'texto', 84)))], grupo(dibuja(bola(227, 227, 1, '#12161A'))))
-        return funcion(f'(({v} - {ini}) / ({fin} - {ini}))', numeros, centro, chicas=True)
+        # Tapa la de serie, que siempre esta debajo: si la funcion no da datos, no se queda la esfera vacia.
+        tapa = dibuja(bola(227, 227, 208, '#000000')) + dibuja(bola(227, 227, 208, '[CONFIGURATION.fondo.0]'), amb(0))
+        return tapa + funcion(f'(({v} - {ini}) / ({fin} - {ini}))', numeros, centro, chicas=True)
     propia = lista('aguja', [
         funcion('[STEP_COUNT] / 10000', ['0', '2', '4', '6', '8', '10'], medio('pasos', ('%s', '[STEP_COUNT]'), 'pasos')),
         funcion('[BATTERY_PERCENT] / 100', ['0', '20', '40', '60', '80', '100'], medio('pila', ('%s %%', '[BATTERY_PERCENT]'), 'batería'), (-125, a(.15)), chicas=True),
         funcion('(round([HEART_RATE]) - 40) / 150', ['40', '70', '100', '130', '160', '190'], medio('pulso', ('%s', 'round([HEART_RATE])'), 'pulso'), (a(.8), 125), largo=True),
         funcion('[SECOND] / 60', ['0', '12', '24', '36', '48', '60'], medio('crono', ('%s', '[SECOND]'), 'segundos'), quieto=False)])
-    principal = hueco(3, 'Aguja', TODO, {'RANGED_VALUE': dato(V, MIN, MAX), 'GOAL_PROGRESS': dato('[COMPLICATION.GOAL_PROGRESS_VALUE]', '0', '[COMPLICATION.GOAL_PROGRESS_TARGET_VALUE]'), 'EMPTY': propia}, None, NADA).replace(' EMPTY EMPTY"', ' EMPTY"')
-    return color() + fondo() + LETRA() + opciones('aguja', 'Aguja sin función', ['Pasos', 'Batería', 'Pulso', 'Segundos']) + interruptor('arco', 'Arco de color'), FONDO + principal + \
+    principal = hueco(3, 'Aguja', TODO, {'RANGED_VALUE': dato(V, MIN, MAX), 'GOAL_PROGRESS': dato('[COMPLICATION.GOAL_PROGRESS_VALUE]', '0', '[COMPLICATION.GOAL_PROGRESS_TARGET_VALUE]')}, None, NADA)
+    return color() + fondo() + LETRA() + opciones('aguja', 'Aguja sin función', ['Pasos', 'Batería', 'Pulso', 'Segundos']) + TAM() + interruptor('arco', 'Arco de color'), FONDO + propia + principal + \
         hora(227, 347, 68, w=240) + texto(227, 374, 19, FECHA, DIM, w=200, mayus=True) + \
         bajo(0, 'Dato izquierda', 153, 381, PULSO) + bajo(1, 'Dato centro', 227, 390, NADA, tiempo) + bajo(2, 'Dato derecha', 301, 381, PILA)
 
@@ -241,17 +246,16 @@ def manecillas_png(carpeta):
 
 def aguja_png(carpeta):
     from PIL import Image, ImageDraw
-    os.makedirs(carpeta, exist_ok=True); F = 8; i = Image.new('L', (24 * F, 180 * F)); d = ImageDraw.Draw(i)
-    # Corta: acaba antes de los numeros y no tapa ninguno
-    d.polygon([(5 * F, 180 * F), (9.6 * F, 60 * F), (14.4 * F, 60 * F), (19 * F, 180 * F)], fill=255); d.ellipse([9.6 * F, 57.6 * F, 14.4 * F, 62.4 * F], fill=255); a = i.resize((48, 360), Image.LANCZOS)
-    b = Image.new('RGBA', a.size, (255, 255, 255, 0)); b.putalpha(a); b.save(f'{carpeta}/aguja_cuadro.png')
+    os.makedirs(carpeta, exist_ok=True); F = 8
+    for nombre, y, g in (('corta', 60, 2.4), ('larga', 4, 1.8)):
+        i = Image.new('L', (24 * F, 180 * F)); d = ImageDraw.Draw(i)
+        d.polygon([(5 * F, 180 * F), ((12 - g) * F, y * F), ((12 + g) * F, y * F), (19 * F, 180 * F)], fill=255); d.ellipse([(12 - g) * F, (y - g) * F, (12 + g) * F, (y + g) * F], fill=255)
+        a = i.resize((48, 360), Image.LANCZOS); b = Image.new('RGBA', a.size, (255, 255, 255, 0)); b.putalpha(a); b.save(f'{carpeta}/aguja_{nombre}.png')
 
 def diario_png(carpeta):
     from PIL import Image, ImageDraw
     os.makedirs(carpeta, exist_ok=True); F = 8
     def guarda(i, w, h, nombre): a = i.resize((w, h), Image.LANCZOS); b = Image.new('RGBA', a.size, (255, 255, 255, 0)); b.putalpha(a); b.save(f'{carpeta}/{nombre}.png')
-    i = Image.new('L', (24 * F, 180 * F)); d = ImageDraw.Draw(i)
-    d.polygon([(5 * F, 180 * F), (9.6 * F, 60 * F), (14.4 * F, 60 * F), (19 * F, 180 * F)], fill=255); d.ellipse([9.6 * F, 57.6 * F, 14.4 * F, 62.4 * F], fill=255); guarda(i, 48, 360, 'aguja_diario')
     def ico(nombre, pinta):
         i = Image.new('L', (768, 768)); d = ImageDraw.Draw(i)  # se dibuja en 24 x 24
         pinta(lambda l, v=255: d.polygon([(x * 32, y * 32) for x, y in l], fill=v), lambda x, y, r, v=255: d.ellipse([(x - r) * 32, (y - r) * 32, (x + r) * 32, (y + r) * 32], fill=v),
@@ -285,6 +289,10 @@ def iconos_png():
             m = Image.open(f'{AQUI}/src/agujas/res/drawable-nodpi/{t}_{n_}.png'); c = Image.new('RGBA', (900, 900), (255, 255, 255, 0)); c.alpha_composite(m, (450 - m.width // 2, 450 - (260 if t == 'hora' else 384)))
             c = c.rotate(giro, Image.BICUBIC).crop((180, 20, 700, 540)).resize((176, 176), Image.LANCZOS); i.alpha_composite(c, (6, 8))
         pon(i, f'ico_agujas_{k}')
+    for k, largo in enumerate((48, 82)):
+        i, d = lienzo(); d.arc([14, 14, 178, 178], 145, 395, fill='#7B858F', width=8)
+        t = math.radians(35); x, y = 96 + largo * math.sin(t), 96 - largo * math.cos(t); u, v = 9 * math.cos(t), 9 * math.sin(t)
+        d.polygon([(96 - u, 96 - v), (x - u / 4, y - v / 4), (x + u / 4, y + v / 4), (96 + u, 96 + v)], fill='white'); d.ellipse([80, 80, 112, 112], fill='white'); pon(i, f'ico_tam_{k}')
     for k, hs in enumerate(((12, 3, 6, 9), range(1, 13), ())):
         i, d = lienzo(); fu = ImageFont.truetype(f'{R}/font/normal.ttf', 44 if k == 0 else 25)
         for h in hs: x, y = 96 + 62 * math.sin(math.radians(h * 30)), 96 - 62 * math.cos(math.radians(h * 30)); d.text((x, y), str(h), font=fu, fill='white', anchor='mm')
@@ -305,4 +313,4 @@ if __name__ == '__main__':
         textos['nombre'] = f'Descansos · {nombre}'
         open(f'{base}/values/textos.xml', 'w').write('<resources>\n' + ''.join(f'    <string name="{k}">{escape(v)}</string>\n' for k, v in textos.items()) + '</resources>\n')
         print(clave, len(x))
-    manecillas_png(f'{AQUI}/src/agujas/res/drawable-nodpi'); aguja_png(f'{AQUI}/src/cuadro/res/drawable-nodpi'); diario_png(f'{AQUI}/src/diario/res/drawable-nodpi'); iconos_png()
+    manecillas_png(f'{AQUI}/src/agujas/res/drawable-nodpi'); aguja_png(f'{AQUI}/src/main/res/drawable-nodpi'); diario_png(f'{AQUI}/src/diario/res/drawable-nodpi'); iconos_png()

@@ -32,6 +32,9 @@
     <string name="aguja_1">Batería</string>
     <string name="aguja_2">Pulso</string>
     <string name="aguja_3">Segundos</string>
+    <string name="op_tam">Tamaño de la aguja</string>
+    <string name="tam_0">Pequeña</string>
+    <string name="tam_1">Grande</string>
     <string name="op_arco">Arco de color</string>
     <string name="hueco_0">Dato izquierda</string>
     <string name="hueco_1">Dato centro</string>

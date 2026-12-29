@@ -17,7 +17,7 @@ android {
     flavorDimensions 'esfera'
     productFlavors { 
         // Subir la version de la que cambie, aqui y en Caras de la app del reloj
-        [disco: 2, gigante: 2, agujas: 2, cuadro: 3, aros: 3, digital: 2, diario: 2].each { e, v -> create(e) { dimension 'esfera'; applicationId "es.tacografo.esfera.$e"; versionCode v; versionName "1.$v" } }
+        [disco: 3, gigante: 3, agujas: 3, cuadro: 4, aros: 4, digital: 3, diario: 3].each { e, v -> create(e) { dimension 'esfera'; applicationId "es.tacografo.esfera.$e"; versionCode v; versionName "1.$v" } }
     }
     buildTypes {
         debug { minifyEnabled true }

@@ -9,9 +9,13 @@ i=o.index('slotId="3"'); j=o.index('</ComplicationSlot>',i); hueco=o[i:j]
 def g(n,h,resto=lambda x:x): open(f'/tmp/{n}.xml','w').write(resto(o[:i]+h+o[j:]))
 def prov(h,p,t='RANGED_VALUE'): return h.replace('defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"',f'defaultSystemProvider="{p}" defaultSystemProviderType="{t}"')
 V,M='[COMPLICATION.RANGED_VALUE_VALUE]','[COMPLICATION.RANGED_VALUE_MAX]'
-g('bat',prov(hueco,'WATCH_BATTERY')); g('pas',prov(hueco,'STEP_COUNT')); g('pasg',prov(hueco,'STEP_COUNT','GOAL_PROGRESS'))
-g('seis',prov(hueco,'WATCH_BATTERY').replace(V,'3457').replace(M,'6000')); g('diez',prov(hueco,'WATCH_BATTERY').replace(V,'6832').replace(M,'10000')); g('cuenta',prov(hueco,'WATCH_BATTERY').replace(V,'400').replace(M,'1003'))
-g('pulso',hueco,lambda x:re.sub(r'(id="aguja" displayName="op_aguja" defaultValue=")0',r'\g<1>2',x))
+G=lambda x:x.replace('displayName="op_tam" defaultValue="0"','displayName="op_tam" defaultValue="1"')
+g('bat',prov(hueco,'WATCH_BATTERY')); g('batg',prov(hueco,'WATCH_BATTERY'),G); g('pas',prov(hueco,'STEP_COUNT'))
+g('grande',hueco,lambda x:G(x).replace('[STEP_COUNT]','4100'))
 P
-for n in bat pas pasg seis diez cuenta pulso; do cp /tmp/$n.xml $X; hace $n; done
+for n in bat batg pas grande; do cp /tmp/$n.xml $X; hace $n; done
 cp /tmp/orig.xml $X
+
+# el velocimetro del tacografo, con la bateria en la aguja solo para verla
+Y=esferas/src/cuadro/res/raw/watchface.xml; cp $Y /tmp/oc.xml
+for k in 0 1; do sed "s/primaryProvider=\"es.tacografo.descansos\/es.tacografo.descansos.Seguida\" primaryProviderType=\"RANGED_VALUE\" defaultSystemProvider=\"EMPTY\" defaultSystemProviderType=\"EMPTY\"/defaultSystemProvider=\"WATCH_BATTERY\" defaultSystemProviderType=\"RANGED_VALUE\"/; s/\(displayName=\"op_tam\" defaultValue=\"\)0/\1$k/" /tmp/oc.xml > $Y; gradle -q :esferas:assembleCuadroDebug; cp esferas/build/outputs/apk/cuadro/debug/*.apk /tmp/v/c$k.apk; done; cp /tmp/oc.xml $Y
