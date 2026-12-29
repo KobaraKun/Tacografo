@@ -196,6 +196,8 @@ def diario():
     """El velocimetro para cualquier dia, sin tacografo: la aguja marca lo que se elija."""
     a = lambda v: -125 + 250 * v
     rayas = dibuja(''.join(raya(a(i / 10), 182, 164 if i % 2 == 0 else 172, '#FFFFFF' if i % 2 == 0 else '#7B858F', 4 if i % 2 == 0 else 2) for i in range(11)))
+    # En reposo, en negro: con demasiados puntos encendidos el reloj apaga uno de cada dos y se ve rayado.
+    cubo = dibuja(bola(227, 227, 57, '#000000')) + dibuja(bola(227, 227, 57, '#2B333B') + bola(227, 227, 54, '#12161A'), amb(0))
     def funcion(parte, numeros, centro, rojo=None, quieto=True, largo=False, chicas=False):
         # Los extremos van un poco hacia dentro para dejar sitio a la hora; la aguja se queda corta y no tapa los numeros.
         donde = lambda i: punto({0: -112, 5: 112}.get(i, a(i / 5)), 140 if largo else 146)
@@ -204,7 +206,7 @@ def diario():
         lleno = dibuja(arco(196, -125, -124, C0, 20, cap='BUTT', fin=gira), amb(0) + f'<Transform target="alpha" value="{q(parte + " > 0.004 ? 255 : 0")}"/>')
         flecha = aguja(gira, '' if quieto else amb(0))
         arriba = dibuja(arco(196, -125, 125, '#3A4650', 20, cap='BUTT') + (arco(196, *rojo, ROJO, 20, cap='BUTT') if rojo else ''), amb(0)) + logico('arco', lleno)
-        return grupo(arriba + rayas + flecha + (numeros(cifras) if callable(numeros) else cifras(numeros)) + dibuja(bola(227, 227, 57, '#2B333B') + bola(227, 227, 54, '#12161A')) + centro)
+        return grupo(arriba + rayas + flecha + (numeros(cifras) if callable(numeros) else cifras(numeros)) + cubo + centro)
     def medio(nombre, valor, pie): return fijo(227, 199, 30, nombre, C0) + texto(227, 243, 33, valor, letra='normal', w=104) + texto(227, 264, 16, pie, DIM, 'texto', 90)
     def dato(v, ini, fin):
         """La aguja con la funcion que se elija: la escala sale de su minimo y su maximo."""
@@ -226,7 +228,7 @@ def diario():
                          texto(punto(a(i / 12), 159)[0], punto(a(i / 12), 159)[1] + 5.5, 16, str(i * 5), '#9AA4AE', w=50, borde='#000000') for i in range(13))
         palo = lambda gira, img, col: f'<PartImage x="{e(215)}" y="{e(46)}" width="{e(24)}" height="{e(181)}" pivotX="0.5" pivotY="1.0" tintColor="{col}"><Transform target="angle" value="{q(gira)}"/><Image resource="{img}"/></PartImage>'
         agujas_ = palo('-125 + 250 * [MINUTE] / 60', 'aguja_larga', '#FFFFFF') + palo('-125 + 250 * ([HOUR_0_11] + [MINUTE] / 60) / 12', 'aguja_corta', C0)
-        dia = dibuja(bola(227, 227, 57, '#2B333B') + bola(227, 227, 54, '#12161A')) + texto(227, 203, 15, ('%s', '[DAY_OF_WEEK_S]'), C0, 'normal', 80, mayus=True) + texto(227, 241, 42, ('%s', '[DAY]'), letra='normal', w=90) + texto(227, 263, 15, ('%s', '[MONTH_S]'), DIM, w=80, mayus=True)
+        dia = cubo + texto(227, 203, 15, ('%s', '[DAY_OF_WEEK_S]'), C0, 'normal', 80, mayus=True) + texto(227, 241, 42, ('%s', '[DAY]'), letra='normal', w=90) + texto(227, 263, 15, ('%s', '[MONTH_S]'), DIM, w=80, mayus=True)
         pasos = fijo(227, 314, 30, 'pasos', C0) + texto(227, 359, 38, ('%s', '[STEP_COUNT]'), letra='normal', w=170)
         abajo = grupo(f'<BooleanConfiguration id="reposo"><BooleanOption id="TRUE">{grupo(pasos, amb(150))}</BooleanOption><BooleanOption id="FALSE">{grupo(pasos, amb(0))}</BooleanOption></BooleanConfiguration>')
         return grupo(dibuja(arco(196, -125, 125, '#3A4650', 20, cap='BUTT'), amb(0)) + marcas + agujas_ + cifras + dia + abajo)

@@ -214,6 +214,12 @@
 </PartText>
 <PartDraw x="0" y="0" width="450" height="450" >
 <Ellipse x="168.5" y="168.5" width="113.0" height="113.0">
+<Fill color="#000000"/>
+</Ellipse>
+</PartDraw>
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Ellipse x="168.5" y="168.5" width="113.0" height="113.0">
 <Fill color="#2B333B"/>
 </Ellipse>
 <Ellipse x="171.5" y="171.5" width="107.0" height="107.0">
@@ -395,6 +401,12 @@
 </Text>
 </PartText>
 <PartDraw x="0" y="0" width="450" height="450" >
+<Ellipse x="168.5" y="168.5" width="113.0" height="113.0">
+<Fill color="#000000"/>
+</Ellipse>
+</PartDraw>
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
 <Ellipse x="168.5" y="168.5" width="113.0" height="113.0">
 <Fill color="#2B333B"/>
 </Ellipse>
@@ -578,6 +590,12 @@
 </PartText>
 <PartDraw x="0" y="0" width="450" height="450" >
 <Ellipse x="168.5" y="168.5" width="113.0" height="113.0">
+<Fill color="#000000"/>
+</Ellipse>
+</PartDraw>
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Ellipse x="168.5" y="168.5" width="113.0" height="113.0">
 <Fill color="#2B333B"/>
 </Ellipse>
 <Ellipse x="171.5" y="171.5" width="107.0" height="107.0">
@@ -759,6 +777,12 @@
 </PartText>
 <PartDraw x="0" y="0" width="450" height="450" >
 <Ellipse x="168.5" y="168.5" width="113.0" height="113.0">
+<Fill color="#000000"/>
+</Ellipse>
+</PartDraw>
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Ellipse x="168.5" y="168.5" width="113.0" height="113.0">
 <Fill color="#2B333B"/>
 </Ellipse>
 <Ellipse x="171.5" y="171.5" width="107.0" height="107.0">
@@ -929,6 +953,12 @@
 </Text>
 </PartText>
 <PartDraw x="0" y="0" width="450" height="450" >
+<Ellipse x="168.5" y="168.5" width="113.0" height="113.0">
+<Fill color="#000000"/>
+</Ellipse>
+</PartDraw>
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
 <Ellipse x="168.5" y="168.5" width="113.0" height="113.0">
 <Fill color="#2B333B"/>
 </Ellipse>
@@ -1245,6 +1275,12 @@
 </Condition>
 <PartDraw x="0" y="0" width="450" height="450" >
 <Ellipse x="168.5" y="168.5" width="113.0" height="113.0">
+<Fill color="#000000"/>
+</Ellipse>
+</PartDraw>
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Ellipse x="168.5" y="168.5" width="113.0" height="113.0">
 <Fill color="#2B333B"/>
 </Ellipse>
 <Ellipse x="171.5" y="171.5" width="107.0" height="107.0">
@@ -1558,6 +1594,12 @@
 </Default>
 </Condition>
 <PartDraw x="0" y="0" width="450" height="450" >
+<Ellipse x="168.5" y="168.5" width="113.0" height="113.0">
+<Fill color="#000000"/>
+</Ellipse>
+</PartDraw>
+<PartDraw x="0" y="0" width="450" height="450" >
+<Variant mode="AMBIENT" target="alpha" value="0"/>
 <Ellipse x="168.5" y="168.5" width="113.0" height="113.0">
 <Fill color="#2B333B"/>
 </Ellipse>
