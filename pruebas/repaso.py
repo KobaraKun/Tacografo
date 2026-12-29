@@ -218,14 +218,16 @@ def turnos():
     adb('root'); time.sleep(4); sh('settings put global auto_time 0; settings put global time_12_24 24; settings put system time_12_24 24'); fecha('011110002027')
     adb('push', 'pruebas/cuadrante-a.jpg', '/sdcard/Pictures/cuadrante.jpg')
     sh('content call --method scan_volume --uri content://media --arg external_primary'); time.sleep(3)
-    n = re.search(r'_id=(\d+)', sh('content query --uri content://media/external/images/media --projection _id'))
-    comprueba('foto en el móvil', n)
-    print(sh(f'am start -W -a android.intent.action.SEND -d content://media/external/images/media/{n[1]} -t image/jpeg --eu android.intent.extra.STREAM content://media/external/images/media/{n[1]} --grant-read-uri-permission -n {P}/.CuadranteActivity'))
-    time.sleep(3); sh('input text Adrian'); sh('input keyevent KEYCODE_BACK'); time.sleep(1); toca('Guardar', False)
+    comprueba('foto en el móvil', '_id=' in sh('content query --uri content://media/external/images/media --projection _id'))
+    sh(f'am start -W -n {P}/.CuadranteActivity'); time.sleep(3); toca('Leer una foto', False)
+    sh('input text Adrian'); sh('input keyevent KEYCODE_BACK'); time.sleep(1); toca('Guardar', False); time.sleep(5); foto('7a-elegir')
+    f = [b for t, d, b in nodos() if d.startswith('Photo taken') or t == 'cuadrante.jpg']; comprueba('selector de fotos', f, [n[:2] for n in nodos()])
+    sh(f'input tap {(f[0][0] + f[0][2]) // 2} {(f[0][1] + f[0][3]) // 2}'); time.sleep(3)
     for _ in range(25):
         if any(x == '¿Está bien?' for x, _, _ in nodos()): break
+        toca('Done', False) if busca('Done') else None
         time.sleep(4)
-    foto('7-repaso'); print(sh('logcat -d -s Descansos:W')[-900:]); comprueba('dos semanas', texto_en_pantalla('^4 – 10 ene$') and texto_en_pantalla('^11 – 17 ene$'))
+    foto('7-repaso'); print(sh('logcat -d -s Descansos:W')[:900]); comprueba('dos semanas', texto_en_pantalla('^4 – 10 ene$') and texto_en_pantalla('^11 – 17 ene$'))
     comprueba('ruta 4 seguida', texto_en_pantalla('^L a V$')); comprueba('libres juntos', texto_en_pantalla('^J y V$')); comprueba('servicio leído', texto_en_pantalla('^1ª Faro y Molino$'))
     foto('7b-repaso'); toca('Guardar')
 
