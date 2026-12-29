@@ -220,7 +220,8 @@ def turnos():
     sh('content call --method scan_volume --uri content://media --arg external_primary'); time.sleep(3)
     comprueba('foto en el móvil', '_id=' in sh('content query --uri content://media/external/images/media --projection _id'))
     sh(f'am start -W -n {P}/.CuadranteActivity'); time.sleep(3); toca('Leer una foto', False)
-    sh('input text Adrian'); sh('input keyevent KEYCODE_BACK'); time.sleep(1); toca('Guardar', False); time.sleep(5); foto('7a-elegir')
+    for x in 'Adrian': sh(f'input text {x}'); time.sleep(.6)
+    comprueba('nombre escrito', any(x == 'Adrian' for x, _, _ in nodos())); sh('input keyevent KEYCODE_BACK'); time.sleep(1); toca('Guardar', False); time.sleep(5); foto('7a-elegir')
     f = [b for t, d, b in nodos() if d.startswith('Photo taken') or t == 'cuadrante.jpg']; comprueba('selector de fotos', f, [n[:2] for n in nodos()])
     sh(f'input tap {(f[0][0] + f[0][2]) // 2} {(f[0][1] + f[0][3]) // 2}'); time.sleep(3)
     for _ in range(25):

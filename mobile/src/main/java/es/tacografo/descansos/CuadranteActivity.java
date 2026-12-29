@@ -250,7 +250,9 @@ public class CuadranteActivity extends Activity {
 
     private void ask(String title, String hint, String now, Consumer<String> done) {
         EditText e = new EditText(this);
-        e.setHint(hint); e.setSingleLine(true); e.setText(now);
+        e.setHint(hint); e.setSingleLine(true);
+        e.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS); // sin corrector
+        e.setText(now); e.setSelection(e.length());
         e.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(40)});
         LinearLayout l = new LinearLayout(this);
         l.setPadding(dp(22), dp(8), dp(22), 0);
@@ -366,7 +368,7 @@ public class CuadranteActivity extends Activity {
 
     private void fail(String s) {
         go(WEEKS);
-        new AlertDialog.Builder(this).setTitle("No he podido leerlo").setMessage(s).setPositiveButton("Otra foto", (d, w) -> pick()).setNegativeButton("Cerrar", null).show();
+        new AlertDialog.Builder(this).setTitle("No he podido leerlo").setMessage(s).setPositiveButton("Otra foto", (d, w) -> pick()).setNegativeButton("Cerrar", null).setNeutralButton("Cambiar nombre", (d, w) -> askName(this::show)).show();
     }
 
     // ---- El repaso
