@@ -1,33 +1,6 @@
-/home/runner/work/Tacografo/Tacografo/pruebas/salto.py:23: SyntaxWarning: "\|" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\|"? A raw string is also an option.
-  print('esfera', sh('dumpsys activity services | grep -i "watchface" | head -3'), sh('dumpsys wallpaper | grep -i -m3 "mWallpaperComponent\|tacografo"'))
-Failure [DELETE_FAILED_INTERNAL_ERROR]
- Performing Streamed Install
-Success
- 31
-digital Performing Streamed Install
+Performing Streamed Install
 Success
 
-disco Performing Streamed Install
-Success
-
-Broadcasting: Intent { act=com.google.android.wearable.app.DEBUG_SURFACE flg=0x400000 (has extras) }
-Broadcast completed: result=1, data="Favorite Id=[9] Runtime=[2]"
-
-esfera       * Client AppBindRecord{b34b1a6 ProcessRecord{26993f 1588:com.google.android.wearable.watchface.rwf/u0a68}}
-  * ServiceRecord{e6aca79 u0 com.google.wear.watchface.runtime/.DeclarativeWatchFaceRuntime0 c:android}
-    intent={act=android.service.wallpaper.WallpaperService cmp=com.google.wear.watchface.runtime/.DeclarativeWatchFaceRuntime0}
-Failed to write while dumping service activity: Broken pipe
- 
-pulsado SÍ
-tras 5 s ['Descansos', 'Do you want to update this app?', 'UPDATE', 'CANCEL']
-confirma UPDATE
-version 36 ['Apps']
-                android.title=String (SysUiServiceNotificationTitle)
-                android.text=String (SysUiServiceNotificationText)
-                android.title=String (AmbientService)
-                android.text=String (AmbientService)
-                android.title=String (Serial console enabled)
-                android.text=String (Performance is impacted. To disable, check bootloader.)
-                android.title=String (Configure AT Translated Set 2 keyboard)
-                android.text=String (Tap to select language and layout)
-
+Foto del cuadrante
+  bien: foto en el móvil
+No encuentro "Leer una foto"
