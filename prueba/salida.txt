@@ -1,92 +1,107 @@
-Performing Streamed Install
+ming Streamed Install
 Success
 
-disco Performing Streamed Install
+bat Performing Streamed Install
 Success
-gigante Performing Streamed Install
-Success
-agujas Performing Streamed Install
-Success
-cuadro Performing Streamed Install
-Success
-aros Performing Streamed Install
-Success
-digital Performing Streamed Install
-Success
-diario Performing Streamed Install
-Success
-disco =0x400000 (has extras) }
-Broadcast completed: result=1, data="Favorite Id=[9] Runtime=[2]"
-12-29 19:57:39.258  3140  3176 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Esfera
-12-29 19:57:39.295  3140  3179 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Disco
-12-29 19:57:39.295  3140  3179 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Esfera
-12-29 19:57:39.295  3140  3179 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Esfera
-12-29 19:57:39.721  3140  3176 I DWF:AmbientController: Can not take offload isPreviewMode: true hasTimeRelatedChange: true
-12-29 19:57:39.721  3140  3179 I DWF:AmbientController: Can not take offload isPreviewMode: false hasTimeRelatedChange: true
-12-29 19:57:39.295  3140  3179 I DWF:UserStyleRepositoryHelper: complication id : COMPLICATION.0, primaryProvider : ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.Disco}
-12-29 19:57:39.811  3140  3140 I DWF:WearComplicationProvider: [11:PHOTO_IMAGE] es.tacografo.descansos/es.tacografo.descansos.Disco
-12-29 19:57:39.814  3140  3140 I DWF:WearComplicationProvider: [11:PHOTO_IMAGE] es.tacografo.descansos/es.tacografo.descansos.Disco
-12-29 19:57:39.817  3140  3140 I DWF:WearComplicationProvider: [11:PHOTO_IMAGE] es.tacografo.descansos/es.tacografo.descansos.Disco
-12-29 19:57:39.821  3140  3140 I DWF:WearComplicationProvider: [11:PHOTO_IMAGE] es.tacografo.descansos/es.tacografo.descansos.Disco
-12-29 19:57:39.822  3140  3140 I DWF:WearComplicationProvider: [11:PHOTO_IMAGE] es.tacografo.descansos/es.tacografo.descansos.Disco
-12-29 19:57:39.863  3140  3140 I DWF:WearComplicationProvider: [11:PHOTO_IMAGE] es.tacografo.descansos/es.tacografo.descansos.Disco
-12-29 19:57:39.910  3140  3140 I DWF:ComplicationSlotFactory: Complication Type is changed id[0] : PHOTO_IMAGE
-12-29 19:57:40.217   730   730 I SysUI   : [WFP2MgmtController]ExternalChangeListener: Handle external UPDATE for WFPFavInfo[Descansos · Disco:9:1]
-12-29 19:57:40.217   730   730 D SysUI   : [WFP2Adapter]setWatchFaces currentFace= WFPFavInfo[Descansos · Disco:9:1] currentPosition= 8
-12-29 19:57:40.947   730   730 D SysUI   : [StatusIconTrayListener]voiceInService=true, dataInService=true, hasCellHw=true, simStateReady=true, isNetworkConnected=true, mobileDataEnabled=true, connectedToWifi=false, companionDisconnected=true, signalStrength:4
-12-29 19:57:41.021   730   730 D SysUI   : [WFP2Adapter]setWatchFaces currentFace= WFPFavInfo[Descansos · Disco:9:1] currentPosition= 8
-gigante 0x400000 (has extras) }
+has extras) }
 Broadcast completed: result=1, data="Favorite Id=[10] Runtime=[2]"
-12-29 19:57:49.099  3140  3296 E DWF:ResourceManager: Path is empty or null : 
-12-29 19:57:49.101  3140  3296 E DWF:ResourceManager: Path is empty or null : 
-12-29 19:57:49.102  3140  3296 E DWF:ResourceManager: Path is empty or null : 
-12-29 19:57:49.112  3140  3296 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Esfera
-12-29 19:57:49.214  3140  3292 I DWF:AmbientController: Can not take offload isPreviewMode: true hasTimeRelatedChange: false
-12-29 19:57:49.272  3140  3296 I DWF:AmbientController: Can not take offload isPreviewMode: false hasTimeRelatedChange: false
-agujas 0x400000 (has extras) }
+12-29 20:31:27.261  3073  3101 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:31:27.262  3073  3101 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:31:27.357  3073  3181 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:31:27.359  3073  3181 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:31:27.361  3073  3181 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:31:27.363  3073  3181 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:31:27.364  3073  3181 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:31:27.941  3073  3180 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=6, errorMessage=INTERNAL: Internal Server error, recoveryIntent=null)
+pas Performing Streamed Install
+Success
+has extras) }
 Broadcast completed: result=1, data="Favorite Id=[11] Runtime=[2]"
-12-29 19:57:58.701  3140  3331 E DWF:ResourceManager: Path is empty or null : 
-12-29 19:57:58.701  3140  3331 E DWF:ResourceManager: Path is empty or null : 
-12-29 19:57:58.714  3140  3331 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Esfera
-12-29 19:57:58.714  3140  3331 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Hoy
-12-29 19:57:58.802  3140  3326 I DWF:AmbientController: Can not take offload isPreviewMode: true hasTimeRelatedChange: false
-12-29 19:57:58.839  3140  3331 I DWF:AmbientController: Can not take offload isPreviewMode: false hasTimeRelatedChange: false
-cuadro 0x400000 (has extras) }
+12-29 20:31:42.395  3073  3322 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:31:42.398  3073  3322 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:31:42.399  3073  3322 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:31:42.400  3073  3322 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:31:42.402  3073  3322 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:31:42.564  3073  3073 E WatchFaceService: WatchFace exception observed in onDestroy (may have occurred during init)
+12-29 20:31:42.564  3073  3073 E WatchFaceService: java.lang.IllegalArgumentException: Service not registered: z1.s@2d8c8a4
+12-29 20:31:42.646  3073  3180 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=4, errorMessage=Failed to read weather data, recoveryIntent=null)
+pasg Performing Streamed Install
+Success
+has extras) }
 Broadcast completed: result=1, data="Favorite Id=[12] Runtime=[2]"
-12-29 19:58:08.282  3140  3365 E DWF:ResourceManager: Path is empty or null : 
-12-29 19:58:08.299  3140  3365 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Seguida
-12-29 19:58:08.299  3140  3365 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Esfera
-12-29 19:58:08.299  3140  3365 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Hoy
-12-29 19:58:08.413  3140  3361 I DWF:AmbientController: Can not take offload isPreviewMode: true hasTimeRelatedChange: false
-12-29 19:58:08.458  3140  3365 I DWF:AmbientController: Can not take offload isPreviewMode: false hasTimeRelatedChange: false
-aros 0x400000 (has extras) }
+12-29 20:31:57.241  3073  3391 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:31:57.241  3073  3391 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:31:57.354  3073  3412 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:31:57.356  3073  3412 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:31:57.357  3073  3412 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:31:57.358  3073  3412 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:31:57.359  3073  3412 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:31:57.417  3073  3180 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=4, errorMessage=Failed to read weather data, recoveryIntent=null)
+seis Performing Streamed Install
+Success
+has extras) }
 Broadcast completed: result=1, data="Favorite Id=[13] Runtime=[2]"
-12-29 19:58:17.825  3140  3494 E DWF:ResourceManager: Path is empty or null : 
-12-29 19:58:17.837  3140  3494 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Esfera
-12-29 19:58:17.837  3140  3494 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Hoy
-12-29 19:58:17.837  3140  3494 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Semana
-12-29 19:58:17.877  3140  3491 I DWF:AmbientController: Can not take offload isPreviewMode: true hasTimeRelatedChange: false
-12-29 19:58:17.946  3140  3494 I DWF:AmbientController: Can not take offload isPreviewMode: false hasTimeRelatedChange: false
-digital 0x400000 (has extras) }
+12-29 20:32:12.233  3073  3323 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:32:12.233  3073  3323 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:32:12.343  3073  3502 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:32:12.346  3073  3502 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:32:12.346  3073  3502 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:32:12.348  3073  3502 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:32:12.348  3073  3502 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:32:12.434  3073  3180 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=4, errorMessage=Failed to read weather data, recoveryIntent=null)
+diez Performing Streamed Install
+Success
+has extras) }
 Broadcast completed: result=1, data="Favorite Id=[14] Runtime=[2]"
-12-29 19:58:27.448  3140  3533 E DWF:ResourceManager: Path is empty or null : 
-12-29 19:58:27.449  3140  3533 E DWF:ResourceManager: Path is empty or null : 
-12-29 19:58:27.466  3140  3533 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Esfera
-12-29 19:58:27.466  3140  3533 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Esfera
-12-29 19:58:27.630  3140  3529 I DWF:AmbientController: Can not take offload isPreviewMode: true hasTimeRelatedChange: false
-12-29 19:58:27.711  3140  3533 I DWF:AmbientController: Can not take offload isPreviewMode: false hasTimeRelatedChange: false
-diario 0x400000 (has extras) }
+12-29 20:32:27.228  3073  3588 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:32:27.228  3073  3588 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:32:27.278  3073  3590 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:32:27.280  3073  3590 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:32:27.282  3073  3590 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:32:27.284  3073  3590 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:32:27.285  3073  3590 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:32:27.472  3073  3180 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=4, errorMessage=Failed to read weather data, recoveryIntent=null)
+cuenta Performing Streamed Install
+Success
+has extras) }
 Broadcast completed: result=1, data="Favorite Id=[15] Runtime=[2]"
-12-29 19:58:37.098  3140  3575 E DWF:ResourceManager: Path is empty or null : 
-12-29 19:58:37.101  3140  3575 E DWF:ResourceManager: Path is empty or null : 
-12-29 19:58:37.194  3140  3571 I DWF:AmbientController: Can not take offload isPreviewMode: true hasTimeRelatedChange: true
-12-29 19:58:37.226  3140  3575 I DWF:AmbientController: Can not take offload isPreviewMode: false hasTimeRelatedChange: true
-12-29 19:58:37.304  3140  3233 W DWF:WeatherProvider: Failed to register and fetch initial data.
-12-29 19:58:37.310  3578  3578 E ble.dwf.weather: Not starting debugger since process cannot load the jdwp agent.
-cierres False k.so (aidl::android::hardware::sensors::_aidl_android_hardware_sensors_ISensors_onTransact(AIBinder*, unsigned int, AParcel const*, AParcel*)+252) (BuildId: 71c6e4a57bf13d1216d12bcbfbd33ce7)
-12-29 20:00:26.341  4061  4061 F DEBUG   :       #09 pc 00000000000102d0  /system/lib64/libbinder_ndk.so (ABBinder::onTransact(unsigned int, android::Parcel const&, android::Parcel*, unsigned int)+144) (BuildId: 159345c4eb2ad7b788d9b1eb3ceb1fbb)
-12-29 20:00:26.341  4061  4061 F DEBUG   :       #10 pc 00000000000520cc  /system/lib64/libbinder.so (android::IPCThreadState::executeCommand(int)+1660) (BuildId: 8e2442e61dce37f4776e1161b0a0ff62)
-12-29 20:00:26.341  4061  4061 F DEBUG   :       #11 pc 0000000000050ce5  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool(bool)+917) (BuildId: 8e2442e61dce37f4776e1161b0a0ff62)
-12-29 20:00:26.342  4061  4061 F DEBUG   :       #12 pc 000000000000b591  /vendor/bin/hw/android.hardware.sensors-service.multihal (main+369) (BuildId: cadfb83c32f08d5cd62183e714544f76)
-12-29 20:00:26.342  4061  4061 F DEBUG   :       #13 pc 0000000000054df2  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+114) (BuildId: 086aece9db6cefe18f63d77a1cc11dc3)
-
+12-29 20:32:42.228  3073  3672 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:32:42.228  3073  3672 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:32:42.230  3073  3670 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:32:42.231  3073  3670 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:32:42.232  3073  3670 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:32:42.240  3073  3670 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:32:42.241  3073  3670 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:32:42.410  3073  3180 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=4, errorMessage=Failed to read weather data, recoveryIntent=null)
+pulso Performing Streamed Install
+Success
+has extras) }
+Broadcast completed: result=1, data="Favorite Id=[16] Runtime=[2]"
+12-29 20:32:57.080  3073  3567 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:32:57.080  3073  3567 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:32:57.184  3073  3761 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:32:57.186  3073  3761 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:32:57.187  3073  3761 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:32:57.189  3073  3761 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:32:57.189  3073  3761 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:32:57.315  3073  3180 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=4, errorMessage=Failed to read weather data, recoveryIntent=null)
+real Performing Streamed Install
+Success
+has extras) }
+Broadcast completed: result=1, data="Favorite Id=[17] Runtime=[2]"
+12-29 20:33:12.068  3073  3846 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:33:12.075  3073  3846 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:33:12.079  3073  3846 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:33:12.080  3073  3846 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:33:12.081  3073  3846 E DWF:ResourceManager: Path is empty or null : 
+12-29 20:33:12.308  3073  3180 W DWF:WeatherProvider: Failed to register and fetch initial data.
+12-29 20:33:12.309  3073  3073 E WatchFaceService: WatchFace exception observed in onDestroy (may have occurred during init)
+12-29 20:33:12.309  3073  3073 E WatchFaceService: java.lang.IllegalArgumentException: Service not registered: z1.s@8e25f68
+[('Watch face picker', '[0,0][454,454]'), ('Descansos · Disco', '[0,9][67,364]'), ('Activate Descansos · Disco', '[0,65][47,346]'), ('Descansos · Diario', '[67,9][387,364]'), ('Activate Descansos · Diario', '[87,65][367,346]'), ('Add new', '[387,9][454,364]'), ('Move watch face left', '[103,354][167,418]'), ('Edit watch face', '[175,380][279,444]')]
+0 ['Customize Watch Faces', 'Turn the crown to change the Color. The watch face will change to the last Color you hear.', 'Coral', 'Coral watch face Color', 'Swipe to edit Fondo. Swipe back to exit the editor. 1 of 6 in list.']
+1 ['Customize Watch Faces', 'Turn the crown to change the Fondo. The watch face will change to the last Fondo you hear.', 'Negro', 'Negro watch face Fondo', 'Swipe to edit Letra. Swipe back to return to Color, or press the crown to exit editor and confirm changes. 2 of 6 in list.']
+2 ['Customize Watch Faces', 'Turn the crown to change the Letra. The watch face will change to the last Letra you hear.', 'Normal', 'Normal watch face Letra', 'Swipe to edit Aguja sin función. Swipe back to return to Fondo, or press the crown to exit editor and confirm changes. 3 of 6 in list.']
+3 ['Customize Watch Faces', 'Turn the crown to change the Aguja sin función. The watch face will change to the last Aguja sin función you hear.', 'Pasos', 'Pasos watch face Aguja sin función', 'Swipe to edit Complications. Swipe back to return to Letra, or press the crown to exit editor and confirm changes. 4 of 6 in list.']
+4 ['Customize Watch Faces', 'Add complication', 'Placeholder Heart Rate', 'Add complication', 'Battery', 'Swipe to edit Other options. Swipe back to return to Aguja sin función, or press the crown to exit editor and confirm changes. 5 of 6 in list.']
+5 ['Customize Watch Faces', 'Arco de color', 'Arco de color On', 'Arco de color', 'Arco de color', 'Arco de color', 'Arco de color', 'Swipe back to return to Complications, or press the crown to exit editor and confirm changes. 6 of 6 in list.']
+cierres 
