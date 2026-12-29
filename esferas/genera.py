@@ -190,7 +190,8 @@ def diario():
     rayas = dibuja(''.join(raya(a(i / 10), 182, 164 if i % 2 == 0 else 172, '#FFFFFF' if i % 2 == 0 else '#7B858F', 4 if i % 2 == 0 else 2) for i in range(11)))
     def funcion(parte, numeros, nombre, valor, pie, rojo=None, quieto=True):
         # Los extremos van un poco hacia dentro para dejar sitio a la hora; la aguja se queda corta y no tapa los numeros.
-        nums = ''.join(texto(punto({0: -112, 5: 112}.get(i, a(i / 5)), 146)[0], punto({0: -112, 5: 112}.get(i, a(i / 5)), 146)[1] + 8.5, 24 if len(numeros[-1]) < 3 else 21, t, letra='normal', w=60) for i, t in enumerate(numeros))
+        largo = len(numeros[-2]) > 2; donde = lambda i: punto({0: -112, 5: 112}.get(i, a(i / 5)), 140 if largo else 146)
+        nums = ''.join(texto(donde(i)[0], donde(i)[1] + 8, 24 if len(numeros[-1]) < 3 else 19 if largo else 21, t, letra='normal', w=60) for i, t in enumerate(numeros))
         gira = f'-125 + 250 * clamp({parte}, 0, 1)'
         lleno = dibuja(arco(196, -125, -124, C0, 20, cap='BUTT', fin=gira), amb(0) + f'<Transform target="alpha" value="{q(parte + " > 0.004 ? 255 : 0")}"/>')
         aguja = f'<PartImage x="{e(215)}" y="{e(46)}" width="{e(24)}" height="{e(181)}" pivotX="0.5" pivotY="1.0" tintColor="{C0}">{"" if quieto else amb(0)}<Transform target="angle" value="{q(gira)}"/><Image resource="aguja_diario"/></PartImage>'

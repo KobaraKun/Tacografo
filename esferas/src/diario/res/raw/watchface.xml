@@ -109,7 +109,7 @@
 <Stroke color="#FFFFFF" thickness="4.0" cap="ROUND"/>
 </Line>
 </PartDraw>
-<PartText x="61" y="264" width="59" height="31">
+<PartText x="61" y="263" width="59" height="31">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="normal" size="24" color="#FFFFFF">0</Font>
 </Text>
@@ -134,7 +134,7 @@
 <Font family="normal" size="24" color="#FFFFFF">8</Font>
 </Text>
 </PartText>
-<PartText x="329" y="264" width="59" height="31">
+<PartText x="329" y="263" width="59" height="31">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="normal" size="24" color="#FFFFFF">10</Font>
 </Text>
@@ -228,7 +228,7 @@
 <Stroke color="#FFFFFF" thickness="4.0" cap="ROUND"/>
 </Line>
 </PartDraw>
-<PartText x="61" y="267" width="59" height="27">
+<PartText x="61" y="266" width="59" height="27">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="normal" size="21" color="#FFFFFF">0</Font>
 </Text>
@@ -253,7 +253,7 @@
 <Font family="normal" size="21" color="#FFFFFF">80</Font>
 </Text>
 </PartText>
-<PartText x="329" y="267" width="59" height="27">
+<PartText x="329" y="266" width="59" height="27">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="normal" size="21" color="#FFFFFF">100</Font>
 </Text>
@@ -347,34 +347,34 @@
 <Stroke color="#FFFFFF" thickness="4.0" cap="ROUND"/>
 </Line>
 </PartDraw>
-<PartText x="61" y="267" width="59" height="27">
+<PartText x="67" y="266" width="59" height="24">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="21" color="#FFFFFF">40</Font>
+<Font family="normal" size="19" color="#FFFFFF">40</Font>
 </Text>
 </PartText>
-<PartText x="55" y="175" width="59" height="27">
+<PartText x="61" y="178" width="59" height="24">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="21" color="#FFFFFF">70</Font>
+<Font family="normal" size="19" color="#FFFFFF">70</Font>
 </Text>
 </PartText>
-<PartText x="134" y="81" width="59" height="27">
+<PartText x="137" y="88" width="59" height="24">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="21" color="#FFFFFF">100</Font>
+<Font family="normal" size="19" color="#FFFFFF">100</Font>
 </Text>
 </PartText>
-<PartText x="256" y="81" width="59" height="27">
+<PartText x="254" y="88" width="59" height="24">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="21" color="#FFFFFF">130</Font>
+<Font family="normal" size="19" color="#FFFFFF">130</Font>
 </Text>
 </PartText>
-<PartText x="335" y="175" width="59" height="27">
+<PartText x="329" y="178" width="59" height="24">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="21" color="#FFFFFF">160</Font>
+<Font family="normal" size="19" color="#FFFFFF">160</Font>
 </Text>
 </PartText>
-<PartText x="329" y="267" width="59" height="27">
+<PartText x="324" y="266" width="59" height="24">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
-<Font family="normal" size="21" color="#FFFFFF">190</Font>
+<Font family="normal" size="19" color="#FFFFFF">190</Font>
 </Text>
 </PartText>
 <PartImage x="213" y="46" width="24" height="179" pivotX="0.5" pivotY="1.0" tintColor="[CONFIGURATION.color.0]">
@@ -463,7 +463,7 @@
 <Stroke color="#FFFFFF" thickness="4.0" cap="ROUND"/>
 </Line>
 </PartDraw>
-<PartText x="61" y="264" width="59" height="31">
+<PartText x="61" y="263" width="59" height="31">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="normal" size="24" color="#FFFFFF">0</Font>
 </Text>
@@ -488,7 +488,7 @@
 <Font family="normal" size="24" color="#FFFFFF">48</Font>
 </Text>
 </PartText>
-<PartText x="329" y="264" width="59" height="31">
+<PartText x="329" y="263" width="59" height="31">
 <Text align="CENTER" ellipsis="FALSE" maxLines="1">
 <Font family="normal" size="24" color="#FFFFFF">60</Font>
 </Text>
