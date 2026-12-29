@@ -1,34 +1,25 @@
 Performing Streamed Install
 Success
 
-red 5 time=0.154 ms
 
---- 10.0.2.2 ping statistics ---
-1 packets transmitted, 1 received, 0% packet loss, time 0ms
-rtt min/avg/max/mdev = 0.154/0.154/0.154/0.000 ms
- Active default network: 100
 
-servido "GET /version.txt HTTP/1.1" 200 -
-servido "GET /version.txt HTTP/1.1" 200 -
-servido "GET /version.txt HTTP/1.1" 200 -
-ajena pulsado SÍ
-servido "GET /version.txt HTTP/1.1" 200 -
-servido "GET /descansos-reloj.apk HTTP/1.1" 200 -
-ajena pantalla [] | delante ['topResumedActivity=ActivityRecord{cdbc677 u0 es.tacografo.descansos/.MainActivity t5}']
-ajena confirmar None
-ajena version instalada 999
-servido "GET /version.txt HTTP/1.1" 200 -
-servido "GET /version.txt HTTP/1.1" 200 -
-propia pulsado SÍ
-servido "GET /version.txt HTTP/1.1" 200 -
-servido "GET /descansos-reloj.apk HTTP/1.1" 200 -
-propia pantalla ['Descansos', 'Do you want to update this app?', 'UPDATE', 'CANCEL'] | delante ['topResumedActivity=ActivityRecord{ea22370 u0 com.google.android.packageinstaller/com.android.packageinstaller.PackageInstallerActivity t8}']
-propia confirmar UPDATE
-servido "GET /version.txt HTTP/1.1" 200 -
-propia version instalada 1000
-cierres False d: 159345c4eb2ad7b788d9b1eb3ceb1fbb)
-12-29 10:58:08.431  1102  1102 F DEBUG   :       #10 pc 00000000000520cc  /system/lib64/libbinder.so (android::IPCThreadState::executeCommand(int)+1660) (BuildId: 8e2442e61dce37f4776e1161b0a0ff62)
-12-29 10:58:08.431  1102  1102 F DEBUG   :       #11 pc 0000000000050ce5  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool(bool)+917) (BuildId: 8e2442e61dce37f4776e1161b0a0ff62)
-12-29 10:58:08.431  1102  1102 F DEBUG   :       #12 pc 000000000000b591  /vendor/bin/hw/android.hardware.sensors-service.multihal (main+369) (BuildId: cadfb83c32f08d5cd62183e714544f76)
-12-29 10:58:08.431  1102  1102 F DEBUG   :       #13 pc 0000000000054df2  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+114) (BuildId: 086aece9db6cefe18f63d77a1cc11dc3)
+
+cierres False 
+total 27764
+-rw-r--r-- 1 runner runner 28424642 Dec 29 11:47 mobile-debug.apk
+-rw-r--r-- 1 runner runner      411 Dec 29 11:47 output-metadata.json
+11626128  Stored 11626128   0% 1981-01-01 01:01 373295b5  lib/x86_64/libmlkit_google_ocr_pipeline.so
+11064544  Stored 11064544   0% 1981-01-01 01:01 5a02f1b7  lib/arm64-v8a/libmlkit_google_ocr_pipeline.so
+ 9434000  Defl:N  3567082  62% 1981-01-01 01:01 fce2c8d5  classes.dex
+  402840  Stored   402840   0% 1981-01-01 01:01 6cd8203c  resources.arsc
+  340760  Stored   340760   0% 1981-01-01 01:01 9e027a15  assets/mlkit-google-ocr-models/taser/detector/rpn_text_detector_mobile_space_to_depth_quantized_mbv2_v1.tflite
+  315520  Stored   315520   0% 1981-01-01 01:01 394e5f6d  assets/mlkit-google-ocr-models/gocr/gocr_models/line_recognition_legacy_mobile/tflite_langid.tflite
+  309568  Defl:N   188106  39% 1981-01-01 01:01 56d84482  assets/mlkit-google-ocr-models/gocr/gocr_models/line_recognition_legacy_mobile/Latn_ctc/optical/lstm_model.fb
+  129612  Stored   129612   0% 1981-01-01 01:01 8c83cb60  assets/mlkit-google-ocr-models/gocr/layout/line_clustering_custom_ops/model.tflite
+  161448  Defl:N   123253  24% 1981-01-01 01:01 437c9c5c  assets/mlkit-google-ocr-models/taser/segmenter/tflite_script_detector_0.3.lstm_model
+  114384  Stored   114384   0% 1981-01-01 01:01 2c61a068  assets/mlkit-google-ocr-models/gocr/layout/line_splitting_custom_ops/model.tflite
+  217224  Defl:N   108191  50% 1981-01-01 01:01 11171f26  classes3.dex
+  136212  Defl:N    40823  70% 1981-01-01 01:01 bc75dfbb  classes2.dex
+mobile/build/intermediates/merged_manifests/debug/processDebugManifest/AndroidManifest.xml:0
+mobile/build/intermediates/merged_manifest/debug/processDebugMainManifest/AndroidManifest.xml:0
 
