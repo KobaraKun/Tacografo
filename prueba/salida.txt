@@ -1,43 +1,92 @@
-/home/runner/work/Tacografo/Tacografo/pruebas/salto.py:23: SyntaxWarning: "\|" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\|"? A raw string is also an option.
-  print('esfera', sh('dumpsys activity services | grep -i "watchface" | head -3'), sh('dumpsys wallpaper | grep -i -m3 "mWallpaperComponent\|tacografo"'))
-Failure [DELETE_FAILED_INTERNAL_ERROR]
- Performing Streamed Install
-Success
- 37
-digital Performing Streamed Install
+Performing Streamed Install
 Success
 
 disco Performing Streamed Install
 Success
-
-Broadcasting: Intent { act=com.google.android.wearable.app.DEBUG_SURFACE flg=0x400000 (has extras) }
+gigante Performing Streamed Install
+Success
+agujas Performing Streamed Install
+Success
+cuadro Performing Streamed Install
+Success
+aros Performing Streamed Install
+Success
+digital Performing Streamed Install
+Success
+diario Performing Streamed Install
+Success
+disco =0x400000 (has extras) }
 Broadcast completed: result=1, data="Favorite Id=[9] Runtime=[2]"
+12-29 19:57:39.258  3140  3176 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Esfera
+12-29 19:57:39.295  3140  3179 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Disco
+12-29 19:57:39.295  3140  3179 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Esfera
+12-29 19:57:39.295  3140  3179 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Esfera
+12-29 19:57:39.721  3140  3176 I DWF:AmbientController: Can not take offload isPreviewMode: true hasTimeRelatedChange: true
+12-29 19:57:39.721  3140  3179 I DWF:AmbientController: Can not take offload isPreviewMode: false hasTimeRelatedChange: true
+12-29 19:57:39.295  3140  3179 I DWF:UserStyleRepositoryHelper: complication id : COMPLICATION.0, primaryProvider : ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.Disco}
+12-29 19:57:39.811  3140  3140 I DWF:WearComplicationProvider: [11:PHOTO_IMAGE] es.tacografo.descansos/es.tacografo.descansos.Disco
+12-29 19:57:39.814  3140  3140 I DWF:WearComplicationProvider: [11:PHOTO_IMAGE] es.tacografo.descansos/es.tacografo.descansos.Disco
+12-29 19:57:39.817  3140  3140 I DWF:WearComplicationProvider: [11:PHOTO_IMAGE] es.tacografo.descansos/es.tacografo.descansos.Disco
+12-29 19:57:39.821  3140  3140 I DWF:WearComplicationProvider: [11:PHOTO_IMAGE] es.tacografo.descansos/es.tacografo.descansos.Disco
+12-29 19:57:39.822  3140  3140 I DWF:WearComplicationProvider: [11:PHOTO_IMAGE] es.tacografo.descansos/es.tacografo.descansos.Disco
+12-29 19:57:39.863  3140  3140 I DWF:WearComplicationProvider: [11:PHOTO_IMAGE] es.tacografo.descansos/es.tacografo.descansos.Disco
+12-29 19:57:39.910  3140  3140 I DWF:ComplicationSlotFactory: Complication Type is changed id[0] : PHOTO_IMAGE
+12-29 19:57:40.217   730   730 I SysUI   : [WFP2MgmtController]ExternalChangeListener: Handle external UPDATE for WFPFavInfo[Descansos · Disco:9:1]
+12-29 19:57:40.217   730   730 D SysUI   : [WFP2Adapter]setWatchFaces currentFace= WFPFavInfo[Descansos · Disco:9:1] currentPosition= 8
+12-29 19:57:40.947   730   730 D SysUI   : [StatusIconTrayListener]voiceInService=true, dataInService=true, hasCellHw=true, simStateReady=true, isNetworkConnected=true, mobileDataEnabled=true, connectedToWifi=false, companionDisconnected=true, signalStrength:4
+12-29 19:57:41.021   730   730 D SysUI   : [WFP2Adapter]setWatchFaces currentFace= WFPFavInfo[Descansos · Disco:9:1] currentPosition= 8
+gigante 0x400000 (has extras) }
+Broadcast completed: result=1, data="Favorite Id=[10] Runtime=[2]"
+12-29 19:57:49.099  3140  3296 E DWF:ResourceManager: Path is empty or null : 
+12-29 19:57:49.101  3140  3296 E DWF:ResourceManager: Path is empty or null : 
+12-29 19:57:49.102  3140  3296 E DWF:ResourceManager: Path is empty or null : 
+12-29 19:57:49.112  3140  3296 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Esfera
+12-29 19:57:49.214  3140  3292 I DWF:AmbientController: Can not take offload isPreviewMode: true hasTimeRelatedChange: false
+12-29 19:57:49.272  3140  3296 I DWF:AmbientController: Can not take offload isPreviewMode: false hasTimeRelatedChange: false
+agujas 0x400000 (has extras) }
+Broadcast completed: result=1, data="Favorite Id=[11] Runtime=[2]"
+12-29 19:57:58.701  3140  3331 E DWF:ResourceManager: Path is empty or null : 
+12-29 19:57:58.701  3140  3331 E DWF:ResourceManager: Path is empty or null : 
+12-29 19:57:58.714  3140  3331 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Esfera
+12-29 19:57:58.714  3140  3331 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Hoy
+12-29 19:57:58.802  3140  3326 I DWF:AmbientController: Can not take offload isPreviewMode: true hasTimeRelatedChange: false
+12-29 19:57:58.839  3140  3331 I DWF:AmbientController: Can not take offload isPreviewMode: false hasTimeRelatedChange: false
+cuadro 0x400000 (has extras) }
+Broadcast completed: result=1, data="Favorite Id=[12] Runtime=[2]"
+12-29 19:58:08.282  3140  3365 E DWF:ResourceManager: Path is empty or null : 
+12-29 19:58:08.299  3140  3365 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Seguida
+12-29 19:58:08.299  3140  3365 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Esfera
+12-29 19:58:08.299  3140  3365 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Hoy
+12-29 19:58:08.413  3140  3361 I DWF:AmbientController: Can not take offload isPreviewMode: true hasTimeRelatedChange: false
+12-29 19:58:08.458  3140  3365 I DWF:AmbientController: Can not take offload isPreviewMode: false hasTimeRelatedChange: false
+aros 0x400000 (has extras) }
+Broadcast completed: result=1, data="Favorite Id=[13] Runtime=[2]"
+12-29 19:58:17.825  3140  3494 E DWF:ResourceManager: Path is empty or null : 
+12-29 19:58:17.837  3140  3494 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Esfera
+12-29 19:58:17.837  3140  3494 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Hoy
+12-29 19:58:17.837  3140  3494 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Semana
+12-29 19:58:17.877  3140  3491 I DWF:AmbientController: Can not take offload isPreviewMode: true hasTimeRelatedChange: false
+12-29 19:58:17.946  3140  3494 I DWF:AmbientController: Can not take offload isPreviewMode: false hasTimeRelatedChange: false
+digital 0x400000 (has extras) }
+Broadcast completed: result=1, data="Favorite Id=[14] Runtime=[2]"
+12-29 19:58:27.448  3140  3533 E DWF:ResourceManager: Path is empty or null : 
+12-29 19:58:27.449  3140  3533 E DWF:ResourceManager: Path is empty or null : 
+12-29 19:58:27.466  3140  3533 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Esfera
+12-29 19:58:27.466  3140  3533 W DWF:ComplicationTypeConverter: convertSystemProvider: not supported: es.tacografo.descansos/es.tacografo.descansos.Esfera
+12-29 19:58:27.630  3140  3529 I DWF:AmbientController: Can not take offload isPreviewMode: true hasTimeRelatedChange: false
+12-29 19:58:27.711  3140  3533 I DWF:AmbientController: Can not take offload isPreviewMode: false hasTimeRelatedChange: false
+diario 0x400000 (has extras) }
+Broadcast completed: result=1, data="Favorite Id=[15] Runtime=[2]"
+12-29 19:58:37.098  3140  3575 E DWF:ResourceManager: Path is empty or null : 
+12-29 19:58:37.101  3140  3575 E DWF:ResourceManager: Path is empty or null : 
+12-29 19:58:37.194  3140  3571 I DWF:AmbientController: Can not take offload isPreviewMode: true hasTimeRelatedChange: true
+12-29 19:58:37.226  3140  3575 I DWF:AmbientController: Can not take offload isPreviewMode: false hasTimeRelatedChange: true
+12-29 19:58:37.304  3140  3233 W DWF:WeatherProvider: Failed to register and fetch initial data.
+12-29 19:58:37.310  3578  3578 E ble.dwf.weather: Not starting debugger since process cannot load the jdwp agent.
+cierres False k.so (aidl::android::hardware::sensors::_aidl_android_hardware_sensors_ISensors_onTransact(AIBinder*, unsigned int, AParcel const*, AParcel*)+252) (BuildId: 71c6e4a57bf13d1216d12bcbfbd33ce7)
+12-29 20:00:26.341  4061  4061 F DEBUG   :       #09 pc 00000000000102d0  /system/lib64/libbinder_ndk.so (ABBinder::onTransact(unsigned int, android::Parcel const&, android::Parcel*, unsigned int)+144) (BuildId: 159345c4eb2ad7b788d9b1eb3ceb1fbb)
+12-29 20:00:26.341  4061  4061 F DEBUG   :       #10 pc 00000000000520cc  /system/lib64/libbinder.so (android::IPCThreadState::executeCommand(int)+1660) (BuildId: 8e2442e61dce37f4776e1161b0a0ff62)
+12-29 20:00:26.341  4061  4061 F DEBUG   :       #11 pc 0000000000050ce5  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool(bool)+917) (BuildId: 8e2442e61dce37f4776e1161b0a0ff62)
+12-29 20:00:26.342  4061  4061 F DEBUG   :       #12 pc 000000000000b591  /vendor/bin/hw/android.hardware.sensors-service.multihal (main+369) (BuildId: cadfb83c32f08d5cd62183e714544f76)
+12-29 20:00:26.342  4061  4061 F DEBUG   :       #13 pc 0000000000054df2  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+114) (BuildId: 086aece9db6cefe18f63d77a1cc11dc3)
 
-esfera       * Client AppBindRecord{6738f35 ProcessRecord{7b2f255 1684:com.google.android.wearable.watchface.rwf/u0a68}}
-  * ServiceRecord{c3f45b3 u0 com.google.wear.watchface.runtime/.DeclarativeWatchFaceRuntime0 c:android}
-    intent={act=android.service.wallpaper.WallpaperService cmp=com.google.wear.watchface.runtime/.DeclarativeWatchFaceRuntime0}
-Failed to write while dumping service activity: Broken pipe
- 
-pulsado SÍ
-tras 5 s ['Descansos', 'Do you want to update this app?', 'UPDATE', 'CANCEL']
-confirma UPDATE
-version 39 ['Apps']
-                android.title=String (SysUiServiceNotificationTitle)
-                android.text=String (SysUiServiceNotificationText)
-                android.title=String (AmbientService)
-                android.text=String (AmbientService)
-                android.title=String (Serial console enabled)
-                android.text=String (Performance is impacted. To disable, check bootloader.)
-                android.title=String (Configure AT Translated Set 2 keyboard)
-                android.text=String (Tap to select language and layout)
-
-abre []
-diario Diario
-confirma INSTALL
-package:es.tacografo.esfera.diario
-package:es.tacografo.esfera.disco
-package:es.tacografo.esfera.digital
-
-st completed: result=1, data="Favorite Id=[10] Runtime=[2]"
-
-cierres False 
