@@ -150,18 +150,43 @@ public class MainActivity extends Activity {
             if (r != Update.AVAILABLE || offered || isFinishing() || isDestroyed()) return;
             offered = true;
             new android.app.AlertDialog.Builder(this).setMessage("Hay una versión nueva. ¿Actualizar?")
-                    .setPositiveButton("Sí", (d, w) -> { toast("Descargando…"); Update.run(this, true, true, this::updated); })
+                    .setPositiveButton("Sí", (d, w) -> download())
                     .setNegativeButton("No", null).show();
         });
     }
 
+    private android.app.AlertDialog loading;
+
+    /** Con la pantalla encendida: si se apaga, el reloj frena la descarga y no deja salir la pregunta de Android. */
+    private void download() {
+        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        Update.progress = 0;
+        loading = new android.app.AlertDialog.Builder(this).setMessage("Descargando…").setCancelable(false).show();
+        h.post(percent);
+        Update.run(this, true, true, this::updated);
+    }
+
+    private final Runnable percent = new Runnable() {
+        @Override public void run() {
+            if (loading == null) return;
+            loading.setMessage(Update.progress >= 100 ? "Preparando la instalación…" : "Descargando… " + Update.progress + " %");
+            h.postDelayed(this, 500);
+        }
+    };
+
     private void updated(int r) {
+        if (loading != null && !isDestroyed()) loading.dismiss();
+        loading = null;
+        h.postDelayed(() -> getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON), 60_000);
         if (isFinishing() || isDestroyed()) return;
         if (r == Update.NEEDS_PERMISSION) {
             offered = false; // al volver de los ajustes se ofrece otra vez
             if (Update.askPermission(this)) toast("Permite a Descansos instalar apps");
             else toast("Este reloj no tiene ese ajuste");
-        } else if (r == Update.FAILED) toast(Update.why);
+        } else if (r == Update.FAILED) {
+            new android.app.AlertDialog.Builder(this).setMessage("No se ha podido actualizar. " + Update.why)
+                    .setPositiveButton("Otra vez", (d, w) -> download()).setNegativeButton("Cerrar", null).show();
+        }
         else if (r != Update.STARTED) toast("No se ha podido actualizar");
     }
 

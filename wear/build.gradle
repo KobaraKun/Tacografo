@@ -9,6 +9,7 @@ android {
         targetSdk 34
         versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int)
         versionName "1.${versionCode}"
+        resourceConfigurations += ['es']
     }
     signingConfigs {
         propia { // la clave solo existe en el secret FIRMA de GitHub
@@ -16,7 +17,12 @@ android {
             storePassword System.getenv('FIRMA_PASS'); keyAlias 'app'; keyPassword System.getenv('FIRMA_PASS')
         }
     }
-    buildTypes { release { signingConfig signingConfigs.propia; minifyEnabled false } }
+    // Sin el codigo de librerias que no se usa: al reloj le llega por Bluetooth y 9 MB no acababan de bajar. Tambien en debug, que es lo que se prueba.
+    buildTypes {
+        debug { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'reglas.pro' }
+        release { signingConfig signingConfigs.propia; minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'reglas.pro' }
+    }
+    packaging { dex { useLegacyPackaging true } }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     sourceSets { main { java.srcDir '../shared/java'; res.srcDir '../shared/res' } }
     lint { checkReleaseBuilds false }

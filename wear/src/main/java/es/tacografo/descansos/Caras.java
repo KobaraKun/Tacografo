@@ -98,13 +98,14 @@ final class Caras extends ScrollView {
             return;
         }
         busy = true;
+        setKeepScreenOn(true);
         set(i, "Descargando…", RingView.COLORS[Engine.WORK]);
         Handler h = new Handler(Looper.getMainLooper());
         new Thread(() -> {
             String bad = "";
             try { Installer.install(c, "esfera-" + ALL[i][0] + ".apk", "es.tacografo.esfera." + ALL[i][0]); } catch (Exception e) { bad = Update.reason(e); }
             String why = bad;
-            h.post(() -> { busy = false; refresh(); if (!why.isEmpty()) toast(why); });
+            h.post(() -> { busy = false; refresh(); h.postDelayed(() -> setKeepScreenOn(false), 30_000); if (!why.isEmpty()) toast(why); });
         }).start();
     }
 
