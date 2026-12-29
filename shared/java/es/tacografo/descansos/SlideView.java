@@ -80,6 +80,8 @@ final class SlideView extends View {
                 if (drag) move(e.getX() - downX, e.getY() - downY);
                 return true;
             case MotionEvent.ACTION_UP:
+                // En un gesto rapido el ultimo tramo solo llega al levantar el dedo: tambien cuenta.
+                if (drag) move(e.getX() - downX, e.getY() - downY);
                 if (drag && full) { drag = false; done.run(); return true; }
                 // sin llegar: vuelve al centro
             case MotionEvent.ACTION_CANCEL:

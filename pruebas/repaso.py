@@ -200,7 +200,8 @@ def avisos():
     comprueba('hasta que la pare', suena()); toca('Posponer 1 min', False); time.sleep(1)
     if suena(): sh('cmd statusbar expand-notifications'); time.sleep(2); foto('posponer'); falla('posponer', 'sigue sonando')
     comprueba('pospuesta', 'REPETIR' in sh('dumpsys alarm')); time.sleep(62)
-    comprueba('vuelve a sonar', suena()); comprueba('parada', parar()); time.sleep(1)
+    comprueba('vuelve a sonar', suena()); x, y = boton() or falla('boton', 'no se ve') or (0, 0); sh(f'input swipe {x} {y} {x + 430} {y} 40'); time.sleep(1.5)
+    comprueba('parada con un gesto muy rapido', not suena()); time.sleep(1)
     comprueba('no se repite', 'tag=*walarm*:es.tacografo.descansos.REPETIR' not in sh('dumpsys alarm | grep -B1 -A3 "Alarm{.*es.tacografo"'))
 
     print('Botones de la notificacion y cambio de actividad')
