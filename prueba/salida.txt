@@ -1,40 +1,8 @@
 Performing Streamed Install
 Success
 
-Foto del cuadrante
-  bien: foto en el móvil
-  bien: nombre escrito
-  bien: selector de fotos
-
-  bien: dos semanas
-  bien: ruta 4 seguida
-  bien: libres juntos
-  bien: servicio leído
-Horas
-  bien: pide las horas
-  bien: todas puestas
-  bien: sábado aparte
-  bien: opción de furgón
-  bien: furgón puesto
-  bien: semana prevista
-  bien: día en la semana
-Widget
-  bien: widget puesto
-  bien: widget, mañana
-Proxima salida
-  bien: la de mañana, sola
-  bien: día de furgón
-  bien: sin conducción
-  bien: cambia a camión
-  bien: vuelve conducción
-  bien: y vuelve a furgón
-  bien: jornada de furgón
-  bien: salta los libres
-  bien: semanal completo
-  bien: matrícula
-  bien: sale la noche anterior
-  bien: widget, esta noche
-  bien: sin cuadrante
-  bien: widget en día libre
-  bien: sin cierres
-REPASO CORRECTO: 31 comprobaciones
+Revision con el movil bloqueado
+  bien: suena bloqueado
+  bien: pantalla completa
+  bien: deslizar poco no la para
+FALLO en deslizar la para: 
