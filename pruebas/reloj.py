@@ -75,9 +75,5 @@ for hueco in range(6):
         print(hueco, tipo, o.strip()[-110:])
         if 'fail' not in o: break
 time.sleep(5); foto('r-15esfera')
-sh(f'am start -W -n {P}/.MainActivity'); time.sleep(4)
-for _ in range(3): sh('input swipe 400 227 60 227 250'); time.sleep(1.5)
-for _ in range(3): sh('input swipe 227 380 227 80 300'); time.sleep(1)
-foto('r-20esferas'); print(textos())
 c = adb('logcat', '-d', '-b', 'crash'); avisa('sin cierres', P not in c, c[-1500:] if P in c else '')
 raise SystemExit(1 if mal else 0)
