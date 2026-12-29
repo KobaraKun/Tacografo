@@ -1,90 +1,66 @@
 ming Streamed Install
 Success
 
-rel Performing Streamed Install
+pas Performing Streamed Install
 Success
 has extras) }
 Broadcast completed: result=1, data="Favorite Id=[10] Runtime=[2]"
-12-29 21:34:35.408  3273  3710 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:34:35.408  3273  3710 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:34:36.002  1675  1675 E RWF     : [RwfWatchFaceService] unregisterReceiver exception java.lang.IllegalArgumentException: Receiver not registered: com.google.android.wearable.watchface.common.j@370fa1c
-12-29 21:34:36.110  1675  1675 E RWF     : [RwfWatchFaceService] unregisterReceiver exception java.lang.IllegalArgumentException: Receiver not registered: com.google.android.wearable.watchface.common.j@29eab05
-12-29 21:34:36.739  3273  3706 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=6, errorMessage=INTERNAL: Internal Server error, recoveryIntent=null)
-12-29 21:34:36.987  1675  1675 E RWF     : [RwfWatchFaceService] unregisterReceiver exception java.lang.IllegalArgumentException: Receiver not registered: com.google.android.wearable.watchface.common.j@2a14f1
-12-29 21:34:37.993   851  2172 E WearServices: [ProviderGetter]Fetched empty list of supported providers: supportedTypes = null, packageName = com.google.android.wearable.dwf.weather, watchFaceId = null
-12-29 21:34:39.042  1675  1675 E RWF     : [RwfWatchFaceService] unregisterReceiver exception java.lang.IllegalArgumentException: Receiver not registered: com.google.android.wearable.watchface.common.j@d7f664f
-reloff Performing Streamed Install
+12-29 21:41:30.226  2932  3328 E DWF:ResourceManager: Path is empty or null : 
+12-29 21:41:30.233  2932  3328 E DWF:ResourceManager: Path is empty or null : 
+12-29 21:41:30.241  2932  3328 E DWF:ResourceManager: Path is empty or null : 
+12-29 21:41:30.244  2932  3328 E DWF:ResourceManager: Path is empty or null : 
+12-29 21:41:30.248  2932  3328 E DWF:ResourceManager: Path is empty or null : 
+12-29 21:41:30.248  2932  3328 E DWF:ResourceManager: Path is empty or null : 
+12-29 21:41:33.143  2932  3326 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=6, errorMessage=INTERNAL: Internal Server error, recoveryIntent=null)
+12-29 21:41:40.240  1786  1786 E RWF     : [RwfWatchFaceService] unregisterReceiver exception java.lang.IllegalArgumentException: Receiver not registered: com.google.android.wearable.watchface.common.j@8d232ee
+rel Performing Streamed Install
 Success
 has extras) }
 Broadcast completed: result=1, data="Favorite Id=[11] Runtime=[2]"
-12-29 21:35:00.243  3273  4093 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:35:00.244  3273  4093 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:35:00.246  3273  4093 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:35:00.247  3273  4093 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:35:00.248  3273  4093 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:35:00.248  3273  4093 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:35:00.248  3273  4093 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:35:00.418  3273  3706 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=5, errorMessage=Failed to read weather data, recoveryIntent=null)
+12-29 21:41:56.247  2932  4012 E DWF:ResourceManager: Path is empty or null : 
+12-29 21:41:56.250  2932  4012 E DWF:ResourceManager: Path is empty or null : 
+12-29 21:41:56.254  2932  4012 E DWF:ResourceManager: Path is empty or null : 
+12-29 21:41:56.258  2932  4012 E DWF:ResourceManager: Path is empty or null : 
+12-29 21:41:56.262  2932  4012 E DWF:ResourceManager: Path is empty or null : 
+12-29 21:41:56.264  2932  4012 E DWF:ResourceManager: Path is empty or null : 
+12-29 21:41:56.264  2932  4012 E DWF:ResourceManager: Path is empty or null : 
+12-29 21:41:56.446  2932  3326 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=5, errorMessage=Failed to read weather data, recoveryIntent=null)
 relbat Performing Streamed Install
 Success
 has extras) }
 Broadcast completed: result=1, data="Favorite Id=[12] Runtime=[2]"
-12-29 21:35:24.545  3273  4250 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:35:24.547  3273  4250 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:35:24.548  3273  4250 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:35:24.549  3273  4250 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:35:24.550  3273  4250 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:35:24.551  3273  4250 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:35:24.551  3273  4250 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:35:24.690  3273  3706 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=5, errorMessage=Failed to read weather data, recoveryIntent=null)
+12-29 21:42:21.396  2932  4182 E DWF:ResourceManager: Path is empty or null : 
+12-29 21:42:21.402  2932  4182 E DWF:ResourceManager: Path is empty or null : 
+12-29 21:42:21.404  2932  4182 E DWF:ResourceManager: Path is empty or null : 
+12-29 21:42:21.409  2932  4182 E DWF:ResourceManager: Path is empty or null : 
+12-29 21:42:21.414  2932  4182 E DWF:ResourceManager: Path is empty or null : 
+12-29 21:42:21.415  2932  4182 E DWF:ResourceManager: Path is empty or null : 
+12-29 21:42:21.415  2932  4182 E DWF:ResourceManager: Path is empty or null : 
+12-29 21:42:21.765  2932  3326 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=5, errorMessage=Failed to read weather data, recoveryIntent=null)
 pas Performing Streamed Install
 Success
 has extras) }
 Broadcast completed: result=1, data="Favorite Id=[13] Runtime=[2]"
-12-29 21:35:48.912  3273  4396 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:35:48.913  3273  4396 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:35:48.914  3273  4396 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:35:48.916  3273  4396 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:35:48.917  3273  4396 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:35:48.917  3273  4396 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:35:48.917  3273  4396 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:35:49.100  3273  3706 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=5, errorMessage=Failed to read weather data, recoveryIntent=null)
-pasoff Performing Streamed Install
-Success
-has extras) }
-Broadcast completed: result=1, data="Favorite Id=[14] Runtime=[2]"
-12-29 21:36:13.237  3273  4532 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:36:13.239  3273  4532 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:36:13.240  3273  4532 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:36:13.242  3273  4532 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:36:13.243  3273  4532 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:36:13.243  3273  4532 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:36:13.243  3273  4532 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:36:13.469  3273  3706 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=5, errorMessage=Failed to read weather data, recoveryIntent=null)
-rel2 Performing Streamed Install
-Success
-has extras) }
-Broadcast completed: result=1, data="Favorite Id=[15] Runtime=[2]"
-12-29 21:36:37.505  3273  4669 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:36:37.506  3273  4671 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:36:37.508  3273  4669 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:36:37.508  3273  4669 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:36:37.510  3273  4671 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:36:37.510  3273  4671 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:36:37.510  3273  4671 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:36:37.712  3273  3706 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=5, errorMessage=Failed to read weather data, recoveryIntent=null)
+12-29 21:42:46.523  2932  4328 E DWF:ResourceManager: Path is empty or null : 
+12-29 21:42:46.526  2932  4330 E DWF:ResourceManager: Path is empty or null : 
+12-29 21:42:46.526  2932  4328 E DWF:ResourceManager: Path is empty or null : 
+12-29 21:42:46.526  2932  4328 E DWF:ResourceManager: Path is empty or null : 
+12-29 21:42:46.535  2932  4330 E DWF:ResourceManager: Path is empty or null : 
+12-29 21:42:46.536  2932  4330 E DWF:ResourceManager: Path is empty or null : 
+12-29 21:42:46.536  2932  4330 E DWF:ResourceManager: Path is empty or null : 
+12-29 21:42:46.780  2932  3326 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=5, errorMessage=Failed to read weather data, recoveryIntent=null)
 real Performing Streamed Install
 Success
 has extras) }
-Broadcast completed: result=1, data="Favorite Id=[16] Runtime=[2]"
-12-29 21:37:01.791  3273  4834 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:37:01.793  3273  4834 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:37:01.794  3273  4834 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:37:01.796  3273  4834 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:37:01.798  3273  4834 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:37:01.799  3273  4834 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:37:01.799  3273  4834 E DWF:ResourceManager: Path is empty or null : 
-12-29 21:37:02.028  3273  3706 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=5, errorMessage=Failed to read weather data, recoveryIntent=null)
+Broadcast completed: result=1, data="Favorite Id=[14] Runtime=[2]"
+12-29 21:43:11.374  2932  4470 E DWF:ResourceManager: Path is empty or null : 
+12-29 21:43:11.377  2932  4470 E DWF:ResourceManager: Path is empty or null : 
+12-29 21:43:11.382  2932  4470 E DWF:ResourceManager: Path is empty or null : 
+12-29 21:43:11.386  2932  4470 E DWF:ResourceManager: Path is empty or null : 
+12-29 21:43:11.391  2932  4470 E DWF:ResourceManager: Path is empty or null : 
+12-29 21:43:11.393  2932  4470 E DWF:ResourceManager: Path is empty or null : 
+12-29 21:43:11.393  2932  4470 E DWF:ResourceManager: Path is empty or null : 
+12-29 21:43:11.692  2932  3326 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=5, errorMessage=Failed to read weather data, recoveryIntent=null)
 [('Watch face picker', '[0,0][454,454]'), ('Descansos · Disco', '[0,9][67,364]'), ('Activate Descansos · Disco', '[0,65][47,346]'), ('Descansos · Diario', '[67,9][387,364]'), ('Activate Descansos · Diario', '[87,65][367,346]'), ('Add new', '[387,9][454,364]'), ('Move watch face left', '[103,354][167,418]'), ('Edit watch face', '[175,380][279,444]')]
 0 ['Customize Watch Faces', 'Turn the crown to change the Color. The watch face will change to the last Color you hear.', 'Coral', 'Coral watch face Color', 'Swipe to edit Fondo. Swipe back to exit the editor. 1 of 7 in list.']
 1 ['Customize Watch Faces', 'Turn the crown to change the Fondo. The watch face will change to the last Fondo you hear.', 'Negro', 'Negro watch face Fondo', 'Swipe to edit Letra. Swipe back to return to Color, or press the crown to exit editor and confirm changes. 2 of 7 in list.']
