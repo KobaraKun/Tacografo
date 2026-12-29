@@ -1,0 +1,53 @@
+package es.tacografo.descansos;
+
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.ArrayList;
+import java.util.List;
+
+public class TurnosTest {
+    private static int n;
+    private static void eq(String what, Object a, Object b) { n++; if (!String.valueOf(a).equals(String.valueOf(b))) throw new AssertionError(what + ": " + a + " y no " + b); }
+
+    private static List<Turnos.Shift> week(LocalDate m, String route, String... s) {
+        List<Turnos.Shift> l = new ArrayList<>();
+        for (int i = 0; i < 7; i++) {
+            Turnos.Shift x = new Turnos.Shift(m.plusDays(i));
+            x.route = route; x.free = s[i].isEmpty(); x.service = s[i];
+            l.add(x);
+        }
+        return l;
+    }
+
+    private static String free(Turnos t, LocalDate m) { StringBuilder b = new StringBuilder(); for (int i = 0; i < 7; i++) b.append(t.on(m.plusDays(i)).free ? 'L' : '.'); return b.toString(); }
+
+    public static void main(String[] a) {
+        ZoneId z = ZoneId.of("Europe/Madrid");
+        LocalDate m = LocalDate.of(2027, 1, 4);
+        Turnos t = new Turnos();
+        t.merge(week(m, "4", "Mar", "Mar", "Mar", "Mar", "Mar", "", ""));
+        t.merge(week(m.plusWeeks(1), "1", "2ª Faro", "1ª Faro", "2ª Faro", "", "", "1ª Faro", "Completo"));
+        eq("sin horas", t.missingHours(m), true);
+        t.services.get("1ª Faro").normal = 360; t.services.get("1ª Faro").saturday = 300;
+        for (String s : new String[]{"Mar", "2ª Faro", "Completo"}) t.services.get(s).normal = 420;
+        eq("con horas", t.missingHours(m), false);
+        t = Turnos.parse(t.days(), t.services());
+        eq("martes", t.minute(t.on(m.plusDays(8))), 360); eq("sabado", t.minute(t.on(m.plusDays(12))), 300); eq("libre", t.minute(t.on(m.plusDays(10))), -1);
+        eq("ruta 2 prevista", free(t, m.plusWeeks(2)), ".LL...L"); eq("ruta 3 prevista", free(t, m.plusWeeks(3)), "......L"); eq("vuelve a la 4", t.on(m.plusWeeks(4)).route + free(t, m.plusWeeks(4)), "4.....LL");
+        eq("previsto", t.on(m.plusWeeks(2)).expected, true); eq("antes no se sabe", t.on(m.minusDays(1)), null);
+        // Un festivo no cambia la costumbre de la ruta.
+        t.merge(week(m.minusWeeks(1), "3", "Mar", "Mar", "Mar", "Mar", "", "Mar", "")); eq("festivo", free(t, m.plusWeeks(3)), "......L");
+        // Hora de un solo dia: se queda si el cuadrante corregido no cambia el servicio.
+        t.on(m).minute = 333;
+        t.merge(week(m, "4", "Mar", "", "Mar", "Mar", "Mar", "", "")); eq("se queda la hora", t.minute(t.on(m)), 333); eq("cambia el martes", t.on(m.plusDays(1)).free, true);
+        String[] x = t.exits(m.plusDays(8), z).split("\n");
+        eq("primera salida", x[0], m.plusDays(7).atTime(7, 0).atZone(z).toInstant().toEpochMilli() + "|1|1|0|2ª Faro");
+        eq("salta los libres", x[3], m.plusDays(12).atTime(5, 0).atZone(z).toInstant().toEpochMilli() + "|1|1|0|1ª Faro");
+        eq("prevista sin hora", x[5], m.plusDays(14).atStartOfDay(z).toInstant().toEpochMilli() + "|0|2|1|");
+        eq("basura", Turnos.parse("x|y\n\n2027-99-99|1|0|-1|a", "a|b|c").days.size(), 0);
+        eq("mismo servicio", Cuadrante.same("1ª Faro y Molino", "1a Faro y Mollno"), true); eq("otro numero", Cuadrante.same("1ª Faro y Molino", "2ª Faro y Molino"), false); eq("otro servicio", Cuadrante.same("Norte", "Pequeños Norte"), false);
+        for (String s : new String[]{"1a Faro", "1° Faro", "1º Faro", "19 Faro", "1 Faro", "1ª Faro"}) eq("ordinal " + s, Cuadrante.tidy(s), "1ª Faro");
+        eq("sin ordinal", Cuadrante.tidy("Mar-Norte |"), "Mar-Norte");
+        System.out.println(n + " comprobaciones correctas");
+    }
+}

@@ -77,9 +77,33 @@ final class Cuadrante {
 
     private Cuadrante(int w, int h, int[] px, List<Word> words) { this.w = w; this.h = h; this.px = px; this.words = words; }
 
-    /** known: servicios que ya se conocen, para llamarlos siempre igual. Vacio si no encuentra el nombre o las fechas. */
-    static List<Week> read(int w, int h, int[] px, List<Word> words, String name, LocalDate today, List<String> known) {
-        return new Cuadrante(w, h, px, words).weeks(name, today, new ArrayList<>(known));
+    /** La fila de la persona en una semana: donde esta cada casilla. */
+    static final class Row {
+        LocalDate monday; String route = "";
+        final int[] x = new int[8]; int top, bottom;
+        final boolean[] green = new boolean[7];
+    }
+
+    /** Filas con ese nombre. Vacio si no encuentra el nombre o las fechas. */
+    static List<Row> rows(int w, int h, int[] px, List<Word> words, String name, LocalDate today) {
+        return new Cuadrante(w, h, px, words).rows(name, today);
+    }
+
+    /** Lo leido en una casilla, en orden. */
+    static String cell(List<Word> words) { return tidy(new Cuadrante(0, 0, null, words).join(-1e9, 1e9, Integer.MIN_VALUE, Integer.MAX_VALUE)); }
+
+    /** text[semana][dia]. known: servicios que ya se conocen, para llamarlos siempre igual. */
+    static List<Week> weeks(List<Row> rows, String[][] text, List<String> known) {
+        List<String> all = new ArrayList<>();
+        for (String[] a : text) for (String s : a) if (s != null) all.add(s);
+        List<Week> out = new ArrayList<>();
+        for (int k = 0; k < rows.size(); k++) {
+            Week q = new Week();
+            q.monday = rows.get(k).monday; q.route = rows.get(k).route;
+            for (int i = 0; i < 7; i++) q.days[i] = day(text[k][i] == null ? "" : text[k][i], rows.get(k).green[i], known, all);
+            out.add(q);
+        }
+        return out;
     }
 
     private int lum(int x, int y) {
@@ -149,7 +173,7 @@ final class Cuadrante {
         Map<LocalDate, Integer> votes = new HashMap<>();
         int size = t.bottom - t.top;
         for (int i = 0; i < 7; i++) {
-            Matcher m = DATE.matcher(plain(join(edge(t, i), edge(t, i + 1), t.bottom, t.bottom + size * 5 / 2)).replace('o', 'o'));
+            Matcher m = DATE.matcher(plain(join(edge(t, i), edge(t, i + 1), t.bottom, t.bottom + size * 5 / 2)));
             if (!m.find()) continue;
             for (int y = today.getYear() - 1; y <= today.getYear() + 1; y++) try {
                 LocalDate d = LocalDate.of(y, java.util.Arrays.asList(MONTHS).indexOf(m.group(2)) + 1, Integer.parseInt(m.group(1))).minusDays(i);
@@ -184,8 +208,21 @@ final class Cuadrante {
         return n > 0 && g * 2 > n;
     }
 
-    private List<Week> weeks(String name, LocalDate today, List<String> known) {
-        List<Week> out = new ArrayList<>();
+    /** Linea vertical de la tabla cerca de x, dentro de la fila; x si no se ve. */
+    private int column(double x, double width, int t, int b) {
+        int best = (int) Math.round(x), reach = (int) (width * 0.3);
+        double most = 0.8;
+        for (int c = Math.max(3, best - reach); c <= Math.min(w - 4, best + reach); c++) {
+            int n = 0, dark = 0;
+            for (int y = t + 2; y < b - 1; y++) { n++; if (Math.min(lum(c, y), Math.min(lum(c - 1, y), lum(c + 1, y))) < 125) dark++; }
+            double f = n == 0 ? 0 : (double) dark / n - Math.abs(c - x) / width * 0.1;
+            if (f > most) { most = f; best = c; }
+        }
+        return best;
+    }
+
+    private List<Row> rows(String name, LocalDate today) {
+        List<Row> out = new ArrayList<>();
         List<Header> hs = headers();
         String[] want = plain(name).split("\\s+");
         for (int k = 0; k < hs.size(); k++) {
@@ -193,37 +230,47 @@ final class Cuadrante {
             LocalDate mon = monday(t, today);
             if (mon == null) continue;
             int end = k + 1 < hs.size() ? hs.get(k + 1).top : h, first = (int) edge(t, 0);
-            for (Word x : words) {
-                if (x.x() >= first || x.y() < t.bottom || x.y() > end || !close(plain(x.text).replaceAll("[^a-z]", ""), want[0])) continue;
+            Word me = null;
+            for (int slack = 0; slack < 2 && me == null; slack++) for (Word x : words) {
+                String p = plain(x.text).replaceAll("[^a-z]", "");
+                if (x.x() >= first || x.y() < t.bottom || x.y() > end || distance(p, want[0]) > (want[0].length() >= 4 ? slack : 0)) continue;
                 String line = plain(join(0, first, x.t, x.b));
                 boolean all = true;
                 for (int i = 1; i < want.length; i++) all &= line.contains(want[i]);
-                if (!all) continue;
-                int l = first, r = (int) edge(t, 7), top = line(x.y(), -1, l, r, x.h()), bottom = line(x.y(), 1, l, r, x.h());
-                if (top < 0) top = x.y() - x.h() * 3 / 2;
-                if (bottom < 0) bottom = x.y() + x.h() * 3 / 2;
-                Week q = new Week();
-                q.monday = mon;
-                Matcher m = Pattern.compile("ruta\\s*(\\d+.*)").matcher(plain(join(0, x.l, top, bottom)));
-                if (m.find()) q.route = m.group(1).trim().toUpperCase(Locale.ROOT);
-                for (int i = 0; i < 7; i++) q.days[i] = day(edge(t, i), edge(t, i + 1), top, bottom, known);
-                out.add(q);
-                break;
+                if (all) { me = x; break; }
             }
+            if (me == null) continue;
+            int l = first, r = (int) edge(t, 7), top = line(me.y(), -1, l, r, me.h()), bottom = line(me.y(), 1, l, r, me.h());
+            if (top < 0) top = me.y() - me.h() * 3 / 2;
+            if (bottom < 0) bottom = me.y() + me.h() * 3 / 2;
+            Row q = new Row();
+            q.monday = mon; q.top = top; q.bottom = bottom;
+            Matcher m = Pattern.compile("ruta\\s*(\\d+.*)").matcher(plain(join(0, me.l, top, bottom)));
+            if (m.find()) q.route = m.group(1).trim().toUpperCase(Locale.ROOT);
+            for (int i = 0; i < 8; i++) q.x[i] = column(edge(t, i), (t.x[6] - t.x[0]) / 6, top, bottom);
+            for (int i = 0; i < 7; i++) q.green[i] = green(q.x[i], q.x[i + 1], top, bottom);
+            out.add(q);
         }
         out.sort((a, b) -> a.monday.compareTo(b.monday));
         return out;
     }
 
-    private Day day(double l, double r, int t, int b, List<String> known) {
+    private static Day day(String s, boolean green, List<String> known, List<String> all) {
         Day d = new Day();
-        String s = tidy(join(l, r, t, b)), p = plain(s).replaceAll("[^a-z]", "");
+        String p = plain(s).replaceAll("[^a-z]", "");
         if (p.startsWith("vac") && p.length() < 12) { d.free = true; d.service = "Vacaciones"; return d; }
-        if (green(l, r, t, b) || distance(p, "descanso") <= 2 || p.equals("libre")) { d.free = true; return d; }
+        if (green || distance(p, "descanso") <= 2 || p.equals("libre")) { d.free = true; return d; }
         if (s.replaceAll("[^\\p{L}]", "").length() < 2) return d;
         for (String k : known) if (same(k, s)) { d.service = k; return d; }
-        known.add(s);
-        d.service = s;
+        // Uno nuevo: de las veces que sale en la foto, la forma que mas se repite y, si empatan, la que tiene mas espacios.
+        String best = s;
+        long votes = -1;
+        for (String x : all) if (same(x, s)) {
+            long v = all.stream().filter(x::equals).count() * 100 + x.chars().filter(c -> c == ' ' || c == '-').count();
+            if (v > votes) { votes = v; best = x; }
+        }
+        known.add(best);
+        d.service = best;
         return d;
     }
 }

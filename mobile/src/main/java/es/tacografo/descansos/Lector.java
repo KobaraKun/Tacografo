@@ -2,49 +2,90 @@ package es.tacografo.descansos;
 
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.Canvas;
 import android.graphics.ImageDecoder;
+import android.graphics.Paint;
 import android.graphics.Rect;
 import android.net.Uri;
+import android.os.Handler;
+import android.os.Looper;
+import com.google.android.gms.tasks.Tasks;
 import com.google.mlkit.vision.common.InputImage;
 import com.google.mlkit.vision.text.Text;
 import com.google.mlkit.vision.text.TextRecognition;
 import com.google.mlkit.vision.text.TextRecognizer;
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
 /** Lee el texto de una foto en el propio movil: la foto no sale de el. */
 final class Lector {
-    static final class Page {
-        final int w, h; final int[] px; final List<Cuadrante.Word> words = new ArrayList<>();
-        Page(int w, int h) { this.w = w; this.h = h; px = new int[w * h]; }
-    }
+    /** Lo que se ha sacado; weeks vacio si no encuentra el nombre, words 0 si no se ve texto. */
+    static final class Result { List<Cuadrante.Week> weeks = new ArrayList<>(); int words; }
+
+    private static final int GAP = 90;
 
     /** done recibe null si no se puede abrir o leer. Se llama en el hilo principal. */
-    static void read(Context ctx, Uri u, Consumer<Page> done) {
+    static void read(Context ctx, Uri u, String name, List<String> known, Consumer<Result> done) {
         Context c = ctx.getApplicationContext();
-        android.os.Handler h = new android.os.Handler(android.os.Looper.getMainLooper());
+        Handler h = new Handler(Looper.getMainLooper());
         new Thread(() -> {
-            try {
-                Bitmap b = open(c, u);
-                Page p = new Page(b.getWidth(), b.getHeight());
-                b.getPixels(p.px, 0, p.w, 0, 0, p.w, p.h);
-                // La letra de estos cuadrantes es muy pequeña: ampliada se lee mucho mejor.
-                float k = Math.max(1, Math.min(3, 3000f / Math.max(p.w, p.h)));
-                Bitmap big = k == 1 ? b : Bitmap.createScaledBitmap(b, Math.round(p.w * k), Math.round(p.h * k), true);
-                TextRecognizer r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
-                r.process(InputImage.fromBitmap(big, 0)).addOnCompleteListener(t -> {
-                    r.close();
-                    if (!t.isSuccessful()) { done.accept(null); return; }
-                    for (Text.TextBlock x : t.getResult().getTextBlocks()) for (Text.Line y : x.getLines()) for (Text.Element e : y.getElements()) {
-                        Rect q = e.getBoundingBox();
-                        if (q != null) p.words.add(new Cuadrante.Word(e.getText(), Math.round(q.left / k), Math.round(q.top / k), Math.round(q.right / k), Math.round(q.bottom / k)));
-                    }
-                    done.accept(p);
-                });
-            } catch (Exception | OutOfMemoryError e) { h.post(() -> done.accept(null)); }
+            Result r = null;
+            try { r = work(open(c, u), name, known); } catch (Exception | OutOfMemoryError e) { android.util.Log.w("Descansos", "Lector", e); }
+            Result out = r;
+            h.post(() -> done.accept(out));
         }).start();
+    }
+
+    private static Result work(Bitmap b, String name, List<String> known) throws Exception {
+        int w = b.getWidth(), h = b.getHeight();
+        int[] px = new int[w * h];
+        b.getPixels(px, 0, w, 0, 0, w, h);
+        Result out = new Result();
+        try (TextRecognizer r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)) {
+            // Primero la hoja entera, para saber donde esta cada cosa. La letra es muy pequeña: ampliada se lee mejor.
+            float k = Math.max(1, Math.min(3, 3000f / Math.max(w, h)));
+            List<Cuadrante.Word> words = words(r, k == 1 ? b : Bitmap.createScaledBitmap(b, Math.round(w * k), Math.round(h * k), true), k);
+            out.words = words.size();
+            List<Cuadrante.Row> rows = Cuadrante.rows(w, h, px, words, name, LocalDate.now());
+            if (rows.isEmpty()) return out;
+            // Despues solo sus casillas, separadas unas de otras: juntas, el texto de una se mezcla con el de al lado.
+            int wide = 1, high = 1;
+            for (Cuadrante.Row q : rows) { high = Math.max(high, q.bottom - q.top); for (int i = 0; i < 7; i++) wide = Math.max(wide, q.x[i + 1] - q.x[i]); }
+            float z = Math.max(1, Math.min(4, 440f / wide));
+            int cw = Math.round(wide * z) + GAP, ch = Math.round(high * z) + GAP;
+            Bitmap sheet = Bitmap.createBitmap(cw * rows.size(), ch * 7, Bitmap.Config.ARGB_8888);
+            Canvas g = new Canvas(sheet);
+            g.drawColor(0xFFFFFFFF);
+            Paint p = new Paint(Paint.FILTER_BITMAP_FLAG);
+            for (int a = 0; a < rows.size(); a++) for (int i = 0; i < 7; i++) {
+                Cuadrante.Row q = rows.get(a);
+                if (q.green[i]) continue;
+                Rect from = new Rect(q.x[i] + 2, q.top + 2, q.x[i + 1] - 1, q.bottom - 1);
+                int x = a * cw + GAP / 2, y = i * ch + GAP / 2;
+                g.drawBitmap(b, from, new Rect(x, y, x + Math.round(from.width() * z), y + Math.round(from.height() * z)), p);
+            }
+            List<Cuadrante.Word> cells = words(r, sheet, 1);
+            String[][] text = new String[rows.size()][7];
+            for (int a = 0; a < rows.size(); a++) for (int i = 0; i < 7; i++) {
+                List<Cuadrante.Word> in = new ArrayList<>();
+                for (Cuadrante.Word x : cells) if (x.x() / cw == a && x.y() / ch == i) in.add(x);
+                text[a][i] = Cuadrante.cell(in);
+            }
+            out.weeks = Cuadrante.weeks(rows, text, new ArrayList<>(known));
+        }
+        return out;
+    }
+
+    private static List<Cuadrante.Word> words(TextRecognizer r, Bitmap b, float k) throws Exception {
+        List<Cuadrante.Word> l = new ArrayList<>();
+        for (Text.TextBlock x : Tasks.await(r.process(InputImage.fromBitmap(b, 0))).getTextBlocks()) for (Text.Line y : x.getLines()) for (Text.Element e : y.getElements()) {
+            Rect q = e.getBoundingBox();
+            if (q != null) l.add(new Cuadrante.Word(e.getText(), Math.round(q.left / k), Math.round(q.top / k), Math.round(q.right / k), Math.round(q.bottom / k)));
+        }
+        return l;
     }
 
     @SuppressWarnings("deprecation")

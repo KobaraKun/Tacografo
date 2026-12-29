@@ -545,6 +545,10 @@ public final class Engine {
         public long by = -1, byReduced = -1; public int full = 11;
         /** Numero del reducido que gastaria. */
         public int number;
+        /** Con 24 h o mas: lo que se deberia por no llegar a 45 h, y hasta cuando. */
+        public long owe, oweBy;
+        /** Acabando antes de esta hora saldria un semanal de 45 h; -1 si no depende de hoy. */
+        public long by45 = -1;
     }
 
     private static String nightOf(List<Ev> l, long from, long exit, ZoneId z) {
@@ -568,6 +572,13 @@ public final class Engine {
         p.level = p.name == null ? Plan.BAD : p.name.contains("diario reducido") ? Plan.REDUCED : Plan.GOOD;
         if (p.level == Plan.BAD) for (int h : new int[]{9, 11}) if (p.earliest < 0 && p.from + h * H > exit && nightOf(l, p.from, p.from + h * H, z) != null) p.earliest = p.from + h * H;
         p.number = Math.min(3, s.reducedUsed + 1);
+        if (p.total >= 24 * H && p.total < 45 * H) {
+            List<Ev> x = new ArrayList<>();
+            for (Ev e : l) if (e.start < p.from) x.add(e);
+            x.add(new Ev(REST, p.from)); x.add(new Ev(WORK, exit));
+            for (Debt d : compute(x, exit + MIN, z).debts) if (d.rest == p.from) { p.owe = d.owed; p.oweBy = d.by; }
+        }
+        if (!p.resting && s.dayStart >= 0 && exit - 45 * H > now && exit - 45 * H < s.dayStart + 15 * H) p.by45 = exit - 45 * H;
         if (p.resting || s.dayStart < 0) return p;
         if (s.split) { p.full = 9; p.by = Math.min(exit - 9 * H, s.restReducedBy); }
         else {
@@ -582,6 +593,7 @@ public final class Engine {
         if (p == null || p.resting) return;
         String text = "Sales a las " + clock(p.exit) + (name == null || name.isEmpty() ? "" : " (" + name + ")");
         if (p.by >= 0 && p.by == p.exit - p.full * H) buzz(s, p.by - 30 * MIN, "Acaba antes de las " + clock(p.by) + " para descansar " + p.full + " h", text);
+        if (p.by45 >= 0) buzz(s, p.by45 - 30 * MIN, "Acaba antes de las " + clock(p.by45) + " para descansar 45 h", text);
         if (p.byReduced >= 0 && p.byReduced == p.exit - 9 * H) buzz(s, p.byReduced - 30 * MIN, "Acaba antes de las " + clock(p.byReduced) + ": 9 h, lo mínimo", text);
         s.marks.sort((a, b) -> Long.compare(a.at, b.at));
     }

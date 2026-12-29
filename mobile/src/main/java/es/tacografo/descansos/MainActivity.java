@@ -160,6 +160,7 @@ public class MainActivity extends Activity {
         main.addView(text("Toca una jornada para abrirla y una actividad para corregirla.", 14, RingView.DIM, false));
         history = column();
         main.addView(history);
+        main.addView(link("Mi cuadrante", LINK, () -> rota(false)));
         main.addView(link("+ Añadir actividad pasada", LINK, this::addPast));
         main.addView(link("Leer tarjeta de conductor", LINK, this::readCard));
         page.addView(main);
@@ -572,17 +573,18 @@ public class MainActivity extends Activity {
     private void showExit(List<Engine.Ev> evs, Engine.Status s, long now) {
         exit.removeAllViews();
         boolean trial = Store.testing(this);
-        long at = Store.exit(this, s, trial);
-        String name = Store.exitName(this, trial);
+        Store.Exit e = Store.next(this, s, now, trial);
+        long at = e == null ? 0 : e.at;
+        String name = e == null ? "" : e.name;
         LinearLayout top = new LinearLayout(this);
         top.setGravity(Gravity.CENTER_VERTICAL);
         top.addView(truck(LINK), lp(dp(26), dp(26), 0));
         LinearLayout t = column();
         t.setPadding(dp(12), 0, dp(8), 0);
-        t.addView(text("Próxima salida", 14, RingView.DIM, false));
-        t.addView(text(at == 0 ? "¿Cuándo sales?" : name.isEmpty() ? "Otra hora" : name, 17, 0xFFFFFFFF, true));
+        t.addView(text("Próxima salida" + (e == null || e.route.isEmpty() ? "" : " · Ruta " + e.route), 14, RingView.DIM, false));
+        t.addView(text(at == 0 ? "¿Cuándo sales?" : !name.isEmpty() ? name : e.expected ? "Servicio por saber" : "Otra hora", 17, 0xFFFFFFFF, true));
         top.addView(t, lp(0, -2, 1));
-        top.addView(text(at == 0 ? "Elegir  ›" : SHORT.format(Instant.ofEpochMilli(at).atZone(ZoneId.systemDefault())).replace(".", ""),
+        top.addView(text(at == 0 ? "Elegir  ›" : (e.untimed ? CHIP : SHORT).format(Instant.ofEpochMilli(at).atZone(ZoneId.systemDefault())).replace(".", ""),
                 at == 0 ? 16 : 20, at == 0 ? LINK : 0xFFFFFFFF, true));
         exit.addView(top);
         if (at == 0) return;
@@ -592,11 +594,26 @@ public class MainActivity extends Activity {
         p.topMargin = dp(11);
         exit.addView(line, p);
         int green = RingView.COLORS[Engine.REST], amber = RingView.COLORS[Engine.WORK];
+        String free = e.auto ? freeDays(java.time.Instant.ofEpochMilli(s.act == Engine.REST ? s.actStart : now).atZone(ZoneId.systemDefault()).toLocalDate(),
+                Instant.ofEpochMilli(at).atZone(ZoneId.systemDefault()).toLocalDate()) : "";
+        if (!free.isEmpty()) exitLine("Libras", free, green);
+        if (e.untimed) {
+            verdict(e.expected ? "Falta el cuadrante de esa semana. Toca para leer la foto." : "Falta la hora de salida de este servicio. Toca para ponerla.", amber);
+            return;
+        }
         Engine.Plan x = Store.plan(this, evs, s, now, trial);
         if (x == null) { verdict("Esa hora ya ha pasado. Toca para elegir otra.", RingView.DIM); return; }
         int color = x.level == Engine.Plan.GOOD ? green : x.level == Engine.Plan.REDUCED ? amber : RingView.ALERT;
         String total = Engine.hm(x.total, false), late = x.earliest < 0 ? "Este descanso empieza fuera de plazo."
                 : "No salgas antes de las " + hour(x.earliest, x.exit) + ".";
+        if (x.total >= 24 * Engine.H && x.level != Engine.Plan.BAD) {
+            boolean full = x.total >= 45 * Engine.H;
+            exitLine("Descanso semanal", full ? "completo" : "reducido", full ? green : amber);
+            if (x.by45 >= 0) exitLine("Acaba antes de", hour(x.by45, now) + " para 45 h", green);
+            verdict((x.resting ? "Al salir llevarás " : s.act == Engine.REST ? "Si ya no sigues: " : "Si acabaras ahora: ") + total + (x.resting ? "" : " de descanso")
+                    + (full ? "" : x.owe > 0 ? ". Deberías " + Engine.hm(x.owe, true) + " antes del " + dayOnly(x.oweBy) : ". No debes nada: esa semana ya tiene uno de 45 h"), full ? green : amber);
+            return;
+        }
         if (x.resting) {
             exitLine("Empezaste el descanso", hour(x.from, now), 0xFFFFFFFF);
             exitLine("Al salir llevarás", total, color);
@@ -610,6 +627,14 @@ public class MainActivity extends Activity {
         } else if (now <= x.byReduced) exitLine("Acaba antes de", hour(x.byReduced, now) + " para 9 h", amber);
         verdict((s.act == Engine.REST ? "Si ya no sigues: " : "Si acabaras ahora: ") + total + " de descanso"
                 + (x.level == Engine.Plan.BAD ? ". " + late : ""), color);
+    }
+
+    /** Dias enteros sin trabajar entre el ultimo trabajado y el de salida. */
+    private static String freeDays(java.time.LocalDate from, java.time.LocalDate to) {
+        List<String> l = new java.util.ArrayList<>();
+        DateTimeFormatter f = DateTimeFormatter.ofPattern("EEEE", new Locale("es"));
+        for (java.time.LocalDate d = from.plusDays(1); d.isBefore(to) && l.size() < 40; d = d.plusDays(1)) l.add(f.format(d));
+        return l.size() > 3 ? l.size() + " días" : Widget.join(l);
     }
 
     private void verdict(String t, int color) {
@@ -626,9 +651,13 @@ public class MainActivity extends Activity {
 
     /** De madrugada, lo normal es salir hoy mismo; el resto del dia, mañana. */
     private void chooseExit() {
+        Store.Exit e = Store.next(this, Engine.compute(Store.load(this), Store.now(this), ZoneId.systemDefault()), Store.now(this), Store.testing(this));
+        if (e != null && e.untimed) { rota(!e.expected); return; }
         java.time.LocalDateTime n = Instant.ofEpochMilli(Store.now(this)).atZone(ZoneId.systemDefault()).toLocalDateTime();
         chooseExit(n.toLocalDate().plusDays(n.getHour() < 4 ? 0 : 1));
     }
+
+    private void rota(boolean hours) { startActivity(new android.content.Intent(this, CuadranteActivity.class).putExtra("horas", hours)); }
 
     private void chooseExit(java.time.LocalDate day) {
         long now = Store.now(this);
@@ -654,7 +683,10 @@ public class MainActivity extends Activity {
             q.show();
         });
         l.addView(chips, gap(12));
-        long set = Store.exit(this, Engine.compute(Store.load(this), now, ZoneId.systemDefault()), Store.testing(this));
+        Store.Exit next = Store.next(this, Engine.compute(Store.load(this), now, ZoneId.systemDefault()), now, Store.testing(this));
+        boolean rota = !Store.prefs(this).getString("salidas", "").isEmpty();
+        long set = next == null || next.auto ? 0 : next.at;
+        if (rota) l.addView(choice("Según el cuadrante", next != null && next.auto, () -> { Store.setExit(this, 0, ""); d.dismiss(); refresh(); }), gap(12));
         List<Store.Route> routes = Store.routes(this);
         for (Store.Route r : routes) {
             long t = at(day, r.minute);
@@ -666,15 +698,18 @@ public class MainActivity extends Activity {
             c.addView(text(r.time(), 18, 0xFFFFFFFF, true));
             l.addView(c, gap(8));
         }
-        if (routes.isEmpty()) {
+        if (routes.isEmpty() && !rota) {
             TextView v = text("Guarda tus rutas una vez y aquí las eliges con un toque.", 15, RingView.DIM, false);
             l.addView(v, gap(14));
         }
         l.addView(choice("Otra hora…", false, () -> new TimePickerDialog(this, (v, hh, mm) -> setExit(d, at(day, hh * 60 + mm), ""), 8, 0, true).show()), gap(8));
-        l.addView(choice("Aún no lo sé", false, () -> { Store.setExit(this, 0, ""); d.dismiss(); refresh(); }), gap(8));
+        if (!rota) l.addView(choice("Aún no lo sé", false, () -> { Store.setExit(this, 0, ""); d.dismiss(); refresh(); }), gap(8));
         TextView e = (TextView) link(routes.isEmpty() ? "+ Añadir una ruta" : "Editar mis rutas", LINK, () -> { d.dismiss(); if (Store.routes(this).isEmpty()) editRoute(-1); else editRoutes(); });
         e.setGravity(Gravity.CENTER);
         l.addView(e, gap(6));
+        TextView q = (TextView) link("Mi cuadrante", LINK, () -> { d.dismiss(); rota(false); });
+        q.setGravity(Gravity.CENTER);
+        l.addView(q);
         d.show();
         d.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));
     }
