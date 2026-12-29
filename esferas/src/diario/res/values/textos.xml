@@ -1,4 +1,5 @@
 <resources>
+    <string name="hueco_3">Aguja</string>
     <string name="op_color">Color</string>
     <string name="color_0">Coral</string>
     <string name="color_1">Verde</string>
@@ -26,11 +27,14 @@
     <string name="letra_3">Estrecha</string>
     <string name="letra_4">Futurista</string>
     <string name="letra_5">La del reloj</string>
-    <string name="op_aguja">Qué marca la aguja</string>
+    <string name="op_aguja">Aguja sin función</string>
     <string name="aguja_0">Pasos</string>
     <string name="aguja_1">Batería</string>
     <string name="aguja_2">Pulso</string>
     <string name="aguja_3">Segundos</string>
+    <string name="op_tam">Tamaño de la aguja</string>
+    <string name="tam_0">Pequeña</string>
+    <string name="tam_1">Grande</string>
     <string name="op_arco">Arco de color</string>
     <string name="hueco_0">Dato izquierda</string>
     <string name="hueco_1">Dato centro</string>
