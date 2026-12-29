@@ -37,4 +37,15 @@ Proxima salida
   bien: y vuelve a furgón
   bien: jornada con sus letras
   bien: no pregunta dos veces
-FALLO en la tarjeta ya lo sabe: 
+  bien: la tarjeta ya lo sabe
+  bien: salta los libres
+  bien: semanal completo
+  bien: matrícula
+  bien: sale el de siempre al preguntar
+  bien: sale la noche anterior
+  bien: widget, esta noche
+  bien: pregunta otro día
+  bien: sin cuadrante
+  bien: widget en día libre
+  bien: sin cierres
+REPASO CORRECTO: 42 comprobaciones
