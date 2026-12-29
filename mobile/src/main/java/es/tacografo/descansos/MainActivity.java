@@ -171,6 +171,7 @@ public class MainActivity extends Activity {
         main.addView(link("Mi cuadrante", LINK, () -> rota(false)));
         main.addView(link("+ Añadir actividad pasada", LINK, this::addPast));
         main.addView(link("Leer tarjeta de conductor", LINK, this::readCard));
+        main.addView(link("Probar el tacógrafo por Bluetooth", LINK, () -> startActivity(new android.content.Intent(this, TacoActivity.class))));
         page.addView(main);
 
         trialLink = link("Modo prueba", LINK, () -> new AlertDialog.Builder(this).setTitle("Modo prueba")

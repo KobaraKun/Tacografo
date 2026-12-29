@@ -88,8 +88,8 @@ def boton():
         if d == 'Parar la alarma': return (b[0] + b[2]) // 2, (b[1] + b[3]) // 2
 
 
-def desliza(px):
-    x, y = boton(); sh(f'input swipe {x} {y} {x + px} {y - px // 4} 350'); time.sleep(1.5)
+def desliza(px, ms=350):
+    x, y = boton(); sh(f'input swipe {x} {y} {x + px} {y - px // 4} {ms}'); time.sleep(1.5)
 
 
 def parar():
@@ -177,7 +177,7 @@ def avisos():
     sh('input keyevent SLEEP'); time.sleep(26)
     comprueba('suena bloqueado', suena()); foto('4-bloqueado')
     comprueba('pantalla completa', boton())
-    desliza(150); comprueba('deslizar poco no la para', suena()); foto('4b-tras-poco'); desliza(430); comprueba('deslizar la para', not suena())
+    desliza(150); comprueba('deslizar poco no la para', suena()); foto('4b-tras-poco'); desliza(430, 40); comprueba('deslizar la para, aunque sea muy rapido', not suena())
     sh('input keyevent WAKEUP; wm dismiss-keyguard'); time.sleep(1)
     sh('cmd statusbar collapse'); time.sleep(2)
     if not busca('Llegó a su hora'): sh(f'am start -W -n {P}/.MainActivity'); time.sleep(2); toca('Revisar que los avisos funcionan')
@@ -186,6 +186,15 @@ def avisos():
     sh('input keyevent BACK'); time.sleep(1)
 
     print('Posponer y parar')
+    actividad('Otros trabajos'); toca('Probar el tacógrafo por Bluetooth'); comprueba('prueba del tacógrafo', texto_en_pantalla('^Solo lee')); foto('5b-tacografo')
+    toca('Buscar tacógrafo'); time.sleep(3)
+    for t in ('Allow', 'Allow'):
+        if busca(t): toca(t, False)
+    time.sleep(3); foto('5c-buscando'); print([x for x, _, _ in nodos()])
+    for _ in range(12): # aqui no hay ninguno: tiene que decirlo y seguir viva
+        if busca('No ha funcionado') or busca('Buscar tacógrafo'): break
+        time.sleep(3)
+    foto('5d-sin-tacografo'); comprueba('lo dice', texto_en_pantalla('^No ha funcionado$|^Buscar tacógrafo$')); sh('input keyevent BACK'); time.sleep(1)
     actividad('Conducción'); time.sleep(1)
     toca('Ajustes de la alarma'); toca('Probar', False); time.sleep(8); foto('6-sonando')
     comprueba('hasta que la pare', suena()); toca('Posponer 1 min', False); time.sleep(1)

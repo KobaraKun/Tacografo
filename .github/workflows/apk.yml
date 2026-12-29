@@ -46,8 +46,8 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - name: Comprobar los cálculos
         run: |
-          javac -encoding UTF-8 -d /tmp/t shared/java/es/tacografo/descansos/Engine.java mobile/src/main/java/es/tacografo/descansos/{Ccid,Card,Turnos,Cuadrante}.java $(find shared/test -name '*.java')
-          java -cp /tmp/t EngineTest && java -cp /tmp/t es.tacografo.descansos.CardTest && java -cp /tmp/t es.tacografo.descansos.TurnosTest
+          javac -encoding UTF-8 -d /tmp/t shared/java/es/tacografo/descansos/Engine.java mobile/src/main/java/es/tacografo/descansos/{Ccid,Card,Turnos,Cuadrante,Taco}.java $(find shared/test -name '*.java')
+          java -cp /tmp/t EngineTest && java -cp /tmp/t es.tacografo.descansos.CardTest && java -cp /tmp/t es.tacografo.descansos.TurnosTest && java -cp /tmp/t es.tacografo.descansos.TacoTest
       - name: Preparar la firma
         env: { FIRMA: '${{ secrets.FIRMA }}' }
         run: |
