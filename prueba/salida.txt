@@ -5,12 +5,84 @@ real Performing Streamed Install
 Success
 has extras) }
 Broadcast completed: result=1, data="Favorite Id=[10] Runtime=[2]"
+12-29 18:04:02.148  2966  3422 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:04:02.149  2966  3422 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:04:02.150  2966  3422 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:04:04.322  1785  1785 E RWF     : [RwfWatchFaceService] unregisterReceiver exception java.lang.IllegalArgumentException: Receiver not registered: com.google.android.wearable.watchface.common.j@a238d88
+12-29 18:04:04.687  2966  3123 E DWF:WeatherProvider: Error while fetching weather data: WeatherOperationError(errorCode=6, errorMessage=INTERNAL: Internal Server error, recoveryIntent=null)
+12-29 18:04:05.145  1785  1785 E RWF     : [RwfWatchFaceService] unregisterReceiver exception java.lang.IllegalArgumentException: Receiver not registered: com.google.android.wearable.watchface.common.j@5e7df20
+12-29 18:04:06.024  1785  1785 E RWF     : [RwfWatchFaceService] unregisterReceiver exception java.lang.IllegalArgumentException: Receiver not registered: com.google.android.wearable.watchface.common.j@e8fcb3a
+12-29 18:04:11.376  1785  1785 E RWF     : [RwfWatchFaceService] unregisterReceiver exception java.lang.IllegalArgumentException: Receiver not registered: com.google.android.wearable.watchface.common.j@1b689ba
 v0 Performing Streamed Install
 Success
 has extras) }
 Broadcast completed: result=1, data="Favorite Id=[11] Runtime=[2]"
-sin Performing Streamed Install
+12-29 18:04:19.388  2966  3913 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:04:19.472  2966  3915 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:04:19.474  2966  3915 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:04:19.482  2966  3915 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:04:19.484  2966  3915 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:04:19.485  2966  3915 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:04:22.114  1785  1785 E RWF     : [RwfWatchFaceService] unregisterReceiver exception java.lang.IllegalArgumentException: Receiver not registered: com.google.android.wearable.watchface.common.j@31a4a73
+12-29 18:04:22.838  1785  1785 E RWF     : [RwfWatchFaceService] unregisterReceiver exception java.lang.IllegalArgumentException: Receiver not registered: com.google.android.wearable.watchface.common.j@42dcac5
+v1 Performing Streamed Install
 Success
 has extras) }
 Broadcast completed: result=1, data="Favorite Id=[12] Runtime=[2]"
+12-29 18:04:44.252  2966  4133 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:04:44.254  2966  4133 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:04:44.255  2966  4133 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:04:44.321  2966  4135 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:04:44.325  2966  4135 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:04:44.327  2966  4135 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:04:44.332  2966  4135 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:04:44.333  2966  4135 E DWF:ResourceManager: Path is empty or null : 
+v2 Performing Streamed Install
+Success
+has extras) }
+Broadcast completed: result=1, data="Favorite Id=[13] Runtime=[2]"
+12-29 18:04:59.595  2966  4226 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:04:59.596  2966  4226 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:04:59.597  2966  4226 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:04:59.662  2966  4228 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:04:59.665  2966  4228 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:04:59.669  2966  4228 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:04:59.670  2966  4228 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:04:59.671  2966  4228 E DWF:ResourceManager: Path is empty or null : 
+v3 Performing Streamed Install
+Success
+has extras) }
+Broadcast completed: result=1, data="Favorite Id=[14] Runtime=[2]"
+12-29 18:05:15.076  2966  4319 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:05:15.078  2966  4319 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:05:15.078  2966  4319 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:05:15.157  2966  4321 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:05:15.162  2966  4321 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:05:15.167  2966  4321 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:05:15.168  2966  4321 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:05:15.169  2966  4321 E DWF:ResourceManager: Path is empty or null : 
+v4 Performing Streamed Install
+Success
+has extras) }
+Broadcast completed: result=1, data="Favorite Id=[15] Runtime=[2]"
+12-29 18:05:39.701  2966  4458 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:05:39.706  2966  4458 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:05:39.707  2966  4458 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:05:39.743  2966  4460 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:05:39.750  2966  4460 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:05:39.751  2966  4460 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:05:39.753  2966  4460 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:05:39.754  2966  4460 E DWF:ResourceManager: Path is empty or null : 
+v5 Performing Streamed Install
+Success
+has extras) }
+Broadcast completed: result=1, data="Favorite Id=[16] Runtime=[2]"
+12-29 18:05:55.174  2966  4545 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:05:55.176  2966  4545 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:05:55.179  2966  4545 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:05:55.326  2966  4548 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:05:55.330  2966  4548 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:05:55.337  2966  4548 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:05:55.341  2966  4548 E DWF:ResourceManager: Path is empty or null : 
+12-29 18:05:55.347  2966  4548 E DWF:ResourceManager: Path is empty or null : 
 cierres 
