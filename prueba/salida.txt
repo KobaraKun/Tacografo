@@ -20,4 +20,10 @@ Widget
   bien: widget puesto
   bien: widget, mañana
 Proxima salida
-FALLO en la de mañana, sola: 
+  bien: la de mañana, sola
+  bien: salta los libres
+  bien: semanal completo
+  bien: sin cuadrante
+  bien: widget en día libre
+  bien: sin cierres
+REPASO CORRECTO: 20 comprobaciones
