@@ -121,6 +121,13 @@ public class CardTest {
             eq("conserva anterior", m.get(0).start, D0 - 1000 * M); eq("conserva posterior", m.get(z - 1).start, end + 700 * M);
             eq("rellena final", m.get(z - 2).type, Engine.REST); eq("desde el fin", m.get(z - 2).start, end);
             for (Engine.Ev x : Card.gapsAsRest(m)) eq("sin huecos", x.type == Engine.UNKNOWN, false);
+            // Furgon, sin tarjeta, en medio del hueco: lo marcado en la app se queda y el resto sigue siendo descanso.
+            long gap = D0 + Card.DAY + 1080 * M, van = D0 + 2 * Card.DAY + 360 * M;
+            List<Engine.Ev> v = Card.merge(r, List.of(new Engine.Ev(1, D0 + 10 * M), new Engine.Ev(3, gap + 5 * M), new Engine.Ev(1, van), new Engine.Ev(3, van + 480 * M)));
+            List<String> got = new ArrayList<>();
+            for (Engine.Ev x : v) if (x.start >= gap && x.start < D0 + 3 * Card.DAY + 60 * M) got.add(x.type + "@" + (x.start - gap) / M);
+            eq("furgon se queda", got.toString(), "[3@0, 1@720, 3@1200]");
+            eq("solo descanso sigue hueco", Card.merge(r, List.of(new Engine.Ev(3, gap + 5 * M))).stream().anyMatch(x -> x.type == Engine.UNKNOWN && x.start == gap), true);
             eq("sin app queda hueco", Card.merge(r, new ArrayList<>()).get(Card.merge(r, new ArrayList<>()).size() - 1).type, Engine.UNKNOWN);
         }
         SimCard cw = new SimCard();

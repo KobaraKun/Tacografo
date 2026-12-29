@@ -146,7 +146,31 @@ final class Card {
             l.remove(tail);
             l.add(new Engine.Ev(atEnd.type, tail.start, atEnd.crew));
         }
-        return Engine.normalize(l);
+        return Engine.normalize(fill(Engine.normalize(l), Engine.normalize(local)));
+    }
+
+    /** Dias sin tarjeta entre dos con ella, como los de furgon: si en la app se marco trabajo, vale lo marcado. Si no, queda el hueco. */
+    private static List<Engine.Ev> fill(List<Engine.Ev> l, List<Engine.Ev> local) {
+        List<Engine.Ev> out = new ArrayList<>();
+        for (int i = 0; i < l.size(); i++) {
+            Engine.Ev u = l.get(i);
+            out.add(u);
+            if (u.type != Engine.UNKNOWN || i + 1 == l.size()) continue;
+            long end = l.get(i + 1).start;
+            Engine.Ev at = null, next = null;
+            boolean work = false;
+            List<Engine.Ev> in = new ArrayList<>();
+            for (Engine.Ev e : local) {
+                if (e.start <= u.start) at = e;
+                else if (e.start < end) { if (next == null) next = e; in.add(e); work |= e.type != Engine.REST && e.type != Engine.UNKNOWN; }
+            }
+            if (!work) continue;
+            // Si en la app el fin de la jornada anterior se marco un poco tarde, manda la tarjeta: ya se descansaba.
+            boolean late = at != null && at.type != Engine.REST && next.type == Engine.REST && next.start - u.start < Engine.H;
+            out.set(out.size() - 1, at == null ? u : new Engine.Ev(late ? Engine.REST : at.type, u.start, at.crew));
+            out.addAll(in);
+        }
+        return out;
     }
 
     static List<Engine.Ev> gapsAsRest(List<Engine.Ev> in) {
