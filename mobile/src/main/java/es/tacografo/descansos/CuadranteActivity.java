@@ -227,6 +227,10 @@ public class CuadranteActivity extends Activity {
         page.addView(l, gap(12));
         page.addView(button("Leer otra foto", true, this::pick), gap(16));
         page.addView(link("Hora de salida de cada servicio", () -> go(HOURS)), gap(6));
+        android.appwidget.AppWidgetManager wm = android.appwidget.AppWidgetManager.getInstance(this);
+        android.content.ComponentName wc = new android.content.ComponentName(this, Widget.class);
+        if (wm != null && wm.isRequestPinAppWidgetSupported() && wm.getAppWidgetIds(wc).length == 0)
+            page.addView(link("Poner el widget en la pantalla de inicio", () -> wm.requestPinAppWidget(wc, null, null)));
         nameRow();
         page.addView(link("Quitar el cuadrante", () -> new AlertDialog.Builder(this).setTitle("¿Quitar el cuadrante?")
                 .setMessage("Se borran los días guardados. Las horas de cada servicio se quedan.")
@@ -297,10 +301,23 @@ public class CuadranteActivity extends Activity {
         if (draft != null) for (Turnos.Shift x : draft) if (!x.free && !x.service.isEmpty() && !n.contains(x.service)) n.add(x.service);
         n.add("Otro…");
         new AlertDialog.Builder(this).setTitle("¿Qué te toca?").setItems(n.toArray(new String[0]), (d, i) -> {
-            if (i == n.size() - 1) { ask("Otro servicio", "Nombre del servicio", "", x -> { s.free = false; s.service = x; s.minute = -1; done.run(); }); return; }
+            if (i == n.size() - 1) { other(s, done); return; }
             s.free = i == 0; s.service = i == 0 ? "" : n.get(i); s.minute = -1;
             done.run();
         }).show();
+    }
+
+    /** Al corregir un nombre mal leido, se corrige de una vez en todos los dias que lo llevan. */
+    private void other(Turnos.Shift s, Runnable done) {
+        String old = s.service;
+        ask("Otro servicio", "Nombre del servicio", old, x -> {
+            s.free = false; s.service = x; s.minute = -1;
+            List<Turnos.Shift> l = new ArrayList<>();
+            if (draft != null && !old.isEmpty()) for (Turnos.Shift q : draft) if (!q.free && q.service.equals(old)) l.add(q);
+            if (l.isEmpty()) { done.run(); return; }
+            new AlertDialog.Builder(this).setTitle("¿Cambiarlo también en los demás?").setMessage("«" + old + "» sale en otros " + l.size() + (l.size() == 1 ? " día." : " días."))
+                    .setPositiveButton("En todos", (d, w) -> { for (Turnos.Shift q : l) q.service = x; done.run(); }).setNegativeButton("Solo este", (d, w) -> done.run()).setOnCancelListener(d -> done.run()).show();
+        });
     }
 
     // ---- La foto

@@ -92,6 +92,21 @@ final class Cuadrante {
     /** Lo leido en una casilla, en orden. */
     static String cell(List<Word> words) { return tidy(new Cuadrante(0, 0, null, words).join(-1e9, 1e9, Integer.MIN_VALUE, Integer.MAX_VALUE)); }
 
+    /** Una letra mal leida (en estas hojas el texto sale a veces cortado) se corrige con la misma palabra leida mas veces en la hoja. */
+    static String spell(String s, List<Word> page) {
+        Map<String, Integer> n = new HashMap<>();
+        for (Word w : page) for (String x : w.text.split("[^\\p{L}]+")) if (x.length() >= 4) n.merge(x, 1, Integer::sum);
+        StringBuilder b = new StringBuilder();
+        Matcher m = Pattern.compile("\\p{L}{4,}").matcher(s);
+        while (m.find()) {
+            String best = m.group();
+            for (Map.Entry<String, Integer> e : n.entrySet())
+                if (e.getValue() >= 3 && e.getValue() > n.getOrDefault(best, 0) && distance(e.getKey(), m.group()) == 1) best = e.getKey();
+            m.appendReplacement(b, best);
+        }
+        return m.appendTail(b).toString();
+    }
+
     /** text[semana][dia]. known: servicios que ya se conocen, para llamarlos siempre igual. */
     static List<Week> weeks(List<Row> rows, String[][] text, List<String> known) {
         List<String> all = new ArrayList<>();

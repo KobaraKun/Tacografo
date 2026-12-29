@@ -199,8 +199,61 @@ def avisos():
     vaciar(); comprueba('borrado', texto_en_pantalla('^Empecemos$', 1))
 
 
-if 'avisos' not in sys.argv: cuentas()
-if 'cuentas' not in sys.argv: avisos()
+def fecha(d):
+    """Pone la hora del móvil (mmddHHMMaaaa), para que con el cuadrante inventado siempre toque lo mismo."""
+    sh(f'am force-stop {P}; date {d}.00'); time.sleep(3)
+
+
+def jornada(horas):
+    """Una jornada de otros trabajos que empezó hace esas horas, tras un descanso semanal, sin tocar el cuadrante guardado."""
+    x = sh(f'run-as {P} cat shared_prefs/estado.xml'); t = int(sh('date +%s')) * 1000; h = 3600_000
+    x = re.sub(r' *<(string|long) name="(s|v)"[^\n]*\n', '', x)
+    x = x.replace('<map>', f'<map>\n<string name="s">1:{t - 70 * h};3:{t - (60 + horas) * h};1:{t - horas * h};</string>\n<long name="v" value="{t}" />')
+    open('/tmp/e.xml', 'w').write(x); adb('push', '/tmp/e.xml', '/data/local/tmp/e.xml')
+    sh(f'chmod 644 /data/local/tmp/e.xml; run-as {P} cp /data/local/tmp/e.xml shared_prefs/estado.xml; am start -W -n {P}/.MainActivity'); time.sleep(5)
+
+
+def turnos():
+    print('Foto del cuadrante')
+    adb('root'); time.sleep(4); sh('settings put global auto_time 0; settings put global time_12_24 24; settings put system time_12_24 24'); fecha('011110002027')
+    adb('push', 'pruebas/cuadrante-a.jpg', '/sdcard/Pictures/cuadrante.jpg')
+    sh('content call --method scan_volume --uri content://media --arg external_primary'); time.sleep(3)
+    n = re.search(r'_id=(\d+)', sh('content query --uri content://media/external/images/media --projection _id'))
+    comprueba('foto en el móvil', n)
+    print(sh(f'am start -W -a android.intent.action.SEND -t image/jpeg --eu android.intent.extra.STREAM content://media/external/images/media/{n[1]} --grant-read-uri-permission -n {P}/.CuadranteActivity'))
+    time.sleep(3); sh('input text Adrian'); sh('input keyevent KEYCODE_BACK'); time.sleep(1); toca('Guardar', False)
+    for _ in range(25):
+        if any(x == '¿Está bien?' for x, _, _ in nodos()): break
+        time.sleep(4)
+    foto('7-repaso'); comprueba('dos semanas', texto_en_pantalla('^4 – 10 ene$') and texto_en_pantalla('^11 – 17 ene$'))
+    comprueba('ruta 4 seguida', texto_en_pantalla('^L a V$')); comprueba('libres juntos', texto_en_pantalla('^J y V$')); comprueba('servicio leído', texto_en_pantalla('^1ª Faro y Molino$'))
+    foto('7b-repaso'); toca('Guardar')
+
+    print('Horas')
+    comprueba('pide las horas', texto_en_pantalla('^Hora de salida$'))
+    for _ in range(8):
+        if not busca('Poner'): break
+        toca('Poner', False); toca('OK', False)
+    comprueba('todas puestas', not busca('Poner')); toca('1ª Faro y Molino'); toca('Sábados: igual', False); toca('OK', False); comprueba('sábado aparte', texto_en_pantalla('^Sábados a las 06:00$'))
+    foto('8-horas'); toca('Listo'); comprueba('semana prevista', texto_en_pantalla('^previsto$')); subir(); foto('9-cuadrante')
+    dia = [b for _, d, b in nodos() if d.startswith('martes 12 de enero')]; comprueba('día en la semana', dia and '1ª Faro y Molino' in [d for _, d, b in nodos() if d.startswith('martes 12 de enero')][0])
+    b = dia[0]; sh(f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}'); time.sleep(2); foto('9b-dia'); toca('Cerrar', False)
+
+    print('Widget')
+    toca('Poner el widget en la pantalla de inicio'); time.sleep(2); foto('10-pedir'); toca('Add to home screen', False); time.sleep(2)
+    sh('input keyevent KEYCODE_HOME'); time.sleep(4); foto('10-widget'); comprueba('widget puesto', any(x == 'Hoy, lunes' for x, _, _ in nodos()))
+    comprueba('widget, mañana', any(x.startswith('Mañana: 1ª Faro') for x, _, _ in nodos()))
+
+    print('Proxima salida')
+    jornada(4); comprueba('la de mañana, sola', texto_en_pantalla('^Próxima salida · Ruta 1$') and texto_en_pantalla('^mar 06:00$')); subir(); foto('11-lunes')
+    fecha('011315002027'); jornada(9); comprueba('salta los libres', texto_en_pantalla('^jueves y viernes$')); comprueba('semanal completo', texto_en_pantalla('63:00 de descanso|62:59 de descanso')); subir(); foto('12-miercoles')
+    fecha('011715002027'); jornada(9); comprueba('sin cuadrante', texto_en_pantalla('^Falta el cuadrante de esa semana')); subir(); foto('13-previsto')
+    fecha('011412002027'); sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); sh('input keyevent KEYCODE_HOME'); time.sleep(3); foto('14-widget-libre'); comprueba('widget en día libre', any(x.startswith('Vuelves el sábado') for x, _, _ in nodos()))
+
+
+partes = [x for x in sys.argv if x in ('cuentas', 'avisos', 'turnos')]
+for nombre, f in (('cuentas', cuentas), ('avisos', avisos), ('turnos', turnos)):
+    if not partes or nombre in partes: f()
 c = adb('logcat', '-d', '-b', 'crash')
 comprueba('sin cierres', P not in c, c[-1500:])
 print(f'REPASO CORRECTO: {hechas} comprobaciones')

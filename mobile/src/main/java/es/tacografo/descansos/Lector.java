@@ -63,7 +63,7 @@ final class Lector {
             for (int a = 0; a < rows.size(); a++) for (int i = 0; i < 7; i++) {
                 Cuadrante.Row q = rows.get(a);
                 if (q.green[i]) continue;
-                Rect from = new Rect(q.x[i] + 2, q.top + 2, q.x[i + 1] - 1, q.bottom - 1);
+                Rect from = new Rect(q.x[i] + (i == 0 ? 4 : 2), q.top + 2, q.x[i + 1] - (i == 6 ? 3 : 1), q.bottom - 1);
                 int x = a * cw + GAP / 2, y = i * ch + GAP / 2;
                 g.drawBitmap(b, from, new Rect(x, y, x + Math.round(from.width() * z), y + Math.round(from.height() * z)), p);
             }
@@ -72,7 +72,7 @@ final class Lector {
             for (int a = 0; a < rows.size(); a++) for (int i = 0; i < 7; i++) {
                 List<Cuadrante.Word> in = new ArrayList<>();
                 for (Cuadrante.Word x : cells) if (x.x() / cw == a && x.y() / ch == i) in.add(x);
-                text[a][i] = Cuadrante.cell(in);
+                text[a][i] = Cuadrante.spell(Cuadrante.cell(in), words);
             }
             out.weeks = Cuadrante.weeks(rows, text, new ArrayList<>(known));
         }

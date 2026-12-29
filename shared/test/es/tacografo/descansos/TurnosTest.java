@@ -47,6 +47,9 @@ public class TurnosTest {
         eq("basura", Turnos.parse("x|y\n\n2027-99-99|1|0|-1|a", "a|b|c").days.size(), 0);
         eq("mismo servicio", Cuadrante.same("1ª Faro y Molino", "1a Faro y Mollno"), true); eq("otro numero", Cuadrante.same("1ª Faro y Molino", "2ª Faro y Molino"), false); eq("otro servicio", Cuadrante.same("Norte", "Pequeños Norte"), false);
         for (String s : new String[]{"1a Faro", "1° Faro", "1º Faro", "19 Faro", "1 Faro", "1ª Faro"}) eq("ordinal " + s, Cuadrante.tidy(s), "1ª Faro");
+        List<Cuadrante.Word> page = new ArrayList<>();
+        for (String s : "Norte Norte Norte Norte Norta Faro Faro Faro".split(" ")) page.add(new Cuadrante.Word(s, 0, 0, 9, 9));
+        eq("letra cortada", Cuadrante.spell("1ª Faro-Norta", page), "1ª Faro-Norte"); eq("palabra sola", Cuadrante.spell("Moro", page), "Moro");
         eq("sin ordinal", Cuadrante.tidy("Mar-Norte |"), "Mar-Norte");
         System.out.println(n + " comprobaciones correctas");
     }

@@ -22,7 +22,7 @@
             <intent-filter><action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"/></intent-filter>
             <meta-data android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" android:resource="@xml/lector"/>
         </activity>
-        <activity android:name=".CheckActivity" android:exported="false"/><activity android:name=".PruebaLector" android:exported="true"/>
+        <activity android:name=".CheckActivity" android:exported="false"/>
         <!-- Se abre desde Compartir con la foto del cuadrante. No guarda nada sin que el usuario lo repase. -->
         <activity android:name=".CuadranteActivity" android:exported="true" android:label="Mi cuadrante" android:launchMode="singleTop">
             <intent-filter android:label="@string/app_name">
