@@ -84,7 +84,7 @@ final class PageView extends View {
         d.setTint(col);
         d.setBounds(Math.round(207 * k), Math.round(62 * k), Math.round(247 * k), Math.round(102 * k));
         d.draw(g);
-        mid((s.pauseDone ? "Pausa hecha" : Engine.NAMES[s.act]) + " " + Engine.hm(s.elapsed, false), 137, 29, 300, col, true);
+        mid((s.pauseDone ? "Pausa hecha" : s.name()) + " " + Engine.hm(s.elapsed, false), 137, 29, 300, col, true);
         mid(s.complete ? "Completo" : Engine.hm(s.mainAt - now, s.goal), 252, 118, 350, WHITE, true);
         mid(s.mainLabel, 300, 29, 350, WHITE, false);
         mid((s.complete ? "desde las " : s.goal ? "a las " : "antes de las ") + Engine.clock(s.mainAt), 340, 27, 290, DIM, false);

@@ -204,11 +204,13 @@ def fecha(d):
     sh(f'am force-stop {P}; date {d}.00'); time.sleep(3)
 
 
-def jornada(horas):
+def jornada(horas, noche=False, camion=None):
     """Una jornada de otros trabajos que empezó hace esas horas, tras un descanso semanal, sin tocar el cuadrante guardado."""
     sh(f'am force-stop {P}'); time.sleep(1)
     x = sh(f'run-as {P} cat shared_prefs/estado.xml'); t = int(sh('date +%s')) * 1000; h = 3600_000
     x = re.sub(r' *<(string|long) name="(s|v)"[^\n]*\n', '', x)
+    if noche: x = re.sub(r'360\|-1\|Faro Completo\|', '1410|-1|Faro Completo|n', x)
+    if camion: x = x.replace('<map>', f'<map>\n<string name="camiones">{t - 6 * h}|{t - h}|{camion}</string>')
     x = x.replace('<map>', f'<map>\n<string name="s">1:{t - 70 * h};3:{t - (60 + horas) * h};1:{t - horas * h};</string>\n<long name="v" value="{t}" />')
     open('/tmp/e.xml', 'w').write(x); adb('push', '/tmp/e.xml', '/data/local/tmp/e.xml')
     sh(f'chmod 644 /data/local/tmp/e.xml; run-as {P} cp /data/local/tmp/e.xml shared_prefs/estado.xml; am start -W -n {P}/.MainActivity'); time.sleep(5)
@@ -239,6 +241,8 @@ def turnos():
         if not busca('Poner'): break
         toca('Poner', False); toca('OK', False)
     comprueba('todas puestas', not busca('Poner')); toca('1ª Faro y Molino'); toca('Sábados: igual', False); toca('OK', False); comprueba('sábado aparte', texto_en_pantalla('^Sábados a las 06:00$'))
+    b = [b for _, d, b in nodos() if d == 'Con furgón, desactivado']; comprueba('opción de furgón', len(b) > 1)
+    sh(f'input tap {(b[1][0] + b[1][2]) // 2} {(b[1][1] + b[1][3]) // 2}'); time.sleep(2); comprueba('furgón puesto', any(d == 'Con furgón, activado' for _, d, _ in nodos()))
     foto('8-horas'); toca('Listo'); comprueba('semana prevista', texto_en_pantalla('^previsto$')); subir(); foto('9-cuadrante')
     dia = [b for _, d, b in nodos() if d.startswith('martes 12 de enero')]; comprueba('día en la semana', dia and '1ª Faro y Molino' in [d for _, d, b in nodos() if d.startswith('martes 12 de enero')][0])
     b = dia[0]; sh(f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}'); time.sleep(2); foto('9b-dia'); toca('Cerrar', False)
@@ -250,7 +254,13 @@ def turnos():
 
     print('Proxima salida')
     jornada(4); comprueba('la de mañana, sola', texto_en_pantalla('^Próxima salida · Ruta 1$') and texto_en_pantalla('^mar 06:00$')); subir(); foto('11-lunes')
-    fecha('011315002027'); jornada(9); comprueba('salta los libres', texto_en_pantalla('^jueves y viernes$')); comprueba('semanal completo', texto_en_pantalla('63:00 de descanso|62:59 de descanso')); subir(); foto('12-miercoles')
+    comprueba('día de furgón', texto_en_pantalla('^Hoy vas con furgón$')); t = [x for x, _, _ in nodos()]; comprueba('sin conducción', 'Conducción' not in t and 'Trabajo y furgón' in t, t)
+    toca('Cambiar'); comprueba('cambia a camión', texto_en_pantalla('^Hoy vas con camión$')); comprueba('vuelve conducción', texto_en_pantalla('^Conducción$')); subir(); foto('11b-camion')
+    toca('Cambiar'); comprueba('y vuelve a furgón', texto_en_pantalla('^Hoy vas con furgón$')); comprueba('jornada de furgón', texto_en_pantalla('^Furgón$')); foto('11c-lista')
+    fecha('011315002027'); jornada(9, camion='1234 BCD'); comprueba('salta los libres', texto_en_pantalla('^jueves y viernes$')); comprueba('semanal completo', texto_en_pantalla('63:00 de descanso|62:59 de descanso')); subir(); foto('12-miercoles')
+    comprueba('matrícula', texto_en_pantalla('^1234 BCD$')); foto('12b-matricula')
+    fecha('011615002027'); jornada(9, noche=True); comprueba('sale la noche anterior', texto_en_pantalla('^sáb 23:30$')); subir(); foto('13a-noche'); sh('input keyevent KEYCODE_HOME'); time.sleep(3); foto('13b-widget-noche')
+    comprueba('widget, esta noche', any(x.startswith('Esta noche: Faro Completo') for x, _, _ in nodos()))
     fecha('011715002027'); jornada(9); comprueba('sin cuadrante', texto_en_pantalla('^Falta el cuadrante de esa semana')); subir(); foto('13-previsto')
     fecha('011412002027'); sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); sh('input keyevent KEYCODE_HOME'); time.sleep(3); foto('14-widget-libre'); comprueba('widget en día libre', any(x.startswith('Vuelves el sábado') for x, _, _ in nodos()))
 

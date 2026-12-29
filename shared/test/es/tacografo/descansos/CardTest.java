@@ -25,22 +25,34 @@ public class CardTest {
     }
 
     static class SimCard {
-        byte[][] act = new byte[2][]; int type = 1, app = -1, ef; Set<Integer> ins = new TreeSet<>();
+        byte[][] act = new byte[2][], veh = new byte[2][]; int type = 1, app = -1, ef; Set<Integer> ins = new TreeSet<>();
         byte[] apdu(byte[] c) {
             ins.add(c[1] & 255);
             if (c[1] == (byte) 0xA4) {
                 if (c[2] == 4) { int a = c[6] == 'T' ? 0 : 1; if (act[a] == null) return sw(0x6A82); app = a; ef = 0; }
-                else ef = (c[5] & 255) << 8 | c[6] & 255;
+                else { ef = (c[5] & 255) << 8 | c[6] & 255; if (ef == 0x505 && veh[app] == null) return sw(0x6A82); }
                 return sw(0x9000);
             }
             byte[] f; int size = act[app].length - 4;
             if (ef == 0x501) f = new byte[]{(byte) type, 0, 0, 12, 24, (byte) (size >> 8), (byte) size, 0, 84, 112};
+            else if (ef == 0x505) f = veh[app];
             else f = act[app];
             int off = (c[2] & 255) << 8 | c[3] & 255, len = c[4] & 255;
             if (off + len > f.length) return sw(0x6700);
             byte[] r = Arrays.copyOfRange(f, off, off + len + 2); r[len] = (byte) 0x90; r[len + 1] = 0; return r;
         }
         static byte[] sw(int v) { return new byte[]{(byte) (v >> 8), (byte) v}; }
+    }
+
+    /** Vehiculos usados: size 31 en la 1.ª generacion y 48 en la 2.ª; newest es la posicion del mas reciente. */
+    static byte[] vehicles(int size, int newest, Object[]... v) {
+        byte[] f = new byte[2 + 84 * size]; f[1] = (byte) newest;
+        for (int i = 0; i < v.length; i++) {
+            int at = 2 + Math.floorMod(newest - i, 84) * size;
+            for (int k = 0; k < 2; k++) { long s = (Long) v[i][k] / 1000; for (int j = 0; j < 4; j++) f[at + 6 + k * 4 + j] = (byte) (s >> 24 - 8 * j); }
+            f[at + 14] = 15; f[at + 15] = 1; byte[] p = String.format("%-13s", v[i][2]).getBytes(java.nio.charset.StandardCharsets.ISO_8859_1); System.arraycopy(p, 0, f, at + 16, 13);
+        }
+        return f;
     }
 
     /** Lector con paquetes de 64 bytes, peticiones de tiempo y, si toca, T=1 con respuestas en trozos de 32. */
@@ -105,10 +117,14 @@ public class CardTest {
             SimCard s = new SimCard();
             s.act[mode == 3 ? 1 : 0] = file(1000, 900, dates, c); // da la vuelta al final del fichero
             if (mode == 3) s.act[0] = file(1000, 0, new long[]{D0}, new int[][]{{ch(false, false, 0, 0)}});
+            int ap = mode == 3 ? 1 : 0; // el ultimo sigue puesto: aun no tiene final. El mas viejo se sale de los 56 dias
+            s.veh[ap] = vehicles(ap == 0 ? 31 : 48, 1, new Object[]{D0 + 3 * Card.DAY + 480 * M, D0 + 3 * Card.DAY + 480 * M, "1234 BCD"}, new Object[]{D0 + Card.DAY + 360 * M, D0 + Card.DAY + 1080 * M, "5678FGH"}, new Object[]{D0 - 90 * Card.DAY, D0 - 90 * Card.DAY + 60 * M, "0000AAA"});
             Card.Result r = read(s, mode == 2 ? 0x20002 : 0x10000, mode == 1);
             String t = Engine.encode(r.events);
             if (ref == null) ref = t; eq("igual en modo " + mode, t, ref);
             eq("dias", r.days, 3); eq("fin", r.end, D0 + 3 * Card.DAY + 900 * M); eq("equipo", r.crew, false);
+            eq("dos camiones", r.vehicles.size(), 2); eq("matricula", r.vehicles.get(0).plate, "5678FGH"); eq("el actual", r.vehicles.get(1).plate, "1234 BCD");
+            eq("hasta el ultimo dato", r.vehicles.get(1).last, r.end); eq("fin del otro", r.vehicles.get(0).last, D0 + Card.DAY + 1080 * M);
             eq("solo SELECT y READ", s.ins.toString(), "[164, 176]");
             List<Engine.Ev> e = r.events; int z = e.size();
             eq("ultimo", e.get(z - 1).type, Engine.UNKNOWN); eq("conduce", e.get(z - 2).type, Engine.DRIVE);

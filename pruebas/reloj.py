@@ -12,9 +12,9 @@ def ev(fin, *p):
     t = fin - sum(s for _, s in p); o = []
     for ty, s in p: o.append(f'{ty}:{int(t * 1000)};'); t += s
     return ''.join(o)
-def estado(*p):
+def estado(*p, salidas=''):
     s = ev(time.time(), *p)
-    open('/tmp/e.xml', 'w').write(f'<?xml version="1.0" encoding="utf-8"?><map><string name="s">{s}</string><long name="v" value="{int(time.time()*1000)}"/></map>')
+    open('/tmp/e.xml', 'w').write(f'<?xml version="1.0" encoding="utf-8"?><map><string name="s">{s}</string><long name="v" value="{int(time.time()*1000)}"/><string name="salidas">{salidas}</string></map>')
     adb('push', '/tmp/e.xml', '/data/local/tmp/e.xml')
     print(sh(f'am force-stop {P}; chmod 644 /data/local/tmp/e.xml; run-as {P} mkdir -p shared_prefs; run-as {P} cp /data/local/tmp/e.xml shared_prefs/estado.xml; am start -W -n {P}/.MainActivity')[-200:]); time.sleep(5)
 def toca(x, y): sh(f'input tap {x} {y}'); time.sleep(1)
@@ -43,6 +43,10 @@ pasa(90, 360); pasa(90, 360); toca(227, 227); foto('r-04menu')
 toca(314, 140); foto('r-05cambio'); avisa('cambia a descanso', any('Descanso' in t for t, _ in textos()))
 estado(*semana, (1, 10 * M), (0, 3 * H), (3, 8 * H)); foto('r-06descanso'); pasa(360, 90); foto('r-07hoy'); pasa(360, 90); foto('r-08semanal')
 estado((3, 50 * H), (1, 30 * M), (0, 4 * H), (3, 30 * H)); pasa(360, 90); pasa(360, 90); foto('r-09en-curso')
+hoy = f'{int(time.time() - 2 * H) * 1000}|1|4|0|Mar-Norte|1'
+estado(*semana, (1, 2 * H), salidas=hoy); avisa('dia de furgon', any('Trabajo y furgón' in t for t, _ in textos())); foto('r-09b-furgon')
+toca(227, 227); foto('r-09c-menu'); t = [x for x, _ in textos()]; avisa('sin conducir', 'Furgón' in t and 'Voy con camión' in t and 'Conducir' not in t, t)
+toca(227, 356); foto('r-09d-camion'); t = [x for x, _ in textos()]; avisa('con camion salen los cuatro', 'Conducir' in t and 'Dispon.' in t and 'Trabajo' in t, t)
 def espera_alarma(que, n):
     for _ in range(25):
         if suena(): break

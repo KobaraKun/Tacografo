@@ -273,16 +273,17 @@ public class CuadranteActivity extends Activity {
     /** Un dia suelto: cambiar el servicio, librar o salir a otra hora. */
     private void edit(LocalDate d, Turnos.Shift now) {
         Turnos.Shift s = new Turnos.Shift(d);
-        if (now != null) { s.route = now.route; s.free = now.free; s.service = now.service; s.minute = now.minute; }
+        if (now != null) { s.route = now.route; s.free = now.free; s.service = now.service; s.minute = now.minute; s.van = now.van; }
         int m = t.minute(s);
         List<String> n = new ArrayList<>();
         List<Runnable> r = new ArrayList<>();
         n.add(now == null || s.service.isEmpty() && !s.free ? "Poner el servicio" : "Cambiar el servicio");
         r.add(() -> service(s, () -> keep(s)));
-        if (!s.free) { n.add("Marcar libre"); r.add(() -> { s.free = true; s.service = ""; s.minute = -1; keep(s); }); }
+        if (!s.free) { n.add("Marcar libre"); r.add(() -> { s.free = true; s.service = ""; s.minute = -1; s.van = -1; keep(s); }); }
         if (!s.free && !s.service.isEmpty()) { n.add("Salir a otra hora solo este día"); r.add(() -> time(m, x -> { s.minute = x; keep(s); })); }
+        if (!s.free && !s.service.isEmpty()) { boolean v = t.van(s); n.add(v ? "Ese día voy con camión" : "Ese día voy con furgón"); r.add(() -> { s.van = v ? 0 : 1; keep(s); }); }
         if (s.minute >= 0) { n.add("Volver a la hora de siempre"); r.add(() -> { s.minute = -1; keep(s); }); }
-        String day = LONG.format(d), what = now == null ? "Sin datos" : s.title() + (s.free ? "" : m < 0 ? " · sin hora" : " · " + hm(m)) + (now.expected ? " · previsto" : "");
+        String day = LONG.format(d), what = now == null ? "Sin datos" : s.title() + (s.free ? "" : m < 0 ? " · sin hora" : " · " + hm(m) + (t.before(s) ? " de la noche anterior" : "")) + (t.van(s) ? " · furgón" : "") + (now.expected ? " · previsto" : "");
         new AlertDialog.Builder(this).setTitle(day.substring(0, 1).toUpperCase(ES) + day.substring(1) + "\n" + what)
                 .setItems(n.toArray(new String[0]), (x, i) -> r.get(i).run()).setNegativeButton("Cerrar", null).show();
     }
@@ -427,12 +428,13 @@ public class CuadranteActivity extends Activity {
     private void hours() {
         title("Hora de salida");
         note("Una vez por servicio. Valen también para los próximos cuadrantes.");
-        LinearLayout c = card();
         List<String> l = t.used(LocalDate.now());
         for (String s : l) {
             Turnos.Hours h = t.services.computeIfAbsent(s, k -> new Turnos.Hours());
+            LinearLayout c = card();
+            c.setPadding(dp(14), dp(4), dp(14), dp(6));
             LinearLayout r = row();
-            r.setMinimumHeight(dp(58));
+            r.setMinimumHeight(dp(56));
             LinearLayout q = new LinearLayout(this);
             q.setOrientation(LinearLayout.VERTICAL);
             q.addView(text(s, 16, WHITE, true));
@@ -444,12 +446,41 @@ public class CuadranteActivity extends Activity {
                 else hoursOf(s, h);
             });
             c.addView(r);
+            c.addView(toggle("Sale la noche anterior", "El lunes del cuadrante empieza el domingo", h.before, on -> h.before = on));
+            c.addView(toggle("Con furgón", "Sin tacógrafo", h.van, on -> h.van = on));
+            page.addView(c, gap(10));
         }
-        if (l.isEmpty()) c.addView(text("Primero lee la foto del cuadrante.", 16, DIM, false));
-        page.addView(c, gap(14));
+        if (l.isEmpty()) note("Primero lee la foto del cuadrante.");
         TextView v = text("Si los sábados sale a otra hora, toca el servicio otra vez y ponla.", 14, DIM, false);
         page.addView(v, gap(12));
         page.addView(button("Listo", true, () -> { if (getIntent().getBooleanExtra("horas", false)) finish(); else go(WEEKS); }), gap(16));
+    }
+
+    private View toggle(String title, String sub, boolean on, Consumer<Boolean> set) {
+        LinearLayout o = new LinearLayout(this);
+        o.setOrientation(LinearLayout.VERTICAL);
+        View line = new View(this);
+        line.setBackgroundColor(0xFF2A313A);
+        o.addView(line, lp(-1, dp(1), 0));
+        LinearLayout l = row();
+        l.setMinimumHeight(dp(56));
+        LinearLayout q = new LinearLayout(this);
+        q.setOrientation(LinearLayout.VERTICAL);
+        q.addView(text(title, 15, WHITE, true));
+        q.addView(text(sub, 13.5f, DIM, false));
+        l.addView(q, lp(0, -2, 1));
+        android.widget.Switch s = new android.widget.Switch(this);
+        s.setChecked(on);
+        s.setClickable(false);
+        s.setFocusable(false);
+        int[][] st = {{android.R.attr.state_checked}, {}};
+        s.setThumbTintList(new android.content.res.ColorStateList(st, new int[]{WHITE, DIM}));
+        s.setTrackTintList(new android.content.res.ColorStateList(st, new int[]{LINK, 0xFF3A424C}));
+        l.addView(s);
+        l.setContentDescription(title + (on ? ", activado" : ", desactivado"));
+        l.setOnClickListener(v -> { set.accept(!on); saveHours(); });
+        o.addView(l);
+        return o;
     }
 
     private void saveHours() { Agenda.save(this, t); show(); }

@@ -45,7 +45,13 @@ public class MainActivity extends Activity {
     private TextView crewText;
     private Switch crewSwitch, quietSwitch;
     private LinearLayout trialBox, weekly, welcome, main, cards, info, history, exit;
-    private final LinearLayout[] buttons = new LinearLayout[4];
+    private final LinearLayout[] buttons = new LinearLayout[4], two = new LinearLayout[4];
+    private View four, pair;
+    private LinearLayout van;
+    private TextView vanTitle, vanText;
+    private Store.Exit today;
+    private List<Card.Vehicle> trucks;
+    private Turnos rota;
     private String shown = "";
     private final Runnable tick = new Runnable() {
         @Override public void run() { refresh(); h.postDelayed(this, 1000); }
@@ -130,7 +136,9 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams rp = lp(-1, dp(222), 0);
         rp.setMargins(0, 0, 0, dp(14));
         main.addView(ring, rp);
-        main.addView(grid(buttons));
+        main.addView(four = grid(buttons));
+        main.addView(pair = pair());
+        main.addView(van = vanNote(), gap(8));
         cards = new LinearLayout(this);
         main.addView(cards, gap(8));
         exit = column();
@@ -178,7 +186,7 @@ public class MainActivity extends Activity {
                 .setTitle(Store.testing(this) ? "¿Borrar la prueba?" : "¿Borrar todas tus actividades?")
                 .setMessage(Store.testing(this) ? "Solo se borra lo que has marcado en pruebas."
                         : "Se borran del móvil, y del reloj si está conectado. No se puede deshacer.")
-                .setPositiveButton("Borrar", (d, w) -> { Store.save(this, new java.util.ArrayList<>()); refresh(); })
+                .setPositiveButton("Borrar", (d, w) -> { if (!Store.testing(this)) Store.prefs(this).edit().remove("camiones").commit(); Store.save(this, new java.util.ArrayList<>()); refresh(); })
                 .setNegativeButton("Cancelar", null).show()));
         page.addView(link("Información y avisos legales", LINK, () -> message("Información",
                 "Ayuda orientativa para conductor solo o en equipo (Reglamento CE 561/2006).\n\n"
@@ -343,6 +351,30 @@ public class MainActivity extends Activity {
         return v;
     }
 
+    private LinearLayout tile(int type, String name) {
+        LinearLayout c = new LinearLayout(this);
+        c.setGravity(Gravity.CENTER_VERTICAL);
+        c.setPadding(dp(14), 0, dp(10), 0);
+        c.addView(icon(type, RingView.COLORS[type]), lp(dp(26), dp(26), 0));
+        TextView t = text(name, 16, 0xFFFFFFFF, true);
+        t.setGravity(Gravity.CENTER_VERTICAL);
+        t.setMaxLines(1);
+        t.setAutoSizeTextTypeUniformWithConfiguration(11, 16, 1, TypedValue.COMPLEX_UNIT_SP);
+        LinearLayout.LayoutParams tp = lp(0, dp(30), 1);
+        tp.setMargins(dp(10), 0, 0, 0);
+        c.addView(t, tp);
+        c.setBackground(box(CARD));
+        c.setOnClickListener(v -> { Store.switchTo(this, type); refresh(); });
+        return c;
+    }
+
+    private void paint(LinearLayout b, int type, boolean on) {
+        b.setBackground(box(on ? RingView.COLORS[type] : CARD));
+        b.setSelected(on);
+        ((ImageView) b.getChildAt(0)).setColorFilter(on ? DARK : RingView.COLORS[type]);
+        ((TextView) b.getChildAt(1)).setTextColor(on ? DARK : 0xFFFFFFFF);
+    }
+
     /** Las cuatro actividades con los simbolos del tacografo. */
     private View grid(LinearLayout[] keep) {
         LinearLayout g = column();
@@ -351,19 +383,7 @@ public class MainActivity extends Activity {
             LinearLayout line = new LinearLayout(this);
             for (int k = 0; k < 2; k++) {
                 int type = order[row * 2 + k];
-                LinearLayout c = new LinearLayout(this);
-                c.setGravity(Gravity.CENTER_VERTICAL);
-                c.setPadding(dp(14), 0, dp(10), 0);
-                c.addView(icon(type, RingView.COLORS[type]), lp(dp(26), dp(26), 0));
-                TextView t = text(Engine.NAMES[type], 16, 0xFFFFFFFF, true);
-                t.setGravity(Gravity.CENTER_VERTICAL);
-                t.setMaxLines(1);
-                t.setAutoSizeTextTypeUniformWithConfiguration(11, 16, 1, TypedValue.COMPLEX_UNIT_SP);
-                LinearLayout.LayoutParams tp = lp(0, dp(30), 1);
-                tp.setMargins(dp(10), 0, 0, 0);
-                c.addView(t, tp);
-                c.setBackground(box(CARD));
-                c.setOnClickListener(v -> { Store.switchTo(this, type); refresh(); });
+                LinearLayout c = tile(type, Engine.NAMES[type]);
                 if (keep != null) keep[type] = c;
                 LinearLayout.LayoutParams p = lp(0, dp(62), 1);
                 p.setMargins(k == 0 ? 0 : dp(4), row == 0 ? 0 : dp(8), k == 0 ? dp(4) : 0, 0);
@@ -372,6 +392,35 @@ public class MainActivity extends Activity {
             g.addView(line);
         }
         return g;
+    }
+
+    /** Los dias de furgon: sin Conduccion ni Disponibilidad, para no marcar lo que no es. */
+    private View pair() {
+        LinearLayout line = new LinearLayout(this);
+        for (int type : new int[]{Engine.WORK, Engine.REST}) {
+            LinearLayout c = tile(type, type == Engine.WORK ? "Trabajo y furgón" : Engine.NAMES[type]);
+            two[type] = c;
+            LinearLayout.LayoutParams p = lp(0, dp(62), type == Engine.WORK ? 1.25f : 1);
+            p.setMargins(type == Engine.WORK ? 0 : dp(4), 0, type == Engine.WORK ? dp(4) : 0, 0);
+            line.addView(c, p);
+        }
+        return line;
+    }
+
+    private LinearLayout vanNote() {
+        LinearLayout l = new LinearLayout(this);
+        l.setGravity(Gravity.CENTER_VERTICAL);
+        l.setPadding(dp(14), dp(11), dp(14), dp(11));
+        l.setBackground(box(0xFF1B2733));
+        l.addView(truck(LINK), lp(dp(26), dp(26), 0));
+        LinearLayout t = column();
+        t.setPadding(dp(12), 0, dp(10), 0);
+        t.addView(vanTitle = text("", 16, 0xFFFFFFFF, true));
+        t.addView(vanText = text("", 14, RingView.DIM, false));
+        l.addView(t, lp(0, -2, 1));
+        l.addView(text("Cambiar", 15, LINK, true));
+        l.setOnClickListener(v -> { if (today != null) { Agenda.swapVan(this, today); shown = ""; refresh(); } });
+        return l;
     }
 
     private void card(boolean left, String title, String value, String sub, float f, int color, boolean bad) {
@@ -434,19 +483,24 @@ public class MainActivity extends Activity {
         welcome.setVisibility(s.empty ? View.VISIBLE : View.GONE);
         main.setVisibility(s.empty ? View.GONE : View.VISIBLE);
         if (s.empty) { shown = ""; return; }
+        int how = Store.van(this, s, now, trial);
+        s.van = how == 1;
         ring.set(s, now);
         // Lo demas solo cambia con el minuto o al tocar algo.
         String key = now / Engine.MIN + "/" + s.elapsed / Engine.MIN + "/" + Store.stamp(this);
         if (key.equals(shown)) return;
         shown = key;
         for (int i = 0; i < 4; i++) {
-            boolean on = s.act == i;
-            buttons[i].setBackground(box(on ? RingView.COLORS[i] : CARD));
-            buttons[i].setSelected(on);
-            ((ImageView) buttons[i].getChildAt(0)).setColorFilter(on ? DARK : RingView.COLORS[i]);
-            ((TextView) buttons[i].getChildAt(1)).setTextColor(on ? DARK : 0xFFFFFFFF);
+            paint(buttons[i], i, s.act == i);
+            if (two[i] != null) paint(two[i], i, s.act == i);
         }
-        showCards(s, now);
+        today = trial ? null : Store.current(this, s, now);
+        four.setVisibility(s.van ? View.GONE : View.VISIBLE);
+        pair.setVisibility(s.van ? View.VISIBLE : View.GONE);
+        van.setVisibility(how == 0 ? View.GONE : View.VISIBLE);
+        vanTitle.setText(how == 1 ? "Hoy vas con furgón" : "Hoy vas con camión");
+        vanText.setText(how == 1 ? "Lo que conduzcas cuenta como otros trabajos." : "Marca la conducción como siempre.");
+        showCards(evs, s, now);
         showExit(evs, s, now);
         crew.setVisibility(s.dayStart >= 0 ? View.VISIBLE : View.GONE);
         crewSwitch.setChecked(s.crewNow);
@@ -605,7 +659,7 @@ public class MainActivity extends Activity {
         if (x == null) { verdict("Esa hora ya ha pasado. Toca para elegir otra.", RingView.DIM); return; }
         int color = x.level == Engine.Plan.GOOD ? green : x.level == Engine.Plan.REDUCED ? amber : RingView.ALERT;
         String total = Engine.hm(x.total, false), late = x.earliest < 0 ? "Este descanso empieza fuera de plazo."
-                : "No salgas antes de las " + hour(x.earliest, x.exit) + ".";
+                : "No salgas antes " + (sameDay(x.earliest, x.exit) ? "de las " + Engine.clock(x.earliest) : "del " + fmt("EEEE", x.earliest) + " a las " + Engine.clock(x.earliest)) + ".";
         if (x.total >= 24 * Engine.H && x.level != Engine.Plan.BAD) {
             boolean full = x.total >= 45 * Engine.H;
             exitLine("Descanso semanal", full ? "completo" : "reducido", full ? green : amber);
@@ -789,11 +843,14 @@ public class MainActivity extends Activity {
         b.show();
     }
 
-    private void showCards(Engine.Status s, long now) {
+    private void showCards(List<Engine.Ev> evs, Engine.Status s, long now) {
         cards.removeAllViews();
+        long work = 0;
+        if (s.van && s.dayStart >= 0) for (Engine.Block b : Engine.blocks(evs, s, now)) if (b.gap == null) { if (b.open) work = b.total[Engine.WORK]; break; }
         boolean more = s.dayLimit > 9 * Engine.H;
         long lim = more && s.dayDrive > 9 * Engine.H ? s.dayLimit : 9 * Engine.H;
-        card(true, "Conducción de hoy", Engine.hm(s.dayDrive, false),
+        if (s.van && s.dayDrive == 0) card(true, "Trabajo de hoy", Engine.hm(work, false), "sin tacógrafo", work / (13f * Engine.H), RingView.COLORS[Engine.WORK], false);
+        else card(true, "Conducción de hoy", Engine.hm(s.dayDrive, false),
                 lim > 9 * Engine.H ? "de 10:00\n(día ampliado)" : more ? "de 9:00\n(10:00 si amplías)" : "de 9:00\n(sin ampliaciones)",
                 s.dayDrive / (float) lim, RingView.COLORS[Engine.DRIVE], s.dayDrive > lim);
         int green = RingView.COLORS[Engine.REST];
@@ -824,6 +881,8 @@ public class MainActivity extends Activity {
     /** Actividades por jornadas, plegadas salvo la ultima, con los descansos largos entre medias. */
     private void showHistory(List<Engine.Ev> evs, Engine.Status s, long now) {
         history.removeAllViews();
+        trucks = Agenda.trucks(this);
+        rota = Agenda.load(this);
         List<Engine.Block> all = Engine.blocks(evs, s, now);
         boolean latest = true;
         for (int i = 0; i < Math.min(all.size(), blocksShown); i++) {
@@ -858,6 +917,16 @@ public class MainActivity extends Activity {
         return l;
     }
 
+    /** Matriculas que apunta la tarjeta en esa jornada o, si no condujo con ella y el cuadrante lo dice, «Furgón». */
+    private String tag(Engine.Block b) {
+        if (Store.testing(this)) return "";
+        java.util.Set<String> l = new java.util.LinkedHashSet<>();
+        for (Card.Vehicle v : trucks) if (v.first < b.to && v.last > b.from) l.add(v.plate);
+        if (!l.isEmpty()) return String.join("\n", l);
+        Turnos.Shift s = b.total[Engine.DRIVE] > 0 ? null : rota.at(Instant.ofEpochMilli(b.from).atZone(ZoneId.systemDefault()).toLocalDateTime());
+        return s != null && rota.van(s) ? "Furgón" : "";
+    }
+
     private View shift(Engine.Block b, boolean unfolded, long now) {
         LinearLayout c = column();
         c.setPadding(dp(14), dp(12), dp(14), dp(12));
@@ -874,6 +943,20 @@ public class MainActivity extends Activity {
         arrow.setImageResource(R.drawable.ic_flecha);
         arrow.setRotation(unfolded ? 180 : 0);
         arrow.setContentDescription(unfolded ? "Plegar" : "Desplegar");
+        String tag = tag(b);
+        if (!tag.isEmpty()) {
+            boolean furgon = tag.equals("Furgón");
+            TextView g = text(tag, 14, furgon ? RingView.COLORS[Engine.WORK] : LINK, true);
+            g.setPadding(dp(9), dp(4), dp(9), dp(4));
+            g.setGravity(Gravity.END);
+            GradientDrawable o = box(0);
+            o.setCornerRadius(dp(8));
+            o.setStroke(dp(1), (furgon ? RingView.COLORS[Engine.WORK] : LINK) & 0xFFFFFF | 0x66000000);
+            g.setBackground(o);
+            LinearLayout.LayoutParams gp = lp(-2, -2, 0);
+            gp.setMarginEnd(dp(8));
+            head.addView(g, gp);
+        }
         head.addView(arrow, lp(dp(24), dp(24), 0));
         c.addView(head);
         LinearLayout sums = new LinearLayout(this);
@@ -1060,18 +1143,36 @@ public class MainActivity extends Activity {
                     .append(Engine.hm(end - l.get(i).start, false)).append(" h)");
         }
         AlertDialog.Builder a = new AlertDialog.Builder(this).setTitle("Tarjeta leída").setNegativeButton("Cancelar", null);
-        if (gaps == 0) a.setPositiveButton("Importar", (d, w) -> store(l));
+        if (gaps == 0) a.setPositiveButton("Importar", (d, w) -> store(l, r));
         else {
             b.append("\n\nHuecos sin registrar: ").append(gaps).append(g);
             if (gaps > 8) b.append("\n• y ").append(gaps - 8).append(" más antiguos");
+            String vans = vansIn(l);
+            if (!vans.isEmpty()) b.append("\n\nOjo: según el cuadrante, esos días ibas con furgón y no los has marcado: ").append(vans).append(". No son descanso.");
             b.append("\n\n¿Estabas descansando en todos? Si no, impórtalos sin registrar y corrige cada uno en la lista.");
-            a.setPositiveButton("Sí, descanso", (d, w) -> store(Card.gapsAsRest(l)));
-            a.setNeutralButton("Sin registrar", (d, w) -> store(l));
+            a.setPositiveButton("Sí, descanso", (d, w) -> store(Card.gapsAsRest(l), r));
+            a.setNeutralButton("Sin registrar", (d, w) -> store(l, r));
         }
         a.setMessage(b).show();
     }
 
-    private void store(List<Engine.Ev> l) { Store.save(this, l); refresh(); toast("Tarjeta importada"); }
+    /** Dias de furgon del cuadrante que caen en huecos sin registrar. */
+    private String vansIn(List<Engine.Ev> l) {
+        Turnos t = Agenda.load(this);
+        List<String> r = new java.util.ArrayList<>();
+        for (Turnos.Shift s : t.days.values()) {
+            if (!t.van(s)) continue;
+            java.time.LocalDateTime at = t.start(s);
+            long x = (at == null ? s.date.atTime(9, 0) : at.plusHours(2)).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli();
+            if (x > Store.now(this)) continue;
+            Engine.Ev in = null;
+            for (Engine.Ev e : l) if (e.start <= x) in = e;
+            if (in != null && in.type == Engine.UNKNOWN) r.add(CHIP.format(s.date).replace(".", ""));
+        }
+        return Widget.join(r);
+    }
+
+    private void store(List<Engine.Ev> l, Card.Result r) { if (!Store.testing(this)) Agenda.addTrucks(this, r.vehicles); shown = ""; Store.save(this, l); refresh(); toast("Tarjeta importada"); }
 
     private void autoUpdate() { Update.plan(this); Update.run(this, false, false, r -> updated(r, false)); }
 

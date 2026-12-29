@@ -31,6 +31,9 @@ public class MainActivity extends Activity {
     private Engine.Plan plan;
     private String planned = ""; // el plan solo cambia con el minuto o los datos
     private FrameLayout menu;
+    private TextView truck;
+    private float unit;
+    private boolean all; // hoy lleva camion aunque el cuadrante diga furgon: los cuatro botones, hasta cerrar el menu
     private long turned;
     private final Runnable tick = new Runnable() {
         @Override public void run() { refresh(); h.postDelayed(this, 1000); }
@@ -45,7 +48,7 @@ public class MainActivity extends Activity {
         pager = new Pager(this, width);
         for (int i = 0; i < pages.length; i++) pager.add(pages[i] = new PageView(this, i));
         pager.add(faces = new Caras(this, k));
-        pages[0].setOnClickListener(v -> menu.setVisibility(View.VISIBLE));
+        pages[0].setOnClickListener(v -> { all = false; refresh(); menu.setVisibility(View.VISIBLE); });
         root.addView(pager, new FrameLayout.LayoutParams(-1, -1));
 
         menu = new FrameLayout(this);
@@ -57,6 +60,15 @@ public class MainActivity extends Activity {
             p.topMargin = Math.round((i < 2 ? 58 : 231) * k);
             menu.addView(button(ORDER[i], k), p);
         }
+        unit = k;
+        truck = new TextView(this);
+        truck.setText("Voy con camión"); truck.setTextSize(TypedValue.COMPLEX_UNIT_PX, 25 * k); truck.setTextColor(RingView.COLORS[Engine.AVAIL]);
+        truck.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        truck.setGravity(Gravity.CENTER);
+        truck.setOnClickListener(v -> { all = true; refresh(); });
+        FrameLayout.LayoutParams tp = new FrameLayout.LayoutParams(Math.round(250 * k), Math.round(60 * k), Gravity.CENTER_HORIZONTAL);
+        tp.topMargin = Math.round(326 * k);
+        menu.addView(truck, tp);
         TextView ver = new TextView(this);
         ver.setText("v1." + Update.current(this)); ver.setTextSize(TypedValue.COMPLEX_UNIT_PX, 20 * k); ver.setTextColor(RingView.DIM);
         ver.setGravity(Gravity.CENTER);
@@ -97,7 +109,19 @@ public class MainActivity extends Activity {
         Engine.Status s = Engine.compute(Store.load(this), now, ZoneId.systemDefault(), Store.settled(this, false));
         String key = now / Engine.MIN + Store.stamp(this);
         if (!key.equals(planned)) { planned = key; plan = Store.plan(this, Store.load(this), s, now, false); }
+        s.van = Store.van(this, s, now, false) == 1;
         for (PageView p : pages) p.set(s, plan, now);
+        // Dias de furgon: solo trabajo y descanso, salvo que diga que va con camion.
+        boolean less = s.van && !all;
+        for (int type : ORDER) {
+            buttons[type].setVisibility(less && (type == Engine.DRIVE || type == Engine.AVAIL) ? View.GONE : View.VISIBLE);
+            FrameLayout.LayoutParams p = (FrameLayout.LayoutParams) buttons[type].getLayoutParams();
+            boolean left = type == Engine.WORK || type == Engine.DRIVE;
+            int top = Math.round((less ? 145 : type == Engine.WORK || type == Engine.AVAIL ? 231 : 58) * unit);
+            if (p.topMargin != top) { p.topMargin = top; p.leftMargin = Math.round((left ? 58 : 231) * unit); buttons[type].setLayoutParams(p); }
+        }
+        ((TextView) buttons[Engine.WORK].getChildAt(1)).setText(less ? "Furgón" : SHORT[Engine.WORK]);
+        truck.setVisibility(less ? View.VISIBLE : View.GONE);
         faces.refresh();
         for (int i = 0; i < 4; i++) {
             boolean on = !s.empty && s.act == i;

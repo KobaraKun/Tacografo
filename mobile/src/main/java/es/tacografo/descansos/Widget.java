@@ -20,7 +20,7 @@ import java.util.Locale;
 public class Widget extends AppWidgetProvider {
     private static final int[] DAY = {R.id.d0, R.id.d1, R.id.d2, R.id.d3, R.id.d4, R.id.d5, R.id.d6};
     private static final String[] LETTER = {"L", "M", "X", "J", "V", "S", "D"};
-    private static final DateTimeFormatter NAME = DateTimeFormatter.ofPattern("EEEE", new Locale("es")), DATE = DateTimeFormatter.ofPattern("EEEE d", new Locale("es"));
+    private static final DateTimeFormatter NAME = DateTimeFormatter.ofPattern("EEEE", new Locale("es")), DATE = DateTimeFormatter.ofPattern("EEEE d", new Locale("es")), DOW = DateTimeFormatter.ofPattern("EEE", new Locale("es"));
 
     @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) { Agenda.refresh(c); }
 
@@ -38,7 +38,7 @@ public class Widget extends AppWidgetProvider {
 
     private static String hour(Turnos t, Turnos.Shift s) {
         int m = t.minute(s);
-        return m < 0 ? "" : String.format(Locale.ROOT, "%02d:%02d", m / 60, m % 60);
+        return m < 0 ? "" : (t.before(s) ? DOW.format(s.date.minusDays(1)).replace(".", "") + " " : "") + String.format(Locale.ROOT, "%02d:%02d", m / 60, m % 60);
     }
 
     /** Un dia por su nombre; con numero si es de la semana que viene en adelante. */
@@ -55,6 +55,12 @@ public class Widget extends AppWidgetProvider {
         Turnos.Shift s = t.on(d);
         while (s != null && s.free && free.size() < 10) { free.add(name(d, today)); d = d.plusDays(1); s = t.on(d); }
         String what = s == null ? "" : (s.service.isEmpty() ? "Ruta " + s.route + ", previsto" : s.service) + (hour(t, s).isEmpty() ? "" : ", " + hour(t, s));
+        // Empieza la noche antes del dia que pone el cuadrante: se dice cuando sale de verdad.
+        if (s != null && t.before(s)) {
+            LocalDate out = d.minusDays(1);
+            int m = t.minute(s);
+            return (out.equals(today) ? "Esta noche" : "Vuelves el " + name(out, today) + " por la noche") + ": " + s.service + String.format(Locale.ROOT, ", %02d:%02d", m / 60, m % 60);
+        }
         if (freeToday) return s == null ? "" : "Vuelves " + (free.isEmpty() ? "mañana" : "el " + name(d, today)) + ": " + what;
         if (free.isEmpty()) return s == null ? "" : "Mañana: " + what;
         return free.size() == 1 ? "Mañana libras" : free.size() > 3 ? "Libras hasta el " + free.get(free.size() - 1) : "Libras " + join(free);
