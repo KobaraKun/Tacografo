@@ -27,13 +27,14 @@ def caja(x, y, w, h, r, color, ancho=None):
     return f'<RoundRectangle x="{n(x)}" y="{n(y)}" width="{n(w)}" height="{n(h)}" cornerRadiusX="{n(r)}" cornerRadiusY="{n(r)}"><Fill color="{color}"/>{t}</RoundRectangle>'
 def punto(a, r): return 227 + r * math.sin(math.radians(a)), 227 - r * math.cos(math.radians(a))
 def raya(a, r1, r2, color, g): return linea(*punto(a, r1), *punto(a, r2), color, g)
-def texto(x, base, talla, que, color='#FFFFFF', letra='media', w=300, ali='CENTER', extra='', mayus=False):
+def texto(x, base, talla, que, color='#FFFFFF', letra='media', w=300, ali='CENTER', extra='', mayus=False, borde=None):
     """base: linea de base; las letras van ajustadas para que el centro de la linea sea el de las cifras."""
     izq = x - w / 2 if ali == 'CENTER' else x if ali == 'START' else x - w
     alto = talla * 1.3; arriba = base - talla * .3555 - alto / 2
     exprs = que if isinstance(que, tuple) else None
     dentro = f'<Template>{q(exprs[0])}' + ''.join(f'<Parameter expression="{q(p)}"/>' for p in exprs[1:]) + '</Template>' if exprs else q(que)
     if mayus: dentro = f'<Upper>{dentro}</Upper>'
+    if borde: dentro = f'<Outline color="{borde}" width="3.0">{dentro}</Outline>'
     return (f'<PartText x="{e(izq)}" y="{e(arriba)}" width="{e(w)}" height="{e(alto)}">{extra}<Text align="{ali}" ellipsis="FALSE" maxLines="1">'
             f'<Font family="{letra}" size="{e(talla)}" color="{color}">{dentro}</Font></Text></PartText>')
 TEXTO, TITULO = ('%s', '[COMPLICATION.TEXT]'), ('%s', '[COMPLICATION.TITLE]')
@@ -96,7 +97,7 @@ COLORES = [('Coral', O), ('Verde', R), ('Azul', B), ('Amarillo', W), ('Naranja',
 FONDOS = [('Negro', '#000000'), ('Grafito', '#1C2127'), ('Azul noche', '#0B1A33'), ('Bosque', '#0C2418'), ('Vino', '#2A0D16'), ('Morado', '#1D1233'), ('Café', '#241910')]
 def color(): return f'<ColorConfiguration id="color" displayName="{res("op_color", "Color")}" defaultValue="0">' + ''.join(f'<ColorOption id="{i}" displayName="{res(f"color_{i}", t)}" colors="{c} {"#FFFFFF" if c == "#FFFFFF" else c}"/>' for i, (t, c) in enumerate(COLORES)) + '</ColorConfiguration>'
 def fondo(): return f'<ColorConfiguration id="fondo" displayName="{res("op_fondo", "Fondo")}" defaultValue="0">' + ''.join(f'<ColorOption id="{i}" displayName="{res(f"fondo_{i}", t)}" colors="{c}"/>' for i, (t, c) in enumerate(FONDOS)) + '</ColorConfiguration>'
-ICONOS = {'letra': ['ico_letra_%d' % i for i in range(6)], 'agujas': ['ico_agujas_%d' % i for i in range(4)], 'numeros': ['ico_numeros_%d' % i for i in range(3)], 'aguja': ['ico_pasos', 'ico_pila', 'ico_pulso', 'ico_crono'], 'tam': ['ico_tam_0', 'ico_tam_1']}
+ICONOS = {'letra': ['ico_letra_%d' % i for i in range(6)], 'agujas': ['ico_agujas_%d' % i for i in range(4)], 'numeros': ['ico_numeros_%d' % i for i in range(3)], 'aguja': ['ico_pasos', 'ico_pila', 'ico_pulso', 'ico_crono', 'ico_reloj'], 'tam': ['ico_tam_0', 'ico_tam_1']}
 def opciones(id_, nombre, casos, defecto=0): # sin dibujo, el editor del movil enseña circulos vacios
     return f'<ListConfiguration id="{id_}" displayName="{res("op_" + id_, nombre)}" defaultValue="{defecto}">' + ''.join(f'<ListOption id="{i}" displayName="{res(f"{id_}_{i}", t)}" screenReaderText="{id_}_{i}" icon="{ICONOS[id_][i]}"/>' for i, t in enumerate(casos)) + '</ListConfiguration>'
 def interruptor(id_, nombre, si_=True): return f'<BooleanConfiguration id="{id_}" displayName="{res("op_" + id_, nombre)}" defaultValue="{"TRUE" if si_ else "FALSE"}"/>'
@@ -183,7 +184,7 @@ def bajo(id_, nombre, x, y, sistema, vacio=None):
     d = si([('[COMPLICATION.MONOCHROMATIC_IMAGE] != null', grupo(icono(m, 13, 24, C1) + cifra)), ('[COMPLICATION.TITLE] != null', grupo(texto(m, 20, 16, TITULO, C1, w=w) + cifra))], grupo(texto(m, 32, 22, TEXTO, w=w)))
     tipos = {'SHORT_TEXT': d, 'RANGED_VALUE': d, 'MONOCHROMATIC_IMAGE': icono(m, h / 2, 36, C1), 'SMALL_IMAGE': f'<PartImage x="{e(m - 21)}" y="{e(h / 2 - 21)}" width="{e(42)}" height="{e(42)}"><Image resource="[COMPLICATION.SMALL_IMAGE]"/></PartImage>'}
     if vacio: tipos['EMPTY'] = vacio(m, cifra)
-    return hueco(id_, nombre, cuadro(0, 0, w, h), tipos, None, sistema, x - m, y, w, h, extra=amb(0)).replace(' EMPTY EMPTY"', ' EMPTY"')
+    return hueco(id_, nombre, cuadro(0, 0, w, h), tipos, None, sistema, x - m, y, w, h, extra=amb(150)).replace(' EMPTY EMPTY"', ' EMPTY"')
 def tiempo(m, _):
     """El tiempo que da el reloj; en ese hueco se puede poner cualquier otra cosa."""
     es = lambda *l: ' || '.join(f'[WEATHER.CONDITION] == {i}' for i in l)
@@ -216,16 +217,31 @@ def diario():
             si([('[COMPLICATION.TITLE] != null', grupo(texto(227, 267, 16, TITULO, DIM, 'texto', 84)))], grupo(dibuja(bola(227, 227, 1, '#12161A'))))
         # Tapa la de serie, que siempre esta debajo: si la funcion no da datos, no se queda la esfera vacia.
         tapa = dibuja(bola(227, 227, 208, '#000000')) + dibuja(bola(227, 227, 208, '[CONFIGURATION.fondo.0]'), amb(0))
-        return tapa + funcion(f'(({v} - {ini}) / ({fin} - {ini}))', numeros, centro, chicas=True)
+        return tapa + fecha + funcion(f'(({v} - {ini}) / ({fin} - {ini}))', numeros, centro, chicas=True)
+    fecha = hora(227, 347, 68, w=240) + texto(227, 374, 19, FECHA, DIM, w=200, mayus=True)
+    def reloj():
+        """Dos agujas: la corta, las horas de 0 a 12; la larga, los minutos, que van en pequeño en las rayas grises."""
+        marcas = dibuja(''.join(raya(a(i / 12), 182, 164 if i % 2 == 0 else 173, '#FFFFFF' if i % 2 == 0 else '#7B858F', 4 if i % 2 == 0 else 2) for i in range(13)))
+        cifras = ''.join(texto(punto(a(i / 12), 144)[0], punto(a(i / 12), 144)[1] + 8, 24, str(i), letra='normal', w=60, borde='#000000') if i % 2 == 0 else
+                         texto(punto(a(i / 12), 159)[0], punto(a(i / 12), 159)[1] + 5.5, 16, str(i * 5), '#9AA4AE', w=50, borde='#000000') for i in range(13))
+        palo = lambda gira, img, col: f'<PartImage x="{e(215)}" y="{e(46)}" width="{e(24)}" height="{e(181)}" pivotX="0.5" pivotY="1.0" tintColor="{col}"><Transform target="angle" value="{q(gira)}"/><Image resource="{img}"/></PartImage>'
+        agujas_ = palo('-125 + 250 * [MINUTE] / 60', 'aguja_larga', '#FFFFFF') + palo('-125 + 250 * ([HOUR_0_11] + [MINUTE] / 60) / 12', 'aguja_corta', C0)
+        dia = dibuja(bola(227, 227, 57, '#2B333B') + bola(227, 227, 54, '#12161A')) + texto(227, 203, 15, ('%s', '[DAY_OF_WEEK_S]'), C0, 'normal', 80, mayus=True) + texto(227, 241, 42, ('%s', '[DAY]'), letra='normal', w=90) + texto(227, 263, 15, ('%s', '[MONTH_S]'), DIM, w=80, mayus=True)
+        pasos = fijo(227, 314, 30, 'pasos', C0) + texto(227, 359, 38, ('%s', '[STEP_COUNT]'), letra='normal', w=170)
+        abajo = grupo(f'<BooleanConfiguration id="reposo"><BooleanOption id="TRUE">{grupo(pasos, amb(150))}</BooleanOption><BooleanOption id="FALSE">{grupo(pasos, amb(0))}</BooleanOption></BooleanConfiguration>')
+        return grupo(dibuja(arco(196, -125, 125, '#3A4650', 20, cap='BUTT'), amb(0)) + marcas + agujas_ + cifras + dia + abajo)
     propia = lista('aguja', [
-        funcion('[STEP_COUNT] / 10000', ['0', '2', '4', '6', '8', '10'], medio('pasos', ('%s', '[STEP_COUNT]'), 'pasos')),
-        funcion('[BATTERY_PERCENT] / 100', ['0', '20', '40', '60', '80', '100'], medio('pila', ('%s %%', '[BATTERY_PERCENT]'), 'batería'), (-125, a(.15)), chicas=True),
-        funcion('(round([HEART_RATE]) - 40) / 150', ['40', '70', '100', '130', '160', '190'], medio('pulso', ('%s', 'round([HEART_RATE])'), 'pulso'), (a(.8), 125), largo=True),
-        funcion('[SECOND] / 60', ['0', '12', '24', '36', '48', '60'], medio('crono', ('%s', '[SECOND]'), 'segundos'), quieto=False)])
+        fecha + funcion('[STEP_COUNT] / 10000', ['0', '2', '4', '6', '8', '10'], medio('pasos', ('%s', '[STEP_COUNT]'), 'pasos')),
+        fecha + funcion('[BATTERY_PERCENT] / 100', ['0', '20', '40', '60', '80', '100'], medio('pila', ('%s %%', '[BATTERY_PERCENT]'), 'batería'), (-125, a(.15)), chicas=True),
+        fecha + funcion('(round([HEART_RATE]) - 40) / 150', ['40', '70', '100', '130', '160', '190'], medio('pulso', ('%s', 'round([HEART_RATE])'), 'pulso'), (a(.8), 125), largo=True),
+        fecha + funcion('[SECOND] / 60', ['0', '12', '24', '36', '48', '60'], medio('crono', ('%s', '[SECOND]'), 'segundos'), quieto=False),
+        reloj()])
+    # Un hueco no puede ir dentro de una opcion: para esconderlos en reposo se tapan de negro.
+    negro = dibuja(f'<Rectangle x="{n(100)}" y="{n(379)}" width="{n(254)}" height="{n(75)}"><Fill color="#000000"/></Rectangle>', '<Variant mode="AMBIENT" target="alpha" value="255"/>', attr='alpha="0"')
+    tapados = grupo(f'<BooleanConfiguration id="reposo"><BooleanOption id="FALSE">{grupo(negro)}</BooleanOption></BooleanConfiguration>')
     principal = hueco(3, 'Aguja', TODO, {'RANGED_VALUE': dato(V, MIN, MAX), 'GOAL_PROGRESS': dato('[COMPLICATION.GOAL_PROGRESS_VALUE]', '0', '[COMPLICATION.GOAL_PROGRESS_TARGET_VALUE]')}, None, NADA)
-    return color() + fondo() + LETRA() + opciones('aguja', 'Aguja sin función', ['Pasos', 'Batería', 'Pulso', 'Segundos']) + TAM() + interruptor('arco', 'Arco de color'), FONDO + propia + principal + \
-        hora(227, 347, 68, w=240) + texto(227, 374, 19, FECHA, DIM, w=200, mayus=True) + \
-        bajo(0, 'Dato izquierda', 153, 381, PULSO) + bajo(1, 'Dato centro', 227, 390, NADA, tiempo) + bajo(2, 'Dato derecha', 301, 381, PILA)
+    return color() + fondo() + LETRA() + opciones('aguja', 'Qué marca la aguja', ['Pasos', 'Batería', 'Pulso', 'Segundos', 'Horas y minutos']) + TAM() + interruptor('arco', 'Arco de color') + interruptor('reposo', 'Funciones en reposo'), FONDO + propia + principal + \
+        bajo(0, 'Dato izquierda', 153, 381, PULSO) + bajo(1, 'Dato centro', 227, 390, NADA, tiempo) + bajo(2, 'Dato derecha', 301, 381, PILA) + tapados
 
 ESFERAS = [('disco', 'Disco', disco, 'DIGITAL'), ('gigante', 'Gigante', gigante, 'DIGITAL'), ('agujas', 'Agujas', agujas, 'ANALOG'), ('cuadro', 'Cuadro', cuadro_camion, 'DIGITAL'), ('aros', 'Aros', aros, 'DIGITAL'), ('digital', 'Digital', digital, 'DIGITAL'), ('diario', 'Diario', diario, 'DIGITAL')]
 
@@ -293,6 +309,10 @@ def iconos_png():
         i, d = lienzo(); d.arc([14, 14, 178, 178], 145, 395, fill='#7B858F', width=8)
         t = math.radians(35); x, y = 96 + largo * math.sin(t), 96 - largo * math.cos(t); u, v = 9 * math.cos(t), 9 * math.sin(t)
         d.polygon([(96 - u, 96 - v), (x - u / 4, y - v / 4), (x + u / 4, y + v / 4), (96 + u, 96 + v)], fill='white'); d.ellipse([80, 80, 112, 112], fill='white'); pon(i, f'ico_tam_{k}')
+    i, d = lienzo(); d.arc([14, 14, 178, 178], 145, 395, fill='#7B858F', width=8)
+    for gr, largo, g_, col in ((-28, 78, 6, 'white'), (48, 50, 9, '#FF7A59')):
+        t = math.radians(gr); x, y = 96 + largo * math.sin(t), 96 - largo * math.cos(t); u, v = g_ * math.cos(t), g_ * math.sin(t); d.polygon([(96 - u, 96 - v), (x - u / 4, y - v / 4), (x + u / 4, y + v / 4), (96 + u, 96 + v)], fill=col)
+    d.ellipse([82, 82, 110, 110], fill='white'); pon(i, 'ico_reloj')
     for k, hs in enumerate(((12, 3, 6, 9), range(1, 13), ())):
         i, d = lienzo(); fu = ImageFont.truetype(f'{R}/font/normal.ttf', 44 if k == 0 else 25)
         for h in hs: x, y = 96 + 62 * math.sin(math.radians(h * 30)), 96 - 62 * math.cos(math.radians(h * 30)); d.text((x, y), str(h), font=fu, fill='white', anchor='mm')

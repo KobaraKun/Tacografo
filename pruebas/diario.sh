@@ -9,13 +9,11 @@ i=o.index('slotId="3"'); j=o.index('</ComplicationSlot>',i); hueco=o[i:j]
 def g(n,h,resto=lambda x:x): open(f'/tmp/{n}.xml','w').write(resto(o[:i]+h+o[j:]))
 def prov(h,p,t='RANGED_VALUE'): return h.replace('defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"',f'defaultSystemProvider="{p}" defaultSystemProviderType="{t}"')
 V,M='[COMPLICATION.RANGED_VALUE_VALUE]','[COMPLICATION.RANGED_VALUE_MAX]'
-G=lambda x:x.replace('displayName="op_tam" defaultValue="0"','displayName="op_tam" defaultValue="1"')
-g('bat',prov(hueco,'WATCH_BATTERY')); g('batg',prov(hueco,'WATCH_BATTERY'),G); g('pas',prov(hueco,'STEP_COUNT'))
-g('grande',hueco,lambda x:G(x).replace('[STEP_COUNT]','4100'))
+F=lambda x:x.replace('displayName="op_aguja" defaultValue="0"','displayName="op_aguja" defaultValue="4"').replace('[HOUR_0_11]','6').replace('[MINUTE]','23').replace('[STEP_COUNT]','6832')
+O=lambda x:x.replace('displayName="op_reposo" defaultValue="TRUE"','displayName="op_reposo" defaultValue="FALSE"')
+g('rel',hueco,F); g('reloff',hueco,lambda x:O(F(x))); g('relbat',prov(hueco,'WATCH_BATTERY'),F); g('pas',hueco,lambda x:x.replace('[STEP_COUNT]','6832')); g('pasoff',hueco,lambda x:O(x.replace('[STEP_COUNT]','6832')))
+g('rel2',hueco,lambda x:x.replace('displayName="op_aguja" defaultValue="0"','displayName="op_aguja" defaultValue="4"').replace('[HOUR_0_11]','3').replace('[MINUTE]','45').replace('displayName="op_color" defaultValue="0"','displayName="op_color" defaultValue="2"').replace('displayName="op_fondo" defaultValue="0"','displayName="op_fondo" defaultValue="4"'))
 P
-for n in bat batg pas grande; do cp /tmp/$n.xml $X; hace $n; done
+for n in rel reloff relbat pas pasoff rel2; do cp /tmp/$n.xml $X; hace $n; done
 cp /tmp/orig.xml $X
 
-# el velocimetro del tacografo, con la bateria en la aguja solo para verla
-Y=esferas/src/cuadro/res/raw/watchface.xml; cp $Y /tmp/oc.xml
-for k in 0 1; do sed "s/primaryProvider=\"es.tacografo.descansos\/es.tacografo.descansos.Seguida\" primaryProviderType=\"RANGED_VALUE\" defaultSystemProvider=\"EMPTY\" defaultSystemProviderType=\"EMPTY\"/defaultSystemProvider=\"WATCH_BATTERY\" defaultSystemProviderType=\"RANGED_VALUE\"/; s/\(displayName=\"op_tam\" defaultValue=\"\)0/\1$k/" /tmp/oc.xml > $Y; gradle -q :esferas:assembleCuadroDebug; cp esferas/build/outputs/apk/cuadro/debug/*.apk /tmp/v/c$k.apk; done; cp /tmp/oc.xml $Y
