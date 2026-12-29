@@ -3,21 +3,6 @@ Success
 
 Foto del cuadrante
   bien: foto en el móvil
-Starting: Intent { act=android.intent.action.SEND dat=content://media/... typ=image/jpeg flg=0x1 cmp=es.tacografo.descansos/.CuadranteActivity (has extras) }
-Status: ok
-LaunchState: COLD
-Activity: es.tacografo.descansos/.CuadranteActivity
-TotalTime: 2153
-WaitTime: 2180
-Complete
-
-cansos: 	at android.content.ContentResolver.openTypedAssetFileDescriptor(ContentResolver.java:1981)
-01-11 10:00:35.998  5227  5444 W Descansos: 	at android.graphics.ImageDecoder$ContentResolverSource.createImageDecoder(ImageDecoder.java:283)
-01-11 10:00:35.998  5227  5444 W Descansos: 	at android.graphics.ImageDecoder.decodeBitmapImpl(ImageDecoder.java:1981)
-01-11 10:00:35.998  5227  5444 W Descansos: 	at android.graphics.ImageDecoder.decodeBitmap(ImageDecoder.java:1973)
-01-11 10:00:35.998  5227  5444 W Descansos: 	at es.tacografo.descansos.Lector.open(Lector.java:93)
-01-11 10:00:35.998  5227  5444 W Descansos: 	at es.tacografo.descansos.Lector.lambda$read$1(Lector.java:36)
-01-11 10:00:35.998  5227  5444 W Descansos: 	at es.tacografo.descansos.Lector$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
-01-11 10:00:35.998  5227  5444 W Descansos: 	at java.lang.Thread.run(Thread.java:1012)
+  bien: selector de fotos
 
 FALLO en dos semanas: 
