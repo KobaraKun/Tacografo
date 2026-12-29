@@ -106,7 +106,7 @@ public class MainActivity extends Activity {
 
     private void refresh() {
         long now = System.currentTimeMillis();
-        Engine.Status s = Engine.compute(Store.load(this), now, ZoneId.systemDefault(), Store.settled(this, false));
+        Engine.Status s = Store.status(this, Store.load(this), now, false);
         String key = now / Engine.MIN + Store.stamp(this);
         if (!key.equals(planned)) { planned = key; plan = Store.plan(this, Store.load(this), s, now, false); }
         s.van = Store.van(this, s, now, false) == 1;

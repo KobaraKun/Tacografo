@@ -152,9 +152,17 @@ final class Store {
         return e == null || e.van == 1 && (s.act == Engine.DRIVE || s.act == Engine.AVAIL) && !s.empty ? 0 : e.van;
     }
 
+    /** Los descansos largos que dejara el cuadrante; en pruebas, ninguno. */
+    static List<long[]> ahead(Context c, boolean trial) { return trial ? new ArrayList<>() : Engine.ahead(prefs(c).getString("salidas", "")); }
+
+    /** El estado con todo lo que se sabe: compensados y cuadrante. */
+    static Engine.Status status(Context c, List<Engine.Ev> l, long now, boolean trial) {
+        return Engine.compute(l, now, java.time.ZoneId.systemDefault(), settled(c, trial), ahead(c, trial));
+    }
+
     static Engine.Plan plan(Context c, List<Engine.Ev> l, Engine.Status s, long now, boolean trial) {
         Exit e = next(c, s, now, trial);
-        return e == null || e.untimed ? null : Engine.plan(l, s, e.at, now, java.time.ZoneId.systemDefault(), s.act == Engine.REST && quiet(c, s.actStart, trial));
+        return e == null || e.untimed ? null : Engine.plan(l, s, e.at, now, java.time.ZoneId.systemDefault(), s.act == Engine.REST && quiet(c, s.actStart, trial), ahead(c, trial));
     }
 
     static String nextName(Context c, Engine.Status s, long now, boolean trial) {

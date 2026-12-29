@@ -84,6 +84,21 @@ def texto_en_pantalla(t, vueltas=9):
     return False
 
 
+def pestana(t):
+    """Una de las cuatro pantallas de la barra de abajo."""
+    for _ in range(4):
+        for _, d, b in nodos():
+            if d == 'Ir a ' + t: sh(f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}'); time.sleep(1); return
+        time.sleep(1)
+    foto('fallo'); raise SystemExit(f'No encuentro la pestaña {t}')
+
+
+def semana(t, captura=None):
+    pestana('Semana'); ok = texto_en_pantalla(t)
+    if captura: foto(captura)
+    pestana('Hoy'); return ok
+
+
 def suena(): return 'ServiceRecord' in sh(f'dumpsys activity services {P} | grep "Ring}}"')
 
 
@@ -108,12 +123,13 @@ def parar():
 
 
 def salta(*b):
-    subir()
+    pestana('Hoy'); subir()
     for x in b:
         toca(x, False); parar()
 
 
-def actividad(a): subir(); toca(a); parar()
+CORTO = {'Conducción': 'Conducir', 'Otros trabajos': 'Trabajo'}
+def actividad(a): pestana('Hoy'); subir(); toca(CORTO.get(a, a)); parar()
 
 
 def ajustes(seg, cada, veces):
@@ -124,7 +140,7 @@ def ajustes(seg, cada, veces):
     sh(f'am start -W -n {P}/.MainActivity'); time.sleep(4)
 
 
-def vaciar(): toca('Borrar todo y empezar de cero'); toca('Borrar', False); subir()
+def vaciar(): pestana('Más'); toca('Borrar todo y empezar de cero'); toca('Borrar', False); time.sleep(1); subir()
 
 
 adb('uninstall', P)
@@ -137,14 +153,14 @@ ajustes(60, 0, 1)  # larga, para que siempre la pare el guion y no se acabe sola
 def cuentas():
     global d
     print('Modo prueba')
-    toca('Modo prueba'); toca('Entrar', False)
+    pestana('Más'); foto('0-mas'); toca('Modo prueba'); toca('Entrar', False)
     comprueba('tira del modo prueba', texto_en_pantalla('MODO PRUEBA', 1))
 
     print('Pasarse de las 4:30')
     actividad('Conducción'); salta('+4 h')
     d = anillo(); comprueba('faltan 30 min', re.search(r'Pausa de 45 min: 0:(29|30)$', d), d)
     salta('+15 min', '+15 min'); d = anillo(); comprueba('limite pasado', re.search(r'45 min: -0:0', d), d)
-    salta('+15 min'); comprueba('sale la infraccion', texto_en_pantalla('^1  ›$')); foto('1-limite')
+    salta('+15 min'); foto('1-limite'); comprueba('sale la infraccion', semana('^1  ›$', '1b-semana'))
     actividad('Descanso'); salta('+15 min', '+15 min', '+15 min'); d = anillo(); comprueba('pausa de 45', d.startswith('Pausa hecha'), d)
     actividad('Conducción'); d = anillo(); comprueba('tras 4:45 manda el limite de 9 h', re.search(r'Límite de 9 h de conducción: 4:1[345]$', d), d)
 
@@ -164,33 +180,33 @@ def cuentas():
     comprueba('si acabara ahora', texto_en_pantalla('^Si acabaras ahora: ')); foto('3d-salida')
     print('Semanal reducido y compensacion')
     vaciar(); actividad('Conducción'); salta('+1 h'); actividad('Descanso'); salta(*['+4 h'] * 7, '+1 h', '+1 h')
-    comprueba('avisa de lo que deberas', texto_en_pantalla('Si sales ahora es reducido: deberás (15:00|14:59)'))
-    actividad('Otros trabajos'); comprueba('pide 60 h', texto_en_pantalla('^60:00 h$')); comprueba('debe 15 h', texto_en_pantalla('15:00 h que debes'))
-    comprueba('jornada en la lista', texto_en_pantalla('^Jornada de hoy$')); comprueba('semanal en la lista', texto_en_pantalla('^Descanso semanal reducido$')); foto('3b-jornadas')
-    comprueba('toca normal', texto_en_pantalla('Tiene que ser normal')); foto('3-semanal')
+    comprueba('avisa de lo que deberas', semana('Si sales ahora es reducido: deberás (15:00|14:59)'))
+    actividad('Otros trabajos'); comprueba('pide 60 h', semana('^60:00 h$')); comprueba('debe 15 h', semana('15:00 h que debes'))
+    comprueba('jornada en la lista', semana('^Jornada de hoy$')); comprueba('semanal en la lista', semana('^Descanso semanal reducido$')); foto('3b-jornadas')
+    comprueba('toca normal', semana('Tiene que ser normal', '3-semanal'))
     actividad('Descanso'); salta(*['+4 h'] * 15); d = anillo(); comprueba('semanal completo', 'semanal completo' in d, d)
-    comprueba('nada pendiente', texto_en_pantalla('no debes nada'))
-    actividad('Otros trabajos'); comprueba('vuelve a 45 h', texto_en_pantalla('^45:00 h$')); comprueba('puede ser reducido', texto_en_pantalla('O reducido desde 24 h'))
+    comprueba('nada pendiente', semana('no debes nada'))
+    actividad('Otros trabajos'); comprueba('vuelve a 45 h', semana('^45:00 h$')); comprueba('puede ser reducido', semana('O reducido desde 24 h'))
     subir(); toca('Salir'); comprueba('datos reales intactos', texto_en_pantalla('^Empecemos$', 1))
 
 
 def avisos():
     print('Revision con el movil bloqueado')
     ajustes(0, 1, 3)
-    toca('Revisar que los avisos funcionan'); toca('Probar con el móvil bloqueado')
+    pestana('Más'); toca('Comprobar que los avisos funcionan'); toca('Probar con el móvil bloqueado')
     sh('input keyevent SLEEP'); time.sleep(26)
     comprueba('suena bloqueado', suena()); foto('4-bloqueado')
     comprueba('pantalla completa', boton())
     desliza(150); comprueba('deslizar poco no la para', suena()); foto('4b-tras-poco'); desliza(430, 40); comprueba('deslizar la para, aunque sea muy rapido', not suena())
     sh('input keyevent WAKEUP; wm dismiss-keyguard'); time.sleep(1)
     sh('cmd statusbar collapse'); time.sleep(2)
-    if not busca('Llegó a su hora'): sh(f'am start -W -n {P}/.MainActivity'); time.sleep(2); toca('Revisar que los avisos funcionan')
+    if not busca('Llegó a su hora'): sh(f'am start -W -n {P}/.MainActivity'); time.sleep(2); pestana('Más'); toca('Comprobar que los avisos funcionan')
     comprueba('resultado puntual', texto_en_pantalla('Puntual|Con [2-5] s')); comprueba('resultado sonido', texto_en_pantalla('La app lo ha puesto a sonar'))
     comprueba('resultado pantalla', texto_en_pantalla('Ha salido')); foto('5-revision')
     sh('input keyevent BACK'); time.sleep(1)
 
     print('Posponer y parar')
-    actividad('Otros trabajos'); toca('Probar el tacógrafo por Bluetooth'); comprueba('prueba del tacógrafo', texto_en_pantalla('^Solo lee')); foto('5b-tacografo')
+    actividad('Otros trabajos'); pestana('Más'); toca('Conectar por Bluetooth'); comprueba('prueba del tacógrafo', texto_en_pantalla('^Solo lee')); foto('5b-tacografo')
     toca('Buscar tacógrafo'); time.sleep(3)
     for t in ('Allow', 'Allow'):
         if busca(t): toca(t, False)
@@ -200,7 +216,7 @@ def avisos():
         time.sleep(3)
     foto('5d-sin-tacografo'); comprueba('lo dice', texto_en_pantalla('^No ha funcionado$|^Buscar tacógrafo$')); sh('input keyevent BACK'); time.sleep(1)
     actividad('Conducción'); time.sleep(1)
-    toca('Ajustes de la alarma'); toca('Probar', False); time.sleep(8); foto('6-sonando')
+    pestana('Más'); toca('Alarma'); toca('Probar', False); time.sleep(8); foto('6-sonando')
     comprueba('hasta que la pare', suena()); toca('Posponer 1 min', False); time.sleep(1)
     if suena(): sh('cmd statusbar expand-notifications'); time.sleep(2); foto('posponer'); falla('posponer', 'sigue sonando')
     comprueba('pospuesta', 'REPETIR' in sh('dumpsys alarm')); time.sleep(62)
@@ -239,7 +255,7 @@ def turnos():
     adb('push', 'pruebas/cuadrante-a.jpg', '/sdcard/Pictures/cuadrante.jpg')
     sh('content call --method scan_volume --uri content://media --arg external_primary'); time.sleep(3)
     comprueba('foto en el móvil', '_id=' in sh('content query --uri content://media/external/images/media --projection _id'))
-    sh(f'am start -W -n {P}/.CuadranteActivity'); time.sleep(3); toca('Leer una foto', False)
+    sh(f'am start -W -n {P}/.MainActivity'); time.sleep(4); pestana('Turnos'); time.sleep(2); foto('7-turnos'); toca('Leer una foto', False)
     for x in 'Adrian': sh(f'input text {x}'); time.sleep(.6)
     comprueba('nombre escrito', any(x == 'Adrian' for x, _, _ in nodos())); sh('input keyevent KEYCODE_BACK'); time.sleep(1); toca('Guardar', False); time.sleep(5); foto('7a-elegir')
     f = [b for t, d, b in nodos() if d.startswith('Photo taken') or t == 'cuadrante.jpg']; comprueba('selector de fotos', f, [n[:2] for n in nodos()])
@@ -266,8 +282,8 @@ def turnos():
     b = dia[0]; sh(f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}'); time.sleep(2); foto('9b-dia')
     comprueba('sale el de siempre', any(x == 'JKL' for x, _, _ in nodos())); toca('+', False); toca('+', False); toca('+', False); comprueba('horas extra', busca('1 h 30 min'))
     toca('Escribe lo que quieras', False); sh('input text rueda'); time.sleep(1); foto('9c-nota'); sh('input keyevent KEYCODE_BACK'); time.sleep(1); toca('Guardar', False)
-    toca('Ver el mes entero'); comprueba('mes', texto_en_pantalla('^Enero 2027$')); foto('9d-mes'); comprueba('suma del mes', texto_en_pantalla('^1 h 30 min$'))
-    dia = [d for _, d, _ in nodos() if d.startswith('martes 12 de enero')]; subir(); toca('›', False); comprueba('mes siguiente', busca('Febrero 2027')); toca('Ver por semanas')
+    toca('Mes'); comprueba('mes', texto_en_pantalla('^Enero 2027$')); foto('9d-mes'); comprueba('suma del mes', texto_en_pantalla('^1 h 30 min$'))
+    dia = [d for _, d, _ in nodos() if d.startswith('martes 12 de enero')]; subir(); toca('›', False); comprueba('mes siguiente', busca('Febrero 2027')); toca('Semanas')
 
     print('Widget')
     toca('Poner el widget en la pantalla de inicio'); time.sleep(2); foto('10-pedir'); toca('Add to home screen', False); time.sleep(2)
@@ -277,12 +293,12 @@ def turnos():
     print('Proxima salida')
     jornada(4); comprueba('pregunta al empezar', busca('¿Qué llevas hoy?')); foto('10b-pregunta'); vehiculo('xyz', 'Es furgón')
     comprueba('la de mañana, sola', texto_en_pantalla('^Próxima salida · Ruta 1$') and texto_en_pantalla('^mar 06:00$')); subir(); foto('11-lunes')
-    comprueba('día de furgón', texto_en_pantalla('^XYZ · Furgón$')); t = [x for x, _, _ in nodos()]; comprueba('sin conducción', 'Conducción' not in t and 'Trabajo y furgón' in t, t)
-    toca('Cambiar'); foto('11a-lista'); toca('Un camión, sin apuntar cuál'); comprueba('cambia a camión', texto_en_pantalla('^Camión$')); comprueba('vuelve conducción', texto_en_pantalla('^Conducción$')); subir(); foto('11b-camion')
-    toca('Cambiar'); toca('XYZ', False); comprueba('y vuelve a furgón', texto_en_pantalla('^XYZ · Furgón$')); comprueba('jornada con sus letras', texto_en_pantalla('^XYZ$')); foto('11c-lista')
+    comprueba('día de furgón', texto_en_pantalla('^XYZ · Furgón$')); t = [x for x, _, _ in nodos()]; comprueba('sin conducción', 'Conducir' not in t and 'Trabajo y furgón' in t, t)
+    toca('Cambiar'); foto('11a-lista'); toca('Un camión, sin apuntar cuál'); comprueba('cambia a camión', texto_en_pantalla('^Camión$')); comprueba('vuelve conducción', texto_en_pantalla('^Conducir$')); subir(); foto('11b-camion')
+    toca('Cambiar'); toca('XYZ', False); comprueba('y vuelve a furgón', texto_en_pantalla('^XYZ · Furgón$')); comprueba('jornada con sus letras', semana('^XYZ$', '11c-lista'))
     sh(f'am force-stop {P}; am start -W -n {P}/.MainActivity'); time.sleep(5); comprueba('no pregunta dos veces', not busca('¿Qué llevas hoy?'))
     fecha('011315002027'); jornada(9, camion='1234 BCD'); comprueba('la tarjeta ya lo sabe', not busca('¿Qué llevas hoy?') and texto_en_pantalla('^BCD 1234 · Camión$')); comprueba('salta los libres', texto_en_pantalla('^jueves y viernes$')); comprueba('semanal completo', texto_en_pantalla('63:00 de descanso|62:59 de descanso')); subir(); foto('12-miercoles')
-    comprueba('matrícula', texto_en_pantalla('^BCD$')); foto('12b-matricula')
+    comprueba('matrícula', semana('^BCD$', '12b-matricula'))
     fecha('011615002027'); jornada(9, noche=True); comprueba('sale el de siempre al preguntar', busca('¿Qué llevas hoy?')); foto('12c-siempre'); toca('JKL', False); comprueba('sale la noche anterior', texto_en_pantalla('^sáb 23:30$')); subir(); foto('13a-noche'); sh('input keyevent KEYCODE_HOME'); time.sleep(3); foto('13b-widget-noche')
     comprueba('widget, esta noche', any(x.startswith('Esta noche: Faro Completo') for x, _, _ in nodos()))
     fecha('011715002027'); jornada(9); comprueba('pregunta otro día', busca('¿Qué llevas hoy?')); sh('input keyevent KEYCODE_BACK'); time.sleep(1); comprueba('sin cuadrante', texto_en_pantalla('^Falta el cuadrante de esa semana')); subir(); foto('13-previsto')

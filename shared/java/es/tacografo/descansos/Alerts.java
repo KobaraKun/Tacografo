@@ -233,7 +233,7 @@ public class Alerts extends BroadcastReceiver {
 
     static void schedule(Context c) {
         long now = System.currentTimeMillis();
-        Engine.Status s = Engine.compute(Store.real(c), now, ZoneId.systemDefault(), Store.settled(c, false));
+        Engine.Status s = Store.status(c, Store.real(c), now, false);
         if (!s.empty) Engine.planMarks(s, Store.plan(c, Store.real(c), s, now, false), Store.nextName(c, s, now, false));
         s.van = Store.van(c, s, now, false) == 1;
         showNow(c, s);

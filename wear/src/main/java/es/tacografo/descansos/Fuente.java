@@ -31,7 +31,7 @@ abstract class Fuente extends ComplicationDataSourceService {
     @Override public final void onComplicationRequest(ComplicationRequest r, ComplicationRequestListener l) {
         long now = System.currentTimeMillis();
         ComplicationData d = make(r.getComplicationType(),
-                Engine.compute(Store.real(this), now, ZoneId.systemDefault(), Store.settled(this, false)), now);
+                Store.status(this, Store.real(this), now, false), now);
         try { l.onComplicationData(d); } catch (RemoteException ignored) { } // la esfera ya no esta: volvera a pedirla
     }
 

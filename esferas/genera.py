@@ -196,7 +196,7 @@ def diario():
     """El velocimetro para cualquier dia, sin tacografo: la aguja marca lo que se elija."""
     a = lambda v: -125 + 250 * v
     rayas = dibuja(''.join(raya(a(i / 10), 182, 164 if i % 2 == 0 else 172, '#FFFFFF' if i % 2 == 0 else '#7B858F', 4 if i % 2 == 0 else 2) for i in range(11)))
-    # En reposo, en negro: con demasiados puntos encendidos el reloj apaga uno de cada dos y se ve rayado.
+    # En reposo el centro va en negro: menos puntos encendidos, menos gasto.
     cubo = dibuja(bola(227, 227, 57, '#000000')) + dibuja(bola(227, 227, 57, '#2B333B') + bola(227, 227, 54, '#12161A'), amb(0))
     def funcion(parte, numeros, centro, rojo=None, quieto=True, largo=False, chicas=False):
         # Los extremos van un poco hacia dentro para dejar sitio a la hora; la aguja se queda corta y no tapa los numeros.
