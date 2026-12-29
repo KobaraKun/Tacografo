@@ -28,6 +28,8 @@ public class MainActivity extends Activity {
     private final LinearLayout[] buttons = new LinearLayout[4];
     private Pager pager;
     private Caras faces;
+    private Engine.Plan plan;
+    private String planned = ""; // el plan solo cambia con el minuto o los datos
     private FrameLayout menu;
     private long turned;
     private final Runnable tick = new Runnable() {
@@ -93,7 +95,9 @@ public class MainActivity extends Activity {
     private void refresh() {
         long now = System.currentTimeMillis();
         Engine.Status s = Engine.compute(Store.load(this), now, ZoneId.systemDefault(), Store.settled(this, false));
-        for (PageView p : pages) p.set(s, now);
+        String key = now / Engine.MIN + Store.stamp(this);
+        if (!key.equals(planned)) { planned = key; plan = Store.plan(this, Store.load(this), s, now, false); }
+        for (PageView p : pages) p.set(s, plan, now);
         faces.refresh();
         for (int i = 0; i < 4; i++) {
             boolean on = !s.empty && s.act == i;
