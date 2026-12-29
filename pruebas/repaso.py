@@ -88,8 +88,8 @@ def boton():
         if d == 'Parar la alarma': return (b[0] + b[2]) // 2, (b[1] + b[3]) // 2
 
 
-def desliza(px):
-    x, y = boton(); sh(f'input swipe {x} {y} {x + px} {y - px // 4} 350'); time.sleep(1.5)
+def desliza(px, ms=350):
+    x, y = boton(); sh(f'input swipe {x} {y} {x + px} {y - px // 4} {ms}'); time.sleep(1.5)
 
 
 def parar():
@@ -177,7 +177,7 @@ def avisos():
     sh('input keyevent SLEEP'); time.sleep(26)
     comprueba('suena bloqueado', suena()); foto('4-bloqueado')
     comprueba('pantalla completa', boton())
-    desliza(150); comprueba('deslizar poco no la para', suena()); foto('4b-tras-poco'); desliza(430); comprueba('deslizar la para', not suena())
+    desliza(150); comprueba('deslizar poco no la para', suena()); foto('4b-tras-poco'); desliza(430, 40); comprueba('deslizar la para, aunque sea muy rapido', not suena())
     sh('input keyevent WAKEUP; wm dismiss-keyguard'); time.sleep(1)
     sh('cmd statusbar collapse'); time.sleep(2)
     if not busca('Llegó a su hora'): sh(f'am start -W -n {P}/.MainActivity'); time.sleep(2); toca('Revisar que los avisos funcionan')
@@ -200,8 +200,7 @@ def avisos():
     comprueba('hasta que la pare', suena()); toca('Posponer 1 min', False); time.sleep(1)
     if suena(): sh('cmd statusbar expand-notifications'); time.sleep(2); foto('posponer'); falla('posponer', 'sigue sonando')
     comprueba('pospuesta', 'REPETIR' in sh('dumpsys alarm')); time.sleep(62)
-    comprueba('vuelve a sonar', suena()); x, y = boton() or falla('boton', 'no se ve') or (0, 0); sh(f'input swipe {x} {y} {x + 430} {y} 40'); time.sleep(1.5)
-    comprueba('parada con un gesto muy rapido', not suena()); time.sleep(1)
+    comprueba('vuelve a sonar', suena()); comprueba('parada', parar()); time.sleep(1)
     comprueba('no se repite', 'tag=*walarm*:es.tacografo.descansos.REPETIR' not in sh('dumpsys alarm | grep -B1 -A3 "Alarm{.*es.tacografo"'))
 
     print('Botones de la notificacion y cambio de actividad')
