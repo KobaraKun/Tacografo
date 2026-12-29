@@ -67,7 +67,7 @@ final class Gauge {
         d.setTint(col);
         d.setBounds(Math.round(dx + 202 * k), Math.round(202 * k), Math.round(dx + 252 * k), Math.round(252 * k));
         d.draw(g);
-        text(s.complete ? "Completo" : Engine.hm(s.mainAt - now, s.goal), 227, watch ? 352 : 358, watch ? 84 : 92, 236, WHITE, true);
+        text(s.complete ? "Completo" : Engine.hm(s.mainAt - now, s.goal), 227, watch ? 352 : 358, watch ? 84 : 92, 196, WHITE, true);
         text(s.mainLabel, 227, watch ? 384 : 393, watch ? 25 : 24, watch ? 300 : 400, WHITE, true);
         text((s.complete ? "desde las " : s.goal ? "a las " : "antes de las ") + Engine.clock(s.mainAt), 227, watch ? 411 : 421, watch ? 23 : 22, watch ? 215 : 400, DIM, false);
     }

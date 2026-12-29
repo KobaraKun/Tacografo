@@ -28,7 +28,7 @@ final class Nav {
             v.setImageResource(ICONS[i]);
             c.addView(v, new LinearLayout.LayoutParams(Math.round(25 * d), Math.round(25 * d)));
             TextView t = new TextView(a);
-            t.setText(NAMES[i]); t.setTextSize(13); t.setTypeface(Typeface.DEFAULT_BOLD); t.setMaxLines(1);
+            t.setText(NAMES[i]); t.setTextSize(13); t.setTypeface(Typeface.DEFAULT_BOLD); t.setMaxLines(1); t.setGravity(Gravity.CENTER);
             t.setPadding(0, Math.round(3 * d), 0, 0);
             c.addView(t);
             c.setContentDescription("Ir a " + NAMES[i]);

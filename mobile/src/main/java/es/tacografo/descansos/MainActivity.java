@@ -477,7 +477,8 @@ public class MainActivity extends Activity {
             LinearLayout.LayoutParams tp = lp(-1, dp(21), 0);
             tp.topMargin = dp(4);
             c.addView(t, tp);
-            e.setVisibility(View.GONE);
+            e.setGravity(Gravity.CENTER);
+            e.setVisibility(View.INVISIBLE); // guarda su sitio: que los nombres no salten al cambiar
             c.addView(e);
             c.setBackground(box(CARD));
             c.setContentDescription(Engine.NAMES[type]);
@@ -627,7 +628,7 @@ public class MainActivity extends Activity {
         for (int i = 0; i < 4; i++) {
             paint(buttons[i], i, s.act == i);
             TextView e = (TextView) buttons[i].getChildAt(2);
-            e.setVisibility(s.act == i ? View.VISIBLE : View.GONE);
+            e.setVisibility(s.act == i ? View.VISIBLE : View.INVISIBLE);
             e.setText(Engine.hm(s.elapsed, false));
             if (two[i] != null) paint(two[i], i, s.act == i);
         }

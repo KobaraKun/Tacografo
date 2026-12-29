@@ -374,7 +374,7 @@ public class CuadranteActivity extends Activity {
         c.setGravity(Gravity.CENTER_HORIZONTAL);
         c.setPadding(dp(1), dp(5), dp(1), dp(5));
         c.setMinimumHeight(dp(64));
-        GradientDrawable g = box(free ? GREEN & 0xFFFFFF | (sure ? 0x55000000 : 0x2A000000) : sure ? ITEM : CARD, 10);
+        GradientDrawable g = box(free ? GREEN & 0xFFFFFF | (sure ? 0x55000000 : 0x2A000000) : sure ? 0xFF262D35 : 0xFF1C2228, 10);
         if (d.equals(today)) g.setStroke(dp(2), LINK);
         c.setBackground(g);
         c.addView(small(d.getDayOfMonth() + (x != null && !x.note.isEmpty() ? " •" : ""), 15, free ? GREEN : sure ? WHITE : DIM, true));
