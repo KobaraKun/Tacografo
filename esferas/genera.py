@@ -157,8 +157,10 @@ def aros():
     temas = [('Clásico', (O, W, B)), ('Fuego', ('#FF5252', '#FF9F2E', '#FFD54A')), ('Mar', ('#3FE0D0', '#4AA8FF', '#7C8CFF')), ('Campo', ('#C6F04A', '#4CD08A', '#2FA58A')), ('Neón', ('#FF4FD8', '#8A6BFF', '#35E0FF')), ('Un color', ('#FFFFFF', '#C3CAD2', '#8A949E'))]
     cfg = f'<ColorConfiguration id="aros" displayName="{res("op_aros", "Color de los aros")}" defaultValue="0">' + ''.join(f'<ColorOption id="{i}" displayName="{res(f"aros_{i}", t)}" colors="{" ".join(c)}"/>' for i, (t, c) in enumerate(temas)) + '</ColorConfiguration>'
     c = lambda i: f'[CONFIGURATION.aros.{i}]'
-    return cfg + fondo() + LETRA(), FONDO + \
-        hueco(0, 'Aro de fuera', TODO, {'RANGED_VALUE': aro(204, c(0), 256, TITULO)}, ('Esfera', 'RANGED_VALUE'), NADA) + \
+    fuera = lambda col: grupo(aro(204, col, 256, TITULO))
+    verde = grupo(f'<BooleanConfiguration id="verde"><BooleanOption id="TRUE">{si([(f"{MAX} == 1003", fuera(R))], fuera(c(0)))}</BooleanOption><BooleanOption id="FALSE">{fuera(c(0))}</BooleanOption></BooleanConfiguration>')
+    return cfg + fondo() + LETRA() + interruptor('verde', 'Descanso en verde'), FONDO + \
+        hueco(0, 'Aro de fuera', TODO, {'RANGED_VALUE': verde}, ('Esfera', 'RANGED_VALUE'), NADA) + \
         hueco(1, 'Aro del medio', TODO, {'RANGED_VALUE': aro(174, c(1), 281, TITULO)}, ('Hoy', 'RANGED_VALUE'), NADA) + \
         hueco(2, 'Aro de dentro', TODO, {'RANGED_VALUE': aro(144, c(2), 306, TITULO)}, ('Semana', 'RANGED_VALUE'), NADA) + \
         texto(227, 160, 18, FECHA, DIM, w=170, mayus=True) + hora(227, 222, 66, w=230)
@@ -226,7 +228,8 @@ def manecillas_png(carpeta):
 def aguja_png(carpeta):
     from PIL import Image, ImageDraw
     os.makedirs(carpeta, exist_ok=True); F = 8; i = Image.new('L', (24 * F, 180 * F)); d = ImageDraw.Draw(i)
-    d.polygon([(6 * F, 180 * F), (10.4 * F, 3 * F), (13.6 * F, 3 * F), (18 * F, 180 * F)], fill=255); a = i.resize((48, 360), Image.LANCZOS)
+    # Corta: acaba antes de los numeros y no tapa ninguno
+    d.polygon([(5 * F, 180 * F), (9.6 * F, 60 * F), (14.4 * F, 60 * F), (19 * F, 180 * F)], fill=255); d.ellipse([9.6 * F, 57.6 * F, 14.4 * F, 62.4 * F], fill=255); a = i.resize((48, 360), Image.LANCZOS)
     b = Image.new('RGBA', a.size, (255, 255, 255, 0)); b.putalpha(a); b.save(f'{carpeta}/aguja_cuadro.png')
 
 def diario_png(carpeta):
