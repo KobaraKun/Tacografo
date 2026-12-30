@@ -263,6 +263,8 @@ public class Alerts extends BroadcastReceiver {
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
+    private static final String[] SHORT = {"Conducir", "Trabajo", "Dispon.", "Descanso"};
+
     /** Lo mismo que en la notificacion, para el hueco de la Now Bar: «Pausa antes de las 12:02». */
     private static String brief(Engine.Status s) {
         String t = s.mainLabel.replace("Empezar descanso de ", "Descanso de ").replace("Empezar descanso", "Descanso").replace("Pausa de 45 min", "Pausa").replace("Pausa de 30 min", "Pausa de 30").replace(" de conducción", "");
@@ -287,18 +289,17 @@ public class Alerts extends BroadcastReceiver {
                         + (s.complete ? " desde las " : s.over ? " · era a las " : s.goal || s.mainLabel.startsWith("Límite") ? " a las " : " antes de las ")
                         + Engine.clock(s.mainAt))
                 .setOngoing(true).setOnlyAlertOnce(true).setDeleteIntent(self(c, GONE, 21, -1));
-        // En la Now Bar solo mientras haya algo que contar.
-        if (s.mainAt > System.currentTimeMillis() && Live.dress(c, b, s, System.currentTimeMillis())) b.setContentText(brief(s));
         long total = s.mainAt - s.mainFrom, done = System.currentTimeMillis() - s.mainFrom;
         b.setProgress(1000, total <= 0 ? 1000 : (int) Math.max(0, Math.min(1000, done * 1000 / total)), false);
+        // En la Now Bar solo mientras haya algo que contar. Ahi los botones son estrechos.
+        boolean live = s.mainAt > System.currentTimeMillis() && Live.dress(c, b, s, System.currentTimeMillis());
+        if (live) b.setContentText(brief(s)).setVisibility(Notification.VISIBILITY_PUBLIC);
         for (int type : new int[]{Engine.DRIVE, Engine.REST, Engine.WORK, Engine.AVAIL})
             if (type != s.act && !(s.van && (type == Engine.DRIVE || type == Engine.AVAIL))) b.addAction(new Notification.Action.Builder(Icon.createWithResource(c, ICONS[type]),
-                    s.van && type == Engine.WORK ? "Trabajo y furgón" : Engine.NAMES[type], self(c, SWITCH, 10 + type, type)).build());
+                    s.van && type == Engine.WORK ? "Trabajo y furgón" : live ? SHORT[type] : Engine.NAMES[type], self(c, SWITCH, 10 + type, type)).build());
         if (s.mainAt > System.currentTimeMillis())
             b.setWhen(s.mainAt).setShowWhen(true).setUsesChronometer(true).setChronometerCountDown(true);
-        Notification nn = icon(c, b, Store.real(c), System.currentTimeMillis()).build();
-        try { android.util.Log.w("Descansos", "apta " + nn.getClass().getMethod("hasPromotableCharacteristics").invoke(nn) + " " + nn.extras.getBoolean("android.ongoingActivityNoti.automation")); } catch (Exception e) { android.util.Log.w("Descansos", "sin metodo"); }
-        manager(c).notify(ID_NOW, nn);
+        manager(c).notify(ID_NOW, icon(c, b, Store.real(c), System.currentTimeMillis()).build());
     }
 
     static NotificationManager manager(Context c) {

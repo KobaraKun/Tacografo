@@ -87,6 +87,14 @@ public class Widget extends AppWidgetProvider {
         return views(c, w > 0 ? w : 350, h > 0 ? h : 190);
     }
 
+    /** El mismo color, mas intenso y oscuro, para que las letras se lean encima. */
+    private static int deep(int color) {
+        float[] v = new float[3];
+        android.graphics.Color.colorToHSV(color, v);
+        v[1] = Math.min(1, v[1] * 1.5f); v[2] = .52f;
+        return android.graphics.Color.HSVToColor(v);
+    }
+
     /** Medidas en dp. Arriba, hoy; debajo, las semanas del cuadrante que quepan y, si sobra sitio, la hora de cada dia. Si no cabe ni una entera, se va quitando lo menos importante. */
     private static RemoteViews views(Context c, float wide, float high) {
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget_turnos);
@@ -104,7 +112,7 @@ public class Widget extends AppWidgetProvider {
         // El fondo, del color del turno de hoy: el mismo que tiene en la pantalla Turnos.
         int color = s == null ? 0 : s.free ? Marca.ink(s.mark()) : s.service.isEmpty() ? 0 : CuadranteActivity.tint(t, s.service);
         v.setViewVisibility(R.id.brillo, color == 0 ? View.GONE : View.VISIBLE);
-        if (color != 0) v.setInt(R.id.brillo, "setColorFilter", color);
+        if (color != 0) v.setInt(R.id.brillo, "setColorFilter", deep(color));
         v.setTextViewText(R.id.hora, s == null ? "" : hour(t, s));
         String next = t.days.isEmpty() ? FamiliaActivity.on(c) ? "Abre el archivo que te manden" : "Toca para leer la foto" : after(t, today, s != null && s.free);
         boolean more = !next.isEmpty() && (room >= row + 5 || t.days.isEmpty()), head = true;
