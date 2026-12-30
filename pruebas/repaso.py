@@ -285,6 +285,13 @@ def turnos():
     toca('Mes'); comprueba('mes', texto_en_pantalla('^Enero 2027$')); foto('9d-mes'); comprueba('suma del mes', texto_en_pantalla('^1 h 30 min$'))
     dia = [d for _, d, _ in nodos() if d.startswith('martes 12 de enero')]; subir(); toca('›', False); comprueba('mes siguiente', busca('Febrero 2027')); toca('Semanas')
 
+    print('Hoja para casa')
+    toca('Hoja para casa'); foto('20-hoja'); comprueba('semanas de la hoja', busca('Del 11 al 17 ene') and not any(x.startswith('Saldrá sin hora') for x, _, _ in nodos())); toca('Enviar', False); time.sleep(4); foto('20b-enviar')
+    with open('capturas/20c-hoja.png', 'wb') as f: subprocess.run(['adb', 'exec-out', f'run-as {P} cat cache/hoja/Turnos.png'], stdout=f, timeout=40)
+    comprueba('imagen de la hoja', open('capturas/20c-hoja.png', 'rb').read(4) == b'\x89PNG' and os.path.getsize('capturas/20c-hoja.png') > 50000)
+    sh('input keyevent KEYCODE_BACK'); time.sleep(2); toca('Hoja para casa'); toca('Imprimir', False); time.sleep(8); foto('20d-imprimir')
+    comprueba('pantalla de imprimir', 'printspooler' in sh('dumpsys activity activities | grep -i resumed')); sh('input keyevent KEYCODE_BACK'); time.sleep(2); comprueba('y vuelve a la app', busca('Hoja para casa'))
+
     print('Widget')
     toca('Poner el widget en la pantalla de inicio'); time.sleep(2); foto('10-pedir'); toca('Add to home screen', False); time.sleep(2)
     sh('input keyevent KEYCODE_HOME'); time.sleep(4); foto('10-widget'); comprueba('widget puesto', any(x == 'Hoy, lunes' for x, _, _ in nodos()))

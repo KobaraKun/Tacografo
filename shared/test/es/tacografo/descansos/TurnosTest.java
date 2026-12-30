@@ -76,6 +76,11 @@ public class TurnosTest {
         eq("sale esta noche", w.work(false, tue.atTime(21, 30)), 1); eq("sin cuadrante", new Turnos().work(false, mon.atTime(9, 0)), -1);
         eq("cuando mirar", w.change(mon.atTime(9, 0)) + " " + w.change(tue.atTime(9, 0)) + " " + w.change(tue.atTime(22, 0)), "2027-01-05T00:00 2027-01-05T21:30 2027-01-06T00:00");
         eq("semanas del cuadrante", w.sure(mon) + " " + w.sure(mon.plusDays(7)) + " " + w.sure(mon.minusDays(7)), "true false false");
+        // La hoja para casa: la semana del 4, la del 11 y, tras un hueco, la del 25, que no entra.
+        Turnos h = Turnos.parse(w.days() + "2027-01-11|1|0|-1|Lago|-1\n2027-01-12|1|0|-1|Lago|-1\n2027-01-25|1|0|-1|Faro|-1\n", w.services());
+        eq("semanas de la hoja", h.sheet(tue) + "" + h.sheet(LocalDate.of(2027, 1, 1)) + h.sheet(LocalDate.of(2027, 2, 9)), "[2027-01-04, 2027-01-11][2027-01-04, 2027-01-11][]");
+        eq("sin hora en la hoja", h.noHour(h.sheet(tue), tue) + "" + h.noHour(h.sheet(tue), LocalDate.of(2027, 1, 13)), "[Lago][]");
+        eq("noche de antes", h.eve(h.on(tue.plusDays(1))) + "|" + h.eve(h.on(mon)) + "|" + h.eve(h.on(tue)), "martes noche||");
         System.out.println(n + " comprobaciones correctas");
     }
 }

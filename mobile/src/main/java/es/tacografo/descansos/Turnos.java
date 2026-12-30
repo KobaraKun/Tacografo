@@ -113,6 +113,29 @@ final class Turnos {
     /** Esa semana ya esta en el cuadrante, no solo supuesta. */
     boolean sure(LocalDate monday) { LocalDate d = days.ceilingKey(monday); return d != null && d.isBefore(monday.plusDays(7)); }
 
+    /** Las semanas seguidas del cuadrante desde esta, o desde la siguiente si esta no esta; como mucho cinco. */
+    List<LocalDate> sheet(LocalDate today) {
+        List<LocalDate> r = new ArrayList<>();
+        LocalDate m = monday(today);
+        if (!sure(m)) m = m.plusWeeks(1);
+        for (; r.size() < 5 && sure(m); m = m.plusWeeks(1)) r.add(m);
+        return r;
+    }
+
+    /** Los servicios de esas semanas que aun no tienen hora, sin contar los dias que ya han pasado. */
+    List<String> noHour(List<LocalDate> weeks, LocalDate today) {
+        List<String> r = new ArrayList<>();
+        for (LocalDate m : weeks) for (Shift s : days.subMap(m, m.plusWeeks(1)).values())
+            if (!s.date.isBefore(today) && !s.free && minute(s) < 0 && !r.contains(s.title())) r.add(s.title());
+        return r;
+    }
+
+    /** «domingo noche» si se sale el dia de antes; vacio si no. */
+    String eve(Shift s) {
+        if (s.free || !before(s)) return "";
+        return s.date.minusDays(1).getDayOfWeek().getDisplayName(java.time.format.TextStyle.FULL, new java.util.Locale("es")) + (minute(s) >= 20 * 60 ? " noche" : " tarde");
+    }
+
     int minute(Shift s) {
         if (s.free) return -1;
         if (s.minute >= 0) return s.minute;
