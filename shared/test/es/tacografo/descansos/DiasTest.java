@@ -74,6 +74,20 @@ public class DiasTest {
         eq("libre con camion no toca nada", t.drive(m.plusDays(5), false), false); eq("libre con furgon", t.drive(m.plusDays(5), true) && t.van(t.on(m.plusDays(5))), true); eq("no pide hora", t.missingHours(m.plusDays(5)), false);
         Turnos none = new Turnos(); eq("sin cuadrante", none.drive(m, true) && none.van(none.on(m)), true);
         eq("corto", Dias.brief("Mar"), "Mar"); eq("primera", Dias.brief("1ª Hospital y Faro"), "1ª Hosp."); eq("con guiones", Dias.brief("Sta-Pontedeume-Mar"), "Sta-Pon."); eq("dos palabras", Dias.brief("Pequeños Mar"), "P. Mar"); eq("una larga", Dias.brief("Pontedeume"), "Pontede.");
+        // Volcar turnos de otra app.
+        Turnos o = Turnos.parse("2027-01-04|3|0|430|1ª Faro y Molino|-1\n2027-01-05|3|1|-1||-1\n2027-01-07|3|0|-1|Mar|-1\n", "420|-1|1ª Faro y Molino|\n480|-1|Mar||\n");
+        Dias mine = Dias.parse("2027-01-04||30|ya escrita\n", "", java.util.Arrays.asList(new Card.Vehicle(ms(m.atTime(7, 0)), ms(m.atTime(15, 0)), "1234BCD")), o, Z);
+        Volcado v = Volcado.read("\uFEFFDescansos turnos 1\r\nvehiculo|1234 BCD|camion\r\nvehiculo|5678FGH|furgon\r\ndia|2027-01-03|2|0|1º Faro y Molino|5678 FGH|60|\r\n"
+                + "dia|2027-01-04|3|0|1ª Faro y Molino|5678 FGH|90|otra\r\ndia|2027-01-05|3|0|Lago|1234 BCD|0|\r\ndia|2027-01-07|3|1|||0|\r\ndia|2027-01-08|3|1|||0|\r\nroto|x\r\ndia|mal\r\n");
+        eq("lee", v.days.size() + " " + v.plates() + " " + v.extra(), "5 3 150");
+        v.pour(o, mine, m.plusDays(2));
+        LocalDate m0 = m.minusDays(1);
+        eq("dia nuevo, mismo servicio", o.on(m0).service + mine.known(m0) + mine.days.get(m0).extra + mine.van(m0, o) + o.van(o.on(m0)), "1ª Faro y Molino5678 FGH60truetrue");
+        eq("la tarjeta y lo escrito mandan", mine.known(m) + mine.days.get(m).extra + mine.days.get(m).note + o.minute(o.on(m)), "1234 BCD30ya escrita430");
+        eq("lo pasado, como en el archivo", o.on(m.plusDays(1)).service + mine.known(m.plusDays(1)), "Lago1234 BCD");
+        eq("lo que viene, el cuadrante", o.on(m.plusDays(3)).free, false); eq("y se rellena lo que falta", o.on(m.plusDays(4)).free, true);
+        String once = o.days() + mine.days() + mine.own(); v.pour(o, mine, m.plusDays(2)); eq("dos veces, igual", o.days() + mine.days() + mine.own(), once);
+        eq("otro archivo", Volcado.read("hola"), null);
         System.out.println("DiasTest: " + n + " comprobaciones");
     }
 }

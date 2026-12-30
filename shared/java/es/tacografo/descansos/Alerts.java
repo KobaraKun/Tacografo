@@ -77,7 +77,13 @@ public class Alerts extends BroadcastReceiver {
         // Si el usuario quita la notificacion, no vuelve hasta que cambie de actividad, llegue un aviso o reinicie.
         if (Intent.ACTION_BOOT_COMPLETED.equals(i.getAction())) Store.prefs(c).edit().remove("quitada").commit();
         if (GONE.equals(i.getAction())) Store.prefs(c).edit().putLong("quitada", Store.version(c)).apply();
-        if (Intent.ACTION_MY_PACKAGE_REPLACED.equals(i.getAction())) manager(c).cancel(ID_UPDATE);
+        if (Intent.ACTION_MY_PACKAGE_REPLACED.equals(i.getAction())) {
+            manager(c).cancel(ID_UPDATE);
+            // El instalador del movil puede quitar este permiso: se dice en el momento, no cuando haga falta la alarma.
+            if (Build.VERSION.SDK_INT >= 34 && !c.getPackageManager().hasSystemFeature("android.hardware.type.watch") && !manager(c).canUseFullScreenIntent())
+                update(c, "Falta el permiso de la alarma", "Toca para que se vea con el móvil bloqueado",
+                        new Intent(android.provider.Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, android.net.Uri.parse("package:" + c.getPackageName())));
+        }
         Update.plan(c);
         schedule(c); // tambien tras reiniciar, actualizar o cambiar la hora
     }

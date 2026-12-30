@@ -108,6 +108,12 @@ final class Dias {
         own.put(plate, van ? VAN : TRUCK);
     }
 
+    /** Esta en la lista, aunque el conductor lo haya quitado. */
+    boolean has(String plate) {
+        for (String k : own.keySet()) if (same(k, plate)) return true;
+        return fromCard(plate);
+    }
+
     boolean fromCard(String plate) {
         for (String x : card.values()) if (same(x, plate)) return true;
         return false;
