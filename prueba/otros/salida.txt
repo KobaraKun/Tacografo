@@ -2,6 +2,10 @@ Performing Streamed Install
 Success
 
 Marcar dias
+  bien: la hora puesta a mano pasa al turno
+  (el Android virtual se ha atascado)
+  bien: dice que es solo ese día
+  bien: y vuelve a la de siempre
   bien: cinco días
   bien: vacaciones en el mes
   bien: la cuenta
@@ -21,4 +25,4 @@ Copia de seguridad
   bien: se hace sola si la última es vieja
   bien: y ofrece mandarla fuera
   bien: sin cierres
-REPASO CORRECTO: 18 comprobaciones
+REPASO CORRECTO: 21 comprobaciones
