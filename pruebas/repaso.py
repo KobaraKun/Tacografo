@@ -291,6 +291,8 @@ def turnos():
     comprueba('imagen de la hoja', open('capturas/20c-hoja.png', 'rb').read(4) == b'\x89PNG' and os.path.getsize('capturas/20c-hoja.png') > 50000)
     sh('input keyevent KEYCODE_BACK'); time.sleep(2); toca('Hoja para casa'); toca('Imprimir', False); time.sleep(8); foto('20d-imprimir')
     comprueba('pantalla de imprimir', 'printspooler' in sh('dumpsys activity activities | grep -i resumed')); sh('input keyevent KEYCODE_BACK'); time.sleep(2); comprueba('y vuelve a la app', busca('Hoja para casa'))
+    toca('Hoja para casa'); toca('Abrir PDF', False); time.sleep(6); foto('20e-pdf'); comprueba('hoja en PDF', sh(f'run-as {P} sh -c "head -c 5 cache/hoja/*.pdf"').startswith('%PDF'))
+    sh(f'am force-stop com.google.android.apps.docs; am start -W -n {P}/.MainActivity'); time.sleep(4); pestana('Turnos'); toca('Hoja para casa'); sh('input keyevent KEYCODE_BACK'); time.sleep(1)
 
     print('Widget')
     toca('Poner el widget en la pantalla de inicio'); time.sleep(2); foto('10-pedir'); toca('Add to home screen', False); time.sleep(2)
@@ -372,23 +374,25 @@ def familia():
     subir(); comprueba('al cambiar un turno, lo recuerda', texto_en_pantalla('^Tus turnos han cambiado', 2)); subir(); foto('32b-recuerda')
     open('/tmp/f.txt', 'w').write(x.replace('\r', '')); adb('push', '/tmp/f.txt', '/sdcard/Download/turnos-ana.txt'); open('/tmp/g.txt', 'w').write('una lista cualquiera'); adb('push', '/tmp/g.txt', '/sdcard/Download/otra-cosa.txt')
     sh('content call --method scan_volume --uri content://media --arg external_primary'); time.sleep(3)
-    ids = dict((n, i) for i, n in re.findall(r'_id=(\d+), _display_name=([^\s,]+)', sh('content query --uri content://media/external/file --projection _id:_display_name')))
-    abre = lambda n, a='': (print(sh(f"am start -W -a android.intent.action.VIEW -d content://media/external/file/{ids[n]} -t text/plain --grant-read-uri-permission {a}")), time.sleep(5))
-    suyo = f'-n {P}/.FamiliaActivity'
-    abre('turnos-ana.txt', suyo); comprueba('en el móvil de quien lo manda solo se enseña', texto_en_pantalla('^Así lo verá quien lo reciba', 1)); subir(); foto('33-muestra'); toca('Volver'); time.sleep(1)
+    def abre(n, captura='35-abrir'):
+        """Desde los archivos del móvil, que es como lo abre WhatsApp: con permiso solo para ese."""
+        sh('input keyevent KEYCODE_HOME; am force-stop com.google.android.documentsui; am force-stop com.android.documentsui; am start -W -a android.intent.action.VIEW_DOWNLOADS'); time.sleep(5); foto(captura); toca(n, False); time.sleep(3); foto(captura + 'b')
+        if busca('Descansos'): toca('Descansos', False)
+        if busca('Just once'): toca('Just once', False)
+        time.sleep(4)
+    abre('turnos-ana.txt'); comprueba('en el móvil de quien lo manda solo se enseña', texto_en_pantalla('^Así lo verá quien lo reciba', 1)); subir(); foto('33-muestra'); toca('Volver'); time.sleep(1)
     sh(f'am force-stop {P}; am start -W -n {P}/.MainActivity'); time.sleep(4); comprueba('y no cambia nada', busca('Más'))
 
     print('En el móvil de la familia')
     mete(''); foto('34-empezar'); toca('Solo quiero ver los turnos de otra persona'); time.sleep(2); foto('34b-vacio'); comprueba('dice cómo se hace', texto_en_pantalla('^Aún no tienes ninguno', 1))
-    abre('turnos-ana.txt'); foto('35-abrir-con'); toca('Descansos', False) if busca('Descansos') else None
-    if busca('Just once'): toca('Just once', False)
+    abre('turnos-ana.txt', '35c-abrir')
     time.sleep(3); sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); subir(); foto('36-turnos'); comprueba('se abre solo para ver', texto_en_pantalla('^Turnos de Ana$', 1) and not busca('Más'))
     comprueba('hoy', busca('2ª Molino y Hosp. Montaña') and busca('09:30')); comprueba('mes entero', texto_en_pantalla('^Enero 2027$')); comprueba('la noche de antes', any('sáb 23:30' in x for x, _, _ in nodos()) or texto_en_pantalla('^sáb 23:30$')); foto('36b-turnos')
     b = [b for _, d, b in nodos() if d.startswith('domingo 17 de enero')][0]; sh(f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}'); time.sleep(2); foto('36c-dia'); comprueba('un día', any('por la noche, a las 23:30' in x for x, _, _ in nodos())); toca('Vale', False)
     toca('Poner el widget en la pantalla de inicio'); time.sleep(2); toca('Add to home screen', False); time.sleep(2); sh('input keyevent KEYCODE_HOME'); time.sleep(4); foto('37-widget'); comprueba('widget de la familia', busca('2ª Molino y Hosp. Montaña'))
     toca('Hoy, lunes', False); time.sleep(4); comprueba('el widget abre los turnos', busca('Turnos de Ana'))
-    open('/tmp/f.txt', 'w').write(x.replace('\r', '').replace('dia|2027-01-11|0|-1|2ª Molino y Hosp. Montaña', 'dia|2027-01-11|1|-1|')); adb('push', '/tmp/f.txt', '/sdcard/Download/turnos-ana.txt'); abre('turnos-ana.txt', suyo); subir(); foto('38-cambiado'); comprueba('se pone al día', busca('Libre'))
-    abre('otra-cosa.txt', suyo); comprueba('otro archivo no estropea nada', busca('Turnos de Ana'))
+    open('/tmp/f.txt', 'w').write(x.replace('\r', '').replace('dia|2027-01-11|0|-1|2ª Molino y Hosp. Montaña', 'dia|2027-01-11|1|-1|')); adb('push', '/tmp/f.txt', '/sdcard/Download/turnos-ana.txt'); abre('turnos-ana.txt'); subir(); foto('38-cambiado'); comprueba('se pone al día', busca('Libre'))
+    abre('otra-cosa.txt'); comprueba('otro archivo no estropea nada', busca('Turnos de Ana'))
     sh(f'am broadcast -n {P}/.Alerts -a android.intent.action.MY_PACKAGE_REPLACED'); time.sleep(3); comprueba('sin avisos', 'pkg=' + P not in sh('dumpsys notification --noredact | grep NotificationRecord'))
     toca('Usar Descansos para mis jornadas'); foto('39-cambiar'); toca('Cambiar', False); time.sleep(4); comprueba('vuelve la app entera', busca('Empecemos'))
 

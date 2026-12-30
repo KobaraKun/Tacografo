@@ -321,11 +321,16 @@ public class CuadranteActivity extends Activity {
         }), lp(0, -2, 1));
         LinearLayout.LayoutParams p = lp(0, -2, 1);
         p.setMarginStart(dp(9));
-        r.addView(button("Enviar foto", false, () -> {
+        r.addView(button("Abrir PDF", false, () -> {
             q.dismiss();
-            try { h.send(this); } catch (java.io.IOException | RuntimeException e) { toast("No se ha podido preparar la hoja"); }
+            try { h.open(this); } catch (android.content.ActivityNotFoundException e) { toast("No hay ninguna app para abrir PDF en este móvil"); }
+            catch (java.io.IOException | RuntimeException e) { toast("No se ha podido preparar la hoja"); }
         }), p);
         l.addView(r, gap(16));
+        l.addView(button("Enviar foto", false, () -> {
+            q.dismiss();
+            try { h.send(this); } catch (java.io.IOException | RuntimeException e) { toast("No se ha podido preparar la hoja"); }
+        }), gap(9));
         l.addView(text("O a su móvil, si tiene Descansos. Al abrirlo se le ponen al día.", 15, DIM, false), gap(18));
         l.addView(button("Enviar a su Descansos", false, () -> { q.dismiss(); family(); }), gap(9));
         TextView v = link("Aún no tiene la app: mandarle el enlace", () -> { q.dismiss(); FamiliaActivity.sendApp(this); });
