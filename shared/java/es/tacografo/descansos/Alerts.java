@@ -296,7 +296,9 @@ public class Alerts extends BroadcastReceiver {
                     s.van && type == Engine.WORK ? "Trabajo y furgón" : Engine.NAMES[type], self(c, SWITCH, 10 + type, type)).build());
         if (s.mainAt > System.currentTimeMillis())
             b.setWhen(s.mainAt).setShowWhen(true).setUsesChronometer(true).setChronometerCountDown(true);
-        manager(c).notify(ID_NOW, icon(c, b, Store.real(c), System.currentTimeMillis()).build());
+        Notification nn = icon(c, b, Store.real(c), System.currentTimeMillis()).build();
+        try { android.util.Log.w("Descansos", "apta " + nn.getClass().getMethod("hasPromotableCharacteristics").invoke(nn) + " " + nn.extras.getBoolean("android.ongoingActivityNoti.automation")); } catch (Exception e) { android.util.Log.w("Descansos", "sin metodo"); }
+        manager(c).notify(ID_NOW, nn);
     }
 
     static NotificationManager manager(Context c) {
