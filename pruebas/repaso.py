@@ -409,7 +409,7 @@ def ventanas():
     sh('settings put system font_scale 1.3'); time.sleep(4); sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); pestana('Más'); toca('Cambiar de esfera sola'); foto('v10-esfera-grande'); toca('Listo', False); toca('Información y avisos legales'); foto('v11-info-grande'); cierra(); sh('settings put system font_scale 1.0'); time.sleep(4); sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3)
     pestana('Hoy'); actividad('Otros trabajos'); toca('En equipo'); foto('v12-equipo'); cierra(); toca('Elegir…'); toca('Un camión, sin apuntar cuál', False); time.sleep(1); toca('Elegir…'); toca('+ Añadir una ruta', False); time.sleep(1); foto('v13-ruta'); sh('input text Norte'); time.sleep(1); foto('v14-ruta-escrita'); toca('Guardar', False); foto('v15-rutas'); toca('08:00   Norte', False); time.sleep(1); foto('v16-cambiar-ruta'); cierra(); cierra(); cierra()
     sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); pestana('Semana'); toca('+ Añadir actividad pasada'); foto('v17-actividad'); cierra()
-    toca('Jornada de hoy'); time.sleep(1); toca('Otros trabajos'); foto('v18-corregir'); cierra()
+    toca('Jornada de hoy'); time.sleep(1); toca('Jornada de hoy') if not busca('Otros trabajos') else None; time.sleep(1); toca('Otros trabajos'); foto('v18-corregir'); cierra()
     pestana('Más'); toca('Mis vehículos'); toca('Añadir vehículo'); toca('Las letras o entera', False); [(sh(f'input text {x}'), time.sleep(.6)) for x in 'fgh']; cierra(); toca('Guardar'); toca('FGH'); toca('Quitar de la lista'); foto('v19-quitar'); cierra()
     pestana('Turnos'); toca('Leer una foto'); time.sleep(1); foto('v20-nombre'); cierra(); cierra()
 

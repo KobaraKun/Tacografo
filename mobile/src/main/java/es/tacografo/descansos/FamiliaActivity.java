@@ -86,7 +86,6 @@ public class FamiliaActivity extends Activity {
         page.setPadding(dp(16), dp(14), dp(16), dp(32));
         ScrollView s = new ScrollView(this);
         s.setBackgroundColor(0xFF0F1317);
-        s.setFillViewport(true);
         s.addView(page);
         setContentView(s);
         show();
