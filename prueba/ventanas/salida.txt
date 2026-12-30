@@ -1,29 +1,106 @@
 Performing Streamed Install
 Success
 
-17
- 37.0
+37.0
 
-37
+## primera vez | puesta: False | en directo: False | quitada: False
+## 20 s despues | puesta: True | en directo: True | quitada: False
+## tras refrescar | puesta: True | en directo: True | quitada: False
+## tras abrir | puesta: True | en directo: True | quitada: False
+Performing Streamed Install
+Success
 
-conducir False [] ['Keyboard layout set to English (US', 'Performance is impacted. To disable, check bootloader.']
-pausa True ['flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY|PROMOTED_ONGOING', 'flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY|PROMOTED_ONGOING'] ['Pausa completa a las 21:03', 'Keyboard layout set to English (US', 'Performance is impacted. To disable, check bootloader.']
-trabajo True ['flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY|PROMOTED_ONGOING', 'flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY|PROMOTED_ONGOING'] ['Descanso de 11 h antes de las 05:41', 'Keyboard layout set to English (US', 'Performance is impacted. To disable, check bootloader.']
-largo True ['flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY|PROMOTED_ONGOING', 'flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY|PROMOTED_ONGOING'] ['Descanso diario reducido a las 00:41', 'Keyboard layout set to English (US', 'Performance is impacted. To disable, check bootloader.']
---------- beginning of main
-12-30 20:41:12.417  2560  2560 W Descansos: apta true true
-12-30 20:41:13.397  2560  2560 W Descansos: apta true true
-12-30 20:41:33.805  3568  3568 W Descansos: apta true true
-12-30 20:41:34.405  3568  3568 W Descansos: apta true true
-12-30 20:41:34.565  3568  3568 W Descansos: apta true true
-12-30 20:41:56.483  4416  4416 W Descansos: apta true true
-12-30 20:41:56.809  4416  4416 W Descansos: apta true true
-12-30 20:41:57.656  4416  4416 W Descansos: apta true true
-12-30 20:42:17.270  4817  4817 W Descansos: apta true true
-12-30 20:42:17.861  4817  4817 W Descansos: apta true true
-12-30 20:42:18.615  4817  4817 W Descansos: apta true true
-12-30 20:42:36.700  5017  5017 W Descansos: apta true true
-12-30 20:42:36.879  5017  5017 W Descansos: apta true true
-12-30 20:42:37.432  5017  5017 W Descansos: apta true true
+## tras actualizar | puesta: True | en directo: True | quitada: False
+## tras deslizarla | puesta: True | en directo: True | quitada: False
+## y al abrir la app | puesta: True | en directo: True | quitada: False
+12-30 21:37:23.608   648  1306 V ActivityTaskManager: TaskLaunchParamsModifier: phase=3 task=Task{4166533 #8 type=standard A=10234:es.tacografo.descansos} activity=ActivityRecord{29908280 u0 es.tacografo.descansos/.MainActivity t-1} display-from-task=0 display-id=0 task-display-area-windowing-mode=1 suggested-display-area=DefaultTaskDisplayArea@62523669 inherit-from-task=fullscreen non-freeform-task-display-area display-area=DefaultTaskDisplayArea@62523669 skip-bounds-fullscreen
+12-30 21:37:23.608   648  1306 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=es.tacografo.descansos/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (com.android.shell) (BAL_ALLOW_PERMISSION) result code=2
+12-30 21:37:23.622  1075  1141 V WindowManagerShell: Transition requested (#34): android.os.BinderProxy@f331bbf TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 effectiveUid=10234 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=es.tacografo.descansos/.MainActivity } baseActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.MainActivity} topActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.MainActivity} origActivity=null realActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.MainActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=110122 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@74158a1} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 166 - 0, 0) topActivityInfo=ActivityInfo{ff1328c es.tacografo.descansos.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isInteractive=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 166 - 1440, 3036) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 34 }
+12-30 21:37:23.627  1075  1141 D WindowManagerShell: onActivityRestartAttempt: topActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.MainActivity}, wasVisible=false, displayId=0, pipDisplayLayoutState#displayId=0
+12-30 21:37:23.674   648  1983 I wm_restart_activity: [0,193030631,8,es.tacografo.descansos/.MainActivity]
+12-30 21:37:23.677   648  1983 I wm_set_resumed_activity: [0,es.tacografo.descansos/.MainActivity,realStartActivityLocked - onActivityStateChanged]
+12-30 21:37:23.959   648  1983 D CoreBackPreview: Window{df1b76f u0 Splash Screen es.tacografo.descansos}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6971905, mPriority=0, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-30 21:37:23.959   648  1983 D WindowManager: setClientSurface Surface(name=VRI-Splash Screen es.tacografo.descansos#152)/@0x6d35d5a for df1b76f Splash Screen es.tacografo.descansos
+12-30 21:37:23.971  1075  1200 I Surface : Creating surface for consumer VRI[descansos]#8(BLAST Consumer)8 with slotExpansion=1 for 64 slots
+12-30 21:37:23.971  1075  1200 I viewroot_draw_event: [VRI[descansos]5d28a8e,applyTransactionOnDraw applyImmediately]
+12-30 21:37:24.305  1075  1200 I viewroot_draw_event: [VRI[descansos]5d28a8e,reportDrawFinished seqId=1]
+12-30 21:37:24.333   648   671 V WindowManager: Sent Transition (#34) createdAt=12-30 21:37:23.577 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 effectiveUid=10234 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=es.tacografo.descansos/.MainActivity } baseActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.MainActivity} topActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.MainActivity} origActivity=null realActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.MainActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=110122 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{62a6501 Task{4166533 #8 type=standard A=10234:es.tacografo.descansos}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 166 - 0, 0) topActivityInfo=ActivityInfo{29082fe es.tacografo.descansos.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isInteractive=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 166 - 1440, 3036) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 34 }
+12-30 21:37:24.333   648   671 V WindowManager:         {WCT{RemoteToken{62a6501 Task{4166533 #8 type=standard A=10234:es.tacografo.descansos}}} m=OPEN f=MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=8#114)/@0xb56cc0b sb=Rect(0, 0 - 1440, 3120) eb=Rect(0, 0 - 1440, 3120) epz=Point(1440, 3120) d=0 taskParent=-1 winMode=1 userId=0},
+12-30 21:37:24.751  4621  4621 I wm_on_create_called: [193030631,es.tacografo.descansos.MainActivity,performCreate,781]
+12-30 21:37:24.752  4621  4621 I wm_on_start_called: [193030631,es.tacografo.descansos.MainActivity,handleStartActivity,0]
+12-30 21:37:24.767   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:24.769   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:24.773   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:24.783   648   648 I notification_enqueue: [10234,4621,es.tacografo.descansos,1,NULL,0,Notification(channel=actual2 shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY|PROMOTED_ONGOING color=0xff4cd08a groupKey=actual2 actions=3 vis=PUBLIC),1,1]
+12-30 21:37:24.821  4621  4621 I wm_on_resume_called: [193030631,es.tacografo.descansos.MainActivity,RESUME_ACTIVITY,68]
+12-30 21:37:24.884  4621  4621 I wm_on_top_resumed_gained_called: [193030631,es.tacografo.descansos.MainActivity,topStateChangedWhenResumed]
+12-30 21:37:24.945   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:24.945   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:24.951   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:24.967   648   648 I notification_enqueue: [10234,4621,es.tacografo.descansos,1,NULL,0,Notification(channel=actual2 shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY|PROMOTED_ONGOING color=0xff4cd08a groupKey=actual2 actions=3 vis=PUBLIC),1,1]
+12-30 21:37:25.028   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:25.028   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:25.035   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:25.239   648  1340 D CoreBackPreview: Window{9867b6b u0 es.tacografo.descansos/es.tacografo.descansos.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c61155b, mPriority=0, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-30 21:37:25.296   648  1983 D WindowManager: setClientSurface Surface(name=VRI-es.tacografo.descansos/es.tacografo.descansos.MainActivity#158)/@0x93a01f8 for 9867b6b es.tacografo.descansos/es.tacografo.descansos.MainActivity
+12-30 21:37:25.301   648   675 I input_focus: [Focus request 9867b6b es.tacografo.descansos/es.tacografo.descansos.MainActivity,reason=UpdateInputWindows]
+12-30 21:37:25.724  4621  4627 W grafo.descansos: Suspending all threads took: 83.351ms
+12-30 21:37:25.847  4621  4627 I grafo.descansos: Background concurrent mark compact GC freed 3061KB AllocSpace bytes, 33(724KB) LOS objects, 49% free, 3527KB/7055KB, paused 85.202ms,12.411ms total 719.157ms
+12-30 21:37:26.402   648   671 I sysui_multi_action: [319,803,321,783,322,2881,325,132,757,761,758,8,759,2,806,es.tacografo.descansos,871,es.tacografo.descansos.MainActivity,904,com.android.systemui,905,0,1320,12,1321,1]
+12-30 21:37:26.402   648   671 I wm_activity_launch_time: [0,193030631,es.tacografo.descansos/.MainActivity,2881]
+12-30 21:37:26.403   648   671 I ActivityTaskManager: Displayed es.tacografo.descansos/.MainActivity for user 0: +2s881ms
+12-30 21:37:26.416  1075  1200 I viewroot_draw_event: [VRI[descansos]5d28a8e,Not drawing due to not visible. Reason=View.GONE]
+12-30 21:37:26.416   648  1306 D CoreBackPreview: Window{df1b76f u0 Splash Screen es.tacografo.descansos EXITING}: Setting back callback null
+12-30 21:37:26.510   648   777 I input_focus: [Focus entering 9867b6b es.tacografo.descansos/es.tacografo.descansos.MainActivity,reason=Window became focusable. Previous reason: NOT_VISIBLE]
+12-30 21:37:27.543  4621  4621 I input_focus: ViewRootImpl focus=true for es.tacografo.descansos/es.tacografo.descansos.MainActivity
+12-30 21:37:27.561   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:27.563   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:27.574   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:27.582   648   786 I ImeTracker: es.tacografo.descansos:e9420e38: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false userId 0 displayId 0
+12-30 21:37:27.599  4621  4621 I ImeTracker: es.tacografo.descansos:e9420e38: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-30 21:37:27.723  1621  1621 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1446 onStartInput(EditorInfo{EditorInfo{packageName=es.tacografo.descansos, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-30 21:37:27.727   648  2106 W PackageConfigPersister: App-specific configuration not found for packageName: es.tacografo.descansos and userId: 0
+12-30 21:37:28.022  4621  4663 W grafo.descansos: Verification of android.database.CursorWindow[] com.google.android.gms.common.data.DataHolder.zaf(com.google.android.gms.common.data.DataHolder$Builder, int) took 179.303ms (2247.58 bytecodes/s) (0B arena alloc)
+12-30 21:37:28.586   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:28.586   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:28.596   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:28.984  4621  4626 I grafo.descansos: Compiler allocated 5239KB to compile void android.view.ViewRootImpl.performTraversals(long)
+12-30 21:37:29.613   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:29.615   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:29.619   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:29.686   501   501 I adbd    : adbd service requested 'shell,v2,raw:run-as es.tacografo.descansos cat shared_prefs/estado.xml'
+12-30 21:37:29.768   501   501 I adbd    : adbd service requested 'shell,v2,raw:logcat -d -b all | grep -iE "NotificationService|NotifAttention|tacografo.*notif|notif.*tacografo|promot|Descansos" | tail -90'
+12-30 21:37:30.623   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:30.623   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:30.624   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:31.635   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:31.640   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:31.645   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:32.648   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:32.648   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:32.649   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:33.653   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:33.653   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:33.654   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:34.657   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:34.657   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:34.657   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:35.658   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:35.659   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:35.660   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:36.663   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:36.663   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:36.663   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:37.664   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:37.665   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:37.665   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:38.666   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:38.667   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:38.668   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:39.670   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:39.671   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:39.671   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:40.674   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:40.674   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:40.675   648   648 I notification_cancel_all: [1000,648,es.tacografo.descansos,0,0,0,20,NULL]
 
-cierres False 
