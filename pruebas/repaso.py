@@ -358,6 +358,7 @@ def turnos():
 def familia():
     """Los turnos que se mandan a la familia: se preparan en un móvil y se abren como si llegaran por WhatsApp en otro que solo es para verlos."""
     print('Mandar los turnos a la familia')
+    barra = lambda: any(d == 'Ir a Más' for _, d, _ in nodos())
     adb('root'); time.sleep(4); sh('settings put global auto_time 0; settings put global time_12_24 24; settings put system time_12_24 24'); fecha('011110002027')
     def mete(x):
         sh(f'am force-stop {P}'); time.sleep(1); open('/tmp/e.xml', 'w').write('<?xml version="1.0" encoding="utf-8"?><map>' + x + '</map>'); adb('push', '/tmp/e.xml', '/data/local/tmp/e.xml')
@@ -381,12 +382,12 @@ def familia():
         if busca('Just once'): toca('Just once', False)
         time.sleep(4)
     abre('turnos-ana.txt'); comprueba('en el móvil de quien lo manda solo se enseña', texto_en_pantalla('^Así lo verá quien lo reciba', 1)); subir(); foto('33-muestra'); toca('Volver'); time.sleep(1)
-    sh(f'am force-stop {P}; am start -W -n {P}/.MainActivity'); time.sleep(4); comprueba('y no cambia nada', busca('Más'))
+    sh(f'am force-stop {P}; am start -W -n {P}/.MainActivity'); time.sleep(4); comprueba('y no cambia nada', barra())
 
     print('En el móvil de la familia')
     mete(''); foto('34-empezar'); toca('Solo quiero ver los turnos de otra persona'); time.sleep(2); foto('34b-vacio'); comprueba('dice cómo se hace', texto_en_pantalla('^Aún no tienes ninguno', 1))
     abre('turnos-ana.txt', '35c-abrir')
-    time.sleep(3); sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); subir(); foto('36-turnos'); comprueba('se abre solo para ver', texto_en_pantalla('^Turnos de Ana$', 1) and not busca('Más'))
+    time.sleep(3); sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); subir(); foto('36-turnos'); comprueba('se abre solo para ver', texto_en_pantalla('^Turnos de Ana$', 1) and not barra())
     comprueba('hoy', busca('2ª Molino y Hosp. Montaña') and busca('09:30')); comprueba('mes entero', texto_en_pantalla('^Enero 2027$')); comprueba('la noche de antes', any('sáb 23:30' in x for x, _, _ in nodos()) or texto_en_pantalla('^sáb 23:30$')); foto('36b-turnos')
     b = [b for _, d, b in nodos() if d.startswith('domingo 17 de enero')][0]; sh(f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}'); time.sleep(2); foto('36c-dia'); comprueba('un día', any('por la noche, a las 23:30' in x for x, _, _ in nodos())); toca('Vale', False)
     toca('Poner el widget en la pantalla de inicio'); time.sleep(2); toca('Add to home screen', False); time.sleep(2); sh('input keyevent KEYCODE_HOME'); time.sleep(4); foto('37-widget'); comprueba('widget de la familia', busca('2ª Molino y Hosp. Montaña'))
