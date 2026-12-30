@@ -288,11 +288,11 @@ def turnos():
     print('Widget')
     toca('Poner el widget en la pantalla de inicio'); time.sleep(2); foto('10-pedir'); toca('Add to home screen', False); time.sleep(2)
     sh('input keyevent KEYCODE_HOME'); time.sleep(4); foto('10-widget'); comprueba('widget puesto', any(x == 'Hoy, lunes' for x, _, _ in nodos()))
-    comprueba('widget con lo que toca', texto_en_pantalla('^2ª Faro$'))
+    comprueba('widget con lo que toca', busca('2ª Faro'))
     try: # estirarlo como con el dedo; solo para mirarlo
         q = nodos(); a = [b for x, _, b in q if x == 'Hoy, lunes'][0]; z = max(b[3] for x, _, b in q if x in ('Libre', '2ª Faro'))
         sh(f'input swipe 540 {a[3] + 40} 540 {a[3] + 40} 1300'); time.sleep(2); foto('10c-asas'); sh(f'input swipe 540 {z + 75} 540 1750 1500'); time.sleep(3); sh('input tap 540 2150'); time.sleep(2); foto('10d-estirado')
-        print('  estirado:', sum(x == 'Libre' for x, _, _ in nodos()), 'libres')
+        print('  estirado, horas:', sum(x == '06:00' for x, _, _ in nodos()), sum(x == 'Libre' for x, _, _ in nodos()), 'libres')
     except Exception as e: print('  sin estirar', e)
     comprueba('widget, mañana', any(x.startswith('Mañana: 1ª Faro') for x, _, _ in nodos()))
 
@@ -315,6 +315,7 @@ def turnos():
     sh('input keyevent KEYCODE_BACK'); time.sleep(1); toca('Camión'); toca('2ª Faro y Hotel Ribera'); foto('15c-cambiado'); toca('Guardar'); comprueba('matrícula cambiada', texto_en_pantalla('^XYW$') and texto_en_pantalla('^El de siempre en 2ª Faro y Hotel Ribera$')); foto('15d-lista')
     toca('Añadir vehículo'); toca('Las letras o entera', False); [(sh(f'input text {x}'), time.sleep(.6)) for x in 'fgh']; sh('input keyevent KEYCODE_BACK'); time.sleep(1); toca('Furgón'); toca('Guardar'); comprueba('añadido', texto_en_pantalla('^FGH$'))
     subir(); toca('XYW'); toca('Quitar de la lista'); toca('Quitar', False); comprueba('quitado', not texto_en_pantalla('^XYW$')); sh('input keyevent KEYCODE_BACK')
+    comprueba('sin número en el icono', 'mShowBadge=false' in ''.join(l for l in sh('dumpsys notification').splitlines() if "mId='actual2'" in l and P not in l or "mId='actual2'" in l))
     print('Cambio de esfera')
     titulos = lambda: re.findall(r'android.title=String \((.*?)\)', sh('dumpsys notification --noredact'))
     sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); pestana('Más'); toca('Cambiar de esfera sola'); foto('18-esfera'); toca('Activar', False); time.sleep(2); comprueba('avisa del día libre', 'Día libre' in titulos(), titulos())

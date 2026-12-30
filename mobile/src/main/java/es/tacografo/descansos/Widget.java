@@ -10,6 +10,7 @@ import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.SizeF;
+import android.util.TypedValue;
 import android.view.View;
 import android.widget.RemoteViews;
 import java.time.LocalDate;
@@ -24,7 +25,7 @@ import java.util.Map;
 /** «Mis turnos» en la pantalla de inicio: hoy, lo siguiente y la semana. */
 public class Widget extends AppWidgetProvider {
     private static final int[] CELL = {R.id.c0, R.id.c1, R.id.c2, R.id.c3, R.id.c4, R.id.c5, R.id.c6}, NUM = {R.id.n0, R.id.n1, R.id.n2, R.id.n3, R.id.n4, R.id.n5, R.id.n6},
-            WHAT = {R.id.s0, R.id.s1, R.id.s2, R.id.s3, R.id.s4, R.id.s5, R.id.s6}, PLATE = {R.id.p0, R.id.p1, R.id.p2, R.id.p3, R.id.p4, R.id.p5, R.id.p6};
+            WHAT = {R.id.s0, R.id.s1, R.id.s2, R.id.s3, R.id.s4, R.id.s5, R.id.s6}, HOUR = {R.id.h0, R.id.h1, R.id.h2, R.id.h3, R.id.h4, R.id.h5, R.id.h6}, PLATE = {R.id.p0, R.id.p1, R.id.p2, R.id.p3, R.id.p4, R.id.p5, R.id.p6};
     private static final DateTimeFormatter NAME = DateTimeFormatter.ofPattern("EEEE", new Locale("es")), DATE = DateTimeFormatter.ofPattern("EEEE d", new Locale("es")), DOW = DateTimeFormatter.ofPattern("EEE", new Locale("es")),
             FIRST = DateTimeFormatter.ofPattern("d MMM", new Locale("es"));
 
@@ -85,7 +86,7 @@ public class Widget extends AppWidgetProvider {
         return views(c, w > 0 ? w : 350, h > 0 ? h : 190);
     }
 
-    /** Medidas en dp. Arriba, hoy; debajo, tantas semanas como quepan. Si no cabe ni una entera, se va quitando lo menos importante. */
+    /** Medidas en dp. Arriba, hoy; debajo, las semanas del cuadrante que quepan y, si sobra sitio, la hora de cada dia. Si no cabe ni una entera, se va quitando lo menos importante. */
     private static RemoteViews views(Context c, float wide, float high) {
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget_turnos);
         Turnos t = Agenda.load(c);
@@ -108,13 +109,26 @@ public class Widget extends AppWidgetProvider {
         v.setViewVisibility(R.id.luego, more ? View.VISIBLE : View.GONE);
         v.setViewVisibility(R.id.cab, head ? View.VISIBLE : View.GONE);
         boolean what = !small && room >= 18 * f + 21, plate = !small && room >= row;
-        int weeks = Math.max(1, Math.min(10, (int) (room / (row + 5))));
+        // Mas alla del cuadrante solo hay rutas supuestas: como mucho se enseña la semana que viene.
+        int known = 1;
+        while (known < 10 && t.sure(m.plusDays(7 * known))) known++;
+        if (known == 1 && t.on(m.plusDays(7)) != null) known = 2;
+        int weeks = Math.max(1, Math.min(known, (int) (room / (row + 5))));
+        float each = room / weeks - 5;
+        boolean time = plate && each >= row + 15;
         v.removeAllViews(R.id.semanas);
         for (int k = 0; k < weeks; k++) {
-            LocalDate mon = m.plusDays(7 * k);
-            if (k > 0 && t.on(mon) == null && t.on(mon.plusDays(6)) == null) break; // mas alla no se sabe nada
             RemoteViews w = new RemoteViews(c.getPackageName(), R.layout.widget_semana);
-            for (int i = 0; i < 7; i++) day(w, i, t, dias, mon.plusDays(i), today, what, plate);
+            for (int i = 0; i < 7; i++) {
+                LocalDate d = m.plusDays(7 * k + i);
+                day(w, i, t, dias, d, today, what, plate);
+                // En una casilla alta, el numero crece; «1 ene» no, que no cabe.
+                if (each > 85 && !small && d.getDayOfMonth() > 1) w.setTextViewTextSize(NUM[i], TypedValue.COMPLEX_UNIT_SP, each > 120 ? 24 : 19);
+                Turnos.Shift x = t.on(d);
+                String at = x == null || !time ? "" : hour(t, x);
+                w.setTextViewText(HOUR[i], at);
+                w.setViewVisibility(HOUR[i], at.isEmpty() ? View.GONE : View.VISIBLE);
+            }
             v.addView(R.id.semanas, w);
         }
         v.setOnClickPendingIntent(R.id.todo, PendingIntent.getActivity(c, 51, new Intent(c, CuadranteActivity.class), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));

@@ -25,7 +25,7 @@ public class Alerts extends BroadcastReceiver {
     static final String FIRE = "es.tacografo.descansos.AVISO", SWITCH = "es.tacografo.descansos.CAMBIAR",
             TICK = "es.tacografo.descansos.REFRESCO", GONE = "es.tacografo.descansos.QUITADA",
             HUSH = "es.tacografo.descansos.PARAR", SNOOZE = "es.tacografo.descansos.POSPONER", REPEAT = "es.tacografo.descansos.REPETIR", CHECK = "es.tacografo.descansos.REVISAR";
-    static final String CH_ALERT = "alarma2", CH_QUIET = "descansos", CH_NOW = "actual";
+    static final String CH_ALERT = "alarma2", CH_QUIET = "descansos", CH_NOW = "actual2";
     private static final int ID_NOW = 1, ID_ALERT = 2, ID_UPDATE = 3, ID_TEST = 4;
     static final int ID_RING = 5, ID_WAIT = 6;
 
@@ -272,6 +272,8 @@ public class Alerts extends BroadcastReceiver {
         }
         // Mueve la barra cada 5 min, sin despertar el movil si esta dormido.
         am.set(AlarmManager.RTC, System.currentTimeMillis() + 5 * Engine.MIN, tick);
+        // En el reloj la cuenta atras ya esta en la esfera, y una notificacion fija dejaria siempre el punto de avisos.
+        if (Ring.watch(c)) { manager(c).cancel(ID_NOW); return; }
         Notification.Builder b = base(c, CH_NOW)
                 .setContentTitle(s.pauseDone ? "Descanso · pausa hecha" : s.name())
                 .setContentText(s.mainLabel.replace("Empezar descanso", "Descanso")
@@ -298,8 +300,11 @@ public class Alerts extends BroadcastReceiver {
         nm.createNotificationChannel(a);
         nm.createNotificationChannel(new NotificationChannel(CH_QUIET, "Descansos largos, sin sonido",
                 NotificationManager.IMPORTANCE_LOW));
-        nm.createNotificationChannel(new NotificationChannel(CH_NOW, "Cuenta atrás actual",
-                NotificationManager.IMPORTANCE_LOW));
+        // Siempre esta puesta: que no deje el numero encima del icono. En un canal ya creado no se puede cambiar, por eso es otro.
+        nm.deleteNotificationChannel("actual");
+        NotificationChannel now = new NotificationChannel(CH_NOW, "Cuenta atrás actual", NotificationManager.IMPORTANCE_LOW);
+        now.setShowBadge(false);
+        nm.createNotificationChannel(now);
         return nm;
     }
 

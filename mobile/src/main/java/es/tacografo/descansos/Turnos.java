@@ -110,6 +110,9 @@ final class Turnos {
         return s;
     }
 
+    /** Esa semana ya esta en el cuadrante, no solo supuesta. */
+    boolean sure(LocalDate monday) { LocalDate d = days.ceilingKey(monday); return d != null && d.isBefore(monday.plusDays(7)); }
+
     int minute(Shift s) {
         if (s.free) return -1;
         if (s.minute >= 0) return s.minute;
