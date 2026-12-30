@@ -151,7 +151,7 @@ final class Copias {
         if (Store.testing(a)) Store.setTesting(a, false);
         SharedPreferences.Editor e = Store.prefs(a).edit(), r = alarm(a).edit();
         put(e, Copia.MAIN, c.main);
-        for (String k : new String[]{"familia", "familiaDe", "familiaCuando", "modoActual", "preguntado", "avisado", "cocheVisto", "cochePuesto", "cocheDuda", "quitada"}) e.remove(k);
+        for (String k : new String[]{"familia", "familiaDe", "familiaCuando", "modoActual", "preguntado", "avisado", "cocheVisto", "cochePuesto", "cocheDuda", "quitada", "nowSuya"}) e.remove(k);
         e.commit();
         put(r, Copia.ALARM, c.alarm);
         r.commit();

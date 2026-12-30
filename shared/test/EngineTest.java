@@ -191,13 +191,31 @@ public class EngineTest {
         q = Engine.compute(List.of(new Ev(D, T0, true), new Ev(R, T0 + h)), T0 + 12 * h, Z); eq("se quita tras descanso", q.crewNow, false);
         q = Engine.compute(List.of(new Ev(D, T0, true), new Ev(R, T0 + 20 * h)), T0 + 29 * h, Z); eq("9 h cuenta reducido", q.reducedUsed, 1);
         t = List.of(new Ev(D, T0, true), new Ev(R, T0 + h, true)); eq("codifica", Engine.encode(Engine.decode(Engine.encode(t))), "0e:" + T0 + ";3:" + (T0 + h) + ";");
-        semanales();
+        semanales(); cortos();
         System.out.println(n + " comprobaciones correctas");
     }
 
     private static long at(int month, int day, int hour, int min) { return ZonedDateTime.of(month == 1 ? 2027 : 2026, month, day, hour, min, 0, 0, Z).toInstant().toEpochMilli(); }
 
     /** Una semana que empieza de noche: el hueco del lunes al martes pasa de 24 h, pero el semanal es otro. */
+    /** Lo que cabe en la Now Bar con el movil bloqueado. */
+    private static void cortos() {
+        int D = 0, W = 1, R = 3; java.util.function.BiFunction<Status, Integer, String> b = (s, x) -> { String t = Engine.brief(s, end); if (t.length() > 23) throw new AssertionError("largo: " + t); return t; };
+        eq("pausa", b.apply(run(T0, D, 120, R, 20), 0), "Pausa a las " + Engine.clock(T0 + 165 * Engine.MIN));
+        eq("quince", b.apply(run(T0, D, 120, R, 5), 0), "15 min a las " + Engine.clock(T0 + 135 * Engine.MIN));
+        eq("tres", b.apply(run(T0, W, 480, R, 60), 0), "3 h a las " + Engine.clock(T0 + 660 * Engine.MIN));
+        eq("nueve", b.apply(run(T0, W, 480, R, 400), 0), "9 h a las " + Engine.clock(T0 + 1020 * Engine.MIN));
+        eq("once", b.apply(run(T0, W, 480, R, 560), 0), "11 h a las " + Engine.clock(T0 + 1140 * Engine.MIN));
+        eq("veinticuatro", b.apply(run(T0, W, 480, R, 700), 0), "24 h el mar " + Engine.clock(T0 + 32 * Engine.H));
+        eq("semanal", b.apply(run(T0, W, 480, R, 1500), 0), "45 h el mié " + Engine.clock(T0 + 53 * Engine.H));
+        eq("para la pausa", b.apply(run(T0, D, 60), 0), "Pausa, tope " + Engine.clock(T0 + 270 * Engine.MIN));
+        eq("para descansar", b.apply(run(T0, W, 120), 0), "Descanso, tope " + Engine.clock(T0 + 13 * Engine.H));
+        eq("limite", b.apply(run(T0, D, 270, R, 45, D, 260, R, 45, D, 5), 0), "9 h a las " + Engine.clock(end + 5 * Engine.MIN));
+        Status s = new Status(); s.mainLabel = "Límite bisemanal"; s.mainAt = T0; eq("bisemanal", Engine.brief(s, T0 - Engine.H), "Límite bisemanal " + Engine.clock(T0));
+        s.mainLabel = "Empezar descanso semanal"; eq("falta para el semanal", Engine.brief(s, T0 - 20 * Engine.H), "Semanal, tope lun " + Engine.clock(T0));
+        s.goal = true; s.mainLabel = "Semanal y compensación"; eq("los dos", Engine.brief(s, T0 - 20 * Engine.H), "Semanal y comp. lun"); s.mainLabel = "Compensación hecha"; eq("compensa", Engine.brief(s, T0 - Engine.H), "Compensación " + Engine.clock(T0));
+    }
+
     private static void semanales() {
         int W = Engine.WORK, R = Engine.REST;
         List<Ev> l = new ArrayList<>(List.of(new Ev(W, at(12, 21, 8, 0)), new Ev(R, at(12, 21, 16, 0)), new Ev(W, at(12, 24, 9, 0)), new Ev(R, at(12, 24, 17, 0)),
