@@ -1,106 +1,12 @@
 Performing Streamed Install
 Success
 
-36.1
+37.0
 
-## primera vez | puesta: True | en directo: True | quitada: False
-## 20 s despues | puesta: True | en directo: True | quitada: False
-## tras refrescar | puesta: True | en directo: True | quitada: False
-## tras abrir | puesta: True | en directo: True | quitada: False
-Performing Streamed Install
-Success
-
-## tras actualizar | puesta: True | en directo: True | quitada: False
-## tras deslizarla | puesta: True | en directo: True | quitada: False
-## y al abrir la app | puesta: True | en directo: True | quitada: False
-12-30 21:43:44.612   715   733 V SplashScreenExceptionList: SplashScreen checking exception for package es.tacografo.descansos (target sdk:34) -> false
-12-30 21:43:44.698   715   733 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=es.tacografo.descansos/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (com.android.shell) (BAL_ALLOW_PERMISSION) result code=0
-12-30 21:43:44.698  1101  1156 V WindowManagerShell: Transition requested (#18): android.os.BinderProxy@f7f40c5 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 effectiveUid=10226 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=es.tacografo.descansos/.MainActivity } baseActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.MainActivity} topActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.MainActivity} origActivity=null realActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.MainActivity} numActivities=1 lastActiveTime=139447 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@c48ca1a} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 166 - 0, 0) topActivityInfo=ActivityInfo{2ae294b es.tacografo.descansos.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 166 - 1440, 3036) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatMode=undefinedundefined} topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransition = null, displayChange = null, requestedLocation = null, userChange = null, windowingLayerChange = null, flags = 0, debugId = 18 }
-12-30 21:43:44.700  1101  1156 V ShellDesktopMode: DesktopTasksController: handleRequest request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 effectiveUid=10226 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=es.tacografo.descansos/.MainActivity } baseActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.MainActivity} topActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.MainActivity} origActivity=null realActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.MainActivity} numActivities=1 lastActiveTime=139447 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@c48ca1a} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 166 - 0, 0) topActivityInfo=ActivityInfo{2ae294b es.tacografo.descansos.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 166 - 1440, 3036) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatMode=undefinedundefined} topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransition = null, displayChange = null, requestedLocation = null, userChange = null, windowingLayerChange = null, flags = 0, debugId = 18 }
-12-30 21:43:44.754   715  2014 I wm_restart_activity: [0,244822256,8,es.tacografo.descansos/.MainActivity]
-12-30 21:43:44.766   715  2014 I wm_set_resumed_activity: [0,es.tacografo.descansos/.MainActivity,realStartActivityLocked - onActivityStateChanged]
-12-30 21:43:44.834   715  2020 D CoreBackPreview: Window{5791759 u0 Splash Screen es.tacografo.descansos}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@941c556, mPriority=0, mIsAnimationCallback=false, mOverrideBehavior=0}
-12-30 21:43:45.176  1101  1229 I viewroot_draw_event: [VRI[descansos],reportDrawFinished seqId=0]
-12-30 21:43:45.340   715   739 V WindowManager: Sent Transition (#18) createdAt=12-30 21:43:44.586 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 effectiveUid=10226 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=es.tacografo.descansos/.MainActivity } baseActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.MainActivity} topActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.MainActivity} origActivity=null realActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.MainActivity} numActivities=1 lastActiveTime=139447 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{a39ceaf Task{4deec1c #8 type=standard A=10226:es.tacografo.descansos}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 166 - 0, 0) topActivityInfo=ActivityInfo{1f082bc es.tacografo.descansos.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 166 - 1440, 3036) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatMode=undefinedundefined} topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransition = null, displayChange = null, requestedLocation = null, userChange = null, windowingLayerChange = null, flags = 0, debugId = 18 }
-12-30 21:43:45.341   715   739 V WindowManager:         {WCT{RemoteToken{a39ceaf Task{4deec1c #8 type=standard A=10226:es.tacografo.descansos}}} m=OPEN f=NONE leash=Surface(name=Task=8#153)/@0x251a689 sb=Rect(0, 0 - 1440, 3120) eb=Rect(0, 0 - 1440, 3120) epz=Point(1440, 3120) d=0 taskParent=-1 winMode=1 userId=0},
-12-30 21:43:45.767  1376  1400 D AlphabeticIndexCompat: computeSectionName: cs: Descansos sectionName: D
-12-30 21:43:45.794  4358  4358 I wm_on_create_called: [244822256,es.tacografo.descansos.MainActivity,performCreate,789]
-12-30 21:43:45.796  4358  4358 I wm_on_start_called: [244822256,es.tacografo.descansos.MainActivity,handleStartActivity,0]
-12-30 21:43:45.811   715   715 I notification_cancel_all: [1000,715,es.tacografo.descansos,0,0,0,20,NULL]
-12-30 21:43:45.811   715   715 I notification_cancel_all: [1000,715,es.tacografo.descansos,0,0,0,20,NULL]
-12-30 21:43:45.811   715   715 I notification_cancel_all: [1000,715,es.tacografo.descansos,0,0,0,20,NULL]
-12-30 21:43:45.818   715   715 I notification_enqueue: [10226,4358,es.tacografo.descansos,1,NULL,0,Notification(channel=actual2 shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY|PROMOTED_ONGOING color=0xff4cd08a groupKey=actual2 actions=3 vis=PUBLIC),1,1]
-12-30 21:43:45.833  4358  4358 I wm_on_resume_called: [244822256,es.tacografo.descansos.MainActivity,RESUME_ACTIVITY,36]
-12-30 21:43:45.880  1376  1376 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: D with appInfoTitle: Descansos
-12-30 21:43:45.882  1376  1376 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: D with appInfoTitle: Descansos
-12-30 21:43:45.939  4358  4358 I wm_on_top_resumed_gained_called: [244822256,es.tacografo.descansos.MainActivity,topStateChangedWhenResumed]
-12-30 21:43:45.957   715   715 I notification_cancel_all: [1000,715,es.tacografo.descansos,0,0,0,20,NULL]
-12-30 21:43:45.958   715   715 I notification_cancel_all: [1000,715,es.tacografo.descansos,0,0,0,20,NULL]
-12-30 21:43:45.959   715   715 I notification_cancel_all: [1000,715,es.tacografo.descansos,0,0,0,20,NULL]
-12-30 21:43:45.969   715   715 I notification_enqueue: [10226,4358,es.tacografo.descansos,1,NULL,0,Notification(channel=actual2 shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY|PROMOTED_ONGOING color=0xff4cd08a groupKey=actual2 actions=3 vis=PUBLIC),1,1]
-12-30 21:43:46.006   715   715 I notification_cancel_all: [1000,715,es.tacografo.descansos,0,0,0,20,NULL]
-12-30 21:43:46.006   715   715 I notification_cancel_all: [1000,715,es.tacografo.descansos,0,0,0,20,NULL]
-12-30 21:43:46.014   715   715 I notification_cancel_all: [1000,715,es.tacografo.descansos,0,0,0,20,NULL]
-12-30 21:43:46.018  1376  1376 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: D with appInfoTitle: Descansos
-12-30 21:43:46.018  1376  1376 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: D with appInfoTitle: Descansos
-12-30 21:43:46.103   715  1749 D CoreBackPreview: Window{ff93813 u0 es.tacografo.descansos/es.tacografo.descansos.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9b764b2, mPriority=0, mIsAnimationCallback=false, mOverrideBehavior=0}
-12-30 21:43:46.109  1376  1376 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: D with appInfoTitle: Descansos
-12-30 21:43:46.109  1376  1376 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: D with appInfoTitle: Descansos
-12-30 21:43:46.124  4358  4363 W grafo.descansos: userfaultfd: MOVE ioctl seems unsupported: Connection timed out
-12-30 21:43:46.187   715   743 I input_focus: [Focus request ff93813 es.tacografo.descansos/es.tacografo.descansos.MainActivity,reason=UpdateInputWindows]
-12-30 21:43:46.416  1376  1376 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: D with appInfoTitle: Descansos
-12-30 21:43:46.419  1376  1376 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: D with appInfoTitle: Descansos
-12-30 21:43:46.885  1376  1376 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: D with appInfoTitle: Descansos
-12-30 21:43:46.885  1376  1376 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: D with appInfoTitle: Descansos
-12-30 21:43:47.298   715   739 I sysui_multi_action: [319,754,321,612,322,2726,325,139,757,761,758,8,759,1,806,es.tacografo.descansos,871,es.tacografo.descansos.MainActivity,904,com.android.shell,905,0,1320,12,1321,1]
-12-30 21:43:47.298   715   739 I wm_activity_launch_time: [0,244822256,es.tacografo.descansos/.MainActivity,2726]
-12-30 21:43:47.298   715   739 I ActivityTaskManager: Displayed es.tacografo.descansos/.MainActivity for user 0: +2s726ms
-12-30 21:43:47.334   715   840 I input_focus: [Focus entering ff93813 es.tacografo.descansos/es.tacografo.descansos.MainActivity,reason=Window became focusable. Previous reason: NOT_VISIBLE]
-12-30 21:43:47.339  1101  1229 I viewroot_draw_event: [VRI[descansos],Not drawing due to not visible. Reason=View.GONE]
-12-30 21:43:47.340   715  1712 D CoreBackPreview: Window{5791759 u0 Splash Screen es.tacografo.descansos EXITING}: Setting back callback null
-12-30 21:43:48.024  1376  1400 W ziparchive: Unable to open '/data/app/~~mFHRVHrRfGvTGm8TlBobJw==/es.tacografo.descansos-ov1wU847A_wnSujXY7iImQ==/base.apk': No such file or directory
-12-30 21:43:48.024  1376  1400 E s.nexuslauncher: Failed to open APK '/data/app/~~mFHRVHrRfGvTGm8TlBobJw==/es.tacografo.descansos-ov1wU847A_wnSujXY7iImQ==/base.apk': I/O error
-12-30 21:43:48.024  1376  1400 W ResourcesManager: failed to preload asset path '/data/app/~~mFHRVHrRfGvTGm8TlBobJw==/es.tacografo.descansos-ov1wU847A_wnSujXY7iImQ==/base.apk'
-12-30 21:43:48.024  1376  1400 W ResourcesManager: java.io.IOException: Failed to load asset path /data/app/~~mFHRVHrRfGvTGm8TlBobJw==/es.tacografo.descansos-ov1wU847A_wnSujXY7iImQ==/base.apk
-12-30 21:43:48.024  1376  1400 W ziparchive: Unable to open '/data/app/~~mFHRVHrRfGvTGm8TlBobJw==/es.tacografo.descansos-ov1wU847A_wnSujXY7iImQ==/base.apk': No such file or directory
-12-30 21:43:48.024  1376  1400 E s.nexuslauncher: Failed to open APK '/data/app/~~mFHRVHrRfGvTGm8TlBobJw==/es.tacografo.descansos-ov1wU847A_wnSujXY7iImQ==/base.apk': I/O error
-12-30 21:43:48.024  1376  1400 E ResourcesManager: failed to add asset path '/data/app/~~mFHRVHrRfGvTGm8TlBobJw==/es.tacografo.descansos-ov1wU847A_wnSujXY7iImQ==/base.apk'
-12-30 21:43:48.024  1376  1400 E ResourcesManager: java.io.IOException: Failed to load asset path /data/app/~~mFHRVHrRfGvTGm8TlBobJw==/es.tacografo.descansos-ov1wU847A_wnSujXY7iImQ==/base.apk
-12-30 21:43:48.026  1376  1400 W LauncherActivityCachingLogic: loadIcon: Default app icon returned from PackageManager. component=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.MainActivity}, user=UserHandle{0}
-12-30 21:43:48.496  4358  4362 I grafo.descansos: Compiler allocated 5087KB to compile void android.view.ViewRootImpl.performTraversals()
-12-30 21:43:48.731   715   715 I notification_cancel_all: [1000,715,es.tacografo.descansos,0,0,0,20,NULL]
-12-30 21:43:48.747   715   715 I notification_cancel_all: [1000,715,es.tacografo.descansos,0,0,0,20,NULL]
-12-30 21:43:48.762   715   715 I notification_cancel_all: [1000,715,es.tacografo.descansos,0,0,0,20,NULL]
-12-30 21:43:48.780   715   849 I ImeTracker: es.tacografo.descansos:65effd90: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
-12-30 21:43:48.787  1652  1652 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1318 onStartInput(EditorInfo{EditorInfo{packageName=es.tacografo.descansos, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
-12-30 21:43:48.788  4358  4358 I ImeTracker: es.tacografo.descansos:65effd90: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
-12-30 21:43:48.789   715   733 W PackageConfigPersister: App-specific configuration not found for packageName: es.tacografo.descansos and userId: 0
-12-30 21:43:49.475  1376  1400 W ziparchive: Unable to open '/data/app/~~mFHRVHrRfGvTGm8TlBobJw==/es.tacografo.descansos-ov1wU847A_wnSujXY7iImQ==/base.apk': No such file or directory
-12-30 21:43:49.475  1376  1400 E s.nexuslauncher: Failed to open APK '/data/app/~~mFHRVHrRfGvTGm8TlBobJw==/es.tacografo.descansos-ov1wU847A_wnSujXY7iImQ==/base.apk': I/O error
-12-30 21:43:49.475  1376  1400 W ResourcesManager: failed to preload asset path '/data/app/~~mFHRVHrRfGvTGm8TlBobJw==/es.tacografo.descansos-ov1wU847A_wnSujXY7iImQ==/base.apk'
-12-30 21:43:49.475  1376  1400 W ResourcesManager: java.io.IOException: Failed to load asset path /data/app/~~mFHRVHrRfGvTGm8TlBobJw==/es.tacografo.descansos-ov1wU847A_wnSujXY7iImQ==/base.apk
-12-30 21:43:49.478  1376  1400 W ziparchive: Unable to open '/data/app/~~mFHRVHrRfGvTGm8TlBobJw==/es.tacografo.descansos-ov1wU847A_wnSujXY7iImQ==/base.apk': No such file or directory
-12-30 21:43:49.478  1376  1400 E s.nexuslauncher: Failed to open APK '/data/app/~~mFHRVHrRfGvTGm8TlBobJw==/es.tacografo.descansos-ov1wU847A_wnSujXY7iImQ==/base.apk': I/O error
-12-30 21:43:49.478  1376  1400 E ResourcesManager: failed to add asset path '/data/app/~~mFHRVHrRfGvTGm8TlBobJw==/es.tacografo.descansos-ov1wU847A_wnSujXY7iImQ==/base.apk'
-12-30 21:43:49.478  1376  1400 E ResourcesManager: java.io.IOException: Failed to load asset path /data/app/~~mFHRVHrRfGvTGm8TlBobJw==/es.tacografo.descansos-ov1wU847A_wnSujXY7iImQ==/base.apk
-12-30 21:43:49.781   715   715 I notification_cancel_all: [1000,715,es.tacografo.descansos,0,0,0,20,NULL]
-12-30 21:43:49.781   715   715 I notification_cancel_all: [1000,715,es.tacografo.descansos,0,0,0,20,NULL]
-12-30 21:43:49.786   715   715 I notification_cancel_all: [1000,715,es.tacografo.descansos,0,0,0,20,NULL]
-12-30 21:43:50.478   715   740 I wm_pause_activity: [0,244822256,es.tacografo.descansos/.MainActivity,userLeaving=true,pauseBackTasks]
-12-30 21:43:50.479   715   740 I wm_add_to_stopping: [0,244822256,es.tacografo.descansos/.MainActivity,makeInvisible]
-12-30 21:43:50.486  4358  4358 I wm_on_top_resumed_lost_called: [244822256,es.tacografo.descansos.MainActivity,topStateChangedWhenResumed]
-12-30 21:43:50.493  4358  4358 I wm_on_paused_called: [244822256,es.tacografo.descansos.MainActivity,performPause,0]
-12-30 21:43:50.521   715   840 I input_focus: [Focus leaving ff93813 es.tacografo.descansos/es.tacografo.descansos.MainActivity,reason=Waiting for window because NO_WINDOW]
-12-30 21:43:50.676   715   739 V WindowManager:         {WCT{RemoteToken{a39ceaf Task{4deec1c #8 type=standard A=10226:es.tacografo.descansos}}} m=TO_BACK f=NONE leash=Surface(name=Task=8#153)/@0x251a689 sb=Rect(0, 0 - 1440, 3120) eb=Rect(0, 0 - 1440, 3120) epz=Point(1440, 3120) d=0 taskParent=-1 winMode=1 userId=0},
-12-30 21:43:50.748   715   742 I wm_stop_activity: [0,244822256,es.tacografo.descansos/.MainActivity]
-12-30 21:43:50.971  4358  4358 I wm_on_stop_called: [244822256,es.tacografo.descansos.MainActivity,STOP_ACTIVITY_ITEM,0]
-12-30 21:43:51.452  3081  3081 D ActivityThread: Package [es.tacografo.descansos] reported as REPLACED, but missing application info. Assuming REMOVED.
-12-30 21:43:51.684   715  1336 I sysui_multi_action: [757,128,758,1,793,20038,794,0,795,5717,796,1,798,0,806,es.tacografo.descansos,857,actual2,858,2,946,actual2,947,0,1395,5,1500,5717,1688,1,1745,257485527]
-12-30 21:43:51.684   715  1336 I sysui_multi_action: [757,1501,758,1,793,20038,794,0,795,5717,796,1,806,es.tacografo.descansos,857,actual2,858,2,946,actual2,947,0,1500,0,1688,1,1745,257485527]
-12-30 21:43:51.684   715  1336 I notification_visibility: [0|es.tacografo.descansos|1|null|10226,1,20038,5717,0,0]
-12-30 21:43:54.732   715  1264 I sysui_multi_action: [757,128,758,2,793,23086,794,3048,795,8765,796,1,798,0,806,es.tacografo.descansos,857,actual2,858,2,946,actual2,947,0,1395,5,1500,3048,1688,1,1745,257485527]
-12-30 21:43:54.732   715  1264 I notification_visibility: [0|es.tacografo.descansos|1|null|10226,0,23086,8765,0,0]
-12-30 21:43:56.815  1376  1400 D AlphabeticIndexCompat: computeSectionName: cs: Descansos sectionName: D
-12-30 21:44:03.795   715   776 I AppsFilter: interaction: PackageSetting{5f0f6e7 es.tacografo.descansos/10226} -> PackageSetting{1d6dc28 com.google.android.as/10148} BLOCKED
-12-30 21:44:03.795   715   776 I AppsFilter: interaction: PackageSetting{5f0f6e7 es.tacografo.descansos/10226} -> PackageSetting{e801d41 com.google.android.photopicker/10220} BLOCKED
+## descanso | en directo: True | marca: True | ['Descanso)', '9 h a las 02:50)']
+## pausa | en directo: True | marca: True | ['Descanso)', '15 min a las 22:55)']
+## conducir | en directo: True | marca: True | ['Conducción)', 'Pausa, tope 02:20)']
+## trabajo | en directo: True | marca: True | ['Otros trabajos)', 'Descanso, tope 07:50)']
+## opcion encendida | en directo: True | marca: False | ['Otros trabajos)', 'Descanso, tope 07:50)']
+## opcion apagada | en directo: True | marca: True | ['Otros trabajos)', 'Descanso, tope 07:50)']
 
