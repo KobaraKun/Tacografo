@@ -184,6 +184,7 @@ public class MainActivity extends Activity {
         g = group("Avisos");
         item(g, "Alarma", "Cuánto suena, cada cuánto se repite y probarla", LINK, this::alarmSettings);
         item(g, "Comprobar que los avisos funcionan", "Con el móvil bloqueado, como de verdad", LINK, () -> startActivity(new android.content.Intent(this, CheckActivity.class)));
+        item(g, "Cambiar de esfera sola", "Una al librar y otra al trabajar, con las rutinas de Samsung", LINK, this::faces);
         g = group("Mis datos");
         item(g, "Mis vehículos", "Añadir, cambiar o quitar camiones y furgones", LINK, () -> startActivity(new android.content.Intent(this, VehiculosActivity.class)));
         item(g, "Servicios y horas de salida", "La hora, el furgón y el vehículo de siempre", LINK, () -> rota(true));
@@ -297,6 +298,22 @@ public class MainActivity extends Activity {
         o.setOnClickListener(v -> r.run());
         to.addView(o);
         return o;
+    }
+
+    /** El reloj no deja que una app cambie la esfera: lo hacen dos rutinas del movil al ver estos avisos. */
+    private void faces() {
+        boolean on = Modo.on(this);
+        AlertDialog.Builder b = new AlertDialog.Builder(this).setTitle("Cambiar de esfera sola").setMessage((on ? "Encendido.\n\n" : "")
+                + "Descansos mira tu cuadrante y manda un aviso sin sonido: «" + Modo.FREE + "» o «" + Modo.WORK + "». Dos rutinas de Samsung lo leen y cambian la esfera.\n\n"
+                + "1. Actívalo aquí.\n\n2. En Ajustes → Modos y rutinas → Rutinas, toca +.\n\n"
+                + "3. En «Si»: Notificación recibida, la app Descansos y la palabra clave " + Modo.FREE + ".\n\n"
+                + "4. En «Entonces»: la esfera del Galaxy Watch para los días libres. Guarda.\n\n"
+                + "5. Haz otra igual con la palabra clave " + Modo.WORK + " y tu esfera de trabajo.\n\n6. Vuelve aquí y toca Probar.")
+                .setPositiveButton(on ? "Apagar" : "Activar", (d, w) -> { Modo.set(this, !on); toast(on ? "Apagado" : "Encendido"); }).setNegativeButton("Cerrar", null);
+        b.setNeutralButton("Probar", (d, w) -> new AlertDialog.Builder(this).setTitle("¿Qué aviso mando?").setItems(new String[]{Modo.FREE, Modo.WORK}, (e, i) -> {
+            Modo.tell(this, i == 1);
+            toast("Enviado. Mira el reloj en unos segundos");
+        }).setNegativeButton("Cancelar", null).show()).show();
     }
 
     private void alarmSettings() {

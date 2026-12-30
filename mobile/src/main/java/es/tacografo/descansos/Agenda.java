@@ -34,6 +34,7 @@ final class Agenda {
         publish(c, load(c));
         Widget.update(c);
         Ask.check(c);
+        Modo.check(c);
     }
 
     // ---- Lo de cada dia: vehiculo, horas extra y nota

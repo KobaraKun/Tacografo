@@ -68,6 +68,13 @@ public class TurnosTest {
         eq("y pegada", Turnos.tidy("1ª Faroy Molino") + Turnos.tidy("1ª Faro y Molino") + Turnos.tidy("Mar-Rey Norte"), "1ª Faro y Molino1ª Faro y MolinoMar-Rey Norte");
         Turnos glued = Turnos.parse("2027-01-04|3|0|-1|1ª Faroy Molino|-1\n", "480|-1|1ª Faroy Molino|\n-1|-1|1ª Faro y Molino|\n");
         eq("se arregla lo guardado", glued.minute(glued.on(LocalDate.of(2027, 1, 4))) + " " + glued.services.size(), "480 1");
+        // Dia libre o de trabajo: lunes 4 trabaja, martes 5 libra y el miercoles 6 sale la noche antes.
+        Turnos w = Turnos.parse("2027-01-04|3|0|-1|Faro|-1\n2027-01-05|3|1|-1||-1\n2027-01-06|3|0|-1|Norte|-1\n", "480|-1|Faro|\n1410|-1|Norte|n\n");
+        LocalDate mon = LocalDate.of(2027, 1, 4), tue = mon.plusDays(1);
+        eq("dia de trabajo", w.work(false, mon.atTime(0, 1)) + " " + w.work(false, mon.atTime(22, 0)), "1 1");
+        eq("dia libre", w.work(false, tue.atTime(0, 1)) + " " + w.work(false, tue.atTime(21, 29)), "0 0"); eq("si se trabaja, manda", w.work(true, tue.atTime(9, 0)), 1);
+        eq("sale esta noche", w.work(false, tue.atTime(21, 30)), 1); eq("sin cuadrante", new Turnos().work(false, mon.atTime(9, 0)), -1);
+        eq("cuando mirar", w.change(mon.atTime(9, 0)) + " " + w.change(tue.atTime(9, 0)) + " " + w.change(tue.atTime(22, 0)), "2027-01-05T00:00 2027-01-05T21:30 2027-01-06T00:00");
         System.out.println(n + " comprobaciones correctas");
     }
 }
