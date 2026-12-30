@@ -7,4 +7,16 @@ Marcar dias
   bien: la cuenta
   bien: lo que queda
   bien: los tres
-FALLO en en el widget: 
+  bien: en el widget
+Copia de seguridad
+  bien: guardada
+  bien: en Documentos
+  bien: última copia
+  bien: la del mismo día se cambia
+  bien: dice lo que lleva
+  bien: vuelven los turnos
+  bien: y las vacaciones
+  bien: vuelve lo de antes
+  bien: también al tocar el archivo
+  bien: avisa si la última es vieja
+No se puede leer la pantalla
