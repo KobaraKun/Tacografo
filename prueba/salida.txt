@@ -1,90 +1,39 @@
 Performing Streamed Install
 Success
+ 1100
+viejo antes: 1100 No operations.
+Default mode: default
+127.0.0.1 - - [30/Dec/2026 05:16:54] "GET /version.txt HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 05:16:58] "GET /version.txt HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 05:17:05] "GET /version.txt HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 05:17:05] "GET /descansos-movil.apk HTTP/1.1" 200 -
+  Actualizar
+  confirma Update
+viejo despues: 1101 Uid mode: USE_FULL_SCREEN_INTENT: deny
+  avisos ['Falta el permiso de la alarma', 'Serial console enabled', 'Configure AT Translated Set 2 keyboard']
+nuevo antes: 1101 Uid mode: USE_FULL_SCREEN_INTENT: deny
+USE_FULL_SCREEN_INTENT: allow
+127.0.0.1 - - [30/Dec/2026 05:17:43] "GET /version.txt HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 05:17:44] "GET /version.txt HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 05:17:44] "GET /version.txt HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 05:17:52] "GET /version.txt HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 05:17:53] "GET /descansos-movil.apk HTTP/1.1" 200 -
+  Actualizar
+  confirma Update
+nuevo despues: 1102 Uid mode: USE_FULL_SCREEN_INTENT: deny
+USE_FULL_SCREEN_INTENT: allow
+  avisos ['Falta el permiso de la alarma', 'Serial console enabled', 'Configure AT Translated Set 2 keyboard']
+quitado antes: 1102 Uid mode: USE_FULL_SCREEN_INTENT: deny
+USE_FULL_SCREEN_INTENT: deny
+127.0.0.1 - - [30/Dec/2026 05:18:28] "GET /version.txt HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 05:18:29] "GET /version.txt HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 05:18:29] "GET /version.txt HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 05:18:37] "GET /version.txt HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 05:18:38] "GET /descansos-movil.apk HTTP/1.1" 200 -
+  Actualizar
+  confirma Update
+quitado despues: 1103 Uid mode: USE_FULL_SCREEN_INTENT: deny
+USE_FULL_SCREEN_INTENT: deny
+  avisos ['Falta el permiso de la alarma', 'Serial console enabled', 'Configure AT Translated Set 2 keyboard']
+cierres False 
 
-Modo prueba
-  bien: tira del modo prueba
-Pasarse de las 4:30
-  bien: faltan 30 min
-  bien: limite pasado
-  bien: sale la infraccion
-  bien: pausa de 45
-  bien: tras 4:45 manda el limite de 9 h
-Pausa partida
-  bien: pide 30 min
-  bien: pausa 15 + 30
-En equipo
-  bien: 30 h en equipo
-Proxima salida
-  bien: ruta guardada
-  bien: si acabara ahora
-  bien: descansando
-Semanal reducido y compensacion
-  bien: avisa de lo que deberas
-  bien: pide 60 h
-  bien: debe 15 h
-  bien: jornada en la lista
-  bien: semanal en la lista
-  bien: toca normal
-  bien: semanal completo
-  bien: nada pendiente
-  bien: vuelve a 45 h
-  bien: puede ser reducido
-  bien: datos reales intactos
-Foto del cuadrante
-  bien: foto en el móvil
-  bien: nombre escrito
-  bien: selector de fotos
-
-  bien: dos semanas
-  bien: ruta 4 seguida
-  bien: libres juntos
-  bien: servicio leído
-Horas
-  bien: pide las horas
-  bien: todas puestas
-  bien: sábado aparte
-  bien: furgón puesto
-  bien: vehículo de siempre
-  bien: semana prevista
-  bien: día en la semana
-  bien: sale el de siempre
-  bien: horas extra
-  bien: mes
-  bien: suma del mes
-  bien: mes siguiente
-Widget
-  bien: widget puesto
-  bien: widget, mañana
-Proxima salida
-  bien: pregunta al empezar
-  bien: la de mañana, sola
-  bien: día de furgón
-  bien: sin conducción
-  bien: cambia a camión
-  bien: vuelve conducción
-  bien: y vuelve a furgón
-  bien: jornada con sus letras
-  bien: no pregunta dos veces
-  bien: la tarjeta ya lo sabe
-  bien: salta los libres
-  bien: semanal completo
-  bien: matrícula
-  bien: sale el de siempre al preguntar
-  bien: sale la noche anterior
-  bien: widget, esta noche
-  bien: pregunta otro día
-  bien: sin cuadrante
-  bien: widget en día libre
-Mis vehiculos
-  bien: la lista
-  bien: matrícula cambiada
-  bien: añadido
-  bien: quitado
-Empezar sin abrir la app
-  bien: descansando, sin el vehículo
-  bien: descansando no pregunta
-  bien: aviso para elegir
-  bien: elegido
-  bien: se quita el aviso
-  bien: sin cierres
-REPASO CORRECTO: 73 comprobaciones
