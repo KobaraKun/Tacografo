@@ -39,6 +39,8 @@ public class CuadranteActivity extends Activity {
     private LinearLayout page, bar;
     private ScrollView scroll;
     private Turnos t;
+    private static final String GALLERY = "com.sec.android.gallery3d";
+    private boolean plain;
     private int screen = WEEKS;
     private String open = ""; // el servicio desplegado en las horas
     private List<Turnos.Shift> draft;
@@ -541,8 +543,11 @@ public class CuadranteActivity extends Activity {
 
     private void pick() {
         withName(() -> {
-            try { startActivityForResult(new Intent(Intent.ACTION_GET_CONTENT).setType("image/*").addCategory(Intent.CATEGORY_OPENABLE), 1); }
-            catch (RuntimeException e) { toast("No se pueden abrir las fotos en este móvil"); }
+            // La Galeria de Samsung, si esta; si no, o si su foto no se pudo abrir, el selector de Android.
+            Intent any = new Intent(Intent.ACTION_GET_CONTENT).setType("image/*").addCategory(Intent.CATEGORY_OPENABLE);
+            Intent[] ways = {new Intent(any).setPackage(GALLERY), new Intent(Intent.ACTION_PICK).setType("image/*").setPackage(GALLERY), any};
+            for (int i = plain ? 2 : 0; i < 3; i++) try { startActivityForResult(ways[i], 1); return; } catch (RuntimeException ignored) { }
+            toast("No se pueden abrir las fotos en este móvil");
         });
     }
 
@@ -563,7 +568,8 @@ public class CuadranteActivity extends Activity {
         String name = Agenda.name(this);
         Lector.read(this, u, name, new ArrayList<>(t.services.keySet()), p -> {
             if (isFinishing() || isDestroyed() || screen != READING) return;
-            if (p == null) { fail("No se ha podido abrir la foto."); return; }
+            plain = p == null;
+            if (p == null) { fail("No se ha podido abrir la foto. Prueba con «Otra foto»: saldrá el selector de Android."); return; }
             List<Cuadrante.Week> w = p.weeks;
             if (w.isEmpty()) {
                 fail(p.words < 20 ? "Casi no se lee texto en la foto. Usa la imagen original, no una foto de la pantalla."
