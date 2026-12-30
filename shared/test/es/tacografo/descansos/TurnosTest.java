@@ -65,6 +65,9 @@ public class TurnosTest {
         for (String s : "Norte Norte Norte Norte Norta Faro Faro Faro".split(" ")) page.add(new Cuadrante.Word(s, 0, 0, 9, 9));
         eq("letra cortada", Cuadrante.spell("1ª Faro-Norta", page), "1ª Faro-Norte"); eq("palabra sola", Cuadrante.spell("Moro", page), "Moro");
         eq("sin ordinal", Cuadrante.tidy("Mar-Norte |"), "Mar-Norte");
+        eq("y pegada", Turnos.tidy("1ª Faroy Molino") + Turnos.tidy("1ª Faro y Molino") + Turnos.tidy("Mar-Rey Norte"), "1ª Faro y Molino1ª Faro y MolinoMar-Rey Norte");
+        Turnos glued = Turnos.parse("2027-01-04|3|0|-1|1ª Faroy Molino|-1\n", "480|-1|1ª Faroy Molino|\n-1|-1|1ª Faro y Molino|\n");
+        eq("se arregla lo guardado", glued.minute(glued.on(LocalDate.of(2027, 1, 4))) + " " + glued.services.size(), "480 1");
         System.out.println(n + " comprobaciones correctas");
     }
 }

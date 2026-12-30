@@ -273,10 +273,9 @@ def turnos():
     for _ in range(8):
         if not busca('Poner'): break
         toca('Poner', False); toca('OK', False)
-    comprueba('todas puestas', not busca('Poner')); toca('1ª Faro y Molino'); toca('Sábados: igual', False); toca('OK', False); comprueba('sábado aparte', texto_en_pantalla('^Sábados a las 06:00$'))
-    b = [b for _, d, b in nodos() if d == 'Con furgón, desactivado']; comprueba('opción de furgón', len(b) > 1)
-    sh(f'input tap {(b[1][0] + b[1][2]) // 2} {(b[1][1] + b[1][3]) // 2}'); time.sleep(2); comprueba('furgón puesto', any(d == 'Con furgón, activado' for _, d, _ in nodos()))
-    subir(); toca('Vehículo de siempre'); foto('8a-lista'); vehiculo('jkl', 'Es camión'); comprueba('vehículo de siempre', texto_en_pantalla('^JKL  ›$'))
+    comprueba('todas puestas', not busca('Poner')); toca('1ª Faro y Molino'); toca('Los sábados'); toca('OK', False); comprueba('sábado aparte', texto_en_pantalla('^Sábados a las 06:00$'))
+    subir(); toca('2ª Faro y Hotel Ribera'); toca('Con furgón'); time.sleep(1); comprueba('furgón puesto', any(d == 'Con furgón, activado' for _, d, _ in nodos()))
+    foto('8b-abierto'); subir(); toca('1ª Faro y Molino'); toca('Vehículo de siempre'); foto('8a-lista'); vehiculo('jkl', 'Es camión'); comprueba('vehículo de siempre', texto_en_pantalla('^JKL  ›$'))
     subir(); foto('8-horas'); toca('Listo'); comprueba('semana prevista', texto_en_pantalla('^previsto$')); subir(); foto('9-cuadrante')
     dia = [b for _, d, b in nodos() if d.startswith('martes 12 de enero')]; comprueba('día en la semana', dia and '1ª Faro y Molino' in [d for _, d, b in nodos() if d.startswith('martes 12 de enero')][0])
     b = dia[0]; sh(f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}'); time.sleep(2); foto('9b-dia')

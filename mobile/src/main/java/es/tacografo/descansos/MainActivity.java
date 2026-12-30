@@ -632,7 +632,15 @@ public class MainActivity extends Activity {
             e.setText(Engine.hm(s.elapsed, false));
             if (two[i] != null) paint(two[i], i, s.act == i);
         }
+        // En el descanso largo importa la salida: va primero, y el vehiculo de la jornada ya acabada sobra.
+        boolean off = s.act == Engine.REST && (s.elapsed >= 3 * Engine.H || Store.quiet(this, s.actStart, trial));
         showVehicle(s, now, how, trial);
+        if (off) van.setVisibility(View.GONE);
+        if (main.indexOfChild(exit) < main.indexOfChild(cards) != off) {
+            LinearLayout.LayoutParams p = (LinearLayout.LayoutParams) exit.getLayoutParams();
+            main.removeView(exit);
+            main.addView(exit, main.indexOfChild(cards) + (off ? 0 : 1), p);
+        }
         four.setVisibility(s.van ? View.GONE : View.VISIBLE);
         pair.setVisibility(s.van ? View.VISIBLE : View.GONE);
         showCards(evs, s, now);
@@ -705,13 +713,16 @@ public class MainActivity extends Activity {
         }
         if (resting) {
             StringBuilder b = new StringBuilder();
+            Store.Exit e = Store.next(this, s, now, Store.testing(this)); // si sale antes de llegar, esa linea sobra
             for (long t : owed > 0 ? new long[]{24 * Engine.H, 45 * Engine.H, total} : new long[]{24 * Engine.H, 45 * Engine.H})
-                if (t > s.elapsed) b.append(b.length() > 0 ? "\n" : "")
+                if (t > s.elapsed && (e == null || e.untimed || s.actStart + t <= e.at)) b.append(b.length() > 0 ? "\n" : "")
                         .append(Engine.hm(t, true)).append(" h: ").append(day(s.actStart + t));
             if (b.length() > 0) weeklyLine(b.toString(), RingView.DIM);
         }
-        for (long t : s.daily) if (t > now - 8 * 24 * Engine.H)
-            weeklyLine("El descanso del " + fmt("EEEE d", t) + " cuenta como diario: el semanal será otro más largo.", RingView.DIM);
+        List<String> daily = new java.util.ArrayList<>();
+        for (long t : s.daily) if (t > now - 8 * 24 * Engine.H) daily.add((daily.isEmpty() ? "" : "del ") + fmt("EEEE d", t));
+        if (!daily.isEmpty()) weeklyLine(daily.size() == 1 ? "El descanso del " + daily.get(0) + " cuenta como diario: el semanal es otro más largo."
+                : "Los descansos del " + Widget.join(daily) + " cuentan como diarios: el semanal es otro más largo.", RingView.DIM);
         if (!resting && s.weeklyBy >= 0) weeklyLine("Empiézalo antes del " + day(s.weeklyBy), now > s.weeklyBy ? RingView.ALERT : RingView.DIM);
         if (owed > 0) weeklyLine("Compensa" + (s.debts.size() > 1 ? " la primera" : "") + " antes del " + dayOnly(s.debts.get(0).by) + "  ›", LINK);
         else if (s.weeklyBy < 0 && !inWeekly) weeklyLine("Añade tu último descanso semanal  ›", LINK);
@@ -1007,10 +1018,10 @@ public class MainActivity extends Activity {
         cards.removeAllViews();
         long work = 0;
         if (s.van && s.dayStart >= 0) for (Engine.Block b : Engine.blocks(evs, s, now)) if (b.gap == null) { if (b.open) work = b.total[Engine.WORK]; break; }
-        boolean more = s.dayLimit > 9 * Engine.H;
+        boolean more = s.dayLimit > 9 * Engine.H, today = s.dayStart < 0 || sameDay(s.dayStart, now);
         long lim = more && s.dayDrive > 9 * Engine.H ? s.dayLimit : 9 * Engine.H;
-        if (s.van && s.dayDrive == 0) card(true, "Trabajo de hoy", Engine.hm(work, false), "sin tacógrafo", work / (13f * Engine.H), RingView.COLORS[Engine.WORK], false);
-        else card(true, "Conducción de hoy", Engine.hm(s.dayDrive, false),
+        if (s.van && s.dayDrive == 0) card(true, today ? "Trabajo de hoy" : "Trabajo, jornada", Engine.hm(work, false), "sin tacógrafo", work / (13f * Engine.H), RingView.COLORS[Engine.WORK], false);
+        else card(true, today ? "Conducción de hoy" : "Última conducción", Engine.hm(s.dayDrive, false),
                 lim > 9 * Engine.H ? "de 10:00\n(día ampliado)" : more ? "de 9:00\n(10:00 si amplías)" : "de 9:00\n(sin ampliaciones)",
                 s.dayDrive / (float) lim, RingView.COLORS[Engine.DRIVE], s.dayDrive > lim);
         int green = RingView.COLORS[Engine.REST];
