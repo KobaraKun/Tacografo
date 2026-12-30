@@ -89,6 +89,11 @@ public class DiasTest {
         String once = o.days() + mine.days() + mine.own(); v.pour(o, mine, m.plusDays(2)); eq("dos veces, igual", o.days() + mine.days() + mine.own(), once);
         Volcado.read("Descansos turnos 1\nhecho|2027-01-04\ndia|2027-01-07|3|1|||0|\n").pour(o, mine, m.plusDays(9)); eq("lo previsto no pisa el cuadrante", o.on(m.plusDays(3)).free, false);
         eq("otro archivo", Volcado.read("hola"), null);
+        // La matricula en el nombre del Bluetooth.
+        Dias bt = Dias.parse("", "BCD|0\n5678 FGH|1\nJKL|0\n", new ArrayList<>(), t, Z);
+        eq("entera, junta", bt.heard("Lago 1234BCD", "lago", m), "1234 BCD"); eq("con espacios", bt.heard("LAGO 5678 FGH", "Lago", m), "5678 FGH"); eq("nuevo de la empresa", bt.heard("Lago-9999 XYZ", "LAGO", m), "9999 XYZ");
+        eq("solo las letras", bt.heard("Lago jkl", "lago", m), "JKL"); eq("sin matricula", bt.heard("Lago camión", "lago", m), ""); eq("de fabrica", bt.heard("Renault Trucks", "lago", m), null);
+        eq("conocido sin la palabra", bt.heard("1234 BCD", "lago", m), "1234 BCD"); eq("ajeno", bt.heard("Coche 4321 ZZZ", "lago", m), null); eq("dentro de otra", bt.heard("Villago 4321 ZZZ", "lago", m), null); eq("sin palabra", bt.heard("Lago 9999 XYZ", "", m), null);
         System.out.println("DiasTest: " + n + " comprobaciones");
     }
 }

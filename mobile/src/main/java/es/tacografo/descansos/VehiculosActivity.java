@@ -138,6 +138,82 @@ public class VehiculosActivity extends Activity {
             page.addView(r, gap(10));
         }
         page.addView(button("Añadir vehículo", DARK, LINK, () -> open("", false)), gap(18));
+        bluetooth(today);
+    }
+
+    // ---- Reconocer el vehiculo por el nombre de su Bluetooth
+
+    private void bluetooth(LocalDate today) {
+        boolean on = Coche.on(this);
+        LinearLayout c = new LinearLayout(this), r = new LinearLayout(this), q = new LinearLayout(this);
+        c.setOrientation(LinearLayout.VERTICAL);
+        c.setPadding(dp(16), dp(10), dp(16), dp(12));
+        c.setBackground(box(CARD, 16));
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        r.setMinimumHeight(dp(60));
+        q.setOrientation(LinearLayout.VERTICAL);
+        q.addView(text("Reconocer por Bluetooth", 17, WHITE, true));
+        q.addView(text(on ? "Al conectarte al vehículo, se apunta solo." : "Lee la matrícula en el nombre que le has puesto.", 14, DIM, false));
+        r.addView(q, lp(0, -2, 1));
+        android.widget.Switch s = new android.widget.Switch(this);
+        s.setChecked(on);
+        s.setClickable(false);
+        s.setFocusable(false);
+        int[][] st = {{android.R.attr.state_checked}, {}};
+        s.setThumbTintList(new android.content.res.ColorStateList(st, new int[]{WHITE, DIM}));
+        s.setTrackTintList(new android.content.res.ColorStateList(st, new int[]{LINK, 0xFF3A424C}));
+        r.addView(s);
+        r.setContentDescription("Reconocer por Bluetooth" + (on ? ", activado" : ", desactivado"));
+        r.setOnClickListener(v -> {
+            if (on) { Coche.set(this, false); list(); }
+            else if (Coche.allowed(this)) turnOn();
+            else requestPermissions(new String[]{android.Manifest.permission.BLUETOOTH_CONNECT}, 7);
+        });
+        c.addView(r);
+        if (on) {
+            String w = Coche.word(this);
+            TextView v = text("Palabra de la empresa: " + (w.isEmpty() ? "poner" : w) + "  ›", 16, LINK, true);
+            v.setGravity(Gravity.CENTER_VERTICAL);
+            v.setMinHeight(dp(48));
+            v.setOnClickListener(x -> word());
+            c.addView(v);
+            int n = 0;
+            for (String name : Coche.saved(this)) {
+                String p = dias.heard(name, w, today);
+                if (p == null) continue;
+                n++;
+                boolean known = dias.has(p);
+                c.addView(text(name + "  →  " + (p.isEmpty() ? "sin matrícula, te preguntará" : (known ? dias.van(p) ? "furgón " : "camión " : "") + Dias.letters(p)), 15, p.isEmpty() ? AMBER : 0xFFC9D1DA, false), gap(6));
+            }
+            if (n == 0) c.addView(text("Aún no hay ningún Bluetooth guardado en el móvil que reconozca.", 14, DIM, false), gap(4));
+        }
+        page.addView(c, gap(22));
+    }
+
+    private void turnOn() {
+        Coche.set(this, true);
+        list();
+        scroll.post(() -> scroll.fullScroll(View.FOCUS_DOWN));
+        if (Coche.word(this).isEmpty()) word();
+    }
+
+    private void word() {
+        EditText e = new EditText(this);
+        e.setText(Coche.word(this));
+        e.setSingleLine(true);
+        e.setHint("Por ejemplo, el nombre de la empresa");
+        e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        LinearLayout l = new LinearLayout(this);
+        l.setPadding(dp(22), dp(8), dp(22), 0);
+        l.addView(e, lp(-1, -2, 0));
+        new AlertDialog.Builder(this).setTitle("Palabra de la empresa").setMessage("La que pones en el nombre del Bluetooth de sus vehículos. Se queda en tu móvil.").setView(l)
+                .setPositiveButton("Guardar", (d, w) -> { Coche.word(this, e.getText().toString()); list(); scroll.post(() -> scroll.fullScroll(View.FOCUS_DOWN)); })
+                .setNegativeButton("Cancelar", null).show();
+    }
+
+    @Override public void onRequestPermissionsResult(int c, String[] p, int[] r) {
+        if (c != 7) return;
+        if (Coche.allowed(this)) turnOn(); else toast("Sin ese permiso no se puede leer el nombre del Bluetooth");
     }
 
     private List<String> usualOf(String p) {

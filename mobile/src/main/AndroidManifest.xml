@@ -39,6 +39,10 @@
             </intent-filter>
         </activity>
         <receiver android:name=".Installer$Result" android:exported="false"/>
+        <receiver android:name=".Coche" android:exported="true">
+            <intent-filter><action android:name="android.bluetooth.device.action.ACL_CONNECTED"/></intent-filter>
+        </receiver>
+        <receiver android:name=".Coche$Prueba" android:exported="false"/>
         <receiver android:name=".Modo" android:exported="false"/>
         <receiver android:name=".Widget" android:exported="false" android:label="Mis turnos">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>

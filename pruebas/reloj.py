@@ -37,6 +37,7 @@ sh(f'appops set {P} SYSTEM_ALERT_WINDOW allow; pm grant {P} android.permission.P
 time.sleep(20); sh(f'am start -W -n {P}/.MainActivity'); time.sleep(20); foto('r-00vacio')
 semana = (3, 50 * H), (1, 30 * M), (0, 4 * H), (3, 45 * M), (0, 3 * H), (3, 30 * H)
 estado(*semana, (1, 10 * M), (0, 2 * H + 40 * M)); avisa('cuenta', any('1:4' in t for t, _ in textos())); foto('r-01conduciendo')
+avisa('sin notificacion fija', not re.search(r'NotificationRecord.*pkg=' + re.escape(P) + r' .*id=1 ', sh('dumpsys notification --noredact')))
 pasa(360, 90); foto('r-02hoy'); avisa('hoy', sale('Hoy') and sale('Acaba antes'))
 pasa(360, 90); foto('r-03semanal'); avisa('semanal', sale('semanal'))
 pasa(90, 360); pasa(90, 360); toca(227, 227); foto('r-04menu')

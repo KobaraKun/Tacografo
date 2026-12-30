@@ -33,6 +33,7 @@ final class Agenda {
     static void refresh(Context c) {
         publish(c, load(c));
         Widget.update(c);
+        Coche.apply(c);
         Ask.check(c);
         Modo.check(c);
     }

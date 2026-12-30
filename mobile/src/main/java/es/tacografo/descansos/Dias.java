@@ -98,6 +98,25 @@ final class Dias {
         return h == null || h.plate.isEmpty() || t.van(s) != h.van ? "" : h.plate;
     }
 
+    private static String plain(String s) { return java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFD).replaceAll("\\p{M}", "").toUpperCase(Locale.ROOT).trim(); }
+
+    /** La matricula que hay en el nombre de un Bluetooth. word: la palabra que el conductor pone en los de la empresa.
+     *  null: no es uno de sus vehiculos; "": lo es, pero no dice cual. */
+    String heard(String name, String word, LocalDate today) {
+        String n = plain(name), w = plain(word);
+        boolean ours = !w.isEmpty() && java.util.regex.Pattern.compile("(?<![A-Z0-9])" + java.util.regex.Pattern.quote(w) + "(?![A-Z])").matcher(n).find();
+        List<Vehicle> all = list(today);
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("(?<![0-9])([0-9]{4})[^A-Z0-9]{0,2}([B-DF-HJ-NP-TV-Z]{3})(?![A-Z])").matcher(n);
+        if (m.find()) {
+            String p = m.group(1) + " " + m.group(2);
+            for (Vehicle v : all) if (same(v.plate, p)) return p;
+            if (ours) return p;
+        }
+        if (!ours) return null;
+        for (String x : n.split("[^A-Z]+")) for (Vehicle v : all) if (x.length() == 3 && letters(v.plate).equals(x)) return v.plate;
+        return "";
+    }
+
     boolean van(String plate) {
         for (Map.Entry<String, Integer> e : own.entrySet()) if (same(e.getKey(), plate)) return e.getValue() == VAN;
         return false;

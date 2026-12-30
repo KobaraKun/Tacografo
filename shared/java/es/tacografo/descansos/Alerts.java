@@ -272,6 +272,8 @@ public class Alerts extends BroadcastReceiver {
         }
         // Mueve la barra cada 5 min, sin despertar el movil si esta dormido.
         am.set(AlarmManager.RTC, System.currentTimeMillis() + 5 * Engine.MIN, tick);
+        // En el reloj la cuenta atras ya esta en la esfera, y una notificacion fija dejaria siempre el punto de avisos.
+        if (Ring.watch(c)) { manager(c).cancel(ID_NOW); return; }
         Notification.Builder b = base(c, CH_NOW)
                 .setContentTitle(s.pauseDone ? "Descanso · pausa hecha" : s.name())
                 .setContentText(s.mainLabel.replace("Empezar descanso", "Descanso")

@@ -10,6 +10,7 @@ import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.SizeF;
+import android.util.TypedValue;
 import android.view.View;
 import android.widget.RemoteViews;
 import java.time.LocalDate;
@@ -121,6 +122,8 @@ public class Widget extends AppWidgetProvider {
             for (int i = 0; i < 7; i++) {
                 LocalDate d = m.plusDays(7 * k + i);
                 day(w, i, t, dias, d, today, what, plate);
+                // En una casilla alta, el numero crece; «1 ene» no, que no cabe.
+                if (each > 85 && !small && d.getDayOfMonth() > 1) w.setTextViewTextSize(NUM[i], TypedValue.COMPLEX_UNIT_SP, each > 120 ? 24 : 19);
                 Turnos.Shift x = t.on(d);
                 String at = x == null || !time ? "" : hour(t, x);
                 w.setTextViewText(HOUR[i], at);
