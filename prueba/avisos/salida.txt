@@ -1,33 +1,30 @@
 Performing Streamed Install
 Success
 
+16
+ 36.1
+
 36
 
-conducir False ['flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY', 'flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY'] ['Pausa antes de las 22:24', 'Keyboard layout set to English (US', 'Performance is impacted. To disable, check bootloader.']
-pausa False ['flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY', 'flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY'] ['Pausa completa a las 20:57', 'Keyboard layout set to English (US', 'Performance is impacted. To disable, check bootloader.']
-trabajo False ['flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY', 'flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY'] ['Descanso de 11 h antes de las 05:35', 'Keyboard layout set to English (US', 'Performance is impacted. To disable, check bootloader.']
-largo False ['flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY', 'flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY'] ['Descanso diario reducido a las 00:35', 'Keyboard layout set to English (US', 'Performance is impacted. To disable, check bootloader.']
+conducir True ['flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY|PROMOTED_ONGOING', 'flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY|PROMOTED_ONGOING'] ['Pausa antes de las 22:30', 'Keyboard layout set to English (US', 'Performance is impacted. To disable, check bootloader.']
+pausa True ['flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY|PROMOTED_ONGOING', 'flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY|PROMOTED_ONGOING'] ['Pausa completa a las 21:02', 'Keyboard layout set to English (US', 'Performance is impacted. To disable, check bootloader.']
+trabajo True ['flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY|PROMOTED_ONGOING', 'flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY|PROMOTED_ONGOING'] ['Descanso de 11 h antes de las 05:40', 'Keyboard layout set to English (US', 'Performance is impacted. To disable, check bootloader.']
+largo True ['flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY|PROMOTED_ONGOING', 'flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY|PROMOTED_ONGOING'] ['Descanso diario reducido a las 00:40', 'Keyboard layout set to English (US', 'Performance is impacted. To disable, check bootloader.']
 --------- beginning of main
-12-30 20:35:12.285  2662  2662 W Descansos: apta false true
-12-30 20:35:16.197  2662  2662 W Descansos: apta false true
-12-30 20:35:16.385  2662  2662 W Descansos: apta false true
-12-30 20:35:23.637  2662  2662 W Descansos: apta false true
-12-30 20:35:36.770  3453  3453 W Descansos: apta false true
-12-30 20:35:37.587  3453  3453 W Descansos: apta false true
-12-30 20:35:39.088  3453  3453 W Descansos: apta false true
-12-30 20:35:39.568  3453  3453 W Descansos: apta false true
-12-30 20:36:01.644  4104  4104 W Descansos: apta false true
-12-30 20:36:02.478  4104  4104 W Descansos: apta false true
-12-30 20:36:04.116  4104  4104 W Descansos: apta false true
-12-30 20:36:04.487  4104  4104 W Descansos: apta false true
-12-30 20:36:25.266  4671  4671 W Descansos: apta false true
-12-30 20:36:25.886  4671  4671 W Descansos: apta false true
-12-30 20:36:27.460  4671  4671 W Descansos: apta false true
-12-30 20:36:27.843  4671  4671 W Descansos: apta false true
-12-30 20:36:47.143  4916  4916 W Descansos: apta false true
-12-30 20:36:47.863  4916  4916 W Descansos: apta false true
-12-30 20:36:49.488  4916  4916 W Descansos: apta false true
-12-30 20:36:49.943  4916  4916 W Descansos: apta false true
-12-30 20:36:57.900  4916  4916 W Descansos: apta false true
+12-30 20:40:48.878  2473  2473 W Descansos: apta true true
+12-30 20:40:49.291  2473  2473 W Descansos: apta true true
+12-30 20:40:57.212  2473  2473 W Descansos: apta true true
+12-30 20:41:13.556  3716  3716 W Descansos: apta true true
+12-30 20:41:14.163  3716  3716 W Descansos: apta true true
+12-30 20:41:14.607  3716  3716 W Descansos: apta true true
+12-30 20:41:37.146  4544  4544 W Descansos: apta true true
+12-30 20:41:37.657  4544  4544 W Descansos: apta true true
+12-30 20:41:37.898  4544  4544 W Descansos: apta true true
+12-30 20:42:00.465  4908  4908 W Descansos: apta true true
+12-30 20:42:01.014  4908  4908 W Descansos: apta true true
+12-30 20:42:01.291  4908  4908 W Descansos: apta true true
+12-30 20:42:19.999  5075  5075 W Descansos: apta true true
+12-30 20:42:20.120  5075  5075 W Descansos: apta true true
+12-30 20:42:20.618  5075  5075 W Descansos: apta true true
 
 cierres False 
