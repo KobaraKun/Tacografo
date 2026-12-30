@@ -54,19 +54,12 @@ Mis vehiculos
   bien: añadido
   bien: quitado
   bien: sin número en el icono
+Vehiculo por Bluetooth
+('Broadcasting: Intent { flg=0x400000 cmp=es.tacografo.descansos/.Coche$Prueba (has extras) }\nBroadcast completed: result=0\n', None)
+  bien: uno de fábrica no
+('Broadcasting: Intent { flg=0x400000 cmp=es.tacografo.descansos/.Coche$Prueba (has extras) }\nBroadcast completed: result=0\n', None)
+  bien: lo apunta
+('Broadcasting: Intent { flg=0x400000 cmp=es.tacografo.descansos/.Coche$Prueba (has extras) }\nBroadcast completed: result=0\n', None)
+  bien: cambia al del mismo tipo
 Cambio de esfera
-  bien: avisa del día libre
-  bien: avisa de que toca trabajar
-  bien: y vuelve
-Volcar turnos de otra app
-  bien: dice lo que hay
-  bien: mes de antes
-  bien: lo que viene no cambia
-Empezar sin abrir la app
-  bien: descansando, sin el vehículo
-  bien: descansando no pregunta
-  bien: aviso para elegir
-  bien: elegido
-  bien: se quita el aviso
-  bien: sin cierres
-REPASO CORRECTO: 58 comprobaciones
+FALLO en avisa del día libre: ['Need time to focus?', 'Toca trabajar', 'Descanso', 'Hoy llevas WXZ 7654 · Camión', 'Serial console enabled', 'Configure AT Translated Set 2 keyboard']
