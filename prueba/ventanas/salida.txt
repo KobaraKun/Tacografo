@@ -1,4 +1,5 @@
 Performing Streamed Install
 Success
 
-No encuentro "Otros trabajos"
+  bien: sin cierres
+REPASO CORRECTO: 1 comprobaciones
