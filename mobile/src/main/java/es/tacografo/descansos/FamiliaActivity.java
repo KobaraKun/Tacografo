@@ -93,7 +93,17 @@ public class FamiliaActivity extends Activity {
     }
 
     @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); take(i); }
-    @Override protected void onResume() { super.onResume(); show(); }
+    @Override protected void onResume() {
+        super.onResume();
+        show();
+        if (!on(this) || checked) return;
+        // Se mira al abrirla y solo aqui: ese movil no recibe avisos.
+        checked = true;
+        getSystemService(android.app.job.JobScheduler.class).cancel(7);
+        Update.run(this, false, false, r -> { if (r == Update.AVAILABLE) updated(r, false); });
+    }
+
+    private boolean checked;
 
     /** Abierto desde WhatsApp con «Abrir con», o pasado por la pantalla de turnos si llega con Compartir. */
     private void take(Intent i) {
@@ -293,7 +303,7 @@ public class FamiliaActivity extends Activity {
         else if (r == Update.NEEDS_PERMISSION) new Ventana(this).setTitle("Falta un permiso").setMessage("Permite a Descansos instalar sus actualizaciones y vuelve a tocar Actualizar. Solo hace falta una vez.")
                 .setPositiveButton("Permitir", (d, w) -> { if (!Update.askPermission(this)) toast("No se puede abrir ese ajuste"); }).setNegativeButton("Ahora no", null).show();
         else if (r == Update.FAILED) new Ventana(this).setTitle("No se ha podido actualizar").setMessage(Update.why).setPositiveButton("Reintentar", (d, w) -> update()).setNegativeButton("Cerrar", null).show();
-        else if (r == Update.NONE) toast("Ya tienes la última versión");
+        else if (r == Update.NONE) toast(on(this) ? "No te hace falta actualizar" : "Ya tienes la última versión");
     }
 
     private int dp(float v) { return Math.round(v * getResources().getDisplayMetrics().density); }

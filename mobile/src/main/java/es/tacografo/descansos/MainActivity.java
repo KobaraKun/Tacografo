@@ -87,6 +87,16 @@ public class MainActivity extends Activity {
         return g;
     }
 
+    /** Una tarjeta con el color de lo que se esta haciendo, que se apaga hacia la esquina de abajo. */
+    private GradientDrawable shade(int color) {
+        GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{color, 0xFF171C22});
+        if (Build.VERSION.SDK_INT >= 29) g.setColors(new int[]{color, 0xFF171C22, 0xFF171C22}, new float[]{0, .8f, 1});
+        g.setCornerRadius(dp(16));
+        return g;
+    }
+
+    private int tone = 0xFF171C22;
+
     private static final int CARD = 0xFF1E242B, LINK = RingView.COLORS[Engine.AVAIL], DARK = 0xFF101418;
 
     @Override protected void onCreate(Bundle b) {
@@ -141,8 +151,9 @@ public class MainActivity extends Activity {
 
         main = column();
         ring = new RingView(this);
-        LinearLayout.LayoutParams rp = lp(-1, dp(296), 0);
-        rp.setMargins(0, dp(2), 0, dp(12));
+        LinearLayout.LayoutParams rp = lp(-1, dp(316), 0);
+        rp.setMargins(0, dp(2), 0, dp(9));
+        ring.setPadding(dp(10), dp(15), dp(10), dp(9));
         main.addView(ring, rp);
         main.addView(four = grid(buttons));
         main.addView(pair = pair());
@@ -478,7 +489,9 @@ public class MainActivity extends Activity {
     }
 
     private void paint(LinearLayout b, int type, boolean on) {
-        b.setBackground(box(on ? RingView.COLORS[type] : CARD));
+        GradientDrawable g = box(CARD);
+        if (on) { g = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{RingView.LIGHT[type], RingView.DEEP[type]}); g.setCornerRadius(dp(16)); }
+        b.setBackground(g);
         b.setSelected(on);
         ((ImageView) b.getChildAt(0)).setColorFilter(on ? DARK : RingView.COLORS[type]);
         ((TextView) b.getChildAt(1)).setTextColor(on ? DARK : 0xFFFFFFFF);
@@ -585,7 +598,7 @@ public class MainActivity extends Activity {
     private void card(boolean left, String title, String value, String sub, float f, int color, boolean bad) {
         LinearLayout c = column();
         c.setPadding(dp(14), dp(13), dp(14), dp(14));
-        c.setBackground(box(0xFF171C22));
+        c.setBackground(shade(tone));
         c.addView(text(title, 14, RingView.DIM, false));
         c.addView(text(value, 24, bad ? RingView.ALERT : 0xFFFFFFFF, true));
         TextView s = text(sub, 14, RingView.DIM, false);
@@ -650,6 +663,10 @@ public class MainActivity extends Activity {
         for (String x : new String[]{"dias", "vehiculos", "turnos", "servicios", "camiones"}) key += "/" + q.getString(x, "").hashCode();
         if (key.equals(shown)) return;
         shown = key;
+        tone = s.over ? 0xFF551616 : RingView.SHADE[s.act];
+        ring.setBackground(shade(tone));
+        exit.setBackground(shade(tone));
+        van.setBackground(shade(tone));
         for (int i = 0; i < 4; i++) {
             paint(buttons[i], i, s.act == i);
             TextView e = (TextView) buttons[i].getChildAt(2);
