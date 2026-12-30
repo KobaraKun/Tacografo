@@ -74,8 +74,8 @@ public class Alerts extends BroadcastReceiver {
             int type = i.getIntExtra("a", -1);
             if (type >= 0 && type < Engine.UNKNOWN) Store.switchReal(c, type);
         }
-        // Si el usuario quita la notificacion, no vuelve hasta que cambie de actividad, llegue un aviso o reinicie.
-        if (Intent.ACTION_BOOT_COMPLETED.equals(i.getAction())) Store.prefs(c).edit().remove("quitada").commit();
+        // Si el usuario quita la notificacion, no vuelve hasta que abra la app, cambie de actividad, llegue un aviso, actualice o reinicie.
+        if (Intent.ACTION_BOOT_COMPLETED.equals(i.getAction()) || Intent.ACTION_MY_PACKAGE_REPLACED.equals(i.getAction())) back(c);
         if (GONE.equals(i.getAction())) Store.prefs(c).edit().putLong("quitada", Store.version(c)).apply();
         if (Store.prefs(c).getBoolean("familia", false)) return; // ese movil solo mira los turnos de otra persona
         if (Intent.ACTION_MY_PACKAGE_REPLACED.equals(i.getAction())) {
@@ -270,6 +270,9 @@ public class Alerts extends BroadcastReceiver {
         String t = s.mainLabel.replace("Empezar descanso de ", "Descanso de ").replace("Empezar descanso", "Descanso").replace("Pausa de 45 min", "Pausa").replace("Pausa de 30 min", "Pausa de 30").replace(" de conducción", "");
         return t + (s.goal || t.startsWith("Límite") ? " a las " : " antes de las ") + Engine.clock(s.mainAt);
     }
+
+    /** Vuelve a poner la cuenta atras aunque se hubiera quitado; hace falta llamar despues a schedule. */
+    static void back(Context c) { if (Store.prefs(c).contains("quitada")) Store.prefs(c).edit().remove("quitada").commit(); }
 
     private static void showNow(Context c, Engine.Status s) {
         AlarmManager am = c.getSystemService(AlarmManager.class);

@@ -226,6 +226,11 @@ def avisos():
 
     print('Botones de la notificacion y cambio de actividad')
     actividad('Descanso'); comprueba('icono de cuenta atras', 'id=1 ' in sh(f'dumpsys notification --noredact | grep "pkg={P}"'))
+    puesta = lambda: 'id=1 ' in sh(f'dumpsys notification --noredact | grep "pkg={P}"')
+    adb('root'); time.sleep(4); sh(f'input keyevent KEYCODE_HOME; am broadcast -n {P}/.Alerts -a {P}.QUITADA'); time.sleep(3); comprueba('quitada a mano, no insiste', not puesta())
+    sh(f'am start -W -n {P}/.MainActivity'); time.sleep(4); comprueba('al abrir la app vuelve', puesta())
+    sh(f'input keyevent KEYCODE_HOME; am broadcast -n {P}/.Alerts -a {P}.QUITADA'); time.sleep(3); sh(f'am broadcast -n {P}/.Alerts -a android.intent.action.MY_PACKAGE_REPLACED'); time.sleep(3); comprueba('al actualizar vuelve', puesta())
+    sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3)
     vaciar(); comprueba('borrado', texto_en_pantalla('^Empecemos$', 1))
 
 
