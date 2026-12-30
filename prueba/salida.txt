@@ -3,37 +3,31 @@ Success
  1100
 viejo antes: 1100 No operations.
 Default mode: default
-127.0.0.1 - - [30/Dec/2026 05:16:54] "GET /version.txt HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 05:16:58] "GET /version.txt HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 05:17:05] "GET /version.txt HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 05:17:05] "GET /descansos-movil.apk HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 05:22:38] "GET /version.txt HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 05:22:41] "GET /version.txt HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 05:22:49] "GET /version.txt HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 05:22:49] "GET /descansos-movil.apk HTTP/1.1" 200 -
   Actualizar
   confirma Update
 viejo despues: 1101 Uid mode: USE_FULL_SCREEN_INTENT: deny
   avisos ['Falta el permiso de la alarma', 'Serial console enabled', 'Configure AT Translated Set 2 keyboard']
-nuevo antes: 1101 Uid mode: USE_FULL_SCREEN_INTENT: deny
-USE_FULL_SCREEN_INTENT: allow
-127.0.0.1 - - [30/Dec/2026 05:17:43] "GET /version.txt HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 05:17:44] "GET /version.txt HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 05:17:44] "GET /version.txt HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 05:17:52] "GET /version.txt HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 05:17:53] "GET /descansos-movil.apk HTTP/1.1" 200 -
+nuevo antes: 1101 Uid mode: USE_FULL_SCREEN_INTENT: allow
+127.0.0.1 - - [30/Dec/2026 05:23:26] "GET /version.txt HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 05:23:27] "GET /version.txt HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 05:23:36] "GET /version.txt HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 05:23:36] "GET /descansos-movil.apk HTTP/1.1" 200 -
   Actualizar
   confirma Update
-nuevo despues: 1102 Uid mode: USE_FULL_SCREEN_INTENT: deny
-USE_FULL_SCREEN_INTENT: allow
-  avisos ['Falta el permiso de la alarma', 'Serial console enabled', 'Configure AT Translated Set 2 keyboard']
+nuevo despues: 1102 Uid mode: USE_FULL_SCREEN_INTENT: allow
+  avisos ['Serial console enabled', 'Configure AT Translated Set 2 keyboard']
 quitado antes: 1102 Uid mode: USE_FULL_SCREEN_INTENT: deny
-USE_FULL_SCREEN_INTENT: deny
-127.0.0.1 - - [30/Dec/2026 05:18:28] "GET /version.txt HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 05:18:29] "GET /version.txt HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 05:18:29] "GET /version.txt HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 05:18:37] "GET /version.txt HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 05:18:38] "GET /descansos-movil.apk HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 05:24:11] "GET /version.txt HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 05:24:12] "GET /version.txt HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 05:24:20] "GET /version.txt HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 05:24:21] "GET /descansos-movil.apk HTTP/1.1" 200 -
   Actualizar
   confirma Update
 quitado despues: 1103 Uid mode: USE_FULL_SCREEN_INTENT: deny
-USE_FULL_SCREEN_INTENT: deny
   avisos ['Falta el permiso de la alarma', 'Serial console enabled', 'Configure AT Translated Set 2 keyboard']
 cierres False 
 
