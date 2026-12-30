@@ -366,7 +366,7 @@ def familia():
     mete(f'<string name="turnos">{dias}</string><string name="servicios">{horas}</string><string name="nombre">ANA</string>')
     pestana('Turnos'); toca('Hoja para casa'); foto('30-hoja'); toca('Aún no tiene la app: mandarle el enlace', False); time.sleep(3); foto('30b-enlace'); sh('input keyevent KEYCODE_BACK'); time.sleep(2)
     subir(); toca('Hoja para casa'); toca('Enviar a su Descansos', False); time.sleep(4); foto('31-enviar'); sh('input keyevent KEYCODE_BACK'); time.sleep(2)
-    x = sh(f"run-as {P} cat 'cache/hoja/Turnos\\ de\\ Ana.txt'"); comprueba('el archivo', x.startswith('Descansos familia 1') and x.count('dia|') == 21 and 'MNP' not in x, x[:300])
+    x = sh(f'run-as {P} sh -c "cat cache/hoja/*.txt"'); comprueba('el archivo', x.startswith('Descansos familia 1') and x.count('dia|') == 21 and 'MNP' not in x, x[:300])
     subir(); comprueba('recién enviado no avisa', not texto_en_pantalla('^Tus turnos han cambiado', 2))
     subir(); b = [b for _, d, b in nodos() if d.startswith('jueves 14 de enero')][0]; sh(f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}'); time.sleep(2); toca('Cambiar el servicio o la hora', False); toca('Poner el servicio' if busca('Poner el servicio') else 'Cambiar el servicio', False); foto('32-servicios'); toca('Lago', False); time.sleep(1)
     subir(); comprueba('al cambiar un turno, lo recuerda', texto_en_pantalla('^Tus turnos han cambiado', 2)); subir(); foto('32b-recuerda')

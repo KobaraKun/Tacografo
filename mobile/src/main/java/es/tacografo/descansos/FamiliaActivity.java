@@ -73,7 +73,8 @@ public class FamiliaActivity extends Activity {
 
     static void sendApp(Activity a) {
         a.startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT,
-                "Instala Descansos para ver mis turnos:\n" + APP + "\n\nLuego toca el archivo de turnos que te mando y elige Descansos."), "Mandar el enlace de la app"));
+                "Instala Descansos para ver mis turnos:\n" + APP + "\n\nLuego toca el archivo de turnos que te mando y elige Descansos."), "Mandar el enlace de la app")
+                .putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, new android.content.ComponentName[]{new android.content.ComponentName(a, CuadranteActivity.class)}));
     }
 
     // ---- Quien los recibe
