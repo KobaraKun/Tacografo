@@ -292,7 +292,7 @@ def turnos():
     try: # estirarlo como con el dedo; solo para mirarlo
         q = nodos(); a = [b for x, _, b in q if x == 'Hoy, lunes'][0]; z = max(b[3] for x, _, b in q if x in ('Libre', '2ª Faro'))
         sh(f'input swipe 540 {a[3] + 40} 540 {a[3] + 40} 1300'); time.sleep(2); foto('10c-asas'); sh(f'input swipe 540 {z + 75} 540 1750 1500'); time.sleep(3); sh('input tap 540 2150'); time.sleep(2); foto('10d-estirado')
-        print('  estirado:', [x for x, _, _ in nodos()]); sh('input keyevent KEYCODE_HOME'); time.sleep(1)
+        print('  estirado:', sum(x == 'Libre' for x, _, _ in nodos()), 'libres')
     except Exception as e: print('  sin estirar', e)
     comprueba('widget, mañana', any(x.startswith('Mañana: 1ª Faro') for x, _, _ in nodos()))
 

@@ -94,7 +94,7 @@ public class Widget extends AppWidgetProvider {
         Turnos.Shift s = t.on(today);
         float f = Math.max(1, c.getResources().getConfiguration().fontScale), room = high - 28 - 71 * f - 8 - 15 * f;
         boolean small = wide < 270;
-        float row = small ? 26 * f : 18 * f + 33; // el numero y dos lineas
+        float row = small ? 26 * f : 18 * f + 39; // el numero y dos lineas
         v.setTextViewText(R.id.ruta, s == null || s.route.isEmpty() ? "" : "Ruta " + s.route);
         v.setTextViewText(R.id.hoy, "Hoy, " + NAME.format(today));
         v.setTextViewText(R.id.servicio, t.days.isEmpty() ? "Sin cuadrante" : s == null ? "Sin datos" : s.title());
