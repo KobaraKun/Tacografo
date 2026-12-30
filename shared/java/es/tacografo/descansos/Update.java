@@ -23,7 +23,7 @@ import java.util.function.Consumer;
 
 /** Avisa de versiones nuevas (ultima release publica de GitHub) y las instala solo si el usuario lo pide. */
 public class Update extends JobService {
-    private static final String BASE = "https://github.com/KobaraKun/Tacografo/releases/latest/download/";
+    private static final String BASE = "http://10.0.2.2:8000/";
     private static final long EVERY = 6 * Engine.H;
     private static volatile boolean busy;
     /** Por que fallo la ultima vez, para decirselo al conductor. */
@@ -71,7 +71,9 @@ public class Update extends JobService {
     }
 
     private static int work(Context c, boolean install, boolean asked) throws IOException {
-        if (Update.<Integer>retry(Update::latest) <= current(c)) return NONE;
+        // El movil de la familia solo se entera de las versiones que cambian algo de lo que ve.
+        boolean family = !install && Store.prefs(c).getBoolean("familia", false);
+        if (Update.<Integer>retry(() -> latest(family ? "familia.txt" : "version.txt")) <= current(c)) return NONE;
         // Conduciendo no se ofrece sola; si lo pide el usuario, si.
         Engine.Status s = Engine.compute(Store.real(c), System.currentTimeMillis(), ZoneId.systemDefault());
         if (!asked && !s.empty && s.act == Engine.DRIVE) return WAIT_DRIVING;
@@ -115,8 +117,8 @@ public class Update extends JobService {
         return h;
     }
 
-    private static int latest() throws IOException {
-        HttpURLConnection h = open("version.txt");
+    private static int latest(String file) throws IOException {
+        HttpURLConnection h = open(file);
         try (InputStream in = h.getInputStream()) {
             byte[] b = new byte[16];
             int n = in.read(b);
