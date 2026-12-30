@@ -25,4 +25,48 @@ Horas
   bien: mes siguiente
 Widget
   bien: widget puesto
-FALLO en widget con lo que toca: 
+  bien: widget con lo que toca
+  estirado, horas: 6 5 libres
+  bien: widget, mañana
+Proxima salida
+  bien: pregunta al empezar
+  bien: la de mañana, sola
+  bien: día de furgón
+  bien: sin conducción
+  bien: cambia a camión
+  bien: vuelve conducción
+  bien: y vuelve a furgón
+  bien: jornada con sus letras
+  bien: no pregunta dos veces
+  bien: la tarjeta ya lo sabe
+  bien: salta los libres
+  bien: semanal completo
+  bien: matrícula
+  bien: sale el de siempre al preguntar
+  bien: sale la noche anterior
+  bien: widget, esta noche
+  bien: pregunta otro día
+  bien: sin cuadrante
+  bien: widget en día libre
+Mis vehiculos
+  bien: la lista
+  bien: matrícula cambiada
+  bien: añadido
+  bien: quitado
+  bien: sin número en el icono
+Cambio de esfera
+  bien: avisa del día libre
+  bien: avisa de que toca trabajar
+  bien: y vuelve
+Volcar turnos de otra app
+  bien: dice lo que hay
+  bien: mes de antes
+  bien: lo que viene no cambia
+Empezar sin abrir la app
+  bien: descansando, sin el vehículo
+  bien: descansando no pregunta
+  bien: aviso para elegir
+  bien: elegido
+  bien: se quita el aviso
+  bien: sin cierres
+REPASO CORRECTO: 58 comprobaciones
