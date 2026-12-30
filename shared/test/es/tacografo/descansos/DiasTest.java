@@ -92,7 +92,7 @@ public class DiasTest {
         // La matricula en el nombre del Bluetooth.
         Dias bt = Dias.parse("", "BCD|0\n5678 FGH|1\nJKL|0\n", new ArrayList<>(), t, Z);
         eq("entera, junta", bt.heard("Lago 1234BCD", "lago", m), "1234 BCD"); eq("con espacios", bt.heard("LAGO 5678 FGH", "Lago", m), "5678 FGH"); eq("nuevo de la empresa", bt.heard("Lago-9999 XYZ", "LAGO", m), "9999 XYZ");
-        eq("solo las letras", bt.heard("Lago jkl", "lago", m), "JKL"); eq("sin matricula", bt.heard("Lago camión", "lago", m), ""); eq("de fabrica", bt.heard("Renault Trucks", "lago", m), null);
+        eq("solo las letras", bt.heard("Lago jkl", "lago", m), "JKL"); eq("sin matricula", bt.heard("Lago camión", "lago", m), ""); eq("de fabrica", bt.heard("Radio Manos Libres", "lago", m), null);
         eq("conocido sin la palabra", bt.heard("1234 BCD", "lago", m), "1234 BCD"); eq("ajeno", bt.heard("Coche 4321 ZZZ", "lago", m), null); eq("dentro de otra", bt.heard("Villago 4321 ZZZ", "lago", m), null); eq("sin palabra", bt.heard("Lago 9999 XYZ", "", m), null);
         System.out.println("DiasTest: " + n + " comprobaciones");
     }

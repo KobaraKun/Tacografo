@@ -260,6 +260,7 @@ public class CuadranteActivity extends Activity {
         hp.setMarginStart(dp(9));
         l.addView(button("Horas de salida", false, () -> go(HOURS)), hp);
         page.addView(l, gap(14));
+        if (!t.sheet(today).isEmpty()) page.addView(button("Hoja para casa", false, this::paper), gap(9));
         android.appwidget.AppWidgetManager wm = android.appwidget.AppWidgetManager.getInstance(this);
         android.content.ComponentName wc = new android.content.ComponentName(this, Widget.class);
         if (wm != null && wm.isRequestPinAppWidgetSupported() && wm.getAppWidgetIds(wc).length == 0)
@@ -271,6 +272,44 @@ public class CuadranteActivity extends Activity {
                 .setPositiveButton("Quitar", (d, w) -> { t.days.clear(); Agenda.save(this, t); show(); }).setNegativeButton("Cancelar", null).show());
         out.setTextColor(0xFFFF7A7A);
         page.addView(out);
+    }
+
+    /** La hoja para casa: imprimirla o mandarla. Si a algun servicio le falta la hora, lo dice antes. */
+    private void paper() {
+        LocalDate today = LocalDate.now();
+        List<LocalDate> w = t.sheet(today);
+        if (w.isEmpty()) return;
+        String who = Agenda.name(this);
+        Hoja h = new Hoja(t, w, who.equals(who.toUpperCase(ES)) && who.length() > 1 ? big(who.toLowerCase(ES)) : who);
+        List<String> no = t.noHour(w, today);
+        LinearLayout l = new LinearLayout(this);
+        l.setOrientation(LinearLayout.VERTICAL);
+        l.setPadding(dp(18), dp(18), dp(18), dp(18));
+        l.setBackground(box(CARD, 16));
+        AlertDialog q = new AlertDialog.Builder(this).setView(l).create();
+        l.addView(text("Hoja para casa", 20, WHITE, true));
+        l.addView(text(h.range(), 16, DIM, false), gap(2));
+        if (!no.isEmpty()) {
+            TextView v = text("Saldrá sin hora: " + String.join(", ", no) + ". Tócalo para ponerla.", 15, AMBER, true);
+            v.setPadding(dp(14), dp(12), dp(14), dp(12));
+            v.setBackground(box(0x24F2C14E, 14));
+            v.setOnClickListener(x -> { q.dismiss(); go(HOURS); });
+            l.addView(v, gap(12));
+        }
+        LinearLayout r = row();
+        r.addView(button("Imprimir", true, () -> {
+            q.dismiss();
+            try { h.print(this); } catch (RuntimeException e) { toast("Este móvil no puede imprimir. Prueba con Enviar."); }
+        }), lp(0, -2, 1));
+        LinearLayout.LayoutParams p = lp(0, -2, 1);
+        p.setMarginStart(dp(9));
+        r.addView(button("Enviar", false, () -> {
+            q.dismiss();
+            try { h.send(this); } catch (java.io.IOException | RuntimeException e) { toast("No se ha podido preparar la hoja"); }
+        }), p);
+        l.addView(r, gap(16));
+        q.show();
+        q.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));
     }
 
     private void nameRow() {
@@ -299,7 +338,7 @@ public class CuadranteActivity extends Activity {
         }).setNegativeButton("Cancelar", null).show();
     }
 
-    private String hm(int m) { return String.format(Locale.ROOT, "%02d:%02d", m / 60, m % 60); }
+    static String hm(int m) { return String.format(Locale.ROOT, "%02d:%02d", m / 60, m % 60); }
 
     private void time(int now, java.util.function.IntConsumer done) {
         int m = now < 0 ? 6 * 60 : now;

@@ -285,6 +285,33 @@ def turnos():
     toca('Mes'); comprueba('mes', texto_en_pantalla('^Enero 2027$')); foto('9d-mes'); comprueba('suma del mes', texto_en_pantalla('^1 h 30 min$'))
     dia = [d for _, d, _ in nodos() if d.startswith('martes 12 de enero')]; subir(); toca('›', False); comprueba('mes siguiente', busca('Febrero 2027')); toca('Semanas')
 
+    print('Hoja para casa')
+    toca('Hoja para casa'); foto('20-hoja'); comprueba('semanas de la hoja', busca('Del 11 ene al 17 ene') and not any(x.startswith('Saldrá sin hora') for x, _, _ in nodos())); toca('Enviar', False); time.sleep(4); foto('20b-enviar')
+    with open('capturas/20c-hoja.png', 'wb') as f: subprocess.run(['adb', 'exec-out', f'run-as {P} cat cache/hoja/Turnos.png'], stdout=f, timeout=40)
+    comprueba('imagen de la hoja', open('capturas/20c-hoja.png', 'rb').read(4) == b'\x89PNG' and os.path.getsize('capturas/20c-hoja.png') > 50000)
+    sh('input keyevent KEYCODE_BACK'); time.sleep(2); toca('Hoja para casa'); toca('Imprimir', False); time.sleep(8); foto('20d-imprimir')
+    comprueba('pantalla de imprimir', 'printspooler' in sh('dumpsys activity activities | grep -i resumed')); sh('input keyevent KEYCODE_BACK'); time.sleep(2); comprueba('y vuelve a la app', busca('Hoja para casa'))
+
+    sh(f'am force-stop {P}'); time.sleep(1); viejo = sh(f'run-as {P} cat shared_prefs/estado.xml')
+    N = ['Lago', '2ª Molino y Hosp. Montaña', '1ª Molino y Faro', 'Pequeños Mar', 'Rio-Montealto-Mar', 'Mar', 'Molino Completo']
+    def pon(semanas):
+        d = ''
+        for k in range(semanas * 7):
+            q = [0, 1, 2, 2, -1, 3, -1, 4, 4, 4, 4, 5, -1, -1, 1, 2, 1, -1, -1, 1, 6][k % 21]
+            d += f"{__import__('datetime').date(2027, 1, 11) + __import__('datetime').timedelta(k)}|1|{int(q < 0)}|-1|{N[q] if q >= 0 else ''}|-1&#10;"
+        v = ''.join(f"{[1410, 420, 480, -1, 390, 360, 420][i]}|-1|{n}|{'n' if i == 0 else ''}|&#10;" for i, n in enumerate(N))
+        x = re.sub(r'<string name="turnos">.*?</string>', lambda m: f'<string name="turnos">{d}</string>', viejo, flags=re.S); x = re.sub(r'<string name="servicios">.*?</string>', lambda m: f'<string name="servicios">{v}</string>', x, flags=re.S)
+        return x
+    def mete(x):
+        sh(f'am force-stop {P}'); time.sleep(1); open('/tmp/e.xml', 'w').write(x); adb('push', '/tmp/e.xml', '/data/local/tmp/e.xml')
+        sh(f'chmod 644 /data/local/tmp/e.xml; run-as {P} cp /data/local/tmp/e.xml shared_prefs/estado.xml; am start -W -n {P}/.MainActivity'); time.sleep(5)
+    for n in (3, 5):
+        mete(pon(n)); pestana('Turnos'); toca('Hoja para casa'); foto(f'21-dialogo{n}'); toca('Enviar', False); time.sleep(4)
+        with open(f'capturas/21-hoja{n}.png', 'wb') as f: subprocess.run(['adb', 'exec-out', f'run-as {P} cat cache/hoja/Turnos.png'], stdout=f, timeout=40)
+        sh('input keyevent KEYCODE_BACK'); time.sleep(1)
+    toca('Hoja para casa'); toca('Imprimir', False); time.sleep(8); foto('21-imprimir'); sh('input keyevent KEYCODE_BACK'); time.sleep(1)
+    mete(viejo); pestana('Turnos')
+
     print('Widget')
     toca('Poner el widget en la pantalla de inicio'); time.sleep(2); foto('10-pedir'); toca('Add to home screen', False); time.sleep(2)
     sh('input keyevent KEYCODE_HOME'); time.sleep(4); foto('10-widget'); comprueba('widget puesto', any(x == 'Hoy, lunes' for x, _, _ in nodos()))
@@ -321,9 +348,10 @@ def turnos():
     coche = lambda n: (sh(f"am broadcast -n {P}/'.Coche$Prueba' --es nombre '{n}'"), time.sleep(3))
     sh(f'pm grant {P} android.permission.BLUETOOTH_CONNECT'); fecha('010707002027'); jornada(0, abierta=False); pestana('Más'); toca('Mis vehículos'); toca('Reconocer por Bluetooth'); time.sleep(1); foto('19-palabra')
     [(sh(f'input text {x}'), time.sleep(.6)) for x in 'lago']; toca('Guardar', False); time.sleep(1); foto('19b-bluetooth')
-    print(coche('Renault Trucks')); comprueba('uno de fábrica no', not any('Bluetooth' in x for x in textos()), textos())
+    print(coche('Radio Manos Libres')); comprueba('uno de fábrica no', not any('Bluetooth' in x for x in textos()), textos())
     print(coche('LAGO 8765 WXY')); comprueba('lo apunta', any(x.startswith('Hoy llevas') for x in titulos()), titulos()); sh('cmd statusbar expand-notifications'); time.sleep(2); foto('19c-aviso'); sh('cmd statusbar collapse'); time.sleep(1)
     print(coche('LAGO 7654 WXZ')); comprueba('cambia al del mismo tipo', any('7654' in x or 'WXZ' in x for x in titulos()), titulos())
+    fecha('011412002027')
     print('Cambio de esfera')
     sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); pestana('Más'); toca('Cambiar de esfera sola'); foto('18-esfera'); toca('Activar', False); time.sleep(2); comprueba('avisa del día libre', 'Día libre' in titulos(), titulos())
     fecha('011600302027'); time.sleep(4); sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); comprueba('avisa de que toca trabajar', 'Toca trabajar' in titulos() and 'Día libre' not in titulos(), titulos())
