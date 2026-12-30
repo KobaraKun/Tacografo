@@ -40,7 +40,10 @@ final class Gauge {
         float part = s.over ? 1 : q.part(q.value);
         arc(0, 1, HUB);
         for (long[] z : q.zones) arc(q.part(z[0]), q.part(z[1]), ZONES[(int) z[2]] & 0xFFFFFF | 0x55000000);
+        if (part > 0.002f && !watch && !s.over && !s.empty)
+            p.setShader(new android.graphics.LinearGradient(dx + 27 * k, 400 * k, dx + 427 * k, 27 * k, RingView.DEEP[s.act], RingView.LIGHT[s.act], android.graphics.Shader.TileMode.CLAMP));
         if (part > 0.002f) arc(0, part, col);
+        p.setShader(null);
         int n = (int) (q.max * 2 / q.step);
         for (int i = 0; i <= n; i++) {
             long t = i * q.step / 2;

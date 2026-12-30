@@ -40,8 +40,8 @@ public class Alerts extends BroadcastReceiver {
         Bitmap m = Bitmap.createBitmap(144, 144, Bitmap.Config.ARGB_8888);
         Canvas g = new Canvas(m);
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        p.setColor(RingView.COLORS[s.act]);
-        g.drawRoundRect(0, 0, 144, 144, 44, 44, p);
+        p.setShader(new android.graphics.LinearGradient(0, 0, 144, 144, RingView.LIGHT[s.act], RingView.DEEP[s.act], android.graphics.Shader.TileMode.CLAMP));
+        g.drawCircle(72, 72, 72, p);
         Drawable d = c.getDrawable(ICONS[s.act]).mutate();
         d.setTint(0xFF101418);
         d.setBounds(28, 28, 116, 116);
@@ -263,6 +263,12 @@ public class Alerts extends BroadcastReceiver {
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
+    /** Lo mismo que en la notificacion, para el hueco de la Now Bar: «Pausa antes de las 12:02». */
+    private static String brief(Engine.Status s) {
+        String t = s.mainLabel.replace("Empezar descanso de ", "Descanso de ").replace("Empezar descanso", "Descanso").replace("Pausa de 45 min", "Pausa").replace("Pausa de 30 min", "Pausa de 30").replace(" de conducción", "");
+        return t + (s.goal || t.startsWith("Límite") ? " a las " : " antes de las ") + Engine.clock(s.mainAt);
+    }
+
     private static void showNow(Context c, Engine.Status s) {
         AlarmManager am = c.getSystemService(AlarmManager.class);
         PendingIntent tick = self(c, TICK, 20, -1);
@@ -281,6 +287,8 @@ public class Alerts extends BroadcastReceiver {
                         + (s.complete ? " desde las " : s.over ? " · era a las " : s.goal || s.mainLabel.startsWith("Límite") ? " a las " : " antes de las ")
                         + Engine.clock(s.mainAt))
                 .setOngoing(true).setOnlyAlertOnce(true).setDeleteIntent(self(c, GONE, 21, -1));
+        // En la Now Bar solo mientras haya algo que contar.
+        if (s.mainAt > System.currentTimeMillis() && Live.dress(c, b, s, System.currentTimeMillis())) b.setContentText(brief(s));
         long total = s.mainAt - s.mainFrom, done = System.currentTimeMillis() - s.mainFrom;
         b.setProgress(1000, total <= 0 ? 1000 : (int) Math.max(0, Math.min(1000, done * 1000 / total)), false);
         for (int type : new int[]{Engine.DRIVE, Engine.REST, Engine.WORK, Engine.AVAIL})
