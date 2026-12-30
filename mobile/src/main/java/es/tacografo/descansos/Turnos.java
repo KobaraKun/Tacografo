@@ -129,6 +129,27 @@ final class Turnos {
         return m < 0 ? null : (before(s) ? s.date.minusDays(1) : s.date).atTime(m / 60, m % 60);
     }
 
+    /** 1 si es dia de trabajo, 0 si es libre, -1 si no se sabe. busy: con la jornada en marcha, aunque se libre.
+     *  El que sale la noche anterior empieza a trabajar dos horas antes de salir. */
+    int work(boolean busy, LocalDateTime now) {
+        Shift s = on(now.toLocalDate());
+        if (busy || s != null && !s.free) return 1;
+        LocalDateTime at = early(now);
+        return at != null && !at.isAfter(now) ? 1 : s == null ? -1 : 0;
+    }
+
+    /** Cuando hay que volver a mirarlo. */
+    LocalDateTime change(LocalDateTime now) {
+        LocalDateTime at = early(now), end = now.toLocalDate().plusDays(1).atStartOfDay();
+        return at != null && at.isAfter(now) && at.isBefore(end) ? at : end;
+    }
+
+    private LocalDateTime early(LocalDateTime now) {
+        Shift n = on(now.toLocalDate().plusDays(1));
+        LocalDateTime at = n == null || n.free ? null : start(n);
+        return at == null ? null : at.minusHours(2);
+    }
+
     boolean van(Shift s) {
         Hours h = services.get(s.service);
         return !s.free && (s.van >= 0 ? s.van == 1 : h != null && h.van);
