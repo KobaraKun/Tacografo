@@ -23,6 +23,11 @@ Horas
   bien: mes
   bien: suma del mes
   bien: mes siguiente
+Hoja para casa
+  bien: semanas de la hoja
+  bien: imagen de la hoja
+  bien: pantalla de imprimir
+  bien: y vuelve a la app
 Widget
   bien: widget puesto
   bien: widget con lo que toca
@@ -62,4 +67,18 @@ Vehiculo por Bluetooth
 ('Broadcasting: Intent { flg=0x400000 cmp=es.tacografo.descansos/.Coche$Prueba (has extras) }\nBroadcast completed: result=0\n', None)
   bien: cambia al del mismo tipo
 Cambio de esfera
-FALLO en avisa del día libre: ['Need time to focus?', 'Toca trabajar', 'Descanso', 'Hoy llevas WXZ 7654 · Camión', 'Serial console enabled', 'Configure AT Translated Set 2 keyboard']
+  bien: avisa del día libre
+  bien: avisa de que toca trabajar
+  bien: y vuelve
+Volcar turnos de otra app
+  bien: dice lo que hay
+  bien: mes de antes
+  bien: lo que viene no cambia
+Empezar sin abrir la app
+  bien: descansando, sin el vehículo
+  bien: descansando no pregunta
+  bien: aviso para elegir
+  bien: elegido
+  bien: se quita el aviso
+  bien: sin cierres
+REPASO CORRECTO: 65 comprobaciones
