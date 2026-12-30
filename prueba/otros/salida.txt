@@ -19,4 +19,6 @@ Copia de seguridad
   bien: vuelve lo de antes
   bien: también al tocar el archivo
   bien: avisa si la última es vieja
-No se puede leer la pantalla
+  bien: y la abre
+  bien: sin cierres
+REPASO CORRECTO: 18 comprobaciones
