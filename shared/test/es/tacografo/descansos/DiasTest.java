@@ -87,6 +87,7 @@ public class DiasTest {
         eq("lo pasado, como en el archivo", o.on(m.plusDays(1)).service + mine.known(m.plusDays(1)), "Lago1234 BCD");
         eq("lo que viene, el cuadrante", o.on(m.plusDays(3)).free, false); eq("y se rellena lo que falta", o.on(m.plusDays(4)).free, true);
         String once = o.days() + mine.days() + mine.own(); v.pour(o, mine, m.plusDays(2)); eq("dos veces, igual", o.days() + mine.days() + mine.own(), once);
+        Volcado.read("Descansos turnos 1\nhecho|2027-01-04\ndia|2027-01-07|3|1|||0|\n").pour(o, mine, m.plusDays(9)); eq("lo previsto no pisa el cuadrante", o.on(m.plusDays(3)).free, false);
         eq("otro archivo", Volcado.read("hola"), null);
         System.out.println("DiasTest: " + n + " comprobaciones");
     }

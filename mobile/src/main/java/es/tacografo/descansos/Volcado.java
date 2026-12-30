@@ -6,12 +6,13 @@ import java.util.Map;
 import java.util.TreeMap;
 
 /** Un archivo con turnos de otra app. Primera linea «Descansos turnos 1»; luego "vehiculo|matricula|camion o furgon"
- *  y "dia|fecha|ruta|1 si libra|servicio|matricula|minutos extra|nota". Sin Android, para poder probarlo. */
+ *  "hecho|ultimo dia ya trabajado" (lo de despues era solo previsto) y "dia|fecha|ruta|1 si libra|servicio|matricula|minutos extra|nota". Sin Android, para poder probarlo. */
 final class Volcado {
     static final class Entry { String route, service, plate, note; boolean free; int extra; }
 
     final Map<String, Boolean> vehicles = new LinkedHashMap<>();
     final TreeMap<LocalDate, Entry> days = new TreeMap<>();
+    private LocalDate done = LocalDate.MAX;
 
     /** null si no es un archivo de estos. */
     static Volcado read(String s) {
@@ -22,6 +23,7 @@ final class Volcado {
             String[] p = x.split("\\|", 8);
             try {
                 if (p[0].equals("vehiculo") && !Dias.plate(p[1]).isEmpty()) v.vehicles.put(Dias.plate(p[1]), p[2].trim().equals("furgon"));
+                if (p[0].equals("hecho")) v.done = LocalDate.parse(p[1].trim());
                 if (!p[0].equals("dia")) continue;
                 Entry e = new Entry();
                 LocalDate d = LocalDate.parse(p[1].trim());
@@ -36,7 +38,7 @@ final class Volcado {
     int plates() { int n = 0; for (Entry e : days.values()) if (!e.plate.isEmpty()) n++; return n; }
     int extra() { int n = 0; for (Entry e : days.values()) n += e.extra; return n; }
 
-    /** Lo pasado queda como en el archivo. Lo de hoy en adelante solo se rellena si falta: ahi manda el cuadrante.
+    /** Lo pasado queda como en el archivo. Lo previsto y lo de hoy en adelante solo se rellena si falta: ahi manda el cuadrante.
      *  La matricula de la tarjeta y lo que el conductor ya tenga apuntado no se tocan. */
     void pour(Turnos t, Dias d, LocalDate today) {
         for (Map.Entry<String, Boolean> e : vehicles.entrySet()) if (!d.has(e.getKey())) d.add(e.getKey(), e.getValue());
@@ -44,7 +46,7 @@ final class Volcado {
             LocalDate day = x.getKey();
             Entry e = x.getValue();
             Turnos.Shift old = t.days.get(day);
-            if (old == null || day.isBefore(today)) {
+            if (old == null || day.isBefore(today) && !day.isAfter(done)) {
                 Turnos.Shift s = new Turnos.Shift(day);
                 s.free = e.free; s.service = e.service;
                 for (String k : t.services.keySet()) if (!e.free && Cuadrante.same(e.service, k)) { s.service = k; break; }
