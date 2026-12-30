@@ -1,12 +1,12 @@
 Performing Streamed Install
 Success
 
-37.0
+36.1
 
-## descanso | en directo: True | marca: True | ['Descanso)', '9 h a las 02:50)']
-## pausa | en directo: True | marca: True | ['Descanso)', '15 min a las 22:55)']
-## conducir | en directo: True | marca: True | ['Conducción)', 'Pausa, tope 02:20)']
-## trabajo | en directo: True | marca: True | ['Otros trabajos)', 'Descanso, tope 07:50)']
-## opcion encendida | en directo: True | marca: False | ['Otros trabajos)', 'Descanso, tope 07:50)']
-## opcion apagada | en directo: True | marca: True | ['Otros trabajos)', 'Descanso, tope 07:50)']
+## manana | en directo: True | marca: True | ['Descanso completo\xa0\xa0)', 'Sales a las 01:39)']
+## reducido | en directo: True | marca: True | ['Descanso reducido\xa0\xa0)', 'Sales a las 00:39)']
+## antes | en directo: True | marca: True | ['Descanso\xa0\xa0)', '9 h a las 03:39)']
+## libro | en directo: True | marca: True | ['Descanso\xa0\xa0)', 'Compensación 03:39)']
+## finde | en directo: True | marca: True | ['Descanso\xa0\xa0)', 'Semanal y comp. 09:39)']
+## conducir | en directo: True | marca: True | ['Conducción\xa0\xa0)', 'Pausa, tope 03:09)']
 
