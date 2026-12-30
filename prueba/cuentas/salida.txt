@@ -1,0 +1,34 @@
+Performing Streamed Install
+Success
+
+Modo prueba
+  bien: tira del modo prueba
+Pasarse de las 4:30
+  bien: faltan 30 min
+  bien: limite pasado
+  bien: sale la infraccion
+  bien: pausa de 45
+  bien: tras 4:45 manda el limite de 9 h
+Pausa partida
+  bien: pide 30 min
+  bien: pausa 15 + 30
+En equipo
+  bien: 30 h en equipo
+Proxima salida
+  bien: ruta guardada
+  bien: si acabara ahora
+  bien: descansando
+Semanal reducido y compensacion
+  bien: avisa de lo que deberas
+  bien: pide 60 h
+  bien: debe 15 h
+  bien: jornada en la lista
+  bien: semanal en la lista
+  bien: toca normal
+  bien: semanal completo
+  bien: nada pendiente
+  bien: vuelve a 45 h
+  bien: puede ser reducido
+  bien: datos reales intactos
+  bien: sin cierres
+REPASO CORRECTO: 24 comprobaciones
