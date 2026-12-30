@@ -1,30 +1,26 @@
 Performing Streamed Install
 Success
 
-16
- 36.1
-
-36
-
-conducir True ['flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY|PROMOTED_ONGOING', 'flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY|PROMOTED_ONGOING'] ['Pausa antes de las 22:30', 'Keyboard layout set to English (US', 'Performance is impacted. To disable, check bootloader.']
-pausa True ['flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY|PROMOTED_ONGOING', 'flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY|PROMOTED_ONGOING'] ['Pausa completa a las 21:02', 'Keyboard layout set to English (US', 'Performance is impacted. To disable, check bootloader.']
-trabajo True ['flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY|PROMOTED_ONGOING', 'flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY|PROMOTED_ONGOING'] ['Descanso de 11 h antes de las 05:40', 'Keyboard layout set to English (US', 'Performance is impacted. To disable, check bootloader.']
-largo True ['flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY|PROMOTED_ONGOING', 'flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY|PROMOTED_ONGOING'] ['Descanso diario reducido a las 00:40', 'Keyboard layout set to English (US', 'Performance is impacted. To disable, check bootloader.']
---------- beginning of main
-12-30 20:40:48.878  2473  2473 W Descansos: apta true true
-12-30 20:40:49.291  2473  2473 W Descansos: apta true true
-12-30 20:40:57.212  2473  2473 W Descansos: apta true true
-12-30 20:41:13.556  3716  3716 W Descansos: apta true true
-12-30 20:41:14.163  3716  3716 W Descansos: apta true true
-12-30 20:41:14.607  3716  3716 W Descansos: apta true true
-12-30 20:41:37.146  4544  4544 W Descansos: apta true true
-12-30 20:41:37.657  4544  4544 W Descansos: apta true true
-12-30 20:41:37.898  4544  4544 W Descansos: apta true true
-12-30 20:42:00.465  4908  4908 W Descansos: apta true true
-12-30 20:42:01.014  4908  4908 W Descansos: apta true true
-12-30 20:42:01.291  4908  4908 W Descansos: apta true true
-12-30 20:42:19.999  5075  5075 W Descansos: apta true true
-12-30 20:42:20.120  5075  5075 W Descansos: apta true true
-12-30 20:42:20.618  5075  5075 W Descansos: apta true true
-
-cierres False 
+Revision con el movil bloqueado
+  bien: suena bloqueado
+  bien: pantalla completa
+  bien: deslizar poco no la para
+  bien: deslizar la para, aunque sea muy rapido
+  bien: resultado puntual
+  bien: resultado sonido
+  bien: resultado pantalla
+Posponer y parar
+  bien: prueba del tacógrafo
+['', '', '', '', '', 'Probar el tacógrafo', '', '', '✓', '', 'Bluetooth encendido', '', '…', '', 'Buscando el tacógrafo', 'Hasta 30 segundos', 'Cancelar', '', '']
+  bien: lo dice
+  bien: ajuste de la alarma
+  bien: hasta que la pare
+  bien: pospuesta
+  bien: vuelve a sonar
+  bien: parada
+  bien: no se repite
+Botones de la notificacion y cambio de actividad
+  bien: icono de cuenta atras
+  bien: borrado
+  bien: sin cierres
+REPASO CORRECTO: 18 comprobaciones
