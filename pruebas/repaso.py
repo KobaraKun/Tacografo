@@ -425,6 +425,10 @@ def otros():
     """Vacaciones, baja y festivos, y la copia de seguridad."""
     print('Marcar dias')
     adb('root'); time.sleep(4); sh('settings put global auto_time 0; settings put global time_12_24 24; settings put system time_12_24 24'); fecha('011110002027'); mete(CUADRANTE)
+    ahora = int(sh('date +%s')) * 1000; nueve = int(sh('date -d "2027-01-12 09:00" +%s')) * 1000
+    mete(CUADRANTE + f'<string name="s">3:{ahora - 60 * 3600000};1:{ahora - 20 * 3600000};3:{ahora - 12 * 3600000};</string><long name="v" value="{ahora}" /><long name="salida" value="{nueve}" /><long name="salidaPuesta" value="{ahora}" />')
+    comprueba('la hora puesta a mano pasa al turno', '2027-01-12|1|0|540|' in sh(f'run-as {P} cat shared_prefs/estado.xml')); toca('1ª Molino y Faro'); time.sleep(1); foto('39b-salida'); comprueba('dice que es solo ese día', busca('09:00, solo ese día'))
+    toca('La hora de siempre', False); time.sleep(2); comprueba('y vuelve a la de siempre', '2027-01-12|1|0|-1|' in sh(f'run-as {P} cat shared_prefs/estado.xml')); mete(CUADRANTE)
     def hasta(n): toca('Hasta', False); time.sleep(1); foto('40b-fecha'); toca(n, False); toca('OK', False); time.sleep(1)
     cuantos = lambda t: sum(x == t for x, _, _ in nodos())
     pestana('Turnos'); toca('Marcar días'); foto('40-marcar'); hasta('15'); comprueba('cinco días', busca('5 días')); foto('40c-marcar'); toca('Guardar', False); time.sleep(2); subir()

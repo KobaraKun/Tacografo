@@ -955,7 +955,14 @@ public class MainActivity extends Activity {
         Store.Exit next = Store.next(this, Engine.compute(Store.load(this), now, ZoneId.systemDefault()), now, Store.testing(this));
         boolean rota = !Store.prefs(this).getString("salidas", "").isEmpty();
         long set = next == null || next.auto ? 0 : next.at;
-        if (rota) l.addView(choice("Según el cuadrante", next != null && next.auto, () -> { Store.setExit(this, 0, ""); d.dismiss(); refresh(); }), gap(12));
+        java.time.LocalDateTime out = next != null && next.auto && !next.untimed && !Store.testing(this) ? Agenda.local(next.at) : null;
+        Turnos turns = Agenda.load(this);
+        boolean moved = out != null && turns.moved(out);
+        if (moved) l.addView(choice(Engine.clock(next.at) + ", solo ese día", true, d::dismiss), gap(12));
+        if (rota) l.addView(choice(moved ? "La hora de siempre" : "Según el cuadrante", next != null && next.auto && !moved, () -> {
+            if (moved) { turns.unmove(out); Agenda.save(this, turns); }
+            Store.setExit(this, 0, ""); Agenda.refresh(this); d.dismiss(); refresh();
+        }), gap(moved ? 8 : 12));
         List<Store.Route> routes = Store.routes(this);
         for (Store.Route r : routes) {
             long t = at(day, r.minute);
@@ -1013,6 +1020,7 @@ public class MainActivity extends Activity {
     private void setExit(AlertDialog d, long t, String name) {
         if (t <= Store.now(this)) { toast("Esa hora ya ha pasado. Elige otro día."); return; }
         Store.setExit(this, t, name);
+        if (!Store.testing(this)) Agenda.refresh(this);
         d.dismiss();
         refresh();
     }

@@ -207,6 +207,38 @@ final class Turnos {
         return m < 0 ? null : (before(s) ? s.date.minusDays(1) : s.date).atTime(m / 60, m % 60);
     }
 
+    /** El turno que sale mas cerca de esa hora: el de ese dia o el del siguiente, si es de los que salen la noche antes. */
+    private Shift near(LocalDateTime at) {
+        Shift best = null;
+        long far = 8 * 60 + 1;
+        for (LocalDate d : new LocalDate[]{at.toLocalDate(), at.toLocalDate().plusDays(1)}) {
+            Shift s = days.get(d);
+            if (s == null || s.free || s.service.isEmpty()) continue;
+            LocalDateTime x = start(s);
+            long gap = x == null ? d.equals(at.toLocalDate()) ? 8 * 60 : far : Math.abs(java.time.Duration.between(x, at).toMinutes());
+            if (gap < far) { far = gap; best = s; }
+        }
+        return best;
+    }
+
+    /** Una salida puesta a mano pasa a ser la hora de su turno, solo ese dia. false si no es de ninguno. */
+    boolean move(LocalDateTime at) {
+        Shift s = near(at);
+        if (s == null) return false;
+        int old = s.minute;
+        s.minute = at.getHour() * 60 + at.getMinute();
+        if (!at.equals(start(s))) { s.minute = old; return false; }
+        s.minute = -1;
+        if (!at.equals(start(s))) s.minute = at.getHour() * 60 + at.getMinute();
+        return true;
+    }
+
+    /** Si ese dia sale a una hora que no es la de siempre. */
+    boolean moved(LocalDateTime at) { Shift s = near(at); return s != null && s.minute >= 0 && at.equals(start(s)); }
+
+    /** Vuelve a la hora de siempre. */
+    void unmove(LocalDateTime at) { if (moved(at)) near(at).minute = -1; }
+
     /** 1 si es dia de trabajo, 0 si es libre, -1 si no se sabe. busy: con la jornada en marcha, aunque se libre.
      *  El que sale la noche anterior empieza a trabajar dos horas antes de salir. */
     int work(boolean busy, LocalDateTime now) {
