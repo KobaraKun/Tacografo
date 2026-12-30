@@ -127,7 +127,7 @@ final class Copias {
         int cars = 0;
         for (String x : c.text("vehiculos").split("\n")) if (!x.isEmpty() && !x.endsWith("|2")) cars++;
         new Ventana(a).setTitle("¿Recuperar esta copia?")
-                .setMessage((c.when == null ? "" : "Es del " + LONG.format(c.when) + ".\n\n") + "Lleva " + days.size() + (days.size() == 1 ? " día" : " días") + " de jornadas, " + t.days.size() + " de turnos"
+                .setMessage((c.when == null ? "" : "Es del " + LONG.format(c.when) + ".\n\n") + "Lleva " + days.size() + (days.size() == 1 ? " día" : " días") + " de jornadas" + (cars > 0 ? ", " : " y ") + t.days.size() + " de turnos"
                         + (cars > 0 ? " y " + cars + (cars == 1 ? " vehículo tuyo" : " vehículos tuyos") : "") + ".\n\nCambia lo que hay ahora en la app.")
                 .setPositiveButton("Recuperar", (d, w) -> restore(a, c)).setNegativeButton("Cancelar", null).show();
     }
