@@ -1,5 +1,29 @@
 Performing Streamed Install
 Success
 
-  bien: sin cierres
-REPASO CORRECTO: 1 comprobaciones
+17
+ 37.0
+
+37
+
+conducir False [] ['Keyboard layout set to English (US', 'Performance is impacted. To disable, check bootloader.']
+pausa True ['flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY|PROMOTED_ONGOING', 'flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY|PROMOTED_ONGOING'] ['Pausa completa a las 21:03', 'Keyboard layout set to English (US', 'Performance is impacted. To disable, check bootloader.']
+trabajo True ['flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY|PROMOTED_ONGOING', 'flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY|PROMOTED_ONGOING'] ['Descanso de 11 h antes de las 05:41', 'Keyboard layout set to English (US', 'Performance is impacted. To disable, check bootloader.']
+largo True ['flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY|PROMOTED_ONGOING', 'flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY|PROMOTED_ONGOING'] ['Descanso diario reducido a las 00:41', 'Keyboard layout set to English (US', 'Performance is impacted. To disable, check bootloader.']
+--------- beginning of main
+12-30 20:41:12.417  2560  2560 W Descansos: apta true true
+12-30 20:41:13.397  2560  2560 W Descansos: apta true true
+12-30 20:41:33.805  3568  3568 W Descansos: apta true true
+12-30 20:41:34.405  3568  3568 W Descansos: apta true true
+12-30 20:41:34.565  3568  3568 W Descansos: apta true true
+12-30 20:41:56.483  4416  4416 W Descansos: apta true true
+12-30 20:41:56.809  4416  4416 W Descansos: apta true true
+12-30 20:41:57.656  4416  4416 W Descansos: apta true true
+12-30 20:42:17.270  4817  4817 W Descansos: apta true true
+12-30 20:42:17.861  4817  4817 W Descansos: apta true true
+12-30 20:42:18.615  4817  4817 W Descansos: apta true true
+12-30 20:42:36.700  5017  5017 W Descansos: apta true true
+12-30 20:42:36.879  5017  5017 W Descansos: apta true true
+12-30 20:42:37.432  5017  5017 W Descansos: apta true true
+
+cierres False 
