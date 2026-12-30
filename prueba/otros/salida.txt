@@ -1,0 +1,10 @@
+Performing Streamed Install
+Success
+
+Marcar dias
+  bien: cinco días
+  bien: vacaciones en el mes
+  bien: la cuenta
+  bien: lo que queda
+  bien: los tres
+FALLO en en el widget: 
