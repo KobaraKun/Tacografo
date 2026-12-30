@@ -1,190 +1,61 @@
-Physical size: 454x454
-Physical density: 320
-14
-Tue Dec 29 23:48:32 UTC 2026
-
 Performing Streamed Install
 Success
 
-foto r-00vacio
-Starting: Intent { cmp=es.tacografo.descansos/.MainActivity }
-Status: ok
-LaunchState: COLD
-Activity: es.tacografo.descansos/.MainActivity
-TotalTime: 1123
-WaitTime: 1125
-Complete
+Foto del cuadrante
+  bien: foto en el móvil
+  bien: nombre escrito
+  bien: selector de fotos
 
-BIEN cuenta 
-foto r-01conduciendo
-foto r-02hoy
-BIEN hoy 
-foto r-03semanal
-BIEN semanal 
-foto r-04menu
-foto r-05cambio
-BIEN cambia a descanso 
-Starting: Intent { cmp=es.tacografo.descansos/.MainActivity }
-Status: ok
-LaunchState: COLD
-Activity: es.tacografo.descansos/.MainActivity
-TotalTime: 818
-WaitTime: 819
-Complete
-
-foto r-06descanso
-foto r-07hoy
-foto r-08semanal
-Starting: Intent { cmp=es.tacografo.descansos/.MainActivity }
-Status: ok
-LaunchState: COLD
-Activity: es.tacografo.descansos/.MainActivity
-TotalTime: 873
-WaitTime: 876
-Complete
-
-foto r-09en-curso
-Starting: Intent { cmp=es.tacografo.descansos/.MainActivity }
-Status: ok
-LaunchState: COLD
-Activity: es.tacografo.descansos/.MainActivity
-TotalTime: 1002
-WaitTime: 1005
-Complete
-
-BIEN dia de furgon 
-foto r-09b-furgon
-foto r-09b2-hoy
-BIEN letras del furgon 
-foto r-09c-menu
-BIEN sin conducir ['Furgón', 'Descanso', 'Voy con camión', 'v1.999', 'Trabajo y furgón 2:00. 10:59. Empezar descanso de 11 h. antes de las 10:50. ']
-foto r-09d-camion
-BIEN con camion salen los cuatro ['Conducir', 'Descanso', 'Trabajo', 'Dispon.', 'v1.999', 'Trabajo y furgón 2:00. 10:59. Empezar descanso de 11 h. antes de las 10:50. ']
-Starting: Intent { cmp=es.tacografo.descansos/.MainActivity }
-Status: ok
-LaunchState: COLD
-Activity: es.tacografo.descansos/.MainActivity
-TotalTime: 1053
-WaitTime: 1055
-Complete
-
-BIEN vibra con la app abierta 
-foto r-10a
-foto r-10b
-foto r-10c
-foto r-10d
-topResumedActivity=ActivityRecord{1a99668 u0 es.tacografo.descansos/.RingActivity t12} [('Parar la alarma', '[0,52][454,452]'), ('23:51', '[77,28][377,93]'), ('Pausa completa', '[42,126][412,194]'), ('Desliza para parar', '[77,324][377,368]'), ('Posponer 5 min', '[120,372][334,414]')]
-  mWakefulness=Awake
-  mHoldingDisplaySuspendBlocker=true
-
-    NotificationRecord(0x03ebada9: pkg=es.tacografo.descansos user=UserHandle{0} id=5 tag=null importance=4 key=0|es.tacografo.descansos|5|null|10115: Notification(channel=alarma2 shortcut=null conten
-    NotificationRecord(0x0b03b21d: pkg=es.tacografo.descansos user=UserHandle{0} id=1 tag=null importance=2 key=0|es.tacografo.descansos|1|null|10115: Notification(channel=actual shortcut=null content
-
-12-29 23:50:53.184   920  1022 V WindowManagerShell: Transition requested (#15): android.os.BinderProxy@f17c30a TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=12 displayId=0 isRunning=true baseIntent=Intent { flg=0x14800000 cmp=es.tacografo.descansos/.RingActivity } baseActivity=ComponentInfo{es.taco
-12-29 23:50:53.184   512  1813 I ActivityTaskManager: START u0 {flg=0x14000000 cmp=es.tacografo.descansos/.RingActivity (has extras)} with LAUNCH_SINGLE_INSTANCE from uid 10115 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
-12-29 23:50:53.186   738   738 D SysUI   : [TaskStackChangeHelperV19]onTaskMovedToFront: topActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.RingActivity}
-12-29 23:50:53.211   512  1306 D CoreBackPreview: Window{961d3b0 u0 es.tacografo.descansos/es.tacografo.descansos.RingActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f3387e5, mPriority=0, mIsAnimationCallback=false}
-12-29 23:50:53.296   512   530 V WindowManager: Sent Transition (#15) createdAt=12-29 23:50:53.180 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=12 displayId=0 isRunning=true baseIntent=Intent { flg=0x14800000 cmp=es.tacografo.descansos/.RingActivity } baseActivity=ComponentInfo{es.tacog
-12-29 23:50:53.304   738   801 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_LOAD_RECENT_TASKS_TIME took 7 ms
-12-29 23:50:53.306   738  1344 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_MERGE_ONGOING_ACTIVITIES_TIME took 0 ms
-12-29 23:50:53.467   512   530 I ActivityTaskManager: Displayed es.tacografo.descansos/.RingActivity for user 0: +288ms
-12-29 23:50:53.472   844  4104 D WearServices: [NotificationStatsWriter]writeAtom WS_NOTIFICATION_UPDATED: NotificationUpdateAtom{packageName=es.tacografo.descansos, updateAction=1, sourceDevice=3, importance=4, transportChannel=0, alertingEffect=3, groupAlertBehavior=1, alertOnlyOnce=3, groupType=3, style=1, hiddenReason=1, cat
-12-29 23:50:53.473   738  1345 D SysUI   : [WearSdkAlertingProcessor]Not alerting: Device is off-body, item id: StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|1|null|10115, packageName=es.tacografo.descansos, id=1, revision=20, originalRevision=19, updateCount=1}
-12-29 23:50:53.474   844  4104 D WearServices: [NotificationStatsWriter]writeAtom WS_NOTIFICATION_UPDATED: NotificationUpdateAtom{packageName=es.tacografo.descansos, updateAction=1, sourceDevice=3, importance=6, transportChannel=0, alertingEffect=1, groupAlertBehavior=1, alertOnlyOnce=1, groupType=3, style=1, hiddenReason=1, cat
-12-29 23:50:53.480   738  1345 D SysUI   : [WearSdkAlertingProcessor]Not alerting: Device is off-body, item id: StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|5|null|10115, packageName=es.tacografo.descansos, id=5, revision=21, originalRevision=21, updateCount=0}
-BIEN pantalla de alarma con la app abierta 
-Starting: Intent { cmp=es.tacografo.descansos/.MainActivity }
-Status: ok
-LaunchState: COLD
-Activity: es.tacografo.descansos/.MainActivity
-TotalTime: 1083
-WaitTime: 1084
-Complete
-
-BIEN vibra en la esfera 
-foto r-11a
-foto r-11b
-foto r-11c
-foto r-11d
-topResumedActivity=ActivityRecord{91d6adf u0 es.tacografo.descansos/.RingActivity t14} [('Parar la alarma', '[0,52][454,452]'), ('23:51', '[77,28][377,93]'), ('Pausa completa', '[42,126][412,194]'), ('Desliza para parar', '[77,324][377,368]'), ('Posponer 5 min', '[120,372][334,414]')]
-  mWakefulness=Awake
-  mHoldingDisplaySuspendBlocker=true
-
-    NotificationRecord(0x05d793c6: pkg=es.tacografo.descansos user=UserHandle{0} id=5 tag=null importance=4 key=0|es.tacografo.descansos|5|null|10115: Notification(channel=alarma2 shortcut=null conten
-    NotificationRecord(0x0aca77d9: pkg=es.tacografo.descansos user=UserHandle{0} id=1 tag=null importance=2 key=0|es.tacografo.descansos|1|null|10115: Notification(channel=actual shortcut=null content
-
-12-29 23:51:32.852   512  2369 I ActivityTaskManager: START u0 {flg=0x14000000 cmp=es.tacografo.descansos/.RingActivity (has extras)} with LAUNCH_SINGLE_INSTANCE from uid 10115 (BAL_ALLOW_SAW_PERMISSION) result code=0
-12-29 23:51:32.860   920  1022 V WindowManagerShell: Transition requested (#19): android.os.BinderProxy@c91cca6 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 displayId=0 isRunning=true baseIntent=Intent { flg=0x14800000 cmp=es.tacografo.descansos/.RingActivity } baseActivity=ComponentInfo{es.taco
-12-29 23:51:32.861   738   738 D SysUI   : [TaskStackChangeHelperV19]onTaskMovedToFront: topActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.RingActivity}
-12-29 23:51:32.888   512   530 V WindowManager: Sent Transition (#19) createdAt=12-29 23:51:32.849 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 displayId=0 isRunning=true baseIntent=Intent { flg=0x14800000 cmp=es.tacografo.descansos/.RingActivity } baseActivity=ComponentInfo{es.tacog
-12-29 23:51:32.891   512  1813 D CoreBackPreview: Window{758bfe1 u0 es.tacografo.descansos/es.tacografo.descansos.RingActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2d49ade, mPriority=0, mIsAnimationCallback=false}
-12-29 23:51:33.210   512   530 I ActivityTaskManager: Displayed es.tacografo.descansos/.RingActivity for user 0: +352ms
-12-29 23:51:33.215   738   801 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_LOAD_RECENT_TASKS_TIME took 24 ms
-12-29 23:51:33.227   738  1344 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_MERGE_ONGOING_ACTIVITIES_TIME took 0 ms
-12-29 23:51:33.233   844  4260 D WearServices: [NotificationStatsWriter]writeAtom WS_NOTIFICATION_UPDATED: NotificationUpdateAtom{packageName=es.tacografo.descansos, updateAction=1, sourceDevice=3, importance=4, transportChannel=0, alertingEffect=3, groupAlertBehavior=1, alertOnlyOnce=3, groupType=3, style=1, hiddenReason=1, cat
-12-29 23:51:33.235   738  1344 D SysUI   : [WearSdkAlertingProcessor]Not alerting: Device is off-body, item id: StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|1|null|10115, packageName=es.tacografo.descansos, id=1, revision=25, originalRevision=24, updateCount=1}
-12-29 23:51:33.245   844  4260 D WearServices: [NotificationStatsWriter]writeAtom WS_NOTIFICATION_UPDATED: NotificationUpdateAtom{packageName=es.tacografo.descansos, updateAction=1, sourceDevice=3, importance=6, transportChannel=0, alertingEffect=1, groupAlertBehavior=1, alertOnlyOnce=1, groupType=3, style=1, hiddenReason=1, cat
-12-29 23:51:33.246   738  1344 D SysUI   : [WearSdkAlertingProcessor]Not alerting: Device is off-body, item id: StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|5|null|10115, packageName=es.tacografo.descansos, id=5, revision=26, originalRevision=26, updateCount=0}
-BIEN pantalla de alarma en la esfera 
-Starting: Intent { cmp=es.tacografo.descansos/.MainActivity }
-Status: ok
-LaunchState: COLD
-Activity: es.tacografo.descansos/.MainActivity
-TotalTime: 1053
-WaitTime: 1055
-Complete
-
-BIEN vibra con la pantalla apagada 
-foto r-12a
-foto r-12b
-foto r-12c
-foto r-12d
-topResumedActivity=ActivityRecord{b753d57 u0 es.tacografo.descansos/.RingActivity t16} [('Parar la alarma', '[0,52][454,452]'), ('23:52', '[77,28][377,93]'), ('Pausa completa', '[42,126][412,194]'), ('Desliza para parar', '[77,324][377,368]'), ('Posponer 5 min', '[120,372][334,414]')]
-  mWakefulness=Awake
-  mHoldingDisplaySuspendBlocker=true
-
-    NotificationRecord(0x03465b01: pkg=es.tacografo.descansos user=UserHandle{0} id=5 tag=null importance=4 key=0|es.tacografo.descansos|5|null|10115: Notification(channel=alarma2 shortcut=null conten
-    NotificationRecord(0x00c37d00: pkg=es.tacografo.descansos user=UserHandle{0} id=1 tag=null importance=2 key=0|es.tacografo.descansos|1|null|10115: Notification(channel=actual shortcut=null content
-
-12-29 23:52:21.720   512   824 I ActivityTaskManager: START u0 {flg=0x14000000 cmp=es.tacografo.descansos/.RingActivity (has extras)} with LAUNCH_SINGLE_INSTANCE from uid 10115 (BAL_ALLOW_SAW_PERMISSION) result code=0
-12-29 23:52:21.720   920  1022 V WindowManagerShell: Transition requested (#23): android.os.BinderProxy@6130249 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=16 displayId=0 isRunning=true baseIntent=Intent { flg=0x14800000 cmp=es.tacografo.descansos/.RingActivity } baseActivity=ComponentInfo{es.taco
-12-29 23:52:21.732   738   738 D SysUI   : [TaskStackChangeHelperV19]onTaskMovedToFront: topActivity=ComponentInfo{es.tacografo.descansos/es.tacografo.descansos.RingActivity}
-12-29 23:52:21.757   512  1813 D CoreBackPreview: Window{effd274 u0 es.tacografo.descansos/es.tacografo.descansos.RingActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@4cb3012, mPriority=0, mIsAnimationCallback=false}
-12-29 23:52:21.970   512   530 I ActivityTaskManager: Displayed es.tacografo.descansos/.RingActivity for user 0: +238ms
-12-29 23:52:21.970   512   530 V WindowManager: Sent Transition (#23) createdAt=12-29 23:52:21.715 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=16 displayId=0 isRunning=true baseIntent=Intent { flg=0x14800000 cmp=es.tacografo.descansos/.RingActivity } baseActivity=ComponentInfo{es.tacog
-12-29 23:52:22.041   844  4260 D WearServices: [NotificationStatsWriter]writeAtom WS_NOTIFICATION_UPDATED: NotificationUpdateAtom{packageName=es.tacografo.descansos, updateAction=1, sourceDevice=3, importance=4, transportChannel=0, alertingEffect=3, groupAlertBehavior=1, alertOnlyOnce=3, groupType=3, style=1, hiddenReason=1, cat
-12-29 23:52:22.045   738  1344 D SysUI   : [WearSdkAlertingProcessor]Not alerting: Device is off-body, item id: StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|1|null|10115, packageName=es.tacografo.descansos, id=1, revision=30, originalRevision=29, updateCount=1}
-12-29 23:52:22.045   844  4260 D WearServices: [NotificationStatsWriter]writeAtom WS_NOTIFICATION_UPDATED: NotificationUpdateAtom{packageName=es.tacografo.descansos, updateAction=1, sourceDevice=3, importance=6, transportChannel=0, alertingEffect=1, groupAlertBehavior=1, alertOnlyOnce=1, groupType=3, style=1, hiddenReason=1, cat
-12-29 23:52:22.047   738  1344 D SysUI   : [WearSdkAlertingProcessor]Not alerting: Device is off-body, item id: StreamItemIdAndRevision{notifKey=0|es.tacografo.descansos|5|null|10115, packageName=es.tacografo.descansos, id=5, revision=31, originalRevision=31, updateCount=0}
-12-29 23:52:22.105   738   801 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_LOAD_RECENT_TASKS_TIME took 2 ms
-12-29 23:52:22.110   738  1344 D SysUI   : [PrimesSysHealthLogger]Timer GLOBAL_LAUNCHER_MERGE_ONGOING_ACTIVITIES_TIME took 0 ms
-BIEN pantalla de alarma con la pantalla apagada 
-BIEN deslizar poco no la para 
-BIEN deslizar la para 
-foto r-13parada
-Broadcasting: Intent { act=com.google.android.wearable.app.DEBUG_SURFACE flg=0x400000 (has extras) }
-Broadcast completed: result=1, data="Favorite Id=[9] Runtime=[2]"
-
-foto r-14esfera
-Starting: Intent { cmp=es.tacografo.descansos/.MainActivity }
-Status: ok
-LaunchState: COLD
-Activity: es.tacografo.descansos/.MainActivity
-TotalTime: 1047
-WaitTime: 1049
-Complete
-
-0 5 d.wearable.app.DEBUG_SURFACE flg=0x400000 (has extras) }
-Broadcast completed: result=1, data="Favorite Id=[9]"
-1 5 d.wearable.app.DEBUG_SURFACE flg=0x400000 (has extras) }
-Broadcast completed: result=1, data="Favorite Id=[9]"
-2 5 d.wearable.app.DEBUG_SURFACE flg=0x400000 (has extras) }
-Broadcast completed: result=1, data="Favorite Id=[9]"
-3 5 d.wearable.app.DEBUG_SURFACE flg=0x400000 (has extras) }
-Broadcast completed: result=1, data="Favorite Id=[9]"
-4 5 d.wearable.app.DEBUG_SURFACE flg=0x400000 (has extras) }
-Broadcast completed: result=1, data="Favorite Id=[9]"
-5 5 ult=2, data="set-complication failed. java.lang.IndexOutOfBoundsException: Complication slot is out of range."
-5 3 ult=2, data="set-complication failed. java.lang.IndexOutOfBoundsException: Complication slot is out of range."
-foto r-15esfera
-BIEN sin cierres 
+  bien: dos semanas
+  bien: ruta 4 seguida
+  bien: libres juntos
+  bien: servicio leído
+Horas
+  bien: pide las horas
+  bien: todas puestas
+  bien: sábado aparte
+  bien: opción de furgón
+  bien: furgón puesto
+  bien: vehículo de siempre
+  bien: semana prevista
+  bien: día en la semana
+  bien: sale el de siempre
+  bien: horas extra
+  bien: mes
+  bien: suma del mes
+  bien: mes siguiente
+Widget
+  bien: widget puesto
+  bien: widget, mañana
+Proxima salida
+  bien: pregunta al empezar
+  bien: la de mañana, sola
+  bien: día de furgón
+  bien: sin conducción
+  bien: cambia a camión
+  bien: vuelve conducción
+  bien: y vuelve a furgón
+  bien: jornada con sus letras
+  bien: no pregunta dos veces
+  bien: la tarjeta ya lo sabe
+  bien: salta los libres
+  bien: semanal completo
+  bien: matrícula
+  bien: sale el de siempre al preguntar
+  bien: sale la noche anterior
+  bien: widget, esta noche
+  bien: pregunta otro día
+  bien: sin cuadrante
+  bien: widget en día libre
+Mis vehiculos
+  bien: la lista
+  bien: matrícula cambiada
+  bien: añadido
+  bien: quitado
+Empezar sin abrir la app
+  bien: descansando no pregunta
+  bien: aviso para elegir
+  bien: elegido
+  bien: se quita el aviso
+  bien: sin cierres
+REPASO CORRECTO: 50 comprobaciones
