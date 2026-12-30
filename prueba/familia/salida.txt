@@ -2,4 +2,15 @@ Performing Streamed Install
 Success
 
 Mandar los turnos a la familia
-FALLO en el archivo: 
+  bien: el archivo
+  bien: recién enviado no avisa
+  bien: al cambiar un turno, lo recuerda
+Starting: Intent { act=android.intent.action.VIEW dat=content://media/... typ=text/plain flg=0x1 cmp=es.tacografo.descansos/.FamiliaActivity }
+Status: ok
+LaunchState: WARM
+Activity: es.tacografo.descansos/.FamiliaActivity
+TotalTime: 188
+WaitTime: 235
+Complete
+
+FALLO en en el móvil de quien lo manda solo se enseña: 
