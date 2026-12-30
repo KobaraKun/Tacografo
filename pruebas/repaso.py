@@ -411,7 +411,7 @@ def familia():
     toca('Poner el widget en la pantalla de inicio'); time.sleep(2); toca('Add to home screen', False); time.sleep(2); sh('input keyevent KEYCODE_HOME'); time.sleep(4); foto('37-widget'); comprueba('widget de la familia', busca('2ª Molino y Hosp. Montaña'))
     toca('Hoy, lunes', False); time.sleep(4); comprueba('el widget abre los turnos', busca('Turnos de Ana'))
     open('/tmp/f.txt', 'w').write(x.replace('\r', '').replace('dia|2027-01-11|0|-1|2ª Molino y Hosp. Montaña', 'dia|2027-01-11|1|-1|')); adb('push', '/tmp/f.txt', '/sdcard/Download/turnos-ana.txt'); abre('turnos-ana.txt'); subir(); foto('38-cambiado'); comprueba('se pone al día', busca('Libre'))
-    abre('otra-cosa.txt'); comprueba('otro archivo no estropea nada', busca('Turnos de Ana'))
+    abre('otra-cosa.txt'); foto('38b-otro'); comprueba('otro archivo, con otra app', busca('Chrome') or busca('HTML Viewer'), [x for x, _, _ in nodos()]); sh('input keyevent KEYCODE_BACK'); time.sleep(2); sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); subir(); comprueba('y no estropea nada', busca('Turnos de Ana'))
     sh(f'am broadcast -n {P}/.Alerts -a android.intent.action.MY_PACKAGE_REPLACED'); time.sleep(3); comprueba('sin avisos', 'pkg=' + P not in sh('dumpsys notification --noredact | grep NotificationRecord'))
     toca('Usar Descansos para mis jornadas'); foto('39-cambiar'); toca('Cambiar', False); time.sleep(4); comprueba('vuelve la app entera', busca('Empecemos'))
 
