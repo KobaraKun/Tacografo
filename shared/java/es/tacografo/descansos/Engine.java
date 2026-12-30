@@ -706,6 +706,24 @@ public final class Engine {
         s.marks.add(m);
     }
 
+    private static final String[] DAYS = {"lun", "mar", "mié", "jue", "vie", "sáb", "dom"};
+
+    /** La cuenta atras en lo que cabe en la Now Bar con el movil bloqueado (unas 23 letras): «9 h a las 00:51», «Pausa, tope 12:02».
+     *  Si falta mas de medio dia, tambien el dia. */
+    public static String brief(Status s, long now) {
+        String hour = clock(s.mainAt), day = s.mainAt - now < 12 * H ? "" : DAYS[Instant.ofEpochMilli(s.mainAt).atZone(ZoneId.systemDefault()).getDayOfWeek().getValue() - 1] + " ";
+        String l = s.mainLabel, at = day.isEmpty() ? " a las " + hour : " el " + day + hour;
+        if (s.goal) {
+            if (l.startsWith("Compensación")) return "Compensación " + day + hour;
+            if (l.startsWith("Semanal y")) return "Semanal y comp. " + (day.isEmpty() ? hour : day.trim());
+            long m = (s.mainAt - s.actStart) / MIN;
+            return (l.startsWith("Pausa") ? "Pausa" : m % 60 == 0 ? m / 60 + " h" : m + " min") + at;
+        }
+        if (l.startsWith("Límite de ")) return l.substring(10).replace(" de conducción", "") + at;
+        if (l.startsWith("Límite")) return l + " " + day + hour;
+        return (l.startsWith("Pausa") ? "Pausa" : l.endsWith("semanal") ? "Semanal" : "Descanso") + ", tope " + day + hour;
+    }
+
     public static String clock(long t) {
         return Instant.ofEpochMilli(t).atZone(ZoneId.systemDefault())
                 .format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"));

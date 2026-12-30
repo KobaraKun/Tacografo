@@ -36,10 +36,19 @@ final class Live {
         } catch (ReflectiveOperationException | RuntimeException e) { android.util.Log.w("Descansos", "Now Bar", e); return false; }
         Bundle x = new Bundle();
         x.putBoolean("android.requestPromotedOngoing", true);
-        // Con esta marca, One UI 8.5 y posteriores la tratan como una Live Update de Android aunque la app no este en la lista de Samsung.
-        x.putBoolean("android.ongoingActivityNoti.automation", true);
+        // Con esta marca, One UI 8.5 y posteriores la dejan pasar aunque la app no este en la lista de Samsung, pero la firman
+        // como «Gemini Intelligence». Si el movil deja pasar a todas, no hace falta y sale con el nombre de la app.
+        if (!own(c)) x.putBoolean("android.ongoingActivityNoti.automation", true);
         b.addExtras(x);
         return true;
+    }
+
+    /** Si esta encendida la opcion de desarrollador de Samsung de notificaciones en directo para todas las apps.
+     *  Si Android no deja leerla, vale con que las opciones de desarrollador esten encendidas. */
+    static boolean own(Context c) {
+        android.content.ContentResolver r = c.getContentResolver();
+        try { return android.provider.Settings.Secure.getInt(r, "enable_notification_nowbar_test", 0) == 1; }
+        catch (RuntimeException e) { return android.provider.Settings.Global.getInt(r, android.provider.Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) == 1; }
     }
 
     /** La escala del velocimetro en tramos seguidos: {minutos, color}. */
