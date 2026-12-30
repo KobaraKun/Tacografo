@@ -418,7 +418,7 @@ def otros():
     toca('Marcar vacaciones, baja o festivos'); toca('Baja', False); hasta('12'); toca('Guardar', False); toca('Marcar vacaciones, baja o festivos'); toca('Festivo', False); toca('Guardar', False); time.sleep(1); subir(); foto('42-tres'); comprueba('los tres', (cuantos('Vacac.'), cuantos('Baja'), cuantos('Festivo')) == (3, 1, 1))
     toca('Semanas'); toca('Hoja para casa'); toca('Enviar foto', False); time.sleep(4)
     with open('capturas/42b-hoja.png', 'wb') as f: subprocess.run(['adb', 'exec-out', f'run-as {P} cat cache/hoja/Turnos.png'], stdout=f, timeout=40)
-    sh('input keyevent KEYCODE_BACK'); time.sleep(2); toca('Poner el widget en la pantalla de inicio'); time.sleep(2); toca('Add to home screen', False); time.sleep(2); sh('input keyevent KEYCODE_HOME'); time.sleep(4); foto('43-widget'); comprueba('en el widget', busca('Vacac.') and busca('Festivo') and any(x == 'Mañana: Baja' for x, _, _ in nodos()))
+    sh('input keyevent KEYCODE_BACK'); time.sleep(2); toca('Poner el widget en la pantalla de inicio'); time.sleep(2); toca('Add to home screen', False); time.sleep(2); sh('input keyevent KEYCODE_HOME'); time.sleep(4); foto('43-widget'); comprueba('en el widget', busca('Vacac.') and busca('Festivo') and any(x.startswith('Vuelves el sábado') for x, _, _ in nodos()))
 
     print('Copia de seguridad')
     sh(f'am force-stop {P}; am start -W -n {P}/.MainActivity'); time.sleep(4); pestana('Más'); toca('Copia de seguridad'); foto('44-copia'); toca('Guardar copia', False); time.sleep(2); foto('44b-guardada'); comprueba('guardada', busca('Copia guardada'))
