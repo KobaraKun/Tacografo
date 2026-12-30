@@ -313,7 +313,11 @@ public class CuadranteActivity extends Activity {
     /** Minutos extra: «1 h», «1 h 30 min». */
     static String extra(int m) { return m == 0 ? "0 h" : (m >= 60 ? m / 60 + " h" : "") + (m >= 60 && m % 60 > 0 ? " " : "") + (m % 60 > 0 ? m % 60 + " min" : ""); }
 
-    private int tint(String service) {
+    /** El vehiculo de siempre en un dia que aun no ha llegado: mas apagado, porque puede cambiar. */
+    static final int MAYBE = 0xFF98A2AD;
+
+    /** El color de cada servicio, el mismo aqui y en el widget. */
+    static int tint(Turnos t, String service) {
         int i = 0;
         for (String x : t.services.keySet()) { if (x.equals(service)) return TINT[i % TINT.length]; i++; }
         return WHITE;
@@ -378,7 +382,7 @@ public class CuadranteActivity extends Activity {
         Turnos.Shift s = t.on(d);
         Dias.Day x = dias.days.get(d);
         boolean free = s != null && s.free, sure = s != null && !s.expected;
-        String plate = d.isAfter(today) ? dias.known(d) : dias.of(d, t), l = Dias.letters(plate);
+        String plate = dias.of(d, t), l = Dias.letters(plate);
         LinearLayout c = new LinearLayout(this);
         c.setOrientation(LinearLayout.VERTICAL);
         c.setGravity(Gravity.CENTER_HORIZONTAL);
@@ -388,8 +392,8 @@ public class CuadranteActivity extends Activity {
         if (d.equals(today)) g.setStroke(dp(2), LINK);
         c.setBackground(g);
         c.addView(small(d.getDayOfMonth() + (x != null && !x.note.isEmpty() ? " •" : ""), 15, free ? GREEN : sure ? WHITE : DIM, true));
-        if (s != null) c.addView(small(free ? "Libre" : s.service.isEmpty() ? "R" + s.route : Dias.brief(s.service), 11, free ? GREEN : s.service.isEmpty() ? DIM : tint(s.service), true));
-        if (!l.isEmpty()) c.addView(small(l, 12, dias.van(plate) ? AMBER : 0xFFC9D1DA, false));
+        if (s != null) c.addView(small(free ? "Libre" : s.service.isEmpty() ? "R" + s.route : Dias.brief(s.service), 11, free ? GREEN : s.service.isEmpty() ? DIM : tint(t, s.service), true));
+        if (!l.isEmpty()) c.addView(small(l, 12, dias.van(plate) ? AMBER : d.isAfter(today) && dias.known(d).isEmpty() ? MAYBE : 0xFFC9D1DA, false));
         else if (s != null && t.van(s)) c.addView(small("Furgón", 11, AMBER, false));
         if (x != null && x.extra > 0) c.addView(small("+" + x.extra / 60 + (x.extra % 60 > 0 ? ":" + String.format(Locale.ROOT, "%02d", x.extra % 60) : " h"), 12, GREEN, true));
         for (int i = 1; i < c.getChildCount(); i++) {
