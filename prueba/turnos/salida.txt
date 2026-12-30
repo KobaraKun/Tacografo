@@ -28,6 +28,7 @@ Hoja para casa
   bien: imagen de la hoja
   bien: pantalla de imprimir
   bien: y vuelve a la app
+  bien: hoja en PDF
 Widget
   bien: widget puesto
   bien: widget con lo que toca
@@ -82,4 +83,4 @@ Empezar sin abrir la app
   bien: elegido
   bien: se quita el aviso
   bien: sin cierres
-REPASO CORRECTO: 66 comprobaciones
+REPASO CORRECTO: 67 comprobaciones
