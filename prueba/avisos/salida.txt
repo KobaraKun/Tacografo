@@ -1,26 +1,106 @@
 Performing Streamed Install
 Success
 
-Revision con el movil bloqueado
-  bien: suena bloqueado
-  bien: pantalla completa
-  bien: deslizar poco no la para
-  bien: deslizar la para, aunque sea muy rapido
-  bien: resultado puntual
-  bien: resultado sonido
-  bien: resultado pantalla
-Posponer y parar
-  bien: prueba del tacógrafo
-['', '', '', '', '', 'Probar el tacógrafo', '', '', '✓', '', 'Bluetooth encendido', '', '…', '', 'Buscando el tacógrafo', 'Hasta 30 segundos', 'Cancelar', '', '']
-  bien: lo dice
-  bien: ajuste de la alarma
-  bien: hasta que la pare
-  bien: pospuesta
-  bien: vuelve a sonar
-  bien: parada
-  bien: no se repite
-Botones de la notificacion y cambio de actividad
-  bien: icono de cuenta atras
-  bien: borrado
-  bien: sin cierres
-REPASO CORRECTO: 18 comprobaciones
+36.1
+
+## primera vez | puesta: False | en directo: False | quitada: False
+## 20 s despues | puesta: True | en directo: True | quitada: False
+## tras refrescar | puesta: True | en directo: True | quitada: False
+## tras abrir | puesta: True | en directo: True | quitada: False
+Performing Streamed Install
+Success
+
+## tras actualizar | puesta: True | en directo: True | quitada: False
+## tras deslizarla | puesta: False | en directo: False | quitada: True
+## y al abrir la app | puesta: False | en directo: False | quitada: True
+12-30 21:37:09.012   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:09.014   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:10.021   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:10.028   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:10.030   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:11.046   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:11.065   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:11.081   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:12.090   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:12.090   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:12.094   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:13.094   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:13.096   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:13.101   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:13.493  2705  2705 D ActivityThread: Package [es.tacografo.descansos] reported as REPLACED, but missing application info. Assuming REMOVED.
+12-30 21:37:14.112   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:14.114   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:14.122   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:15.119   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:15.121   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:15.126   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:16.165   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:16.169   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:16.170   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:17.179   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:17.179   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:17.182   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:18.189   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:18.189   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:18.196   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:19.208   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:19.209   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:19.213   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:20.223   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:20.224   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:20.224   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:21.227   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:21.229   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:21.240   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:22.269   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:22.286   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:22.297   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:22.890   712   770 I AppsFilter: interaction: PackageSetting{64f65b5 es.tacografo.descansos/10226} -> PackageSetting{e035d4c com.google.android.as/10148} BLOCKED
+12-30 21:37:22.890   712   770 I AppsFilter: interaction: PackageSetting{64f65b5 es.tacografo.descansos/10226} -> PackageSetting{2a41195 com.google.android.photopicker/10213} BLOCKED
+12-30 21:37:23.310   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:23.310   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:23.310   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:23.932   712   770 I AppsFilter: interaction: PackageSetting{64f65b5 es.tacografo.descansos/10226} -> PackageSetting{d79c503 com.google.android.as/10148} BLOCKED
+12-30 21:37:24.320   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:24.322   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:24.331   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:25.337   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:25.338   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:25.352   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:26.360   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:26.370   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:26.377   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:27.381   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:27.382   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:27.384   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:28.388   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:28.388   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:28.389   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:29.400   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:29.404   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:29.404   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:30.410   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:30.422   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:30.430   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:31.439   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:31.445   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:31.445   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:32.449   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:32.449   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:32.449   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:33.459   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:33.462   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:33.473   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:34.477   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:34.477   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:34.482   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:35.486   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:35.489   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:35.520   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:36.530   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:36.532   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:36.533   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:37.534   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:37.534   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+12-30 21:37:37.535   712   712 I notification_cancel_all: [1000,712,es.tacografo.descansos,0,0,0,20,NULL]
+
