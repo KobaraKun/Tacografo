@@ -1,14 +1,8 @@
 Performing Streamed Install
 Success
 
-127.0.0.1 - - [30/Dec/2026 19:59:49] "GET /familia.txt HTTP/1.1" 200 -
-  bien: version que no le toca: nada
-127.0.0.1 - - [30/Dec/2026 20:00:03] "GET /familia.txt HTTP/1.1" 200 -
-  bien: ni preguntando
-127.0.0.1 - - [30/Dec/2026 20:00:12] "GET /familia.txt HTTP/1.1" 200 -
-  bien: version que le toca: la ofrece
-127.0.0.1 - - [30/Dec/2026 20:00:26] "GET /version.txt HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 20:00:28] "GET /version.txt HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 20:00:28] "GET /version.txt HTTP/1.1" 200 -
-  bien: al conductor, siempre
-TODO BIEN 4
+36
+
+conducir False ['flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY', 'flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY'] ['Pausa antes de las 22:17', 'Keyboard layout set to English (US', 'Performance is impacted. To disable, check bootloader.']
+pausa False ['flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY', 'flags=ONGOING_EVENT|ONLY_ALERT_ONCE|LOCAL_ONLY'] ['Pausa completa a las 20:50', 'Keyboard layout set to English (US', 'Performance is impacted. To disable, check bootloader.']
+No se puede leer la pantalla
