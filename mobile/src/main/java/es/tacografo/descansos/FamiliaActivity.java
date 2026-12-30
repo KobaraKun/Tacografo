@@ -32,7 +32,7 @@ public class FamiliaActivity extends Activity {
     private static final Locale ES = CuadranteActivity.ES;
     private static final DateTimeFormatter LONG = DateTimeFormatter.ofPattern("EEEE d 'de' MMMM", ES), NAME = DateTimeFormatter.ofPattern("EEEE", ES),
             WHOLE = DateTimeFormatter.ofPattern("MMMM yyyy", ES), SENT = DateTimeFormatter.ofPattern("EEEE d 'de' MMMM, HH:mm", ES), DOW = DateTimeFormatter.ofPattern("EEE", ES);
-    private static final int WHITE = 0xFFFFFFFF, DIM = RingView.DIM, LINK = RingView.COLORS[Engine.AVAIL], GREEN = RingView.COLORS[Engine.REST], CARD = 0xFF171C22;
+    private static final int WHITE = 0xFFFFFFFF, DIM = RingView.DIM, LINK = RingView.COLORS[Engine.AVAIL], CARD = 0xFF171C22;
 
     private LinearLayout page;
     private Turnos t;
@@ -104,8 +104,22 @@ public class FamiliaActivity extends Activity {
         new Thread(() -> {
             String x = text(this, u);
             Familia f = x == null ? null : Familia.read(x);
-            runOnUiThread(() -> { if (!isFinishing()) got(f); });
+            runOnUiThread(() -> {
+                if (isFinishing()) return;
+                if (f != null) got(f);
+                else if (x != null && x.replace("\uFEFF", "").startsWith(Copia.HEAD) && !on(this)) { Copias.pending = x; startActivity(new Intent(this, MainActivity.class)); finish(); }
+                else other(u);
+            });
         }).start();
+    }
+
+    /** Un texto que no es nuestro: que lo abra otra app. */
+    private void other(Uri u) {
+        try {
+            startActivity(Intent.createChooser(new Intent(Intent.ACTION_VIEW).setDataAndType(u, "text/plain").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), "No es de Descansos. Abrir con")
+                    .putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, new android.content.ComponentName[]{new android.content.ComponentName(this, FamiliaActivity.class)}));
+        } catch (RuntimeException e) { toast("Ese archivo no es de Descansos"); }
+        if (!on(this)) finish();
     }
 
     /** Lo que pone un archivo; null si no se puede leer. */
@@ -188,7 +202,7 @@ public class FamiliaActivity extends Activity {
         r.setBackground(box(CARD, 16));
         q.setOrientation(LinearLayout.VERTICAL); k.setOrientation(LinearLayout.VERTICAL);
         q.addView(text(name + NAME.format(d), 15, DIM, false));
-        q.addView(text(s == null ? "Sin datos" : s.title(), 20, s == null ? DIM : s.free ? GREEN : WHITE, true));
+        q.addView(text(s == null ? "Sin datos" : s.title(), 20, s == null ? DIM : s.free ? Marca.ink(s.mark()) : WHITE, true));
         r.addView(q, lp(0, -2, 1));
         k.setGravity(Gravity.END);
         if (s != null && !t.eve(s).isEmpty()) { TextView e = text(t.eve(s), 14, DIM, false); e.setGravity(Gravity.END); k.addView(e); }
@@ -225,6 +239,8 @@ public class FamiliaActivity extends Activity {
         for (String l : new String[]{"L", "M", "X", "J", "V", "S", "D"}) { TextView v = text(l, 14, DIM, false); v.setGravity(Gravity.CENTER); r.addView(v, lp(0, -2, 1)); }
         page.addView(r, gap(2));
         for (LocalDate w = Turnos.monday(m); w.isBefore(m.plusMonths(1)); w = w.plusWeeks(1)) {
+            // Las semanas de este mes que ya han pasado y no tienen nada solo harian bajar mas.
+            if (arrows && w.plusDays(6).isBefore(LocalDate.now()) && (t.days.ceilingKey(m) == null || !t.days.ceilingKey(m).isBefore(w.plusWeeks(1)))) continue;
             r = new LinearLayout(this);
             for (int i = 0; i < 7; i++) {
                 LinearLayout.LayoutParams p = lp(0, -1, 1);
@@ -244,11 +260,11 @@ public class FamiliaActivity extends Activity {
         c.setGravity(Gravity.CENTER_HORIZONTAL);
         c.setPadding(dp(1), dp(6), dp(1), dp(6));
         c.setMinimumHeight(dp(66));
-        GradientDrawable g = box(free ? GREEN & 0xFFFFFF | 0x55000000 : s != null ? 0xFF262D35 : 0xFF1C2228, 10);
+        GradientDrawable g = box(free ? Marca.fill(s.mark()) : s != null ? 0xFF262D35 : 0xFF1C2228, 10);
         if (d.equals(LocalDate.now())) g.setStroke(dp(2), LINK);
         c.setBackground(g);
-        small(c, "" + d.getDayOfMonth(), 16, free ? GREEN : s != null ? WHITE : DIM);
-        if (s != null) small(c, free ? s.service.isEmpty() ? "Libre" : Dias.brief(s.service) : Dias.brief(s.title()), 11.5f, free ? GREEN : s.service.isEmpty() ? DIM : CuadranteActivity.tint(t, s.service));
+        small(c, "" + d.getDayOfMonth(), 16, free ? Marca.ink(s.mark()) : s != null ? WHITE : DIM);
+        if (s != null) small(c, !free && s.service.isEmpty() ? "?" : s.brief(), 11.5f, free ? Marca.ink(s.mark()) : s.service.isEmpty() ? DIM : CuadranteActivity.tint(t, s.service));
         String e = s == null || t.eve(s).isEmpty() ? "" : DOW.format(d.minusDays(1)).replace(".", "") + " ";
         if (!hour(s).isEmpty()) small(c, e + hour(s), 13, WHITE);
         c.setContentDescription(LONG.format(d) + ": " + (s == null ? "sin datos" : s.title() + (hour(s).isEmpty() ? "" : ", " + e + hour(s))));

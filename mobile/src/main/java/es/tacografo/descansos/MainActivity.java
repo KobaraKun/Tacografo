@@ -135,6 +135,7 @@ public class MainActivity extends Activity {
         TextView warn = text("Si empiezas desde ahora, los límites del día y de la semana no contarán lo anterior.", 14, RingView.DIM, false);
         warn.setPadding(0, dp(14), 0, dp(20));
         welcome.addView(warn);
+        welcome.addView(link("Recuperar una copia de seguridad", LINK, () -> Copias.pick(this)));
         welcome.addView(link("Solo quiero ver los turnos de otra persona", LINK, () -> { FamiliaActivity.turnOn(this); Alerts.schedule(this); FamiliaActivity.instead(this); }));
         page.addView(welcome);
 
@@ -190,6 +191,7 @@ public class MainActivity extends Activity {
         g = group("Mis datos");
         item(g, "Mis vehículos", "Añadir, cambiar o quitar camiones y furgones", LINK, () -> startActivity(new android.content.Intent(this, VehiculosActivity.class)));
         item(g, "Servicios y horas de salida", "La hora, el furgón y el vehículo de siempre", LINK, () -> rota(true));
+        item(g, "Copia de seguridad", "Guardarla o recuperarla", LINK, () -> Copias.show(this));
         g = group("App");
         item(g, "Buscar actualización", "Tienes la versión 1." + Update.current(this), LINK, () -> {
             toast("Buscando…");
@@ -231,6 +233,7 @@ public class MainActivity extends Activity {
         root.addView(bar = Nav.bar(this, this::go), lp(-1, -2, 0));
         setContentView(root);
         go(b == null ? getIntent().getIntExtra("tab", Nav.TODAY) : b.getInt("tab"));
+        if (b == null && getIntent().getBooleanExtra("copia", false)) { go(Nav.MORE); Copias.show(this); }
         if (Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
     }
 
@@ -342,6 +345,12 @@ public class MainActivity extends Activity {
         super.onNewIntent(i);
         if (Alerts.token(this).equals(i.getStringExtra("parar"))) Alerts.stop(this);
         go(i.getIntExtra("tab", Nav.TODAY));
+        if (i.getBooleanExtra("copia", false)) { go(Nav.MORE); Copias.show(this); }
+    }
+
+    @Override protected void onActivityResult(int q, int r, android.content.Intent i) {
+        super.onActivityResult(q, r, i);
+        if (q == Copias.PICK && r == RESULT_OK && i != null && i.getData() != null) Copias.picked(this, i.getData());
     }
 
     /** Franja del modo prueba, siempre arriba para no confundirlo con el real. */
@@ -1393,6 +1402,6 @@ public class MainActivity extends Activity {
     private void toast(String s) { Toast.makeText(this, s, Toast.LENGTH_LONG).show(); }
 
     @Override public void onRequestPermissionsResult(int c, String[] p, int[] r) { Alerts.schedule(this); }
-    @Override protected void onResume() { super.onResume(); Ask.open = true; Sync.pull(this); autoUpdate(); Alerts.schedule(this); h.post(tick); }
+    @Override protected void onResume() { super.onResume(); if (Copias.pending != null) { String s = Copias.pending; Copias.pending = null; Copias.offer(this, s); } Ask.open = true; Sync.pull(this); autoUpdate(); Alerts.schedule(this); h.post(tick); }
     @Override protected void onPause() { Ask.open = false; h.removeCallbacks(tick); super.onPause(); }
 }

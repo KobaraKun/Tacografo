@@ -36,7 +36,7 @@ import java.util.List;
 final class Hoja {
     /** Un A4 apaisado, en puntos. */
     private static final int W = 842, H = 595;
-    private static final int INK = 0xFF15191E, SOFT = 0xFF525B66, LINE = 0xFFC3CAD2, FREE = 0xFFDDF3E4, FREE_LINE = 0xFFA9DDBB, FREE_INK = 0xFF17713A;
+    private static final int INK = 0xFF15191E, SOFT = 0xFF525B66, LINE = 0xFFC3CAD2;
     /** Los colores de los servicios en la app, oscurecidos para papel blanco y en el mismo orden. */
     private static final int[] TINT = {0xFF7A3FC0, 0xFF0B7FA8, 0xFFB85E05, 0xFF0C7D69, 0xFFC23B4E, 0xFF3A55C8, 0xFF8A6D00, 0xFF4F7A12};
     private static final String[] DAY = {"Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"};
@@ -110,8 +110,8 @@ final class Hoja {
         boolean free = s != null && s.free;
         RectF r = new RectF(x, y, x + w, y + h);
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        if (free) { p.setColor(FREE); c.drawRoundRect(r, 7, 7, p); }
-        p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(1); p.setColor(free ? FREE_LINE : LINE);
+        if (free) { p.setColor(Marca.paper(s.mark())); c.drawRoundRect(r, 7, 7, p); }
+        p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(1); p.setColor(free ? Marca.edge(s.mark()) : LINE);
         c.drawRoundRect(r, 7, 7, p);
         float in = 8, room = w - 2 * in, small = h < 95 ? 12 : 14;
         c.drawText(month ? MONTH.format(d).replace(".", "") : "" + d.getDayOfMonth(), x + in, y + small + 5, pen(small, SOFT, true));
@@ -125,7 +125,7 @@ final class Hoja {
             b -= hour.getTextSize() + 2;
             if (!eve.isEmpty()) { line(c, eve, x + in, b - 1, room, pen(12, SOFT, false)); b -= 13; }
         }
-        StaticLayout l = fit(s.title(), free ? 23 : 18, free ? FREE_INK : s.service.isEmpty() ? SOFT : tint(s.service), room, b - a);
+        StaticLayout l = fit(s.title(), free ? 23 : 18, free ? Marca.write(s.mark()) : s.service.isEmpty() ? SOFT : tint(s.service), room, b - a);
         c.save();
         c.translate(x + in, free ? Math.max(a, y + (h - l.getHeight()) / 2) : a);
         l.draw(c);
@@ -168,9 +168,10 @@ final class Hoja {
         }, new PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4.asLandscape()).setColorMode(PrintAttributes.COLOR_MODE_COLOR).build());
     }
 
-    private static final String[] WPS = {"cn.wps.moffice_eng", "cn.wps.moffice_i18n"};
+    /** El lector de PDF de Samsung va dentro de Samsung Notes. */
+    private static final String READER = "com.samsung.android.app.notes";
 
-    /** En PDF, con WPS Office si esta; si no, con la app que se elija. */
+    /** En PDF, con el lector de Samsung si esta; si no, con la app que se elija. */
     void open(Activity a) throws IOException {
         PdfDocument doc = new PdfDocument();
         PdfDocument.Page g = doc.startPage(new PdfDocument.PageInfo.Builder(W, H, 1).create());
@@ -181,7 +182,7 @@ final class Hoja {
         try (FileOutputStream o = new FileOutputStream(f)) { doc.writeTo(o); } finally { doc.close(); }
         Uri u = FileProvider.getUriForFile(a, a.getPackageName() + ".archivos", f);
         Intent i = new Intent(Intent.ACTION_VIEW).setDataAndType(u, "application/pdf").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        for (String p : WPS) try { a.startActivity(new Intent(i).setPackage(p)); return; } catch (RuntimeException ignored) { }
+        try { a.startActivity(new Intent(i).setPackage(READER)); return; } catch (RuntimeException ignored) { }
         a.startActivity(i);
     }
 

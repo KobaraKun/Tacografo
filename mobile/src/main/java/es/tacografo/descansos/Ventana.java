@@ -124,9 +124,10 @@ final class Ventana {
             v.setPadding(0, 0, dp(12), 0);
             w.setGravity(Gravity.END);
             go.setPadding(dp(12), 0, 0, 0);
-            r.addView(v); r.addView(w, lp(0, -2, 1)); r.addView(go);
+            r.addView(v); r.addView(w, lp(0, -2, 1));
             r.setContentDescription(s[i][0] + ": " + s[i][1]);
-            r.setOnClickListener(x -> press(n, l));
+            // Con un tercer dato, la fila es solo para leerla.
+            if (s[i].length < 3) { r.addView(go); r.setOnClickListener(x -> press(n, l)); }
             c.addView(r);
         }
         body.addView(c, gap(0));

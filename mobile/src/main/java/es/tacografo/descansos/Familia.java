@@ -3,7 +3,6 @@ package es.tacografo.descansos;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
-import java.util.List;
 import java.util.Map;
 
 /** Los turnos que se mandan a la familia, en un archivo de texto. Primera linea «Descansos familia 1»; luego "de|nombre", "cuando|fecha y hora",
@@ -23,15 +22,15 @@ final class Familia {
 
     private static String cut(String s) { s = clean(s); return s.length() > 60 ? s.substring(0, 60) : s; }
 
-    /** Las semanas del cuadrante desde esta; vacio si no hay ninguna. */
+    /** Todo lo que hay puesto desde esta semana, tambien unas vacaciones de mas adelante; vacio si no hay nada. */
     static String write(Turnos t, LocalDate today, String name, LocalDateTime now) {
-        List<LocalDate> weeks = t.sheet(today);
-        if (weeks.isEmpty()) return "";
+        LocalDate from = Turnos.monday(today);
+        if (t.days.tailMap(from).isEmpty()) return "";
         StringBuilder b = new StringBuilder(HEAD + VERSION + "\nde|" + clean(name) + "\ncuando|" + now.truncatedTo(ChronoUnit.MINUTES) + "\n");
         // Todos y en su orden, para que cada servicio salga del mismo color en los dos moviles.
         for (Map.Entry<String, Turnos.Hours> e : t.services.entrySet())
             b.append("servicio|").append(e.getValue().normal).append('|').append(e.getValue().saturday).append('|').append(e.getValue().before ? "n" : "").append('|').append(clean(e.getKey())).append('\n');
-        for (Turnos.Shift s : t.days.subMap(weeks.get(0), weeks.get(weeks.size() - 1).plusWeeks(1)).values())
+        for (Turnos.Shift s : t.days.tailMap(from).values())
             b.append("dia|").append(s.date).append('|').append(s.free ? 1 : 0).append('|').append(s.minute).append('|').append(clean(s.service)).append('\n');
         return b.toString();
     }
@@ -78,7 +77,7 @@ final class Familia {
     /** Lo que se mando ya no vale: ha cambiado algun turno de hoy en adelante o hay semanas nuevas. */
     static boolean stale(String sent, Turnos now, LocalDate today) {
         Familia f = sent.isEmpty() ? null : read(sent);
-        if (f == null || now.sheet(today).isEmpty()) return false;
+        if (f == null) return false;
         Familia n = read(write(now, today, "", today.atStartOfDay()));
         if (n == null) return false;
         for (LocalDate d : n.t.days.tailMap(today).keySet()) if (!same(f.t, n.t, d)) return true;
