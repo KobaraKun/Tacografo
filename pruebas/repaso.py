@@ -175,8 +175,8 @@ def cuentas():
 
     print('Proxima salida')
     vaciar(); actividad('Descanso'); salta(*['+4 h'] * 12); actividad('Otros trabajos'); salta('+4 h')
-    toca('Elegir…'); toca('+ Añadir una ruta', False); sh('input text Vigo'); sh('input keyevent KEYCODE_BACK'); time.sleep(1); toca('Guardar', False)
-    comprueba('ruta guardada', bool(busca('08:00   Vigo'))); toca('Listo', False); foto('3c-elegir'); toca('Vigo', False)
+    toca('Elegir…'); toca('+ Añadir una ruta', False); [(sh(f'input text {x}'), time.sleep(.6)) for x in 'Vigo']; sh('input keyevent KEYCODE_BACK'); time.sleep(1); toca('Guardar', False)
+    time.sleep(1); foto('3b-ruta'); comprueba('ruta guardada', bool(busca('08:00   Vigo')), [x for x, _, _ in nodos() if x]); toca('Listo', False); foto('3c-elegir'); toca('Vigo', False)
     comprueba('si acabara ahora', texto_en_pantalla('^Si acabaras ahora: ')); foto('3d-salida')
     actividad('Descanso'); salta('+4 h'); foto('3e-descansando'); comprueba('descansando', texto_en_pantalla('^Descanso actual$'))
     print('Semanal reducido y compensacion')
@@ -292,7 +292,7 @@ def turnos():
     try: # estirarlo como con el dedo; solo para mirarlo
         q = nodos(); a = [b for x, _, b in q if x == 'Hoy, lunes'][0]; z = max(b[3] for x, _, b in q if x in ('Libre', '2ª Faro'))
         sh(f'input swipe 540 {a[3] + 40} 540 {a[3] + 40} 1300'); time.sleep(2); foto('10c-asas'); sh(f'input swipe 540 {z + 75} 540 1750 1500'); time.sleep(3); sh('input tap 540 2150'); time.sleep(2); foto('10d-estirado')
-        print('  estirado:', sum(x == 'Libre' for x, _, _ in nodos()), 'libres')
+        print('  estirado, horas:', sum(x == '06:00' for x, _, _ in nodos()), sum(x == 'Libre' for x, _, _ in nodos()), 'libres')
     except Exception as e: print('  sin estirar', e)
     comprueba('widget, mañana', any(x.startswith('Mañana: 1ª Faro') for x, _, _ in nodos()))
 

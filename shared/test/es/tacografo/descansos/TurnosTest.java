@@ -75,6 +75,7 @@ public class TurnosTest {
         eq("dia libre", w.work(false, tue.atTime(0, 1)) + " " + w.work(false, tue.atTime(21, 29)), "0 0"); eq("si se trabaja, manda", w.work(true, tue.atTime(9, 0)), 1);
         eq("sale esta noche", w.work(false, tue.atTime(21, 30)), 1); eq("sin cuadrante", new Turnos().work(false, mon.atTime(9, 0)), -1);
         eq("cuando mirar", w.change(mon.atTime(9, 0)) + " " + w.change(tue.atTime(9, 0)) + " " + w.change(tue.atTime(22, 0)), "2027-01-05T00:00 2027-01-05T21:30 2027-01-06T00:00");
+        eq("semanas del cuadrante", w.sure(mon) + " " + w.sure(mon.plusDays(7)) + " " + w.sure(mon.minusDays(7)), "true false false");
         System.out.println(n + " comprobaciones correctas");
     }
 }
