@@ -53,6 +53,10 @@ Mis vehiculos
   bien: matrícula cambiada
   bien: añadido
   bien: quitado
+Cambio de esfera
+  bien: avisa del día libre
+  bien: avisa de que toca trabajar
+  bien: y vuelve
 Volcar turnos de otra app
   bien: dice lo que hay
   bien: mes de antes
@@ -64,4 +68,4 @@ Empezar sin abrir la app
   bien: elegido
   bien: se quita el aviso
   bien: sin cierres
-REPASO CORRECTO: 54 comprobaciones
+REPASO CORRECTO: 57 comprobaciones
