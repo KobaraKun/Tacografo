@@ -1419,6 +1419,6 @@ public class MainActivity extends Activity {
     private void toast(String s) { Toast.makeText(this, s, Toast.LENGTH_LONG).show(); }
 
     @Override public void onRequestPermissionsResult(int c, String[] p, int[] r) { Alerts.schedule(this); }
-    @Override protected void onResume() { super.onResume(); if (Copias.pending != null) { String s = Copias.pending; Copias.pending = null; Copias.offer(this, s); } Ask.open = true; Sync.pull(this); autoUpdate(); Alerts.schedule(this); h.post(tick); }
+    @Override protected void onResume() { super.onResume(); if (Copias.pending != null) { String s = Copias.pending; Copias.pending = null; Copias.offer(this, s); } Ask.open = true; Sync.pull(this); autoUpdate(); Alerts.back(this); Alerts.schedule(this); h.post(tick); }
     @Override protected void onPause() { Ask.open = false; h.removeCallbacks(tick); super.onPause(); }
 }
