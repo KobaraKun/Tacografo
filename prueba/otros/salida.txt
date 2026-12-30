@@ -18,7 +18,7 @@ Copia de seguridad
   bien: y las vacaciones
   bien: vuelve lo de antes
   bien: también al tocar el archivo
-  bien: avisa si la última es vieja
-  bien: y la abre
+  bien: se hace sola si la última es vieja
+  bien: y ofrece mandarla fuera
   bien: sin cierres
 REPASO CORRECTO: 18 comprobaciones
