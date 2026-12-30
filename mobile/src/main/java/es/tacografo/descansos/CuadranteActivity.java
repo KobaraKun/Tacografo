@@ -824,7 +824,7 @@ public class CuadranteActivity extends Activity {
                 Turnos.Shift s = draft.get(w + i), old = t.days.get(s.date);
                 boolean changed = old != null && !s.same(old);
                 int j = i + 1;
-                while (!fixing && !changed && !unread(s) && s.was.isEmpty() && draft.get(w + j).was.isEmpty() && j < 7 && s.same(draft.get(w + j)) && (t.days.get(draft.get(w + j).date) == null || draft.get(w + j).same(t.days.get(draft.get(w + j).date)))) j++;
+                while (j < 7 && !fixing && !changed && !unread(s) && s.was.isEmpty() && draft.get(w + j).was.isEmpty() && s.same(draft.get(w + j)) && (t.days.get(draft.get(w + j).date) == null || draft.get(w + j).same(t.days.get(draft.get(w + j).date)))) j++;
                 View line = new View(this);
                 line.setBackgroundColor(0xFF2A313A);
                 LinearLayout.LayoutParams lh = lp(-1, dp(1), 0);

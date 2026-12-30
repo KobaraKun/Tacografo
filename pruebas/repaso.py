@@ -294,6 +294,16 @@ def turnos():
     toca('Hoja para casa'); toca('Abrir PDF', False); time.sleep(6); foto('20e-pdf'); comprueba('hoja en PDF', sh(f'run-as {P} sh -c "head -c 5 cache/hoja/*.pdf"').startswith('%PDF'))
     sh(f'am force-stop com.google.android.apps.docs; am start -W -n {P}/.MainActivity'); time.sleep(4); pestana('Turnos'); toca('Hoja para casa'); sh('input keyevent KEYCODE_BACK'); time.sleep(1)
 
+    print('Leer otra vez con un día marcado')
+    subir(); toca('Marcar días'); toca('Guardar', False); time.sleep(1); subir(); toca('Semanas'); toca('Leer foto'); time.sleep(5)
+    f = [b for t, d, b in nodos() if d.startswith('Photo taken') or t == 'cuadrante.jpg'][0]; sh(f'input tap {(f[0] + f[2]) // 2} {(f[1] + f[3]) // 2}'); time.sleep(3)
+    for _ in range(25):
+        if any(x == '¿Está bien?' for x, _, _ in nodos()): break
+        toca('Done', False) if busca('Done') else None
+        time.sleep(4)
+    comprueba('lo marcado se queda', texto_en_pantalla('^Lo marcaste tú. En el cuadrante: 2ª Faro y Hotel Ribera$')); foto('21-marcado'); toca('Guardar'); time.sleep(2)
+    subir(); comprueba('y sigue después de guardar', busca('Vacac.')); toca('Marcar días'); toca('Quitar lo marcado', False); toca('Guardar', False); time.sleep(1); subir(); comprueba('al quitarlo, vuelve el turno', not busca('Vacac.')); toca('Semanas')
+
     print('Widget')
     toca('Poner el widget en la pantalla de inicio'); time.sleep(2); foto('10-pedir'); toca('Add to home screen', False); time.sleep(2)
     sh('input keyevent KEYCODE_HOME'); time.sleep(4); foto('10-widget'); comprueba('widget puesto', any(x == 'Hoy, lunes' for x, _, _ in nodos()))
