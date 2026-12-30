@@ -1,33 +1,57 @@
 Performing Streamed Install
 Success
- 1100
-viejo antes: 1100 No operations.
-Default mode: default
-127.0.0.1 - - [30/Dec/2026 05:22:38] "GET /version.txt HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 05:22:41] "GET /version.txt HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 05:22:49] "GET /version.txt HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 05:22:49] "GET /descansos-movil.apk HTTP/1.1" 200 -
-  Actualizar
-  confirma Update
-viejo despues: 1101 Uid mode: USE_FULL_SCREEN_INTENT: deny
-  avisos ['Falta el permiso de la alarma', 'Serial console enabled', 'Configure AT Translated Set 2 keyboard']
-nuevo antes: 1101 Uid mode: USE_FULL_SCREEN_INTENT: allow
-127.0.0.1 - - [30/Dec/2026 05:23:26] "GET /version.txt HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 05:23:27] "GET /version.txt HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 05:23:36] "GET /version.txt HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 05:23:36] "GET /descansos-movil.apk HTTP/1.1" 200 -
-  Actualizar
-  confirma Update
-nuevo despues: 1102 Uid mode: USE_FULL_SCREEN_INTENT: allow
-  avisos ['Serial console enabled', 'Configure AT Translated Set 2 keyboard']
-quitado antes: 1102 Uid mode: USE_FULL_SCREEN_INTENT: deny
-127.0.0.1 - - [30/Dec/2026 05:24:11] "GET /version.txt HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 05:24:12] "GET /version.txt HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 05:24:20] "GET /version.txt HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 05:24:21] "GET /descansos-movil.apk HTTP/1.1" 200 -
-  Actualizar
-  confirma Update
-quitado despues: 1103 Uid mode: USE_FULL_SCREEN_INTENT: deny
-  avisos ['Falta el permiso de la alarma', 'Serial console enabled', 'Configure AT Translated Set 2 keyboard']
-cierres False 
 
+Foto del cuadrante
+  bien: foto en el móvil
+  bien: nombre escrito
+  bien: selector de fotos
+
+  bien: dos semanas
+  bien: ruta 4 seguida
+  bien: libres juntos
+  bien: servicio leído
+Horas
+  bien: pide las horas
+  bien: todas puestas
+  bien: sábado aparte
+  bien: furgón puesto
+  bien: vehículo de siempre
+  bien: semana prevista
+  bien: día en la semana
+  bien: sale el de siempre
+  bien: horas extra
+  bien: mes
+  bien: suma del mes
+  bien: mes siguiente
+Widget
+  bien: widget puesto
+  bien: widget, mañana
+Proxima salida
+  bien: pregunta al empezar
+  bien: la de mañana, sola
+  bien: día de furgón
+  bien: sin conducción
+  bien: cambia a camión
+  bien: vuelve conducción
+  bien: y vuelve a furgón
+  bien: jornada con sus letras
+  bien: no pregunta dos veces
+  bien: la tarjeta ya lo sabe
+  bien: salta los libres
+  bien: semanal completo
+  bien: matrícula
+  bien: sale el de siempre al preguntar
+  bien: sale la noche anterior
+  bien: widget, esta noche
+  bien: pregunta otro día
+  bien: sin cuadrante
+  bien: widget en día libre
+Mis vehiculos
+  bien: la lista
+  bien: matrícula cambiada
+  bien: añadido
+  bien: quitado
+Volcar turnos de otra app
+  bien: dice lo que hay
+  bien: mes de antes
+FALLO en lo que viene no cambia: ['', '', '', '', '', '', '', '', '', '', '', '', 'Mes anterior', 'Mes siguiente', '', '', '', '', '', '', '', '', '', '', '', '', '', 'viernes 1 de enero: Libre', '', '', 'sábado 2 de enero: Por saber', '', '', 'domingo 3 de enero: Por saber', '', '', '', 'lunes 4 de enero: Mar-Sendero Norte', '', '', 'martes 5 de enero: Mar-Sendero Norte', '', '', 'miércoles 6 de enero: Mar-Sendero Norte', '', '', 'jueves 7 de enero: Mar-Sendero Norte', '', '', 'viernes 8 de enero: Mar-Sendero Norte', '', '', 'sábado 9 de enero: Libre', '', '', 'domingo 10 de enero: Libre', '', '', '', 'lunes 11 de enero: 2ª Faro y Hotel Ribera, XYW', '', '', '', 'martes 12 de enero: 1ª Faro y Molino, JKL, 1 h 30 min extra', '', '', '', '', 'miércoles 13 de enero: Libre, BCD', '', '', '', 'jueves 14 de enero: Libre', '', '', 'viernes 15 de enero: Libre', '', '', 'sábado 16 de enero: 2ª Faro y Hotel Ribera, JKL', '', '', '', 'domingo 17 de enero: Faro Completo', '', '', '', 'lunes 18 de enero: Por saber', '', '', 'martes 19 de enero: Libre', '', '', 'miércoles 20 de enero: Libre', '', '', 'jueves 21 de enero: Por saber', '', '', 'viernes 22 de enero: Por saber', '', '', 'sábado 23 de enero: Por saber', '', '', 'domingo 24 de enero: Libre', '', '', '', 'lunes 25 de enero: Por saber', '', '', 'martes 26 de enero: Por saber', '', '', 'miércoles 27 de enero: Por saber', '', '', 'jueves 28 de enero: Por saber', '', '', 'viernes 29 de enero: Por saber', '', '', 'sábado 30 de enero: Por saber', '', '', 'domingo 31 de enero: Libre', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 'Ir a Hoy', '', '', 'Ir a Turnos', '', '', 'Ir a Semana', '', '', 'Ir a Más', '', '', '', '']
