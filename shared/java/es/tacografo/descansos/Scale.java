@@ -1,5 +1,8 @@
 package es.tacografo.descansos;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /** La escala del velocimetro segun lo que se esta haciendo. Sin Android, para poder probarla. */
 final class Scale {
     private static final long H = Engine.H, MIN = Engine.MIN;
@@ -26,6 +29,15 @@ final class Scale {
         long t = Math.max(H, s.mainAt - s.mainFrom);
         long step = t <= 6 * H ? H : t <= 16 * H ? 3 * H : t <= 30 * H ? 6 * H : t <= 60 * H ? 12 * H : 24 * H;
         return new Scale(t, now - s.mainFrom, step, new long[]{t * 80 / 100, t * 93 / 100, WARN}, new long[]{t * 93 / 100, t, BAD});
+    }
+
+    /** Descansando con lo suyo ya hecho: lo que falta para salir. */
+    static Scale exit(Engine.Status s, long exit, long now) {
+        long t = Math.max(H, exit - s.actStart), low = t > 24 * H ? 24 * H : 9 * H, full = t > 24 * H ? 45 * H : s.split ? 9 * H : 11 * H;
+        List<long[]> z = new ArrayList<>();
+        if (Math.min(full, t) > low) z.add(new long[]{low, Math.min(full, t), WARN});
+        if (t > full) z.add(new long[]{full, t, GOOD});
+        return new Scale(t, now - s.actStart, 3 * H, z.toArray(new long[0][]));
     }
 
     /** De 0 a 1. */

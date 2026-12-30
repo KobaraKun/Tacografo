@@ -29,8 +29,21 @@ final class Agenda {
         Sync.settings(c);
     }
 
+    /** La salida puesta a mano en Hoy, si es la de un turno, se apunta en el: asi sale igual en el widget, en Turnos y en la hoja. */
+    static void adopt(Context c) {
+        SharedPreferences p = Store.prefs(c);
+        long at = p.getLong("salida", 0);
+        if (at == 0 || !p.getString("salidaRuta", "").isEmpty() || local(at).toLocalDate().isBefore(LocalDate.now())) return;
+        Turnos t = load(c);
+        if (!t.move(local(at))) return;
+        p.edit().remove("salida").remove("salidaPuesta").remove("salidaRuta").commit();
+        save(c, t);
+        Sync.settings(c);
+    }
+
     /** Con cada aviso o cambio de actividad: las salidas avanzan con los dias y el widget va detras. */
     static void refresh(Context c) {
+        adopt(c);
         publish(c, load(c));
         Widget.update(c);
         Coche.apply(c);

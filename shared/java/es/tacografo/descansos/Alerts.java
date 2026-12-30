@@ -241,9 +241,10 @@ public class Alerts extends BroadcastReceiver {
     static void schedule(Context c) {
         long now = System.currentTimeMillis();
         Engine.Status s = Store.status(c, Store.real(c), now, false);
-        if (!s.empty) Engine.planMarks(s, Store.plan(c, Store.real(c), s, now, false), Store.nextName(c, s, now, false));
+        Engine.Plan next = s.empty ? null : Store.plan(c, Store.real(c), s, now, false);
+        if (!s.empty) Engine.planMarks(s, next, Store.nextName(c, s, now, false));
         s.van = Store.van(c, s, now, false) == 1;
-        showNow(c, s);
+        showNow(c, s, next);
         Esfera.update(c);
         AlarmManager am = c.getSystemService(AlarmManager.class);
         int flags = PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE;
@@ -268,7 +269,7 @@ public class Alerts extends BroadcastReceiver {
     /** Vuelve a poner la cuenta atras aunque se hubiera quitado; hace falta llamar despues a schedule. */
     static void back(Context c) { if (Store.prefs(c).contains("quitada")) Store.prefs(c).edit().remove("quitada").commit(); }
 
-    private static void showNow(Context c, Engine.Status s) {
+    private static void showNow(Context c, Engine.Status s, Engine.Plan next) {
         AlarmManager am = c.getSystemService(AlarmManager.class);
         PendingIntent tick = self(c, TICK, 20, -1);
         if (s.empty || Store.prefs(c).getLong("quitada", -1) == Store.version(c)) {
@@ -280,22 +281,30 @@ public class Alerts extends BroadcastReceiver {
         am.set(AlarmManager.RTC, System.currentTimeMillis() + 5 * Engine.MIN, tick);
         // En el reloj la cuenta atras ya esta en la esfera, y una notificacion fija dejaria siempre el punto de avisos.
         if (Ring.watch(c)) { manager(c).cancel(ID_NOW); return; }
+        // Con el descanso ya hecho, lo que cuenta es la salida, no las 24 h.
+        long now = System.currentTimeMillis();
+        String leaving = Engine.leaving(s, next, now);
+        long at = leaving == null ? s.mainAt : next.exit, from = leaving == null ? s.mainFrom : s.actStart;
         Notification.Builder b = base(c, CH_NOW)
-                .setContentTitle(s.pauseDone ? "Descanso · pausa hecha" : s.name())
-                .setContentText(s.mainLabel.replace("Empezar descanso", "Descanso")
+                .setContentTitle(leaving != null ? leaving : s.pauseDone ? "Descanso · pausa hecha" : s.name())
+                .setContentText(leaving != null ? "Sales" + Engine.at(at, now) : s.mainLabel.replace("Empezar descanso", "Descanso")
                         + (s.complete ? " desde las " : s.over ? " · era a las " : s.goal || s.mainLabel.startsWith("Límite") ? " a las " : " antes de las ")
-                        + Engine.clock(s.mainAt))
+                        + Engine.clock(at))
                 .setOngoing(true).setOnlyAlertOnce(true).setDeleteIntent(self(c, GONE, 21, -1));
-        long total = s.mainAt - s.mainFrom, done = System.currentTimeMillis() - s.mainFrom;
+        long total = at - from, done = now - from;
         b.setProgress(1000, total <= 0 ? 1000 : (int) Math.max(0, Math.min(1000, done * 1000 / total)), false);
         // En la Now Bar solo mientras haya algo que contar. Ahi los botones son estrechos.
-        boolean live = s.mainAt > System.currentTimeMillis() && Live.dress(c, b, s, System.currentTimeMillis());
-        if (live) b.setContentTitle(s.name()).setContentText(Engine.brief(s, System.currentTimeMillis())).setVisibility(Notification.VISIBILITY_PUBLIC);
+        boolean live = at > now && Live.dress(c, b, s, leaving == null ? Scale.of(s, now) : Scale.exit(s, at, now));
+        if (live) {
+            // Samsung pega el tiempo al titulo: los dos espacios fijos lo separan.
+            b.setContentTitle((leaving == null ? s.name() : leaving) + "\u00A0\u00A0").setVisibility(Notification.VISIBILITY_PUBLIC);
+            if (leaving == null) b.setContentText(Engine.brief(s, now));
+        }
         for (int type : new int[]{Engine.DRIVE, Engine.REST, Engine.WORK, Engine.AVAIL})
             if (type != s.act && !(s.van && (type == Engine.DRIVE || type == Engine.AVAIL))) b.addAction(new Notification.Action.Builder(Icon.createWithResource(c, ICONS[type]),
                     s.van && type == Engine.WORK ? "Trabajo y furgón" : live ? SHORT[type] : Engine.NAMES[type], self(c, SWITCH, 10 + type, type)).build());
-        if (s.mainAt > System.currentTimeMillis())
-            b.setWhen(s.mainAt).setShowWhen(true).setUsesChronometer(true).setChronometerCountDown(true);
+        if (at > now)
+            b.setWhen(at).setShowWhen(true).setUsesChronometer(true).setChronometerCountDown(true);
         // Al cambiar de una forma a otra se pone de nuevo, para que Samsung no conserve la de antes.
         if (live && Store.prefs(c).getBoolean("nowSuya", false) != Live.own(c)) {
             manager(c).cancel(ID_NOW);

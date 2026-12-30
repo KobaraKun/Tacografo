@@ -117,6 +117,15 @@ public class TurnosTest {
         eq("sin lo del momento", cp.main.containsKey("clave") || cp.main.containsKey("v") || safe.contains("clave"), false);
         eq("cortada", Copia.read(safe.substring(0, safe.length() - 40)).broken, true); eq("cambiada", Copia.read(safe.replace("datos|B|modo|true", "datos|B|modo|false")).broken, true);
         eq("otra cosa", Copia.read("hola"), null); eq("de otra version", Copia.read("Descansos copia 2\nx").newer, true);
+        // La salida puesta a mano en Hoy pasa al turno de ese dia. El miercoles sale el martes por la noche.
+        Turnos o = Turnos.parse("2027-01-04|3|0|-1|Faro|-1\n2027-01-05|3|0|-1|Faro|-1\n2027-01-06|3|0|-1|Norte|-1\n2027-01-07|3|1|-1||-1\n2027-01-08|3|0|-1|Lago|-1\n", "480|-1|Faro|\n1410|-1|Norte|n\n");
+        LocalDate wed = tue.plusDays(1);
+        eq("a las 9", o.move(tue.atTime(9, 0)) + " " + o.minute(o.on(tue)) + " " + o.minute(o.on(mon)) + " " + o.moved(tue.atTime(9, 0)), "true 540 480 true");
+        o.unmove(tue.atTime(9, 0)); eq("la de siempre", o.on(tue).minute + " " + o.moved(tue.atTime(8, 0)), "-1 false");
+        eq("a su hora no apunta nada", o.move(tue.atTime(8, 0)) + " " + o.on(tue).minute, "true -1");
+        eq("la noche antes", o.move(tue.atTime(22, 45)) + " " + o.minute(o.on(wed)) + " " + o.on(tue).minute, "true 1365 -1"); eq("sale", o.start(o.on(wed)), tue.atTime(22, 45));
+        eq("en un dia libre", o.move(LocalDate.of(2027, 1, 7).atTime(9, 0)), false); eq("sin hora de siempre", o.move(LocalDate.of(2027, 1, 8).atTime(6, 30)) + " " + o.minute(o.on(LocalDate.of(2027, 1, 8))), "true 390");
+        eq("sin cuadrante", new Turnos().move(tue.atTime(9, 0)), false);
         System.out.println(n + " comprobaciones correctas");
     }
 }

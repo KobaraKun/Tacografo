@@ -213,6 +213,15 @@ public class EngineTest {
         eq("limite", b.apply(run(T0, D, 270, R, 45, D, 260, R, 45, D, 5), 0), "9 h a las " + Engine.clock(end + 5 * Engine.MIN));
         Status s = new Status(); s.mainLabel = "Límite bisemanal"; s.mainAt = T0; eq("bisemanal", Engine.brief(s, T0 - Engine.H), "Límite bisemanal " + Engine.clock(T0));
         s.mainLabel = "Empezar descanso semanal"; eq("falta para el semanal", Engine.brief(s, T0 - 20 * Engine.H), "Semanal, tope lun " + Engine.clock(T0));
+        // Con el descanso hecho, lo siguiente es salir.
+        long h = Engine.H;
+        java.util.function.LongFunction<String> sale = x -> { Status q = Engine.compute(evs, end, Z); return Engine.leaving(q, Engine.plan(evs, q, x, end, Z, true), end); };
+        run(T0, W, 480, R, 720); eq("sale mañana", sale.apply(end + 2 * h), "Descanso completo"); eq("libra", sale.apply(end + 20 * h), null); eq("sin salida", Engine.leaving(run(T0, W, 480, R, 720), null, end), null);
+        run(T0, W, 480, R, 600); eq("sale con 10 h y media", sale.apply(end + h / 2), "Descanso reducido"); eq("aun llega a las 11", sale.apply(end + 2 * h), null);
+        run(T0, W, 480, R, 480); eq("sin las 9 h", sale.apply(end + h / 2), null);
+        run(T0, W, 480, R, 1500); eq("fin de semana corto", sale.apply(end + 5 * h), "Semanal reducido");
+        run(T0, W, 480, R, 3000); eq("pasadas las 45 h", sale.apply(end + 5 * h), "Descanso completo");
+        eq("hora", Engine.at(T0, T0 - 2 * h), " a las " + Engine.clock(T0)); eq("dia", Engine.at(T0, T0 - 14 * h), " el lun " + Engine.clock(T0));
         s.goal = true; s.mainLabel = "Semanal y compensación"; eq("los dos", Engine.brief(s, T0 - 20 * Engine.H), "Semanal y comp. lun"); s.mainLabel = "Compensación hecha"; eq("compensa", Engine.brief(s, T0 - Engine.H), "Compensación " + Engine.clock(T0));
     }
 

@@ -19,15 +19,14 @@ final class Live {
     private static final String STYLE = "android.app.Notification$ProgressStyle";
 
     /** Lo que Android exige: fija, con titulo, sin vista propia ni fondo de color. true si ha quedado lista. */
-    static boolean dress(Context c, Notification.Builder b, Engine.Status s, long now) {
+    static boolean dress(Context c, Notification.Builder b, Engine.Status s, Scale q) {
         if (Build.VERSION.SDK_INT < 36 || Ring.watch(c)) return false;
         try {
             Class<?> style = Class.forName(STYLE), segment = Class.forName(STYLE + "$Segment");
             Object p = style.getConstructor().newInstance();
             List<Object> l = new ArrayList<>();
-            for (int[] x : parts(Scale.of(s, now), RingView.COLORS[s.act]))
+            for (int[] x : parts(q, RingView.COLORS[s.act]))
                 l.add(segment.getMethod("setColor", int.class).invoke(segment.getConstructor(int.class).newInstance(x[0]), x[1]));
-            Scale q = Scale.of(s, now);
             style.getMethod("setProgressSegments", List.class).invoke(p, l);
             style.getMethod("setStyledByProgress", boolean.class).invoke(p, true);
             style.getMethod("setProgress", int.class).invoke(p, (int) Math.max(0, Math.min(q.max, q.value) / Engine.MIN));

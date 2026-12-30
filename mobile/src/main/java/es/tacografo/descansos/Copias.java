@@ -34,7 +34,7 @@ final class Copias {
     private static final int ID = 13;
     private static final String FOLDER = "Documents/Descansos/";
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("EEE d MMM", CuadranteActivity.ES), LONG = DateTimeFormatter.ofPattern("EEEE d 'de' MMMM, 'a las' HH:mm", CuadranteActivity.ES);
-    private static final String[] EVERY = {"No", "Cada mes", "Cada 3 meses"};
+    private static final String[] EVERY = {"Nunca", "Cada mes", "Cada 3 meses"};
     private static final int[] DAYS = {0, 30, 91};
 
     /** Una copia abierta desde otra app, a la espera de que salga la pantalla principal. */
@@ -49,8 +49,8 @@ final class Copias {
     static void show(Activity a) {
         long last = Store.prefs(a).getLong("copiaUltima", 0);
         new Ventana(a).setTitle("Copia de seguridad").setMessage("Jornadas, turnos, horas, vehículos y ajustes, en un archivo.")
-                .setRows(new String[][]{{"Última copia", last == 0 ? "Ninguna" : DAY.format(Instant.ofEpochMilli(last).atZone(ZoneId.systemDefault())).replace(".", ""), ""}, {"Avisarme", EVERY[every(a)]}}, (d, i) ->
-                        new Ventana(a).setTitle("¿Cada cuánto te aviso?").setSingleChoiceItems(EVERY, every(a), (e, w) -> { Store.prefs(a).edit().putInt("copiaCada", w).commit(); show(a); })
+                .setRows(new String[][]{{"Última copia", last == 0 ? "Ninguna" : DAY.format(Instant.ofEpochMilli(last).atZone(ZoneId.systemDefault())).replace(".", ""), ""}, {"Se hace sola", EVERY[every(a)]}}, (d, i) ->
+                        new Ventana(a).setTitle("¿Cada cuánto se hace sola?").setSingleChoiceItems(EVERY, every(a), (e, w) -> { Store.prefs(a).edit().putInt("copiaCada", w).commit(); show(a); })
                                 .setNegativeButton("Cancelar", null).show())
                 .setPositiveButton("Guardar copia", (d, w) -> save(a)).setNeutralButton("Recuperar", (d, w) -> pick(a)).show();
     }
@@ -62,6 +62,12 @@ final class Copias {
         boolean kept = keep(a, name, s);
         Store.prefs(a).edit().putLong("copiaUltima", System.currentTimeMillis()).commit();
         Alerts.manager(a).cancel(ID);
+        saved(a, kept);
+    }
+
+    /** Ya esta en Documentos: falta sacarla del movil. */
+    static void saved(Activity a, boolean kept) {
+        String s = text(a), name = "Descansos copia " + LocalDate.now() + ".txt";
         new Ventana(a).setTitle(kept ? "Copia guardada" : "Copia hecha")
                 .setMessage((kept ? "Está en Mis archivos, en Documentos › Descansos.\n\nSi el móvil se rompe o se pierde, esa copia se va con él. " : "No se ha podido guardar en Documentos. ")
                         + "Mándala también fuera: a OneDrive, a tu correo o a tu propio WhatsApp.")
@@ -164,17 +170,29 @@ final class Copias {
         a.startActivity(new Intent(a, MainActivity.class));
     }
 
-    /** Un aviso sin sonido cuando la ultima ya es vieja; como mucho uno por semana y nunca conduciendo. */
+    /** Cuando la ultima ya es vieja se hace otra sola, nunca conduciendo, y se avisa sin sonido para mandarla fuera.
+     *  Si no se puede guardar, el aviso es para hacerla a mano; como mucho uno por semana. */
     static void check(Context c) {
         SharedPreferences p = Store.prefs(c);
         long now = System.currentTimeMillis(), last = p.getLong("copiaUltima", 0), day = 24 * Engine.H;
         int days = DAYS[every(c)];
-        if (last == 0 || days == 0 || now - last < days * day || now - p.getLong("copiaAviso", 0) < 7 * day) return;
-        Engine.Status s = Engine.compute(Store.real(c), now, ZoneId.systemDefault());
+        List<Engine.Ev> l = Store.real(c);
+        // Sin ninguna, la primera llega cuando ya hay algo que perder.
+        if (days == 0 || p.getBoolean("familia", false) || l.isEmpty() || now - (last == 0 ? l.get(0).start : last) < (last == 0 ? 7 : days) * day) return;
+        Engine.Status s = Engine.compute(l, now, ZoneId.systemDefault());
         if (!s.empty && s.act == Engine.DRIVE) return;
-        p.edit().putLong("copiaAviso", now).commit();
-        Alerts.manager(c).notify(ID, Alerts.base(c, Alerts.CH_NOW).setContentTitle("Copia de seguridad pendiente").setContentText("La última es del " + DAY.format(Instant.ofEpochMilli(last).atZone(ZoneId.systemDefault())).replace(".", "") + ". Se hace en un momento.")
-                .setContentIntent(android.app.PendingIntent.getActivity(c, 53, new Intent(c, MainActivity.class).putExtra("copia", true).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
+        if (keep(c, "Descansos copia " + LocalDate.now() + ".txt", text(c))) {
+            p.edit().putLong("copiaUltima", now).commit();
+            tell(c, "Copia de seguridad hecha", "Toca para mandarla también fuera del móvil", "copiaFuera");
+        } else if (now - p.getLong("copiaAviso", 0) >= 7 * day) {
+            p.edit().putLong("copiaAviso", now).commit();
+            tell(c, "Copia de seguridad pendiente", "Toca para hacerla. Se tarda un momento.", "copia");
+        }
+    }
+
+    private static void tell(Context c, String title, String text, String extra) {
+        Alerts.manager(c).notify(ID, Alerts.base(c, Alerts.CH_NOW).setContentTitle(title).setContentText(text)
+                .setContentIntent(android.app.PendingIntent.getActivity(c, 53, new Intent(c, MainActivity.class).putExtra(extra, true).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
                         android.app.PendingIntent.FLAG_UPDATE_CURRENT | android.app.PendingIntent.FLAG_IMMUTABLE)).setAutoCancel(true).build());
     }
 
