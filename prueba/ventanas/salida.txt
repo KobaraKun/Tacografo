@@ -3,10 +3,10 @@ Success
 
 36.1
 
-## manana | en directo: True | marca: True | ['Descanso completo\xa0\xa0)', 'Sales a las 01:39)']
-## reducido | en directo: True | marca: True | ['Descanso reducido\xa0\xa0)', 'Sales a las 00:39)']
-## antes | en directo: True | marca: True | ['Descanso\xa0\xa0)', '9 h a las 03:39)']
-## libro | en directo: True | marca: True | ['Descanso\xa0\xa0)', 'Compensación 03:39)']
-## finde | en directo: True | marca: True | ['Descanso\xa0\xa0)', 'Semanal y comp. 09:39)']
-## conducir | en directo: True | marca: True | ['Conducción\xa0\xa0)', 'Pausa, tope 03:09)']
+## manana | en directo: True | marca: True | ['Descanso completo\xa0\xa0)', 'Sales a las 01:48)']
+## reducido | en directo: True | marca: True | ['Descanso reducido\xa0\xa0)', 'Sales a las 00:48)']
+## antes | en directo: True | marca: True | ['Descanso\xa0\xa0)', '9 h a las 03:48)']
+## libro | en directo: True | marca: True | ['Descanso\xa0\xa0)', 'Compensación 03:48)']
+## finde | en directo: True | marca: True | ['Descanso\xa0\xa0)', 'Semanal y comp. 09:48)']
+## conducir | en directo: True | marca: True | ['Conducción\xa0\xa0)', 'Pausa, tope 03:18)']
 
