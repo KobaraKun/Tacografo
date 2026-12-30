@@ -35,8 +35,10 @@
                 <action android:name="android.intent.action.SEND"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <data android:mimeType="image/*"/>
+                <data android:mimeType="text/plain"/>
             </intent-filter>
         </activity>
+        <receiver android:name=".Installer$Result" android:exported="false"/>
         <receiver android:name=".Widget" android:exported="false" android:label="Mis turnos">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_turnos"/>

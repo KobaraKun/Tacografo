@@ -137,7 +137,8 @@ public class CuadranteActivity extends Activity {
     @SuppressWarnings("deprecation") private void shared(Intent i) {
         if (!Intent.ACTION_SEND.equals(i.getAction())) return;
         android.os.Parcelable u = i.getParcelableExtra(Intent.EXTRA_STREAM);
-        if (u instanceof Uri && "content".equals(((Uri) u).getScheme())) withName(() -> read((Uri) u));
+        if (!(u instanceof Uri) || !"content".equals(((Uri) u).getScheme())) return;
+        if (i.getType() != null && i.getType().startsWith("image/")) withName(() -> read((Uri) u)); else pour((Uri) u);
     }
 
     @Override protected void onResume() { super.onResume(); if (screen == WEEKS || screen == MONTHS) show(); }
@@ -217,6 +218,7 @@ public class CuadranteActivity extends Activity {
             v.setPadding(0, dp(12), 0, dp(6));
             page.addView(v);
             nameRow();
+            page.addView(link("Volcar un archivo de turnos", this::file));
             return;
         }
         if (t.missingHours(today)) {
@@ -263,6 +265,7 @@ public class CuadranteActivity extends Activity {
         if (wm != null && wm.isRequestPinAppWidgetSupported() && wm.getAppWidgetIds(wc).length == 0)
             page.addView(link("Poner el widget en la pantalla de inicio", () -> wm.requestPinAppWidget(wc, null, null)));
         nameRow();
+        page.addView(link("Volcar un archivo de turnos", this::file));
         TextView out = link("Quitar el cuadrante", () -> new AlertDialog.Builder(this).setTitle("¿Quitar el cuadrante?")
                 .setMessage("Se borran los días guardados. Las horas de cada servicio se quedan.")
                 .setPositiveButton("Quitar", (d, w) -> { t.days.clear(); Agenda.save(this, t); show(); }).setNegativeButton("Cancelar", null).show());
@@ -554,6 +557,46 @@ public class CuadranteActivity extends Activity {
     @Override protected void onActivityResult(int q, int r, Intent i) {
         super.onActivityResult(q, r, i);
         if (q == 1 && r == RESULT_OK && i != null && i.getData() != null) read(i.getData());
+        if (q == 2 && r == RESULT_OK && i != null && i.getData() != null) pour(i.getData());
+    }
+
+    // ---- Turnos de otra app, en un archivo
+
+    @SuppressWarnings("deprecation") private void file() {
+        try { startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*").addCategory(Intent.CATEGORY_OPENABLE), 2); }
+        catch (RuntimeException e) { toast("No se pueden abrir archivos en este móvil"); }
+    }
+
+    private void pour(Uri u) {
+        new Thread(() -> {
+            Volcado v = null;
+            try (java.io.InputStream in = getContentResolver().openInputStream(u)) {
+                java.io.ByteArrayOutputStream b = new java.io.ByteArrayOutputStream();
+                byte[] x = new byte[8192];
+                for (int n; b.size() < 1 << 20 && (n = in.read(x)) > 0; ) b.write(x, 0, n);
+                v = Volcado.read(b.toString("UTF-8"));
+            } catch (Exception ignored) { }
+            Volcado r = v;
+            runOnUiThread(() -> { if (!isFinishing()) offer(r); });
+        }).start();
+    }
+
+    private void offer(Volcado v) {
+        if (v == null) { toast("Ese archivo no es de turnos de Descansos"); return; }
+        new AlertDialog.Builder(this).setTitle("¿Volcar estos turnos?")
+                .setMessage("Del " + LONG.format(v.days.firstKey()) + " al " + LONG.format(v.days.lastKey()) + ".\n\n" + v.days.size() + " días, " + v.plates() + " con matrícula y " + extra(v.extra())
+                        + " extra.\n\nLo que apuntó tu tarjeta, lo que ya tengas escrito y los próximos turnos del cuadrante no cambian.")
+                .setPositiveButton("Volcar", (d, w) -> {
+                    LocalDate today = LocalDate.now();
+                    t = Agenda.load(this);
+                    dias = Agenda.dias(this, t);
+                    v.pour(t, dias, today);
+                    Agenda.save(this, t);
+                    Agenda.save(this, dias);
+                    month = (v.days.lastKey().isBefore(today) ? v.days.lastKey() : today).withDayOfMonth(1);
+                    go(MONTHS);
+                    toast("Turnos volcados. Con ‹ ves los meses de antes.");
+                }).setNegativeButton("Cancelar", null).show();
     }
 
     private void reading() {
