@@ -449,7 +449,7 @@ def otros():
     abre_descarga('copia-ana.txt'); foto('47-abierta'); comprueba('también al tocar el archivo', busca('¿Recuperar esta copia?')); toca('Cancelar', False)
     sh(f'am force-stop {P}'); x = sh(f'run-as {P} cat shared_prefs/estado.xml'); hoy = int(sh('date +%s')) * 1000
     open('/tmp/e.xml', 'w').write(x.replace('<map>', f'<map><long name="copiaUltima" value="{hoy - 40 * 86400000}" />')); adb('push', '/tmp/e.xml', '/data/local/tmp/e.xml'); sh(f'chmod 644 /data/local/tmp/e.xml; run-as {P} cp /data/local/tmp/e.xml shared_prefs/estado.xml')
-    sh(f'am broadcast -n {P}/.Alerts -a {P}.CAMBIAR --ei a 1'); time.sleep(3); comprueba('avisa si la última es vieja', 'Copia de seguridad pendiente' in sh('dumpsys notification --noredact')); sh(f'am start -W -n {P}/.MainActivity --ez copia true'); time.sleep(4); foto('48b-abre'); comprueba('y la abre', busca('Guardar copia'))
+    sh(f'am broadcast -n {P}/.Alerts -a {P}.CAMBIAR --ei a 1'); time.sleep(3); comprueba('se hace sola si la última es vieja', 'Copia de seguridad hecha' in sh('dumpsys notification --noredact')); sh(f'am start -W -n {P}/.MainActivity --ez copiaFuera true'); time.sleep(4); foto('48b-abre'); comprueba('y ofrece mandarla fuera', busca('Mandarla fuera'))
 
 
 partes = [x for x in sys.argv if x in ('cuentas', 'avisos', 'turnos', 'familia', 'otros')]

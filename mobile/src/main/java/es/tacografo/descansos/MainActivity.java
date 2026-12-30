@@ -245,6 +245,7 @@ public class MainActivity extends Activity {
         setContentView(root);
         go(b == null ? getIntent().getIntExtra("tab", Nav.TODAY) : b.getInt("tab"));
         if (b == null && getIntent().getBooleanExtra("copia", false)) { go(Nav.MORE); Copias.show(this); }
+        if (b == null && getIntent().getBooleanExtra("copiaFuera", false)) { go(Nav.MORE); Copias.saved(this, true); }
         if (Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
     }
 
@@ -357,6 +358,7 @@ public class MainActivity extends Activity {
         if (Alerts.token(this).equals(i.getStringExtra("parar"))) Alerts.stop(this);
         go(i.getIntExtra("tab", Nav.TODAY));
         if (i.getBooleanExtra("copia", false)) { go(Nav.MORE); Copias.show(this); }
+        if (i.getBooleanExtra("copiaFuera", false)) { go(Nav.MORE); Copias.saved(this, true); }
     }
 
     @Override protected void onActivityResult(int q, int r, android.content.Intent i) {

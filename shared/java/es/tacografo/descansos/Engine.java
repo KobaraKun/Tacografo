@@ -708,11 +708,20 @@ public final class Engine {
 
     private static final String[] DAYS = {"lun", "mar", "mié", "jue", "vie", "sáb", "dom"};
 
+    private static String weekday(long t, long now) { return t - now < 12 * H ? "" : DAYS[Instant.ofEpochMilli(t).atZone(ZoneId.systemDefault()).getDayOfWeek().getValue() - 1] + " "; }
+    /** « a las 08:00» o, si falta mas de medio dia, « el lun 08:00». */
+    public static String at(long t, long now) { String d = weekday(t, now); return d.isEmpty() ? " a las " + clock(t) : " el " + d + clock(t); }
+
+    /** Descansando, si lo siguiente que toca es salir y no completar otro descanso, como va el de ahora; si no, null. */
+    public static String leaving(Status s, Plan p, long now) {
+        if (p == null || s.empty || s.act != REST || p.exit <= now || s.elapsed < 9 * H || !s.complete && p.exit >= s.mainAt) return null;
+        return s.elapsed < 11 * H && !s.split ? "Descanso reducido" : s.elapsed >= 24 * H && s.elapsed < 45 * H && !p.daily ? "Semanal reducido" : "Descanso completo";
+    }
+
     /** La cuenta atras en lo que cabe en la Now Bar con el movil bloqueado (unas 23 letras): «9 h a las 00:51», «Pausa, tope 12:02».
      *  Si falta mas de medio dia, tambien el dia. */
     public static String brief(Status s, long now) {
-        String hour = clock(s.mainAt), day = s.mainAt - now < 12 * H ? "" : DAYS[Instant.ofEpochMilli(s.mainAt).atZone(ZoneId.systemDefault()).getDayOfWeek().getValue() - 1] + " ";
-        String l = s.mainLabel, at = day.isEmpty() ? " a las " + hour : " el " + day + hour;
+        String hour = clock(s.mainAt), day = weekday(s.mainAt, now), l = s.mainLabel, at = at(s.mainAt, now);
         if (s.goal) {
             if (l.startsWith("Compensación")) return "Compensación " + day + hour;
             if (l.startsWith("Semanal y")) return "Semanal y comp. " + (day.isEmpty() ? hour : day.trim());
