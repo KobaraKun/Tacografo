@@ -1,6 +1,6 @@
 s = open('pruebas/repaso.py').read(); exec(compile(s[:s.index("ajustes(60, 0, 1)")], 'r', 'exec'))
 exec(compile(s[s.index("def mete(x):"):s.index("def abre_descarga")], 'm', 'exec'))
-adb('root'); time.sleep(4); print(sh('getprop ro.build.version.sdk')); sh(f'run-as {P} mkdir -p shared_prefs')
+sh('locksettings set-disabled false'); print(sh('getprop ro.build.version.release'), sh('getprop ro.build.version.sdk_full')); print(sh('getprop ro.build.version.sdk')); sh(f'run-as {P} mkdir -p shared_prefs')
 t = int(sh('date +%s')) * 1000; h = 3600_000
 def ev(l, extra=''): mete(f'<string name="s">{l}</string><long name="v" value="{t}" />' + CUADRANTE + extra)
 for n, l in (('conducir', f'3:{t-14*h};0:{t-int(2.67*h)};'), ('pausa', f'3:{t-16*h};0:{t-3*h};3:{t-23*60000};'), ('trabajo', f'3:{t-16*h};1:{t-4*h};'), ('largo', f'3:{t-30*h};0:{t-12*h};3:{t-5*h};')):
