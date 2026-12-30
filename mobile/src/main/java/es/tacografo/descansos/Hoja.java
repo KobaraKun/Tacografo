@@ -168,6 +168,23 @@ final class Hoja {
         }, new PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4.asLandscape()).setColorMode(PrintAttributes.COLOR_MODE_COLOR).build());
     }
 
+    private static final String[] WPS = {"cn.wps.moffice_eng", "cn.wps.moffice_i18n"};
+
+    /** En PDF, con WPS Office si esta; si no, con la app que se elija. */
+    void open(Activity a) throws IOException {
+        PdfDocument doc = new PdfDocument();
+        PdfDocument.Page g = doc.startPage(new PdfDocument.PageInfo.Builder(W, H, 1).create());
+        draw(g.getCanvas(), W, H);
+        doc.finishPage(g);
+        File dir = new File(a.getCacheDir(), "hoja"), f = new File(dir, "Turnos" + (name.isEmpty() ? "" : " de " + name.replaceAll("[^\\p{L}\\p{N} ]", "")) + ".pdf");
+        dir.mkdirs();
+        try (FileOutputStream o = new FileOutputStream(f)) { doc.writeTo(o); } finally { doc.close(); }
+        Uri u = FileProvider.getUriForFile(a, a.getPackageName() + ".archivos", f);
+        Intent i = new Intent(Intent.ACTION_VIEW).setDataAndType(u, "application/pdf").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        for (String p : WPS) try { a.startActivity(new Intent(i).setPackage(p)); return; } catch (RuntimeException ignored) { }
+        a.startActivity(i);
+    }
+
     /** Como imagen, que en WhatsApp se ve sin abrir nada. */
     void send(Activity a) throws IOException {
         Bitmap b = Bitmap.createBitmap(W * 3, H * 3, Bitmap.Config.ARGB_8888);

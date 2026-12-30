@@ -1,7 +1,6 @@
 package es.tacografo.descansos;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.Intent;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -123,7 +122,7 @@ public class VehiculosActivity extends Activity {
             q.setOrientation(LinearLayout.VERTICAL);
             q.addView(text(Picker.name(v.plate), 23, WHITE, true));
             List<String> s = usualOf(v.plate);
-            String sub = !s.isEmpty() ? "El de siempre en " + String.join(" y ", s) : v.last == null ? "" : "El último día, " + DAY.format(v.last).replace(".", "");
+            String sub = !s.isEmpty() ? "El de siempre en " + String.join(" y ", s) : Dias.same(v.plate, dias.known(today)) ? "El último día, hoy" : v.last == null ? "" : "El último día, " + DAY.format(v.last).replace(".", "");
             if (!sub.isEmpty()) q.addView(text(sub, 14, DIM, false));
             r.addView(q, lp(0, -2, 1));
             TextView k = text(v.van ? "Furgón" : "Camión", 14, v.van ? AMBER : LINK, true);
@@ -203,10 +202,7 @@ public class VehiculosActivity extends Activity {
         e.setSingleLine(true);
         e.setHint("Por ejemplo, el nombre de la empresa");
         e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-        LinearLayout l = new LinearLayout(this);
-        l.setPadding(dp(22), dp(8), dp(22), 0);
-        l.addView(e, lp(-1, -2, 0));
-        new AlertDialog.Builder(this).setTitle("Palabra de la empresa").setMessage("La que pones en el nombre del Bluetooth de sus vehículos. Se queda en tu móvil.").setView(l)
+        new Ventana(this).setTitle("Palabra de la empresa").setMessage("La que pones en el nombre del Bluetooth de sus vehículos. Se queda en tu móvil.").setView(e)
                 .setPositiveButton("Guardar", (d, w) -> { Coche.word(this, e.getText().toString()); list(); scroll.post(() -> scroll.fullScroll(View.FOCUS_DOWN)); })
                 .setNegativeButton("Cancelar", null).show();
     }
@@ -306,7 +302,7 @@ public class VehiculosActivity extends Activity {
     }
 
     private void ask() {
-        new AlertDialog.Builder(this).setTitle("¿Quitar " + Dias.letters(edit) + "?").setMessage("Los días que ya lo llevan apuntado se quedan como están.")
+        new Ventana(this).setTitle("¿Quitar " + Dias.letters(edit) + "?").setMessage("Los días que ya lo llevan apuntado se quedan como están.")
                 .setPositiveButton("Quitar", (d, w) -> {
                     dias.drop(edit, t);
                     Agenda.save(this, t);

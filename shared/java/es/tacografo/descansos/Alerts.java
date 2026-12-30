@@ -77,6 +77,7 @@ public class Alerts extends BroadcastReceiver {
         // Si el usuario quita la notificacion, no vuelve hasta que cambie de actividad, llegue un aviso o reinicie.
         if (Intent.ACTION_BOOT_COMPLETED.equals(i.getAction())) Store.prefs(c).edit().remove("quitada").commit();
         if (GONE.equals(i.getAction())) Store.prefs(c).edit().putLong("quitada", Store.version(c)).apply();
+        if (Store.prefs(c).getBoolean("familia", false)) return; // ese movil solo mira los turnos de otra persona
         if (Intent.ACTION_MY_PACKAGE_REPLACED.equals(i.getAction())) {
             manager(c).cancel(ID_UPDATE);
             // El instalador del movil puede quitar este permiso: se dice en el momento, no cuando haga falta la alarma.

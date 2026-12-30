@@ -132,12 +132,9 @@ final class Picker {
         e.setSingleLine(true);
         e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         e.setFilters(new InputFilter[]{new InputFilter.LengthFilter(14)});
-        LinearLayout l = new LinearLayout(a);
-        l.setPadding(dp(22), dp(8), dp(22), 0);
-        l.addView(e, lp(-1, -2, 0));
-        new AlertDialog.Builder(a).setTitle("Añadir vehículo").setView(l)
-                .setPositiveButton("Es camión", (d, w) -> added(e, false)).setNegativeButton("Es furgón", (d, w) -> added(e, true))
-                .setNeutralButton("Cancelar", null).show();
+        new Ventana(a).setTitle("Añadir vehículo").setView(e)
+                .setPositiveButton("Es camión", (d, w) -> added(e, false)).setNeutralButton("Es furgón", (d, w) -> added(e, true))
+                .setNegativeButton("Cancelar", null).show();
     }
 
     private void added(EditText e, boolean van) {

@@ -101,7 +101,7 @@ public class Widget extends AppWidgetProvider {
         v.setTextViewText(R.id.servicio, t.days.isEmpty() ? "Sin cuadrante" : s == null ? "Sin datos" : s.title());
         v.setTextColor(R.id.servicio, s != null && s.free ? RingView.COLORS[Engine.REST] : 0xFFFFFFFF);
         v.setTextViewText(R.id.hora, s == null ? "" : hour(t, s));
-        String next = t.days.isEmpty() ? "Toca para leer la foto" : after(t, today, s != null && s.free);
+        String next = t.days.isEmpty() ? FamiliaActivity.on(c) ? "Abre el archivo que te manden" : "Toca para leer la foto" : after(t, today, s != null && s.free);
         boolean more = !next.isEmpty() && (room >= row + 5 || t.days.isEmpty()), head = true;
         if (!more) room += 22 * f;
         if (room < row + 5) { head = false; room += 20 * f; }

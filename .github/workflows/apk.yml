@@ -15,6 +15,7 @@ jobs:
           - { parte: cuentas, modulo: mobile, sistema: google_apis, aparato: pixel_6, guion: repaso.py cuentas }
           - { parte: turnos, modulo: mobile, sistema: google_apis, aparato: pixel_6, guion: repaso.py turnos }
           - { parte: avisos, modulo: mobile, sistema: google_apis, aparato: pixel_6, guion: repaso.py avisos }
+          - { parte: familia, modulo: mobile, sistema: google_apis, aparato: pixel_6, guion: repaso.py familia }
           - { parte: reloj, modulo: wear, sistema: android-wear, aparato: wearos_large_round, guion: reloj.py }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -46,7 +47,7 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - name: Comprobar los cálculos
         run: |
-          javac -encoding UTF-8 -d /tmp/t shared/java/es/tacografo/descansos/{Engine,Scale}.java mobile/src/main/java/es/tacografo/descansos/{Ccid,Card,Turnos,Dias,Cuadrante,Volcado,Taco}.java $(find shared/test -name '*.java')
+          javac -encoding UTF-8 -d /tmp/t shared/java/es/tacografo/descansos/{Engine,Scale}.java mobile/src/main/java/es/tacografo/descansos/{Ccid,Card,Turnos,Dias,Cuadrante,Volcado,Taco,Familia}.java $(find shared/test -name '*.java')
           java -cp /tmp/t EngineTest && java -cp /tmp/t es.tacografo.descansos.ScaleTest && java -cp /tmp/t es.tacografo.descansos.CardTest && java -cp /tmp/t es.tacografo.descansos.TurnosTest && java -cp /tmp/t es.tacografo.descansos.DiasTest && java -cp /tmp/t es.tacografo.descansos.TacoTest
       - name: Preparar la firma
         env: { FIRMA: '${{ secrets.FIRMA }}' }
