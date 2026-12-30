@@ -6,4 +6,4 @@ Mandar los turnos a la familia
   bien: recién enviado no avisa
   bien: al cambiar un turno, lo recuerda
   bien: en el móvil de quien lo manda solo se enseña
-No encuentro "Volver"
+FALLO en y no cambia nada: 
