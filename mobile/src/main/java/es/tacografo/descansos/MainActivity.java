@@ -91,6 +91,7 @@ public class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        if (FamiliaActivity.instead(this)) return;
         if (b == null && Alerts.token(this).equals(getIntent().getStringExtra("parar"))) Alerts.stop(this);
         LinearLayout page = column();
         page.setPadding(dp(16), dp(10), dp(16), dp(32));
@@ -134,6 +135,7 @@ public class MainActivity extends Activity {
         TextView warn = text("Si empiezas desde ahora, los límites del día y de la semana no contarán lo anterior.", 14, RingView.DIM, false);
         warn.setPadding(0, dp(14), 0, dp(20));
         welcome.addView(warn);
+        welcome.addView(link("Solo quiero ver los turnos de otra persona", LINK, () -> { FamiliaActivity.turnOn(this); Alerts.schedule(this); FamiliaActivity.instead(this); }));
         page.addView(welcome);
 
         main = column();
@@ -304,7 +306,7 @@ public class MainActivity extends Activity {
     private void faces() {
         new Ventana(this).setTitle("Cambiar de esfera sola")
                 .setSwitch("Avisar según el cuadrante", "«" + Modo.FREE + "» o «" + Modo.WORK + "», sin sonido", Modo.on(this), on -> Modo.set(this, on))
-                .setSteps("Las dos rutinas de Samsung, solo una vez", "*Ajustes → Modos y rutinas → Rutinas*, toca +",
+                .setSteps("Las dos rutinas de Samsung, solo una vez", "*Ajustes → Modos y rutinas → Rutinas*, toca\u00a0+",
                         "En «Si»: *Notificación recibida*, la app Descansos y la palabra clave *" + Modo.FREE + "*",
                         "En «Entonces»: la esfera del Galaxy Watch para librar. Guarda", "Haz otra con *" + Modo.WORK + "* y tu esfera de trabajo", "Vuelve aquí y toca *Probar*")
                 .setPositiveButton("Listo", null)

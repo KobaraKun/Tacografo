@@ -81,6 +81,21 @@ public class TurnosTest {
         eq("semanas de la hoja", h.sheet(tue) + "" + h.sheet(LocalDate.of(2027, 1, 1)) + h.sheet(LocalDate.of(2027, 2, 9)), "[2027-01-04, 2027-01-11][2027-01-04, 2027-01-11][]");
         eq("sin hora en la hoja", h.noHour(h.sheet(tue), tue) + "" + h.noHour(h.sheet(tue), LocalDate.of(2027, 1, 13)), "[Lago][]");
         eq("noche de antes", h.eve(h.on(tue.plusDays(1))) + "|" + h.eve(h.on(mon)) + "|" + h.eve(h.on(tue)), "martes noche||");
+        // Lo que se manda a la familia: sin rutas, furgones ni matriculas, y con la hora y la noche de antes.
+        h.services.get("Norte").plate = "1234 BCD"; h.services.get("Norte").van = true;
+        String sent = Familia.write(h, tue, "Ana|x", tue.atTime(18, 5));
+        eq("sin matriculas", sent.contains("BCD") || sent.contains("f|"), false); eq("cabecera", sent.startsWith("Descansos familia 1\nde|Ana x\ncuando|2027-01-05T18:05\n"), true);
+        Familia g = Familia.read("\uFEFF" + sent.replace("\n", "\r\n"));
+        eq("de quien y cuantos", g.name + " " + g.t.days.size() + " " + g.t.days.lastKey(), "Ana x 5 2027-01-12");
+        eq("la hora", g.t.minute(g.t.days.get(mon)) + " " + g.t.eve(g.t.days.get(tue.plusDays(1))) + " " + g.t.on(mon.plusWeeks(1).plusDays(4)), "480 martes noche null");
+        eq("nada que mandar", Familia.write(new Turnos(), tue, "", tue.atTime(9, 0)), ""); eq("otro archivo", Familia.read("Descansos turnos 1\ndia|2027-01-04"), null); eq("basura", Familia.read("Descansos familia 1\ndia|x|1\ndia"), null); eq("version nueva", Familia.read("Descansos familia 2\n").newer, true);
+        eq("igual", Familia.stale(sent, h, tue), false); eq("sin enviar nunca", Familia.stale("", h, tue), false); eq("la semana que viene, igual", Familia.stale(sent, h, mon.plusWeeks(1)), false);
+        h.on(mon).minute = 300; eq("un dia ya pasado", Familia.stale(sent, h, tue), false);
+        h.on(tue.plusDays(1)).minute = 1400; eq("cambia una hora", Familia.stale(sent, h, tue), true); h.on(tue.plusDays(1)).minute = -1;
+        Turnos.Hours lake = new Turnos.Hours(); lake.normal = 420; h.services.put("Lago", lake); eq("se pone una hora que faltaba", Familia.stale(sent, h, tue), true);
+        // Lo pasado se conserva y, desde el primer dia que llega, manda lo nuevo.
+        Turnos had = Turnos.parse("2027-01-02|1|0|-1|Viejo|-1\n2027-01-04|1|1|-1||-1\n2027-01-20|1|1|-1||-1\n", "600|-1|Viejo|\n"), mix = g.over(had);
+        eq("se juntan", mix.days.size() + " " + mix.days.get(LocalDate.of(2027, 1, 2)).service + " " + mix.minute(mix.days.get(LocalDate.of(2027, 1, 2))) + " " + mix.days.get(mon).service, "6 Viejo 600 Faro");
         System.out.println(n + " comprobaciones correctas");
     }
 }

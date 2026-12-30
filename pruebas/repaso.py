@@ -286,7 +286,7 @@ def turnos():
     dia = [d for _, d, _ in nodos() if d.startswith('martes 12 de enero')]; subir(); toca('›', False); comprueba('mes siguiente', busca('Febrero 2027')); toca('Semanas')
 
     print('Hoja para casa')
-    toca('Hoja para casa'); foto('20-hoja'); comprueba('semanas de la hoja', busca('Del 11 al 17 ene') and not any(x.startswith('Saldrá sin hora') for x, _, _ in nodos())); toca('Enviar', False); time.sleep(4); foto('20b-enviar')
+    toca('Hoja para casa'); foto('20-hoja'); comprueba('semanas de la hoja', busca('Del 11 al 17 ene') and not any(x.startswith('Saldrá sin hora') for x, _, _ in nodos())); toca('Enviar foto', False); time.sleep(4); foto('20b-enviar')
     with open('capturas/20c-hoja.png', 'wb') as f: subprocess.run(['adb', 'exec-out', f'run-as {P} cat cache/hoja/Turnos.png'], stdout=f, timeout=40)
     comprueba('imagen de la hoja', open('capturas/20c-hoja.png', 'rb').read(4) == b'\x89PNG' and os.path.getsize('capturas/20c-hoja.png') > 50000)
     sh('input keyevent KEYCODE_BACK'); time.sleep(2); toca('Hoja para casa'); toca('Imprimir', False); time.sleep(8); foto('20d-imprimir')
@@ -353,6 +353,46 @@ def turnos():
     sh(f'am start -W -n {P}/.MainActivity'); time.sleep(4); toca('JKL', False); comprueba('elegido', texto_en_pantalla('^JKL · Camión$')); comprueba('se quita el aviso', not aviso())
 
 
+def familia():
+    """Los turnos que se mandan a la familia: se preparan en un móvil y se abren como si llegaran por WhatsApp en otro que solo es para verlos."""
+    print('Mandar los turnos a la familia')
+    adb('root'); time.sleep(4); sh('settings put global auto_time 0; settings put global time_12_24 24; settings put system time_12_24 24'); fecha('011110002027')
+    def mete(x):
+        sh(f'am force-stop {P}'); time.sleep(1); open('/tmp/e.xml', 'w').write('<?xml version="1.0" encoding="utf-8"?><map>' + x + '</map>'); adb('push', '/tmp/e.xml', '/data/local/tmp/e.xml')
+        sh(f'chmod 644 /data/local/tmp/e.xml; run-as {P} cp /data/local/tmp/e.xml shared_prefs/estado.xml; am start -W -n {P}/.MainActivity'); time.sleep(5)
+    N = ['Lago', '2ª Molino y Hosp. Montaña', '1ª Molino y Faro', 'Rio-Montealto Mar']; Q = [1, 2, 1, -1, -1, 1, 0, 3, 3, 3, 3, 2, -1, -1, 2, -1, -1, 1, 2, 1, -1]
+    D = [__import__('datetime').date(2027, 1, 11) + __import__('datetime').timedelta(k) for k in range(21)]
+    dias = ''.join(f"{d}|1|{int(q < 0)}|-1|{N[q] if q >= 0 else ''}|-1&#10;" for d, q in zip(D, Q)); horas = ''.join(f"{h}|-1|{n}|{'nf' if n == 'Lago' else ''}|5678 MNP&#10;" for n, h in zip(N, (1410, 570, 480, 540)))
+    mete(f'<string name="turnos">{dias}</string><string name="servicios">{horas}</string><string name="nombre">ANA</string>')
+    pestana('Turnos'); toca('Hoja para casa'); foto('30-hoja'); toca('Aún no tiene la app: mandarle el enlace', False); time.sleep(3); foto('30b-enlace'); sh('input keyevent KEYCODE_BACK'); time.sleep(2)
+    subir(); toca('Hoja para casa'); toca('Enviar a su Descansos', False); time.sleep(4); foto('31-enviar'); sh('input keyevent KEYCODE_BACK'); time.sleep(2)
+    x = sh(f"run-as {P} cat 'cache/hoja/Turnos\\ de\\ Ana.txt'"); comprueba('el archivo', x.startswith('Descansos familia 1') and x.count('dia|') == 21 and 'MNP' not in x, x[:300])
+    subir(); comprueba('recién enviado no avisa', not texto_en_pantalla('^Tus turnos han cambiado', 2))
+    subir(); b = [b for _, d, b in nodos() if d.startswith('jueves 14 de enero')][0]; sh(f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}'); time.sleep(2); toca('Cambiar el servicio o la hora', False); toca('Poner el servicio' if busca('Poner el servicio') else 'Cambiar el servicio', False); foto('32-servicios'); toca('Lago', False); time.sleep(1)
+    subir(); comprueba('al cambiar un turno, lo recuerda', texto_en_pantalla('^Tus turnos han cambiado', 2)); subir(); foto('32b-recuerda')
+    open('/tmp/f.txt', 'w').write(x.replace('\r', '')); adb('push', '/tmp/f.txt', '/sdcard/Download/turnos-ana.txt'); open('/tmp/g.txt', 'w').write('una lista cualquiera'); adb('push', '/tmp/g.txt', '/sdcard/Download/otra-cosa.txt')
+    sh('content call --method scan_volume --uri content://media --arg external_primary'); time.sleep(3)
+    ids = dict((n, i) for i, n in re.findall(r'_id=(\d+), _display_name=([^\s,]+)', sh('content query --uri content://media/external/file --projection _id:_display_name')))
+    abre = lambda n, a='': (print(sh(f"am start -W -a android.intent.action.VIEW -d content://media/external/file/{ids[n]} -t text/plain --grant-read-uri-permission {a}")), time.sleep(5))
+    suyo = f'-n {P}/.FamiliaActivity'
+    abre('turnos-ana.txt', suyo); comprueba('en el móvil de quien lo manda solo se enseña', texto_en_pantalla('^Así lo verá quien lo reciba', 1)); subir(); foto('33-muestra'); toca('Volver'); time.sleep(1)
+    sh(f'am force-stop {P}; am start -W -n {P}/.MainActivity'); time.sleep(4); comprueba('y no cambia nada', busca('Más'))
+
+    print('En el móvil de la familia')
+    mete(''); foto('34-empezar'); toca('Solo quiero ver los turnos de otra persona'); time.sleep(2); foto('34b-vacio'); comprueba('dice cómo se hace', texto_en_pantalla('^Aún no tienes ninguno', 1))
+    abre('turnos-ana.txt'); foto('35-abrir-con'); toca('Descansos', False) if busca('Descansos') else None
+    if busca('Just once'): toca('Just once', False)
+    time.sleep(3); sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); subir(); foto('36-turnos'); comprueba('se abre solo para ver', texto_en_pantalla('^Turnos de Ana$', 1) and not busca('Más'))
+    comprueba('hoy', busca('2ª Molino y Hosp. Montaña') and busca('09:30')); comprueba('mes entero', texto_en_pantalla('^Enero 2027$')); comprueba('la noche de antes', any('sáb 23:30' in x for x, _, _ in nodos()) or texto_en_pantalla('^sáb 23:30$')); foto('36b-turnos')
+    b = [b for _, d, b in nodos() if d.startswith('domingo 17 de enero')][0]; sh(f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}'); time.sleep(2); foto('36c-dia'); comprueba('un día', any('por la noche, a las 23:30' in x for x, _, _ in nodos())); toca('Vale', False)
+    toca('Poner el widget en la pantalla de inicio'); time.sleep(2); toca('Add to home screen', False); time.sleep(2); sh('input keyevent KEYCODE_HOME'); time.sleep(4); foto('37-widget'); comprueba('widget de la familia', busca('2ª Molino y Hosp. Montaña'))
+    toca('Hoy, lunes', False); time.sleep(4); comprueba('el widget abre los turnos', busca('Turnos de Ana'))
+    open('/tmp/f.txt', 'w').write(x.replace('\r', '').replace('dia|2027-01-11|0|-1|2ª Molino y Hosp. Montaña', 'dia|2027-01-11|1|-1|')); adb('push', '/tmp/f.txt', '/sdcard/Download/turnos-ana.txt'); abre('turnos-ana.txt', suyo); subir(); foto('38-cambiado'); comprueba('se pone al día', busca('Libre'))
+    abre('otra-cosa.txt', suyo); comprueba('otro archivo no estropea nada', busca('Turnos de Ana'))
+    sh(f'am broadcast -n {P}/.Alerts -a android.intent.action.MY_PACKAGE_REPLACED'); time.sleep(3); comprueba('sin avisos', 'pkg=' + P not in sh('dumpsys notification --noredact | grep NotificationRecord'))
+    toca('Usar Descansos para mis jornadas'); foto('39-cambiar'); toca('Cambiar', False); time.sleep(4); comprueba('vuelve la app entera', busca('Empecemos'))
+
+
 def ventanas():
     def cierra(): sh('input keyevent KEYCODE_BACK'); time.sleep(1.2)
     adb('root'); time.sleep(4); sh('settings put global auto_time 0; settings put global time_12_24 24; settings put system time_12_24 24'); fecha('011110002027')
@@ -363,15 +403,15 @@ def ventanas():
     toca('Modo prueba'); foto('v07-prueba'); cierra(); toca('Información y avisos legales'); foto('v08-info'); toca('Vale', False)
     toca('Borrar todo y empezar de cero'); foto('v09-borrar'); toca('Cancelar', False)
     sh('settings put system font_scale 1.3'); time.sleep(4); sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); pestana('Más'); toca('Cambiar de esfera sola'); foto('v10-esfera-grande'); toca('Listo', False); toca('Información y avisos legales'); foto('v11-info-grande'); cierra(); sh('settings put system font_scale 1.0'); time.sleep(4); sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3)
-    pestana('Hoy'); actividad('Otros trabajos'); toca('En equipo'); foto('v12-equipo'); cierra(); toca('Elegir…'); toca('+ Añadir una ruta', False); time.sleep(1); foto('v13-ruta'); sh('input text Norte'); time.sleep(1); foto('v14-ruta-escrita'); toca('Guardar', False); foto('v15-rutas'); toca('08:00   Norte', False); time.sleep(1); foto('v16-cambiar-ruta'); cierra(); cierra(); cierra()
+    pestana('Hoy'); actividad('Otros trabajos'); toca('En equipo'); foto('v12-equipo'); cierra(); toca('Elegir…'); toca('Un camión, sin apuntar cuál', False); time.sleep(1); toca('Elegir…'); toca('+ Añadir una ruta', False); time.sleep(1); foto('v13-ruta'); sh('input text Norte'); time.sleep(1); foto('v14-ruta-escrita'); toca('Guardar', False); foto('v15-rutas'); toca('08:00   Norte', False); time.sleep(1); foto('v16-cambiar-ruta'); cierra(); cierra(); cierra()
     sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); pestana('Semana'); toca('+ Añadir actividad pasada'); foto('v17-actividad'); cierra()
     toca('Jornada de hoy'); time.sleep(1); toca('Otros trabajos'); foto('v18-corregir'); cierra()
     pestana('Más'); toca('Mis vehículos'); toca('Añadir vehículo'); toca('Las letras o entera', False); [(sh(f'input text {x}'), time.sleep(.6)) for x in 'fgh']; cierra(); toca('Guardar'); toca('FGH'); toca('Quitar de la lista'); foto('v19-quitar'); cierra()
     pestana('Turnos'); toca('Leer una foto'); time.sleep(1); foto('v20-nombre'); cierra(); cierra()
 
 
-partes = [x for x in sys.argv if x in ('cuentas', 'avisos', 'turnos', 'ventanas')]
-for nombre, f in (('cuentas', cuentas), ('avisos', avisos), ('turnos', turnos), ('ventanas', ventanas)):
+partes = [x for x in sys.argv if x in ('cuentas', 'avisos', 'turnos', 'familia', 'ventanas')]
+for nombre, f in (('cuentas', cuentas), ('avisos', avisos), ('turnos', turnos), ('familia', familia), ('ventanas', ventanas)):
     if not partes or nombre in partes: f()
 c = adb('logcat', '-d', '-b', 'crash')
 comprueba('sin cierres', P not in c, c[-1500:])

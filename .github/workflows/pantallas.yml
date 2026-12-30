@@ -5,7 +5,7 @@ jobs:
   ver:
     if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, matrix: { parte: [ventanas, turnos, cuentas, avisos] } }
+    strategy: { fail-fast: false, matrix: { parte: [familia, ventanas, turnos] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -21,5 +21,5 @@ jobs:
         with: { api-level: 34, arch: x86_64, target: google_apis, profile: pixel_6, script: "python3 -u pruebas/repaso.py ${{ matrix.parte }} > /tmp/sal/salida.txt 2>&1 || true" }
       - run: |
           git config user.name capturas; git config user.email capturas@users.noreply.github.com
-          cp capturas/* /tmp/sal/ || true; git checkout -q -- .; mkdir -p prueba; rm -f prueba/*.png; rm -rf prueba/${{ matrix.parte }}; cp -r /tmp/sal prueba/${{ matrix.parte }}; git add -A prueba; git commit -qm "Capturas ${{ matrix.parte }} [skip ci]"
+          cp capturas/* /tmp/sal/ || true; git checkout -q -- .; mkdir -p prueba; rm -rf prueba/${{ matrix.parte }}; cp -r /tmp/sal prueba/${{ matrix.parte }}; git add -A prueba; git commit -qm "Capturas ${{ matrix.parte }} [skip ci]"
           for i in 1 2 3 4 5; do git pull -q --rebase -X theirs && git push -q && break; sleep 5; done

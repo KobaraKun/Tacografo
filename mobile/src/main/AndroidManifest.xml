@@ -38,6 +38,15 @@
                 <data android:mimeType="text/plain"/>
             </intent-filter>
         </activity>
+        <!-- Los turnos de otra persona, con el archivo que llega por WhatsApp. -->
+        <activity android:name=".FamiliaActivity" android:exported="true" android:label="Turnos" android:launchMode="singleTop">
+            <intent-filter android:label="@string/app_name">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="content"/>
+                <data android:mimeType="text/plain"/>
+            </intent-filter>
+        </activity>
         <receiver android:name=".Installer$Result" android:exported="false"/>
         <receiver android:name=".Coche" android:exported="true">
             <intent-filter><action android:name="android.bluetooth.device.action.ACL_CONNECTED"/></intent-filter>
