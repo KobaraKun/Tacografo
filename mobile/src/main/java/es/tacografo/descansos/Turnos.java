@@ -40,6 +40,9 @@ final class Turnos {
     final TreeMap<LocalDate, Shift> days = new TreeMap<>();
     final Map<String, Hours> services = new LinkedHashMap<>();
 
+    /** La foto a veces pega la «y» a la palabra de antes: «Faroy Molino». */
+    static String tidy(String s) { return s.replaceAll("(\\p{L}{3}[aeiouáéíóú])y (?=\\p{Lu})", "$1 y "); }
+
     static Turnos parse(String days, String services) {
         Turnos t = new Turnos();
         for (String x : days.split("\n")) {
@@ -47,7 +50,7 @@ final class Turnos {
             if (p.length < 5) continue;
             try {
                 Shift s = new Shift(LocalDate.parse(p[0]));
-                s.route = p[1]; s.free = p[2].equals("1"); s.minute = Integer.parseInt(p[3]); s.service = p[4];
+                s.route = p[1]; s.free = p[2].equals("1"); s.minute = Integer.parseInt(p[3]); s.service = tidy(p[4]);
                 if (p.length > 5) s.van = Integer.parseInt(p[5]);
                 t.days.put(s.date, s);
             } catch (RuntimeException ignored) { }
@@ -60,7 +63,8 @@ final class Turnos {
                 h.normal = Integer.parseInt(p[0]); h.saturday = Integer.parseInt(p[1]);
                 if (p.length > 3) { h.before = p[3].contains("n"); h.van = p[3].contains("f"); }
                 if (p.length > 4) h.plate = p[4];
-                t.services.put(p[2], h);
+                Hours old = t.services.get(tidy(p[2]));
+                if (old == null || old.normal < 0) t.services.put(tidy(p[2]), h);
             } catch (RuntimeException ignored) { }
         }
         return t;

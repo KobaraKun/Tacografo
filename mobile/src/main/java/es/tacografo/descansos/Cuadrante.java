@@ -284,6 +284,7 @@ final class Cuadrante {
             long v = all.stream().filter(x::equals).count() * 100 + x.chars().filter(c -> c == ' ' || c == '-').count();
             if (v > votes) { votes = v; best = x; }
         }
+        best = Turnos.tidy(best);
         known.add(best);
         d.service = best;
         return d;

@@ -8,6 +8,7 @@ import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Bundle;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.EditText;
@@ -38,7 +39,10 @@ public class CuadranteActivity extends Activity {
     private LinearLayout page, bar;
     private ScrollView scroll;
     private Turnos t;
+    private static final String GALLERY = "com.sec.android.gallery3d";
+    private boolean plain;
     private int screen = WEEKS;
+    private String open = ""; // el servicio desplegado en las horas
     private List<Turnos.Shift> draft;
     private boolean fixing;
     private LocalDate month = LocalDate.now().withDayOfMonth(1);
@@ -120,7 +124,7 @@ public class CuadranteActivity extends Activity {
         root.setBackgroundColor(0xFF0F1317);
         root.addView(scroll, lp(-1, 0, 1));
         root.addView(bar = Nav.bar(this, this::tab), lp(-1, -2, 0));
-        Nav.select(bar, Nav.SHIFTS);
+        Nav.select(bar, getIntent().getBooleanExtra("horas", false) ? Nav.MORE : Nav.SHIFTS);
         setContentView(root);
         if (getIntent().getBooleanExtra("horas", false)) screen = HOURS;
         show();
@@ -241,7 +245,7 @@ public class CuadranteActivity extends Activity {
                 TextView x = text(LETTER[i], 13, DIM, false);
                 x.setGravity(Gravity.CENTER);
                 n.addView(x, q);
-                r.addView(cell(mon.plusDays(i), today), p);
+                r.addView(cell(mon.plusDays(i), today, (getResources().getDisplayMetrics().widthPixels - dp(32 + 28 + 24)) / 7 - dp(3)), p);
             }
             c.addView(n, gap(8));
             c.addView(r, gap(3));
@@ -259,9 +263,11 @@ public class CuadranteActivity extends Activity {
         if (wm != null && wm.isRequestPinAppWidgetSupported() && wm.getAppWidgetIds(wc).length == 0)
             page.addView(link("Poner el widget en la pantalla de inicio", () -> wm.requestPinAppWidget(wc, null, null)));
         nameRow();
-        page.addView(link("Quitar el cuadrante", () -> new AlertDialog.Builder(this).setTitle("¿Quitar el cuadrante?")
+        TextView out = link("Quitar el cuadrante", () -> new AlertDialog.Builder(this).setTitle("¿Quitar el cuadrante?")
                 .setMessage("Se borran los días guardados. Las horas de cada servicio se quedan.")
-                .setPositiveButton("Quitar", (d, w) -> { t.days.clear(); Agenda.save(this, t); show(); }).setNegativeButton("Cancelar", null).show()));
+                .setPositiveButton("Quitar", (d, w) -> { t.days.clear(); Agenda.save(this, t); show(); }).setNegativeButton("Cancelar", null).show());
+        out.setTextColor(0xFFFF7A7A);
+        page.addView(out);
     }
 
     private void nameRow() {
@@ -336,7 +342,7 @@ public class CuadranteActivity extends Activity {
                 LinearLayout.LayoutParams p = lp(0, -1, 1);
                 if (i > 0) p.setMarginStart(dp(4));
                 LocalDate d = m.plusDays(i);
-                r.addView(d.getMonth() == month.getMonth() ? cell(d, today) : new View(this), p);
+                r.addView(d.getMonth() == month.getMonth() ? cell(d, today, (getResources().getDisplayMetrics().widthPixels - dp(32 + 24)) / 7 - dp(3)) : new View(this), p);
             }
             page.addView(r, gap(5));
         }
@@ -364,7 +370,8 @@ public class CuadranteActivity extends Activity {
         return v;
     }
 
-    private View cell(LocalDate d, LocalDate today) {
+    /** wide: sitio para las letras; las que no caben van mas pequeñas, no cortadas. */
+    private View cell(LocalDate d, LocalDate today, int wide) {
         Turnos.Shift s = t.on(d);
         Dias.Day x = dias.days.get(d);
         boolean free = s != null && s.free, sure = s != null && !s.expected;
@@ -382,6 +389,11 @@ public class CuadranteActivity extends Activity {
         if (!l.isEmpty()) c.addView(small(l, 12, dias.van(plate) ? AMBER : 0xFFC9D1DA, false));
         else if (s != null && t.van(s)) c.addView(small("Furgón", 11, AMBER, false));
         if (x != null && x.extra > 0) c.addView(small("+" + x.extra / 60 + (x.extra % 60 > 0 ? ":" + String.format(Locale.ROOT, "%02d", x.extra % 60) : " h"), 12, GREEN, true));
+        for (int i = 1; i < c.getChildCount(); i++) {
+            TextView v = (TextView) c.getChildAt(i);
+            float w = v.getPaint().measureText(v.getText().toString());
+            if (w > wide) v.setTextSize(TypedValue.COMPLEX_UNIT_PX, v.getTextSize() * wide / w * .98f);
+        }
         c.setContentDescription(LONG.format(d) + ": " + (s == null ? "sin datos" : s.title()) + (l.isEmpty() ? "" : ", " + l) + (x != null && x.extra > 0 ? ", " + extra(x.extra) + " extra" : ""));
         c.setOnClickListener(v -> sheet(d));
         return c;
@@ -531,8 +543,11 @@ public class CuadranteActivity extends Activity {
 
     private void pick() {
         withName(() -> {
-            try { startActivityForResult(new Intent(Intent.ACTION_GET_CONTENT).setType("image/*").addCategory(Intent.CATEGORY_OPENABLE), 1); }
-            catch (RuntimeException e) { toast("No se pueden abrir las fotos en este móvil"); }
+            // La Galeria de Samsung, si esta; si no, o si su foto no se pudo abrir, el selector de Android.
+            Intent any = new Intent(Intent.ACTION_GET_CONTENT).setType("image/*").addCategory(Intent.CATEGORY_OPENABLE);
+            Intent[] ways = {new Intent(any).setPackage(GALLERY), new Intent(Intent.ACTION_PICK).setType("image/*").setPackage(GALLERY), any};
+            for (int i = plain ? 2 : 0; i < 3; i++) try { startActivityForResult(ways[i], 1); return; } catch (RuntimeException ignored) { }
+            toast("No se pueden abrir las fotos en este móvil");
         });
     }
 
@@ -553,7 +568,8 @@ public class CuadranteActivity extends Activity {
         String name = Agenda.name(this);
         Lector.read(this, u, name, new ArrayList<>(t.services.keySet()), p -> {
             if (isFinishing() || isDestroyed() || screen != READING) return;
-            if (p == null) { fail("No se ha podido abrir la foto."); return; }
+            plain = p == null;
+            if (p == null) { fail("No se ha podido abrir la foto. Prueba con «Otra foto»: saldrá el selector de Android."); return; }
             List<Cuadrante.Week> w = p.weeks;
             if (w.isEmpty()) {
                 fail(p.words < 20 ? "Casi no se lee texto en la foto. Usa la imagen original, no una foto de la pantalla."
@@ -631,51 +647,70 @@ public class CuadranteActivity extends Activity {
 
     private void hours() {
         title("Hora de salida");
-        note("Una vez por servicio. Valen también para los próximos cuadrantes.");
+        note("Toca un servicio para cambiarlo. Vale también para los próximos cuadrantes.");
         List<String> l = t.used(LocalDate.now());
         for (String s : l) {
             Turnos.Hours h = t.services.computeIfAbsent(s, k -> new Turnos.Hours());
-            LinearLayout c = card();
-            c.setPadding(dp(14), dp(4), dp(14), dp(6));
-            LinearLayout r = row();
-            r.setMinimumHeight(dp(56));
-            LinearLayout q = new LinearLayout(this);
+            boolean on = s.equals(open);
+            LinearLayout c = card(), r = row(), q = new LinearLayout(this);
+            c.setPadding(dp(14), dp(4), dp(14), dp(4));
+            r.setMinimumHeight(dp(60));
             q.setOrientation(LinearLayout.VERTICAL);
             q.addView(text(s, 16, WHITE, true));
-            if (h.saturday >= 0) q.addView(text("Sábados a las " + hm(h.saturday), 14, DIM, false));
+            List<String> has = new ArrayList<>();
+            if (h.saturday >= 0) has.add("Sábados a las " + hm(h.saturday));
+            if (h.before) has.add("la noche anterior");
+            if (h.van) has.add("furgón");
+            if (!h.plate.isEmpty()) has.add("siempre " + Dias.letters(h.plate));
+            if (!has.isEmpty()) q.addView(text(big(String.join(" · ", has)), 14, DIM, false));
             r.addView(q, lp(0, -2, 1));
             r.addView(text(h.normal < 0 ? "Poner" : hm(h.normal), 18, h.normal < 0 ? LINK : WHITE, true));
+            if (h.normal >= 0) {
+                TextView v = text(on ? "⌃" : "⌄", 18, DIM, true);
+                v.setPadding(dp(10), 0, 0, 0);
+                r.addView(v);
+            }
             r.setOnClickListener(v -> {
-                if (h.normal < 0) time(-1, x -> { h.normal = x; saveHours(); });
-                else hoursOf(s, h);
+                if (h.normal < 0) { time(-1, x -> { h.normal = x; saveHours(); }); return; }
+                open = on ? "" : s;
+                show();
             });
             c.addView(r);
-            c.addView(toggle("Sale la noche anterior", "El lunes del cuadrante empieza el domingo", h.before, on -> h.before = on));
-            c.addView(toggle("Con furgón", "Sin tacógrafo", h.van, on -> { h.van = on; if (dias.van(h.plate) != on) h.plate = ""; }));
-            c.addView(always(s, h));
+            if (on) {
+                c.addView(value("Hora de salida", hm(h.normal), LINK, () -> time(h.normal, x -> { h.normal = x; saveHours(); })));
+                c.addView(value("Los sábados", h.saturday < 0 ? "Igual" : hm(h.saturday), h.saturday < 0 ? DIM : LINK, () -> saturday(h)));
+                c.addView(toggle("Sale la noche anterior", "El lunes del cuadrante empieza el domingo", h.before, x -> h.before = x));
+                c.addView(toggle("Con furgón", "Sin tacógrafo", h.van, x -> { h.van = x; if (dias.van(h.plate) != x) h.plate = ""; }));
+                // El de siempre sale el primero al elegir y, si no se elige otro, es el que se apunta.
+                c.addView(value("Vehículo de siempre", h.plate.isEmpty() ? "Cambia" : Dias.letters(h.plate), h.plate.isEmpty() ? DIM : dias.van(h.plate) ? AMBER : LINK,
+                        () -> Picker.show(this, s, h.plate, h.plate, s, true, (p, van) -> { h.plate = p; if (!p.isEmpty()) h.van = van; saveHours(); })));
+            }
             page.addView(c, gap(10));
         }
         if (l.isEmpty()) note("Primero lee la foto del cuadrante.");
-        TextView v = text("Si los sábados sale a otra hora, toca el servicio otra vez y ponla.", 14, DIM, false);
-        page.addView(v, gap(12));
         page.addView(button("Listo", true, () -> { if (getIntent().getBooleanExtra("horas", false)) finish(); else go(WEEKS); }), gap(16));
     }
 
-    /** El vehiculo de siempre en un servicio: sale el primero al elegir y, si no se elige otro, es el que se apunta. */
-    private View always(String s, Turnos.Hours h) {
+    private View value(String title, String now, int color, Runnable r) {
         LinearLayout o = new LinearLayout(this), l = row();
         o.setOrientation(LinearLayout.VERTICAL);
         View line = new View(this);
         line.setBackgroundColor(0xFF2A313A);
         o.addView(line, lp(-1, dp(1), 0));
         l.setMinimumHeight(dp(52));
-        l.addView(text("Vehículo de siempre", 15, WHITE, true), lp(0, -2, 1));
-        TextView v = text("", 17, h.plate.isEmpty() ? DIM : dias.van(h.plate) ? AMBER : LINK, true);
-        v.setText(h.plate.isEmpty() ? "Cambia  ›" : Dias.letters(h.plate) + "  ›");
-        l.addView(v);
-        l.setOnClickListener(x -> Picker.show(this, s, h.plate, h.plate, s, true, (p, van) -> { h.plate = p; if (!p.isEmpty()) h.van = van; saveHours(); }));
+        l.addView(text(title, 15, WHITE, true), lp(0, -2, 1));
+        l.addView(text(now + "  ›", 17, color, true));
+        l.setOnClickListener(x -> r.run());
         o.addView(l);
         return o;
+    }
+
+    private void saturday(Turnos.Hours h) {
+        Runnable other = () -> time(h.saturday < 0 ? h.normal : h.saturday, x -> { h.saturday = x; saveHours(); });
+        if (h.saturday < 0) { other.run(); return; }
+        new AlertDialog.Builder(this).setTitle("Los sábados").setItems(new String[]{"Cambiar la hora", "Igual que los demás días"}, (d, i) -> {
+            if (i == 0) other.run(); else { h.saturday = -1; saveHours(); }
+        }).setNegativeButton("Cancelar", null).show();
     }
 
     private View toggle(String title, String sub, boolean on, Consumer<Boolean> set) {
@@ -706,16 +741,4 @@ public class CuadranteActivity extends Activity {
     }
 
     private void saveHours() { Agenda.save(this, t); show(); }
-
-    private void hoursOf(String s, Turnos.Hours h) {
-        List<String> n = new ArrayList<>();
-        n.add("Todos los días: " + hm(h.normal));
-        n.add("Sábados: " + (h.saturday < 0 ? "igual" : hm(h.saturday)));
-        if (h.saturday >= 0) n.add("Sábados, igual que los demás");
-        new AlertDialog.Builder(this).setTitle(s).setItems(n.toArray(new String[0]), (d, i) -> {
-            if (i == 0) time(h.normal, x -> { h.normal = x; saveHours(); });
-            else if (i == 1) time(h.saturday < 0 ? h.normal : h.saturday, x -> { h.saturday = x; saveHours(); });
-            else { h.saturday = -1; saveHours(); }
-        }).setNegativeButton("Cerrar", null).show();
-    }
 }

@@ -108,6 +108,33 @@ final class Dias {
         own.put(plate, van ? VAN : TRUCK);
     }
 
+    boolean fromCard(String plate) {
+        for (String x : card.values()) if (same(x, plate)) return true;
+        return false;
+    }
+
+    /** Cambia un vehiculo en todas partes: la lista, los dias apuntados y los servicios. old: "" si es nuevo; usual: donde es el de siempre. */
+    void edit(String old, String plate, boolean van, java.util.Collection<String> usual, Turnos t, LocalDate today) {
+        if (old.isEmpty()) for (Vehicle v : list(today)) if (same(v.plate, plate) && v.plate.length() > plate.length()) plate = v.plate;
+        String was = old.isEmpty() ? plate : old;
+        boolean driving = !known(today).isEmpty() && same(known(today), was);
+        for (Day d : days.values()) if (same(d.plate, was)) d.plate = plate;
+        own.keySet().removeIf(k -> same(k, was));
+        add(plate, van);
+        for (Map.Entry<String, Turnos.Hours> e : t.services.entrySet()) {
+            Turnos.Hours h = e.getValue();
+            if (usual.contains(e.getKey())) { h.plate = plate; h.van = van; }
+            else if (same(h.plate, was) || same(h.plate, plate)) h.plate = "";
+        }
+        if (driving) t.drive(today, van);
+    }
+
+    /** Fuera de la lista y de los servicios. Los dias apuntados se quedan. */
+    void drop(String plate, Turnos t) {
+        hide(plate);
+        for (Turnos.Hours h : t.services.values()) if (same(h.plate, plate)) h.plate = "";
+    }
+
     void hide(String plate) {
         own.keySet().removeIf(k -> same(k, plate));
         own.put(plate, HIDDEN);
@@ -150,6 +177,19 @@ final class Dias {
         String k = known(d);
         Turnos.Shift s = t.on(d);
         return letters(k).isEmpty() ? s != null && t.van(s) : van(k);
+    }
+
+    /** Para el reloj, el vehiculo de estos dias: "salida, igual que en Turnos.exits|letras". Los dias sin turno, con el inicio del dia. */
+    String worn(LocalDate today, Turnos t, ZoneId z) {
+        StringBuilder b = new StringBuilder();
+        for (LocalDate d = today.minusDays(1); d.isBefore(today.plusDays(4)); d = d.plusDays(1)) {
+            Turnos.Shift s = t.on(d);
+            boolean free = s == null || s.free;
+            String p = letters(free ? known(d) : of(d, t));
+            java.time.LocalDateTime at = free ? null : t.start(s);
+            if (!p.isEmpty()) b.append((at == null ? d.atStartOfDay() : at).atZone(z).toInstant().toEpochMilli()).append('|').append(clean(p)).append('\n');
+        }
+        return b.toString();
     }
 
     static String clean(String s) { return s.replace('\n', ' ').replace('|', ' ').trim(); }

@@ -23,14 +23,15 @@ final class Agenda {
 
     private static void publish(Context c, Turnos t) {
         String x = t.exits(LocalDate.now(), ZoneId.systemDefault());
-        if (x.equals(Store.prefs(c).getString("salidas", ""))) return;
-        Store.prefs(c).edit().putString("salidas", x).commit();
+        String w = dias(c, t).worn(LocalDate.now(), t, ZoneId.systemDefault());
+        if (x.equals(Store.prefs(c).getString("salidas", "")) && w.equals(Store.prefs(c).getString("llevas", ""))) return;
+        Store.prefs(c).edit().putString("salidas", x).putString("llevas", w).commit();
         Sync.settings(c);
     }
 
     /** Con cada aviso o cambio de actividad: las salidas avanzan con los dias y el widget va detras. */
     static void refresh(Context c) {
-        if (!Store.prefs(c).getString("turnos", "").isEmpty()) publish(c, load(c));
+        publish(c, load(c));
         Widget.update(c);
         Ask.check(c);
     }
@@ -44,6 +45,7 @@ final class Agenda {
 
     static void save(Context c, Dias d) {
         Store.prefs(c).edit().putString("dias", d.days()).putString("vehiculos", d.own()).commit();
+        publish(c, load(c));
         Ask.done(c);
     }
 
