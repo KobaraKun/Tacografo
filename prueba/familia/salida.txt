@@ -6,4 +6,19 @@ Mandar los turnos a la familia
   bien: recién enviado no avisa
   bien: al cambiar un turno, lo recuerda
   bien: en el móvil de quien lo manda solo se enseña
-FALLO en y no cambia nada: 
+  bien: y no cambia nada
+En el móvil de la familia
+  bien: dice cómo se hace
+  bien: se abre solo para ver
+  bien: hoy
+  bien: mes entero
+  bien: la noche de antes
+  bien: un día
+  bien: widget de la familia
+  bien: el widget abre los turnos
+  bien: se pone al día
+  bien: otro archivo no estropea nada
+  bien: sin avisos
+  bien: vuelve la app entera
+  bien: sin cierres
+REPASO CORRECTO: 18 comprobaciones
