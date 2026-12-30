@@ -217,7 +217,7 @@ def avisos():
         time.sleep(3)
     foto('5d-sin-tacografo'); comprueba('lo dice', texto_en_pantalla('^No ha funcionado$|^Buscar tacógrafo$')); sh('input keyevent BACK'); time.sleep(1)
     actividad('Conducción'); time.sleep(1)
-    pestana('Más'); toca('Alarma'); toca('Probar', False); time.sleep(8); foto('6-sonando')
+    pestana('Más'); toca('Alarma'); foto('5e-alarma'); comprueba('ajuste de la alarma', busca('Hasta que la pare')); toca('Probar', False); time.sleep(8); foto('6-sonando')
     comprueba('hasta que la pare', suena()); toca('Posponer 1 min', False); time.sleep(1)
     if suena(): sh('cmd statusbar expand-notifications'); time.sleep(2); foto('posponer'); falla('posponer', 'sigue sonando')
     comprueba('pospuesta', 'REPETIR' in sh('dumpsys alarm')); time.sleep(62)
@@ -286,31 +286,11 @@ def turnos():
     dia = [d for _, d, _ in nodos() if d.startswith('martes 12 de enero')]; subir(); toca('›', False); comprueba('mes siguiente', busca('Febrero 2027')); toca('Semanas')
 
     print('Hoja para casa')
-    toca('Hoja para casa'); foto('20-hoja'); comprueba('semanas de la hoja', busca('Del 11 ene al 17 ene') and not any(x.startswith('Saldrá sin hora') for x, _, _ in nodos())); toca('Enviar', False); time.sleep(4); foto('20b-enviar')
+    toca('Hoja para casa'); foto('20-hoja'); comprueba('semanas de la hoja', busca('Del 11 al 17 ene') and not any(x.startswith('Saldrá sin hora') for x, _, _ in nodos())); toca('Enviar', False); time.sleep(4); foto('20b-enviar')
     with open('capturas/20c-hoja.png', 'wb') as f: subprocess.run(['adb', 'exec-out', f'run-as {P} cat cache/hoja/Turnos.png'], stdout=f, timeout=40)
     comprueba('imagen de la hoja', open('capturas/20c-hoja.png', 'rb').read(4) == b'\x89PNG' and os.path.getsize('capturas/20c-hoja.png') > 50000)
     sh('input keyevent KEYCODE_BACK'); time.sleep(2); toca('Hoja para casa'); toca('Imprimir', False); time.sleep(8); foto('20d-imprimir')
     comprueba('pantalla de imprimir', 'printspooler' in sh('dumpsys activity activities | grep -i resumed')); sh('input keyevent KEYCODE_BACK'); time.sleep(2); comprueba('y vuelve a la app', busca('Hoja para casa'))
-
-    sh(f'am force-stop {P}'); time.sleep(1); viejo = sh(f'run-as {P} cat shared_prefs/estado.xml')
-    N = ['Lago', '2ª Molino y Hosp. Montaña', '1ª Molino y Faro', 'Pequeños Mar', 'Rio-Montealto-Mar', 'Mar', 'Molino Completo']
-    def pon(semanas):
-        d = ''
-        for k in range(semanas * 7):
-            q = [0, 1, 2, 2, -1, 3, -1, 4, 4, 4, 4, 5, -1, -1, 1, 2, 1, -1, -1, 1, 6][k % 21]
-            d += f"{__import__('datetime').date(2027, 1, 11) + __import__('datetime').timedelta(k)}|1|{int(q < 0)}|-1|{N[q] if q >= 0 else ''}|-1&#10;"
-        v = ''.join(f"{[1410, 420, 480, -1, 390, 360, 420][i]}|-1|{n}|{'n' if i == 0 else ''}|&#10;" for i, n in enumerate(N))
-        x = re.sub(r'<string name="turnos">.*?</string>', lambda m: f'<string name="turnos">{d}</string>', viejo, flags=re.S); x = re.sub(r'<string name="servicios">.*?</string>', lambda m: f'<string name="servicios">{v}</string>', x, flags=re.S)
-        return x
-    def mete(x):
-        sh(f'am force-stop {P}'); time.sleep(1); open('/tmp/e.xml', 'w').write(x); adb('push', '/tmp/e.xml', '/data/local/tmp/e.xml')
-        sh(f'chmod 644 /data/local/tmp/e.xml; run-as {P} cp /data/local/tmp/e.xml shared_prefs/estado.xml; am start -W -n {P}/.MainActivity'); time.sleep(5)
-    for n in (3, 5):
-        mete(pon(n)); pestana('Turnos'); toca('Hoja para casa'); foto(f'21-dialogo{n}'); toca('Enviar', False); time.sleep(4)
-        with open(f'capturas/21-hoja{n}.png', 'wb') as f: subprocess.run(['adb', 'exec-out', f'run-as {P} cat cache/hoja/Turnos.png'], stdout=f, timeout=40)
-        sh('input keyevent KEYCODE_BACK'); time.sleep(1)
-    toca('Hoja para casa'); toca('Imprimir', False); time.sleep(8); foto('21-imprimir'); sh('input keyevent KEYCODE_BACK'); time.sleep(1)
-    mete(viejo); pestana('Turnos')
 
     print('Widget')
     toca('Poner el widget en la pantalla de inicio'); time.sleep(2); foto('10-pedir'); toca('Add to home screen', False); time.sleep(2)
@@ -353,7 +333,7 @@ def turnos():
     print(coche('LAGO 7654 WXZ')); comprueba('cambia al del mismo tipo', any('7654' in x or 'WXZ' in x for x in titulos()), titulos())
     fecha('011412002027')
     print('Cambio de esfera')
-    sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); pestana('Más'); toca('Cambiar de esfera sola'); foto('18-esfera'); toca('Activar', False); time.sleep(2); comprueba('avisa del día libre', 'Día libre' in titulos(), titulos())
+    sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); pestana('Más'); toca('Cambiar de esfera sola'); toca('Avisar según el cuadrante', False); time.sleep(2); foto('18-esfera'); comprueba('interruptor', any(d == 'Avisar según el cuadrante, activado' for _, d, _ in nodos())); toca('Listo', False); comprueba('avisa del día libre', 'Día libre' in titulos(), titulos())
     fecha('011600302027'); time.sleep(4); sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); comprueba('avisa de que toca trabajar', 'Toca trabajar' in titulos() and 'Día libre' not in titulos(), titulos())
     fecha('011412002027'); time.sleep(3); sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); comprueba('y vuelve', 'Día libre' in titulos(), titulos())
     print('Volcar turnos de otra app')
@@ -373,8 +353,25 @@ def turnos():
     sh(f'am start -W -n {P}/.MainActivity'); time.sleep(4); toca('JKL', False); comprueba('elegido', texto_en_pantalla('^JKL · Camión$')); comprueba('se quita el aviso', not aviso())
 
 
-partes = [x for x in sys.argv if x in ('cuentas', 'avisos', 'turnos')]
-for nombre, f in (('cuentas', cuentas), ('avisos', avisos), ('turnos', turnos)):
+def ventanas():
+    def cierra(): sh('input keyevent KEYCODE_BACK'); time.sleep(1.2)
+    adb('root'); time.sleep(4); sh('settings put global auto_time 0; settings put global time_12_24 24; settings put system time_12_24 24'); fecha('011110002027')
+    ajustes(15, 5, 3); pestana('Más')
+    toca('Alarma'); foto('v01-alarma'); toca('Duración', False); foto('v02-duracion'); toca('30 segundos', False); foto('v03-alarma30'); toca('Listo', False)
+    toca('Leer la tarjeta'); foto('v04-lector'); toca('Vale', False)
+    toca('Cambiar de esfera sola'); foto('v05-esfera'); toca('Probar', False); foto('v06-probar'); cierra()
+    toca('Modo prueba'); foto('v07-prueba'); cierra(); toca('Información y avisos legales'); foto('v08-info'); toca('Vale', False)
+    toca('Borrar todo y empezar de cero'); foto('v09-borrar'); toca('Cancelar', False)
+    sh('settings put system font_scale 1.3'); time.sleep(4); sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); pestana('Más'); toca('Cambiar de esfera sola'); foto('v10-esfera-grande'); toca('Listo', False); toca('Información y avisos legales'); foto('v11-info-grande'); cierra(); sh('settings put system font_scale 1.0'); time.sleep(4); sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3)
+    pestana('Hoy'); actividad('Otros trabajos'); toca('En equipo'); foto('v12-equipo'); cierra(); toca('Elegir…'); toca('+ Añadir una ruta', False); time.sleep(1); foto('v13-ruta'); sh('input text Norte'); time.sleep(1); foto('v14-ruta-escrita'); toca('Guardar', False); foto('v15-rutas'); toca('08:00   Norte', False); time.sleep(1); foto('v16-cambiar-ruta'); cierra(); cierra(); cierra()
+    sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); pestana('Semana'); toca('+ Añadir actividad pasada'); foto('v17-actividad'); cierra()
+    toca('Jornada de hoy'); time.sleep(1); toca('Otros trabajos'); foto('v18-corregir'); cierra()
+    pestana('Más'); toca('Mis vehículos'); toca('Añadir vehículo'); toca('Las letras o entera', False); [(sh(f'input text {x}'), time.sleep(.6)) for x in 'fgh']; cierra(); toca('Guardar'); toca('FGH'); toca('Quitar de la lista'); foto('v19-quitar'); cierra()
+    pestana('Turnos'); toca('Leer una foto'); time.sleep(1); foto('v20-nombre'); cierra(); cierra()
+
+
+partes = [x for x in sys.argv if x in ('cuentas', 'avisos', 'turnos', 'ventanas')]
+for nombre, f in (('cuentas', cuentas), ('avisos', avisos), ('turnos', turnos), ('ventanas', ventanas)):
     if not partes or nombre in partes: f()
 c = adb('logcat', '-d', '-b', 'crash')
 comprueba('sin cierres', P not in c, c[-1500:])

@@ -50,8 +50,13 @@ final class Hoja {
 
     private LocalDate end() { return weeks.get(weeks.size() - 1).plusDays(6); }
 
-    /** «Del 28 dic al 17 ene». */
-    String range() { return ("Del " + MONTH.format(weeks.get(0)) + " al " + MONTH.format(end())).replace(".", ""); }
+    /** «Del 28 dic al 17 ene», o «Del 11 al 17 ene» si es el mismo mes. */
+    String range() { return range(MONTH).replace(".", ""); }
+
+    private String range(DateTimeFormatter f) {
+        LocalDate a = weeks.get(0), z = end();
+        return "Del " + (a.getMonth() == z.getMonth() ? "" + a.getDayOfMonth() : f.format(a)) + " al " + f.format(z);
+    }
 
     private static TextPaint pen(float size, int color, boolean bold) {
         TextPaint p = new TextPaint(Paint.ANTI_ALIAS_FLAG | Paint.SUBPIXEL_TEXT_FLAG);
@@ -88,7 +93,7 @@ final class Hoja {
     private void draw(Canvas c) {
         float left = 30, wide = W - 2 * left, gap = 6, cell = (wide - 6 * gap) / 7, top = 108, foot = H - 44;
         line(c, name.isEmpty() ? "Mis turnos" : "Turnos de " + name, left, 53, wide, pen(27, INK, true));
-        line(c, "Del " + LONG.format(weeks.get(0)) + " al " + LONG.format(end()), left, 74, wide, pen(15, SOFT, false));
+        line(c, range(LONG), left, 74, wide, pen(15, SOFT, false));
         TextPaint p = pen(14, SOFT, false);
         p.setTextAlign(Paint.Align.CENTER);
         for (int i = 0; i < 7; i++) c.drawText(DAY[i], left + i * (cell + gap) + cell / 2, top - 8, p);

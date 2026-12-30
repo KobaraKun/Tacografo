@@ -193,7 +193,7 @@ public class MainActivity extends Activity {
             toast("Buscando…");
             Update.run(this, false, true, r -> updated(r, true));
         });
-        trialLink = item(g, "Modo prueba", "Para ver las cuentas sin tocar tus datos", LINK, () -> new AlertDialog.Builder(this).setTitle("Modo prueba")
+        trialLink = item(g, "Modo prueba", "Para ver las cuentas sin tocar tus datos", LINK, () -> new Ventana(this).setTitle("Modo prueba")
                 .setMessage("Empieza vacío y puedes adelantar el reloj para ver las cuentas y los avisos. "
                         + "Tus datos reales no cambian y sus avisos siguen funcionando.\n\n"
                         + "Lo que marques en pruebas no cuenta: sal antes de trabajar.")
@@ -205,7 +205,7 @@ public class MainActivity extends Activity {
                 + "Las infracciones y compensaciones son un cálculo de la app, no un dato oficial. No tiene en cuenta ferry, tren "
                 + "ni las excepciones del transporte internacional o de viajeros.\n\n"
                 + "Cambia de actividad con el vehículo parado."));
-        item(g, "Borrar todo y empezar de cero", "", RingView.ALERT, () -> new AlertDialog.Builder(this)
+        item(g, "Borrar todo y empezar de cero", "", RingView.ALERT, () -> new Ventana(this)
                 .setTitle(Store.testing(this) ? "¿Borrar la prueba?" : "¿Borrar todas tus actividades?")
                 .setMessage(Store.testing(this) ? "Solo se borra lo que has marcado en pruebas."
                         : "Se borran del móvil, y del reloj si está conectado. No se puede deshacer.")
@@ -302,25 +302,22 @@ public class MainActivity extends Activity {
 
     /** El reloj no deja que una app cambie la esfera: lo hacen dos rutinas del movil al ver estos avisos. */
     private void faces() {
-        boolean on = Modo.on(this);
-        AlertDialog.Builder b = new AlertDialog.Builder(this).setTitle("Cambiar de esfera sola").setMessage((on ? "Encendido.\n\n" : "")
-                + "Descansos mira tu cuadrante y manda un aviso sin sonido: «" + Modo.FREE + "» o «" + Modo.WORK + "». Dos rutinas de Samsung lo leen y cambian la esfera.\n\n"
-                + "1. Actívalo aquí.\n\n2. En Ajustes → Modos y rutinas → Rutinas, toca +.\n\n"
-                + "3. En «Si»: Notificación recibida, la app Descansos y la palabra clave " + Modo.FREE + ".\n\n"
-                + "4. En «Entonces»: la esfera del Galaxy Watch para los días libres. Guarda.\n\n"
-                + "5. Haz otra igual con la palabra clave " + Modo.WORK + " y tu esfera de trabajo.\n\n6. Vuelve aquí y toca Probar.")
-                .setPositiveButton(on ? "Apagar" : "Activar", (d, w) -> { Modo.set(this, !on); toast(on ? "Apagado" : "Encendido"); }).setNegativeButton("Cerrar", null);
-        b.setNeutralButton("Probar", (d, w) -> new AlertDialog.Builder(this).setTitle("¿Qué aviso mando?").setItems(new String[]{Modo.FREE, Modo.WORK}, (e, i) -> {
-            Modo.tell(this, i == 1);
-            toast("Enviado. Mira el reloj en unos segundos");
-        }).setNegativeButton("Cancelar", null).show()).show();
+        new Ventana(this).setTitle("Cambiar de esfera sola")
+                .setSwitch("Avisar según el cuadrante", "«" + Modo.FREE + "» o «" + Modo.WORK + "», sin sonido", Modo.on(this), on -> Modo.set(this, on))
+                .setSteps("Las dos rutinas de Samsung, solo una vez", "*Ajustes → Modos y rutinas → Rutinas*, toca +",
+                        "En «Si»: *Notificación recibida*, la app Descansos y la palabra clave *" + Modo.FREE + "*",
+                        "En «Entonces»: la esfera del Galaxy Watch para librar. Guarda", "Haz otra con *" + Modo.WORK + "* y tu esfera de trabajo", "Vuelve aquí y toca *Probar*")
+                .setPositiveButton("Listo", null)
+                .setNeutralButton("Probar", (d, w) -> new Ventana(this).setTitle("¿Qué aviso mando?").setItems(new String[]{Modo.FREE, Modo.WORK}, (e, i) -> {
+                    Modo.tell(this, i == 1);
+                    toast("Enviado. Mira el reloj en unos segundos");
+                }).setNegativeButton("Cancelar", null).show()).show();
     }
 
     private void alarmSettings() {
-        String[] rows = {"Duración: " + Ring.Settings.seconds(Ring.Settings.seconds(this)),
-                "Repetir: " + Ring.Settings.every(Ring.Settings.every(this)),
-                "Veces: " + (Ring.Settings.every(this) == 0 ? "no se repite" : Ring.Settings.times(Math.max(0, Ring.Settings.repeats(this))))};
-        new AlertDialog.Builder(this).setTitle("Alarma de pausas y límites").setItems(rows, (d, i) -> {
+        String[][] rows = {{"Duración", Ring.Settings.seconds(Ring.Settings.seconds(this))}, {"Se repite", Ring.Settings.every(this) == 0 ? "No" : Ring.Settings.every(Ring.Settings.every(this))},
+                {"Veces", Ring.Settings.every(this) == 0 ? "—" : Ring.Settings.times(Math.max(0, Ring.Settings.repeats(this)))}};
+        new Ventana(this).setTitle("Alarma de pausas y límites").setRows(rows, (d, i) -> {
             if (i == 0) choose("¿Cuánto suena?", "segundos", Ring.Settings.SECONDS, Ring.Settings.seconds(this), Ring.Settings::seconds);
             else if (i == 1) choose("Si no la paras", "cada", Ring.Settings.MINUTES, Ring.Settings.every(this), Ring.Settings::every);
             else if (Ring.Settings.every(this) == 0) { toast("Elige antes cada cuánto se repite"); alarmSettings(); }
@@ -332,7 +329,7 @@ public class MainActivity extends Activity {
         String[] n = new String[values.length];
         int at = -1;
         for (int i = 0; i < n.length; i++) { n[i] = name.apply(values[i]); if (values[i] == now) at = i; }
-        new AlertDialog.Builder(this).setTitle(title).setSingleChoiceItems(n, at, (d, i) -> {
+        new Ventana(this).setTitle(title).setSingleChoiceItems(n, at, (d, i) -> {
             Ring.Settings.set(this, key, values[i]);
             d.dismiss();
             alarmSettings();
@@ -763,8 +760,8 @@ public class MainActivity extends Activity {
             Engine.Debt d = s.debts.get(i);
             n[i] = Engine.hm(d.owed, true) + " h del descanso del " + day(d.rest) + "\nAntes del " + dayOnly(d.by);
         }
-        new AlertDialog.Builder(this).setTitle("Compensación pendiente").setItems(n, (d, i) ->
-                new AlertDialog.Builder(this).setTitle("¿Ya la has compensado?")
+        new Ventana(this).setTitle("Compensación pendiente").setItems(n, (d, i) ->
+                new Ventana(this).setTitle("¿Ya la has compensado?")
                         .setMessage("Se hace de una vez, unida a otro descanso. La app la quita sola cuando ve un descanso de 11 h o de 45 h "
                                 + "más esas horas. Márcala tú si la hiciste de otra forma válida.")
                         .setPositiveButton("Ya está hecha", (x, w) -> { Store.settle(this, s.debts.get(i).rest); refresh(); })
@@ -775,7 +772,7 @@ public class MainActivity extends Activity {
     private void askCrew() {
         Engine.Status s = Engine.compute(Store.load(this), Store.now(this), ZoneId.systemDefault());
         boolean on = !s.crewNow;
-        AlertDialog.Builder b = new AlertDialog.Builder(this).setTitle(on ? "Conducir en equipo" : "Volver a conductor solo")
+        Ventana b = new Ventana(this).setTitle(on ? "Conducir en equipo" : "Volver a conductor solo")
                 .setMessage(on ? "Márcalo si lleváis los dos la tarjeta en el tacógrafo. El otro conductor solo puede faltar "
                         + "en la primera hora de conducción.\n\nMientras conduce él, marca Disponibilidad: 45 min seguidos sin "
                         + "ayudarle valen como pausa.\n\nSe quita solo al acabar el descanso diario."
@@ -994,7 +991,7 @@ public class MainActivity extends Activity {
         List<Store.Route> l = Store.routes(this);
         String[] n = new String[l.size()];
         for (int i = 0; i < n.length; i++) n[i] = l.get(i).time() + "   " + l.get(i).name;
-        new AlertDialog.Builder(this).setTitle("Mis rutas").setItems(n, (d, i) -> editRoute(i))
+        new Ventana(this).setTitle("Mis rutas").setItems(n, (d, i) -> editRoute(i))
                 .setPositiveButton("Listo", (d, w) -> chooseExit()).setNeutralButton("Añadir", (d, w) -> editRoute(-1)).show();
     }
 
@@ -1004,7 +1001,6 @@ public class MainActivity extends Activity {
         Store.Route old = i < 0 ? null : l.get(i);
         int[] minute = {old == null ? 8 * 60 : old.minute};
         LinearLayout c = column();
-        c.setPadding(dp(22), dp(10), dp(22), 0);
         android.widget.EditText name = new android.widget.EditText(this);
         name.setHint("Nombre de la ruta");
         name.setSingleLine(true);
@@ -1019,7 +1015,9 @@ public class MainActivity extends Activity {
             hour.setText("Sale a las " + new Store.Route("", minute[0]).time() + "  ›");
         }, minute[0] / 60, minute[0] % 60, true).show());
         c.addView(hour);
-        AlertDialog.Builder b = new AlertDialog.Builder(this).setTitle(old == null ? "Nueva ruta" : "Cambiar ruta").setView(c)
+        Ventana b = new Ventana(this);
+        b.field(name);
+        b.setTitle(old == null ? "Nueva ruta" : "Cambiar ruta").setView(c)
                 .setPositiveButton("Guardar", (d, w) -> {
                     String s = name.getText().toString().trim();
                     if (old != null) l.remove(i);
@@ -1205,7 +1203,7 @@ public class MainActivity extends Activity {
     /** Pone el ultimo descanso con inicio y fin, sin tocar lo que ya haya fuera de ese rato. */
     private void lastRest() {
         toast("Elige cuándo empezó el descanso");
-        pick(Store.now(this), from -> new AlertDialog.Builder(this).setTitle("¿Ya terminó ese descanso?")
+        pick(Store.now(this), from -> new Ventana(this).setTitle("¿Ya terminó ese descanso?")
                 .setNegativeButton("Sigo descansando", (d, w) -> {
                     List<Engine.Ev> l = Store.load(this);
                     for (Engine.Ev e : l) if (e.start > from && e.type != Engine.REST) {
@@ -1224,7 +1222,7 @@ public class MainActivity extends Activity {
                         boolean known = false;
                         for (Engine.Ev e : l) known |= e.start <= to;
                         if (known) { Store.save(this, Engine.insertRest(l, from, to, Engine.WORK)); refresh(); return; }
-                        new AlertDialog.Builder(this).setTitle("¿Qué hiciste al terminar?")
+                        new Ventana(this).setTitle("¿Qué hiciste al terminar?")
                                 .setItems(Arrays.copyOf(Engine.NAMES, 3), (x, t) -> {
                                     Store.save(this, Engine.insertRest(l, from, to, t));
                                     refresh();
@@ -1234,7 +1232,7 @@ public class MainActivity extends Activity {
     }
 
     private void edit(Engine.Ev e) {
-        new AlertDialog.Builder(this).setTitle(Engine.NAMES[e.type] + ", " + day(e.start))
+        new Ventana(this).setTitle(Engine.NAMES[e.type] + ", " + day(e.start))
                 .setItems(new String[]{"Cambiar hora de inicio", "Cambiar actividad", "Borrar"}, (d, w) -> {
                     if (w == 0) pick(e.start, t -> replace(e, new Engine.Ev(e.type, t, e.crew)));
                     else if (w == 1) chooseType(t -> replace(e, new Engine.Ev(t, e.start, e.crew)));
@@ -1259,7 +1257,7 @@ public class MainActivity extends Activity {
     }
 
     private void chooseType(IntConsumer done) {
-        new AlertDialog.Builder(this).setTitle("¿Qué actividad?")
+        new Ventana(this).setTitle("¿Qué actividad?")
                 .setItems(Arrays.copyOf(Engine.NAMES, 4), (d, t) -> done.accept(t)).show();
     }
 
@@ -1285,7 +1283,7 @@ public class MainActivity extends Activity {
 
     private void message(String title, String body) {
         if (!isFinishing() && !isDestroyed())
-            new AlertDialog.Builder(this).setTitle(title).setMessage(body).setPositiveButton("Vale", null).show();
+            new Ventana(this).setTitle(title).setMessage(body).setPositiveButton("Vale", null).show();
     }
 
     private void readCard() {
@@ -1301,13 +1299,13 @@ public class MainActivity extends Activity {
 
     private void readFrom(UsbDevice d) {
         if (isFinishing() || isDestroyed()) return;
-        AlertDialog wait = new AlertDialog.Builder(this).setTitle("Leyendo la tarjeta")
+        AlertDialog wait = new Ventana(this).setTitle("Leyendo la tarjeta")
                 .setMessage("No la saques. Puede tardar un minuto.").setCancelable(false).show();
         getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         new Thread(() -> {
             Card.Result r = null; String error = null;
             try {
-                r = Reader.read(this, d, n -> h.post(() -> wait.setMessage("No la saques. Días leídos: " + n)));
+                r = Reader.read(this, d, n -> h.post(() -> Ventana.say(wait, "No la saques. Días leídos: " + n)));
             } catch (Exception e) { error = e.getMessage() == null ? e.toString() : e.getMessage(); }
             final Card.Result res = r; final String err = error;
             h.post(() -> {
@@ -1332,7 +1330,7 @@ public class MainActivity extends Activity {
             if (++gaps <= 8) g.append("\n• ").append(day(l.get(i).start)).append("  (")
                     .append(Engine.hm(end - l.get(i).start, false)).append(" h)");
         }
-        AlertDialog.Builder a = new AlertDialog.Builder(this).setTitle("Tarjeta leída").setNegativeButton("Cancelar", null);
+        Ventana a = new Ventana(this).setTitle("Tarjeta leída").setNegativeButton("Cancelar", null);
         if (gaps == 0) a.setPositiveButton("Importar", (d, w) -> store(l, r));
         else {
             b.append("\n\nHuecos sin registrar: ").append(gaps).append(g);
@@ -1371,19 +1369,19 @@ public class MainActivity extends Activity {
         if (r == Update.AVAILABLE) {
             if (!asked && offered) return;
             offered = true;
-            new AlertDialog.Builder(this).setTitle("Hay una versión nueva")
+            new Ventana(this).setTitle("Hay una versión nueva")
                     .setMessage("Se descarga de GitHub y Android te pedirá confirmación. La app se cierra un momento, pero no pierdes nada y la cuenta sigue.")
                     .setPositiveButton("Actualizar", (d, w) -> {
                         toast("Descargando…");
                         Update.run(this, true, true, x -> updated(x, true));
                     }).setNegativeButton("Ahora no", null).show();
         } else if (r == Update.NEEDS_PERMISSION) {
-            new AlertDialog.Builder(this).setTitle("Falta un permiso")
+            new Ventana(this).setTitle("Falta un permiso")
                     .setMessage("Permite a Descansos instalar sus actualizaciones y vuelve a pulsar Actualizar. Solo hace falta una vez.")
                     .setPositiveButton("Permitir", (d, w) -> { if (!Update.askPermission(this)) toast("No se puede abrir ese ajuste"); })
                     .setNegativeButton("Ahora no", null).show();
         } else if (r == Update.STARTED) offered = false;
-        else if (asked && r == Update.FAILED) new AlertDialog.Builder(this).setTitle("No se ha podido actualizar").setMessage(Update.why)
+        else if (asked && r == Update.FAILED) new Ventana(this).setTitle("No se ha podido actualizar").setMessage(Update.why)
                 .setPositiveButton("Reintentar", (d, w) -> { toast("Descargando…"); Update.run(this, true, true, x -> updated(x, true)); }).setNegativeButton("Cerrar", null).show();
         else if (asked) toast("Ya tienes la última versión");
     }

@@ -145,7 +145,7 @@ public class CuadranteActivity extends Activity {
 
     @SuppressWarnings("deprecation") @Override public void onBackPressed() {
         if (screen == WEEKS || getIntent().getBooleanExtra("horas", false)) { super.onBackPressed(); return; }
-        if (screen == REVIEW) new AlertDialog.Builder(this).setTitle("¿Salir sin guardar?").setPositiveButton("Salir", (d, w) -> go(WEEKS)).setNegativeButton("Seguir", null).show();
+        if (screen == REVIEW) new Ventana(this).setTitle("¿Salir sin guardar?").setPositiveButton("Salir", (d, w) -> go(WEEKS)).setNegativeButton("Seguir", null).show();
         else go(WEEKS);
     }
 
@@ -267,7 +267,7 @@ public class CuadranteActivity extends Activity {
             page.addView(link("Poner el widget en la pantalla de inicio", () -> wm.requestPinAppWidget(wc, null, null)));
         nameRow();
         page.addView(link("Volcar un archivo de turnos", this::file));
-        TextView out = link("Quitar el cuadrante", () -> new AlertDialog.Builder(this).setTitle("¿Quitar el cuadrante?")
+        TextView out = link("Quitar el cuadrante", () -> new Ventana(this).setTitle("¿Quitar el cuadrante?")
                 .setMessage("Se borran los días guardados. Las horas de cada servicio se quedan.")
                 .setPositiveButton("Quitar", (d, w) -> { t.days.clear(); Agenda.save(this, t); show(); }).setNegativeButton("Cancelar", null).show());
         out.setTextColor(0xFFFF7A7A);
@@ -329,10 +329,7 @@ public class CuadranteActivity extends Activity {
         e.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS); // sin corrector
         e.setText(now); e.setSelection(e.length());
         e.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(40)});
-        LinearLayout l = new LinearLayout(this);
-        l.setPadding(dp(22), dp(8), dp(22), 0);
-        l.addView(e, lp(-1, -2, 0));
-        new AlertDialog.Builder(this).setTitle(title).setView(l).setPositiveButton("Guardar", (d, w) -> {
+        new Ventana(this).setTitle(title).setView(e).setPositiveButton("Guardar", (d, w) -> {
             String s = e.getText().toString().replaceAll("[|\\n]", " ").trim();
             if (!s.isEmpty()) done.accept(s);
         }).setNegativeButton("Cancelar", null).show();
@@ -546,7 +543,7 @@ public class CuadranteActivity extends Activity {
         if (!s.free && !s.service.isEmpty()) { n.add("Salir a otra hora solo este día"); r.add(() -> time(m, x -> { s.minute = x; keep(s); })); }
         if (s.minute >= 0) { n.add("Volver a la hora de siempre"); r.add(() -> { s.minute = -1; keep(s); }); }
         String day = LONG.format(d), what = now == null ? "Sin datos" : s.title() + (s.free ? "" : m < 0 ? " · sin hora" : " · " + hm(m) + (t.before(s) ? " de la noche anterior" : "")) + (t.van(s) ? " · furgón" : "") + (now.expected ? " · previsto" : "");
-        new AlertDialog.Builder(this).setTitle(day.substring(0, 1).toUpperCase(ES) + day.substring(1) + "\n" + what)
+        new Ventana(this).setTitle(day.substring(0, 1).toUpperCase(ES) + day.substring(1) + "\n" + what)
                 .setItems(n.toArray(new String[0]), (x, i) -> r.get(i).run()).setNegativeButton("Cerrar", null).show();
     }
 
@@ -565,7 +562,7 @@ public class CuadranteActivity extends Activity {
         for (String x : t.services.keySet()) if (!n.contains(x)) n.add(x);
         if (draft != null) for (Turnos.Shift x : draft) if (!x.free && !x.service.isEmpty() && !n.contains(x.service)) n.add(x.service);
         n.add("Otro…");
-        new AlertDialog.Builder(this).setTitle("¿Qué te toca?").setItems(n.toArray(new String[0]), (d, i) -> {
+        new Ventana(this).setTitle("¿Qué te toca?").setItems(n.toArray(new String[0]), (d, i) -> {
             if (i == n.size() - 1) { other(s, done); return; }
             s.free = i == 0; s.service = i == 0 ? "" : n.get(i); s.minute = -1;
             done.run();
@@ -580,7 +577,7 @@ public class CuadranteActivity extends Activity {
             List<Turnos.Shift> l = new ArrayList<>();
             if (draft != null && !old.isEmpty()) for (Turnos.Shift q : draft) if (!q.free && q.service.equals(old)) l.add(q);
             if (l.isEmpty()) { done.run(); return; }
-            new AlertDialog.Builder(this).setTitle("¿Cambiarlo también en los demás?").setMessage("«" + old + "» sale en otros " + l.size() + (l.size() == 1 ? " día." : " días."))
+            new Ventana(this).setTitle("¿Cambiarlo también en los demás?").setMessage("«" + old + "» sale en otros " + l.size() + (l.size() == 1 ? " día." : " días."))
                     .setPositiveButton("En todos", (d, w) -> { for (Turnos.Shift q : l) q.service = x; done.run(); }).setNegativeButton("Solo este", (d, w) -> done.run()).setOnCancelListener(d -> done.run()).show();
         });
     }
@@ -626,7 +623,7 @@ public class CuadranteActivity extends Activity {
 
     private void offer(Volcado v) {
         if (v == null) { toast("Ese archivo no es de turnos de Descansos"); return; }
-        new AlertDialog.Builder(this).setTitle("¿Volcar estos turnos?")
+        new Ventana(this).setTitle("¿Volcar estos turnos?")
                 .setMessage("Del " + LONG.format(v.days.firstKey()) + " al " + LONG.format(v.days.lastKey()) + ".\n\n" + v.days.size() + " días, " + v.plates() + " con matrícula y " + extra(v.extra())
                         + " extra.\n\nLo que apuntó tu tarjeta, lo que ya tengas escrito y los próximos turnos del cuadrante no cambian.")
                 .setPositiveButton("Volcar", (d, w) -> {
@@ -675,7 +672,7 @@ public class CuadranteActivity extends Activity {
 
     private void fail(String s) {
         go(WEEKS);
-        new AlertDialog.Builder(this).setTitle("No he podido leerlo").setMessage(s).setPositiveButton("Otra foto", (d, w) -> pick()).setNegativeButton("Cerrar", null).setNeutralButton("Cambiar nombre", (d, w) -> askName(this::show)).show();
+        new Ventana(this).setTitle("No he podido leerlo").setMessage(s).setPositiveButton("Otra foto", (d, w) -> pick()).setNegativeButton("Cerrar", null).setNeutralButton("Cambiar nombre", (d, w) -> askName(this::show)).show();
     }
 
     // ---- El repaso
@@ -794,7 +791,7 @@ public class CuadranteActivity extends Activity {
     private void saturday(Turnos.Hours h) {
         Runnable other = () -> time(h.saturday < 0 ? h.normal : h.saturday, x -> { h.saturday = x; saveHours(); });
         if (h.saturday < 0) { other.run(); return; }
-        new AlertDialog.Builder(this).setTitle("Los sábados").setItems(new String[]{"Cambiar la hora", "Igual que los demás días"}, (d, i) -> {
+        new Ventana(this).setTitle("Los sábados").setItems(new String[]{"Cambiar la hora", "Igual que los demás días"}, (d, i) -> {
             if (i == 0) other.run(); else { h.saturday = -1; saveHours(); }
         }).setNegativeButton("Cancelar", null).show();
     }
