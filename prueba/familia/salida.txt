@@ -17,4 +17,9 @@ En el móvil de la familia
   bien: widget de la familia
   bien: el widget abre los turnos
   bien: se pone al día
-FALLO en otro archivo no estropea nada: 
+  bien: otro archivo, con otra app
+  bien: y no estropea nada
+  bien: sin avisos
+  bien: vuelve la app entera
+  bien: sin cierres
+REPASO CORRECTO: 19 comprobaciones
