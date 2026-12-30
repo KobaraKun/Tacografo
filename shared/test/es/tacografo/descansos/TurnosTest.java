@@ -86,7 +86,7 @@ public class TurnosTest {
         String sent = Familia.write(h, tue, "Ana|x", tue.atTime(18, 5));
         eq("sin matriculas", sent.contains("BCD") || sent.contains("f|"), false); eq("cabecera", sent.startsWith("Descansos familia 1\nde|Ana x\ncuando|2027-01-05T18:05\n"), true);
         Familia g = Familia.read("\uFEFF" + sent.replace("\n", "\r\n"));
-        eq("de quien y cuantos", g.name + " " + g.t.days.size() + " " + g.t.days.lastKey(), "Ana x 5 2027-01-12");
+        eq("de quien y cuantos", g.name + " " + g.t.days.size() + " " + g.t.days.lastKey(), "Ana x 6 2027-01-25");
         eq("la hora", g.t.minute(g.t.days.get(mon)) + " " + g.t.eve(g.t.days.get(tue.plusDays(1))) + " " + g.t.on(mon.plusWeeks(1).plusDays(4)), "480 martes noche null");
         eq("nada que mandar", Familia.write(new Turnos(), tue, "", tue.atTime(9, 0)), ""); eq("otro archivo", Familia.read("Descansos turnos 1\ndia|2027-01-04"), null); eq("basura", Familia.read("Descansos familia 1\ndia|x|1\ndia"), null); eq("version nueva", Familia.read("Descansos familia 2\n").newer, true);
         eq("igual", Familia.stale(sent, h, tue), false); eq("sin enviar nunca", Familia.stale("", h, tue), false); eq("la semana que viene, igual", Familia.stale(sent, h, mon.plusWeeks(1)), false);
@@ -95,7 +95,28 @@ public class TurnosTest {
         Turnos.Hours lake = new Turnos.Hours(); lake.normal = 420; h.services.put("Lago", lake); eq("se pone una hora que faltaba", Familia.stale(sent, h, tue), true);
         // Lo pasado se conserva y, desde el primer dia que llega, manda lo nuevo.
         Turnos had = Turnos.parse("2027-01-02|1|0|-1|Viejo|-1\n2027-01-04|1|1|-1||-1\n2027-01-20|1|1|-1||-1\n", "600|-1|Viejo|\n"), mix = g.over(had);
-        eq("se juntan", mix.days.size() + " " + mix.days.get(LocalDate.of(2027, 1, 2)).service + " " + mix.minute(mix.days.get(LocalDate.of(2027, 1, 2))) + " " + mix.days.get(mon).service, "6 Viejo 600 Faro");
+        eq("se juntan", mix.days.size() + " " + mix.days.get(LocalDate.of(2027, 1, 2)).service + " " + mix.minute(mix.days.get(LocalDate.of(2027, 1, 2))) + " " + mix.days.get(mon).service, "7 Viejo 600 Faro");
+        // Vacaciones, baja y festivos: del 5 al 10 encima del cuadrante, y otras lejos.
+        Turnos k = Turnos.parse("2027-01-04|3|0|-1|Faro|-1\n2027-01-05|3|0|-1|Norte|-1\n2027-01-06|3|1|-1||-1\n2027-01-07|3|0|-1|Faro|-1\n2027-01-08|3|0|-1|Faro|-1\n2027-01-09|3|1|-1||-1\n2027-01-10|3|1|-1||-1\n", "480|-1|Faro|\n");
+        String kept = k.days();
+        k.mark(tue, LocalDate.of(2027, 1, 10), 1); k.mark(LocalDate.of(2027, 1, 7), LocalDate.of(2027, 1, 7), 3); k.mark(LocalDate.of(2027, 7, 5), LocalDate.of(2027, 7, 18), 1); k.mark(LocalDate.of(2027, 1, 19), LocalDate.of(2027, 1, 20), 2);
+        k = Turnos.parse(k.days(), k.services());
+        eq("marcados", k.on(tue).title() + " " + k.on(tue).brief() + " " + k.on(tue).mark() + k.on(LocalDate.of(2027, 1, 7)).mark() + k.on(LocalDate.of(2027, 1, 19)).mark() + k.on(mon).mark(), "Vacaciones Vacac. 1320");
+        eq("vacaciones del año", k.holidays(2027, false) + " " + k.holidays(2027, true) + " " + k.holidays(2028, false), "19 13 0");
+        eq("el giro sigue", k.on(LocalDate.of(2027, 1, 18)).route + k.on(LocalDate.of(2027, 1, 21)).route + k.on(LocalDate.of(2027, 1, 25)).route, "112"); eq("una semana marcada a medias no es del cuadrante", k.sure(LocalDate.of(2027, 1, 18)) + " " + k.sure(LocalDate.of(2027, 7, 5)) + " " + k.sure(mon), "false true true");
+        List<Turnos.Shift> again = new ArrayList<>();
+        for (Turnos.Shift q2 : Turnos.parse(kept.replace("|Norte|", "|Lago|"), "").days.values()) again.add(k.under(q2));
+        k.merge(again); eq("leer otra vez el cuadrante no las borra", k.on(tue).title() + " " + k.on(mon).title() + " " + k.days.lastKey(), "Vacaciones Faro 2027-07-18");
+        k.mark(mon, LocalDate.of(2027, 12, 31), -1); eq("quitar la marca", k.days(), kept.replace("|Norte|", "|Lago|"));
+        // La copia de seguridad.
+        java.util.Map<String, Object> m1 = new java.util.HashMap<>(), m2 = new java.util.HashMap<>();
+        m1.put("turnos", kept); m1.put("s", "1:5;3:9;"); m1.put("nombre", "Ana | ñ\nx"); m1.put("salida", 1234567890123L); m1.put("modo", true); m1.put("clave", "secreta"); m1.put("v", 9L); m2.put("cada", 5); m2.put("raro", 1);
+        String safe = Copia.write(m1, m2, tue.atTime(18, 5, 33));
+        Copia cp = Copia.read("\uFEFF" + safe.replace("\n", "\r\n"));
+        eq("vuelve igual", cp.broken + " " + cp.when + " " + cp.text("turnos").equals(kept) + " " + cp.text("nombre").equals("Ana | ñ\nx") + " " + cp.main.get("salida") + " " + cp.main.get("modo") + " " + cp.alarm, "false 2027-01-05T18:05 true true 1234567890123 true {cada=5}");
+        eq("sin lo del momento", cp.main.containsKey("clave") || cp.main.containsKey("v") || safe.contains("clave"), false);
+        eq("cortada", Copia.read(safe.substring(0, safe.length() - 40)).broken, true); eq("cambiada", Copia.read(safe.replace("datos|B|modo|true", "datos|B|modo|false")).broken, true);
+        eq("otra cosa", Copia.read("hola"), null); eq("de otra version", Copia.read("Descansos copia 2\nx").newer, true);
         System.out.println(n + " comprobaciones correctas");
     }
 }

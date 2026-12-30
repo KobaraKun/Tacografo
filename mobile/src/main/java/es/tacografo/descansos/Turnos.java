@@ -20,10 +20,18 @@ final class Turnos {
         int van = -1;
         /** No sale de un cuadrante: se supone por el giro de las rutas. */
         boolean expected;
+        /** Marcado a mano del dia tal al dia cual. Lo que habia antes, para poder deshacerlo: "-" nada, "L" libre, "T" y el servicio. */
+        String was = "";
         Shift(LocalDate date) { this.date = date; }
+        /** 1 vacaciones, 2 baja, 3 festivo; 0 si trabaja o es un dia libre normal. */
+        int mark() { if (free) for (int i = 1; i < MARKS.length; i++) if (MARKS[i].equals(service)) return i; return 0; }
+        /** Lo que cabe en una casilla. */
+        String brief() { return mark() == 1 ? "Vacac." : service.isEmpty() ? free ? "Libre" : "R" + route : Dias.brief(service); }
         boolean same(Shift o) { return o != null && free == o.free && service.equals(o.service); }
         String title() { return free ? service.isEmpty() ? "Libre" : service : service.isEmpty() ? "Por saber" : service; }
     }
+
+    static final String[] MARKS = {"Libre", "Vacaciones", "Baja", "Festivo"};
 
     /** Hora normal y hora de los sabados; -1 si no esta puesta. */
     static final class Hours {
@@ -46,12 +54,13 @@ final class Turnos {
     static Turnos parse(String days, String services) {
         Turnos t = new Turnos();
         for (String x : days.split("\n")) {
-            String[] p = x.split("\\|", 6);
+            String[] p = x.split("\\|", 7);
             if (p.length < 5) continue;
             try {
                 Shift s = new Shift(LocalDate.parse(p[0]));
                 s.route = p[1]; s.free = p[2].equals("1"); s.minute = Integer.parseInt(p[3]); s.service = tidy(p[4]);
                 if (p.length > 5) s.van = Integer.parseInt(p[5]);
+                if (p.length > 6) s.was = p[6];
                 t.days.put(s.date, s);
             } catch (RuntimeException ignored) { }
         }
@@ -74,7 +83,7 @@ final class Turnos {
 
     String days() {
         StringBuilder b = new StringBuilder();
-        for (Shift s : days.values()) b.append(s.date).append('|').append(clean(s.route)).append('|').append(s.free ? 1 : 0).append('|').append(s.minute).append('|').append(clean(s.service)).append('|').append(s.van).append('\n');
+        for (Shift s : days.values()) b.append(s.date).append('|').append(clean(s.route)).append('|').append(s.free ? 1 : 0).append('|').append(s.minute).append('|').append(clean(s.service)).append('|').append(s.van).append(s.was.isEmpty() ? "" : "|" + clean(s.was)).append('\n');
         return b.toString();
     }
 
@@ -92,7 +101,7 @@ final class Turnos {
     private boolean free(int route, int day) {
         double yes = 0, all = 1.5;
         for (int x : FREE[route]) if (x == day) yes = 1.5;
-        for (Shift s : days.values()) if (route(s.route) == route && s.date.getDayOfWeek().getValue() - 1 == day) { all++; if (s.free) yes++; }
+        for (Shift s : days.values()) if (s.was.isEmpty() && s.mark() == 0 && route(s.route) == route && s.date.getDayOfWeek().getValue() - 1 == day) { all++; if (s.free) yes++; }
         return yes * 2 > all;
     }
 
@@ -101,6 +110,7 @@ final class Turnos {
         Shift s = days.get(d);
         if (s != null) return s;
         Map.Entry<LocalDate, Shift> e = days.floorEntry(monday(d).plusDays(6));
+        while (e != null && !e.getValue().was.isEmpty() && route(e.getValue().route) == 0) e = days.lowerEntry(e.getKey()); // unas vacaciones no cortan el giro
         if (e == null || route(e.getValue().route) == 0) return null;
         long weeks = (monday(d).toEpochDay() - monday(e.getKey()).toEpochDay()) / 7;
         if (weeks > 8) return null;
@@ -111,7 +121,49 @@ final class Turnos {
     }
 
     /** Esa semana ya esta en el cuadrante, no solo supuesta. */
-    boolean sure(LocalDate monday) { LocalDate d = days.ceilingKey(monday); return d != null && d.isBefore(monday.plusDays(7)); }
+    boolean sure(LocalDate monday) {
+        java.util.Collection<Shift> l = days.subMap(monday, monday.plusDays(7)).values();
+        for (Shift s : l) if (s.was.isEmpty() || !s.was.equals("-")) return true;
+        return l.size() == 7; // marcada entera, tambien se sabe
+    }
+
+    /** Marca del dia tal al dia cual, los dos incluidos. what: 0 libre, 1 vacaciones, 2 baja, 3 festivo; -1 quita la marca y vuelve lo de antes. */
+    void mark(LocalDate from, LocalDate to, int what) {
+        for (LocalDate d = from; !d.isAfter(to) && d.isBefore(from.plusDays(400)); d = d.plusDays(1)) {
+            Shift old = days.get(d), s = new Shift(d);
+            if (old != null) s.route = old.route;
+            if (what < 0) {
+                if (old == null || old.was.isEmpty()) continue;
+                if (old.was.equals("-")) { days.remove(d); continue; }
+                s.free = old.was.equals("L");
+                if (!s.free) s.service = old.was.substring(1);
+            } else {
+                s.free = true;
+                s.service = what == 0 ? "" : MARKS[what];
+                s.was = old == null ? "-" : hidden(old);
+            }
+            days.put(d, s);
+        }
+    }
+
+    /** Lo que hay que apuntar en was al marcar encima de ese dia. */
+    static String hidden(Shift old) { return !old.was.isEmpty() ? old.was : old.free ? "L" : "T" + old.service; }
+
+    /** Si ese dia ya esta marcado, la marca se queda y el cuadrante nuevo se guarda debajo. */
+    Shift under(Shift s) {
+        Shift old = days.get(s.date);
+        if (old == null || old.was.isEmpty() || s.same(old)) return s;
+        Shift r = new Shift(s.date);
+        r.route = s.route; r.free = old.free; r.service = old.service; r.was = hidden(s);
+        return r;
+    }
+
+    /** Dias de vacaciones de ese año; con weekdays, solo de lunes a viernes. */
+    int holidays(int year, boolean weekdays) {
+        int n = 0;
+        for (Shift s : days.subMap(LocalDate.of(year, 1, 1), LocalDate.of(year + 1, 1, 1)).values()) if (s.mark() == 1 && (!weekdays || s.date.getDayOfWeek().getValue() < 6)) n++;
+        return n;
+    }
 
     /** Las semanas seguidas del cuadrante desde esta, o desde la siguiente si esta no esta; como mucho cinco. */
     List<LocalDate> sheet(LocalDate today) {
@@ -218,10 +270,12 @@ final class Turnos {
             Shift old = days.get(s.date);
             if (s.same(old) && s.minute < 0) s.minute = old.minute;
             if (s.same(old) && s.van < 0) s.van = old.van;
+            if (s.same(old) && s.was.isEmpty()) s.was = old.was;
             days.put(s.date, s);
             if (!s.free && !s.service.isEmpty()) services.computeIfAbsent(s.service, k -> new Hours());
         }
-        if (!days.isEmpty()) days.headMap(days.lastKey().minusWeeks(60)).clear();
+        // Se guardan 60 semanas, contadas desde el ultimo dia que no sea una marca: unas vacaciones lejanas no borran lo de atras.
+        for (Shift s : days.descendingMap().values()) if (s.was.isEmpty()) { days.headMap(s.date.minusWeeks(60)).clear(); break; }
     }
 
     /** Servicios que salen en el cuadrante desde hace un mes o que ya tienen hora. */

@@ -32,7 +32,7 @@ public class CuadranteActivity extends Activity {
     private static final int WHITE = 0xFFFFFFFF, DIM = RingView.DIM, LINK = RingView.COLORS[Engine.AVAIL], GREEN = RingView.COLORS[Engine.REST],
             AMBER = RingView.COLORS[Engine.WORK], DARK = 0xFF101418, CARD = 0xFF171C22, ITEM = 0xFF20262D;
     private static final int WEEKS = 0, READING = 1, REVIEW = 2, HOURS = 3, MONTHS = 4;
-    private static final DateTimeFormatter WHOLE = DateTimeFormatter.ofPattern("MMMM yyyy", ES);
+    private static final DateTimeFormatter WHEN = DateTimeFormatter.ofPattern("EEE d MMM yyyy", ES), WHOLE = DateTimeFormatter.ofPattern("MMMM yyyy", ES);
     /** Un color por servicio en el mes, para reconocerlo de un vistazo. */
     private static final int[] TINT = {0xFFC58AF9, 0xFF6FD3F2, 0xFFF2A65A, 0xFF5CC9B0, 0xFFF29CA3, 0xFF7FA8FF, 0xFFD6C46A, 0xFFB5D67A};
 
@@ -268,7 +268,13 @@ public class CuadranteActivity extends Activity {
         hp.setMarginStart(dp(9));
         l.addView(button("Horas de salida", false, () -> go(HOURS)), hp);
         page.addView(l, gap(14));
-        if (!t.sheet(today).isEmpty()) page.addView(button("Hoja para casa", false, this::paper), gap(9));
+        LinearLayout k = row();
+        boolean sheet = !t.sheet(today).isEmpty();
+        if (sheet) k.addView(button("Hoja para casa", false, this::paper), lp(0, -2, 1));
+        LinearLayout.LayoutParams kp = lp(0, -2, 1);
+        if (sheet) kp.setMarginStart(dp(9));
+        k.addView(button("Marcar días", false, () -> mark(today)), kp);
+        page.addView(k, gap(9));
         android.appwidget.AppWidgetManager wm = android.appwidget.AppWidgetManager.getInstance(this);
         android.content.ComponentName wc = new android.content.ComponentName(this, Widget.class);
         if (wm != null && wm.isRequestPinAppWidgetSupported() && wm.getAppWidgetIds(wc).length == 0)
@@ -422,8 +428,108 @@ public class CuadranteActivity extends Activity {
         sum(c, month.isAfter(today) ? "Días de trabajo" : "Días trabajados", "" + n[0], WHITE);
         sum(c, "Días de furgón", "" + n[1], n[1] > 0 ? AMBER : WHITE);
         sum(c, "Horas extra apuntadas", extra(n[2]), WHITE);
+        int year = month.getYear(), used = t.holidays(year, Store.prefs(this).getBoolean("vacacionesLab", false)), all = holidays(year);
+        sum(c, "Vacaciones de " + year, (all > 0 ? used + " de " + all : used == 1 ? "1 día" : used + " días") + "  ›", used > 0 ? Marca.ink(1) : LINK);
+        c.getChildAt(c.getChildCount() - 1).setOnClickListener(v -> holidaySettings(year));
+        if (all > 0) sum(c, all >= used ? "Te quedan" : "Te pasas", Math.abs(all - used) == 1 ? "1 día" : Math.abs(all - used) + " días", all >= used ? Marca.ink(1) : RingView.ALERT);
         page.addView(c, gap(14));
+        page.addView(button("Marcar vacaciones, baja o festivos", false, () -> mark(month.isAfter(today) ? month : today)), gap(9));
         page.addView(text("Toca un día para el vehículo, las horas extra o una nota.", 14, DIM, false), gap(12));
+    }
+
+    /** Los dias de vacaciones que tiene ese año; 0 si no los ha puesto. Se guardan como "2027|30". */
+    private int holidays(int year) {
+        for (String x : Store.prefs(this).getString("vacaciones", "").split("\n")) if (x.startsWith(year + "|")) return Integer.parseInt(x.substring(5));
+        return 0;
+    }
+
+    private void holidaySettings(int year) {
+        int all = holidays(year);
+        boolean lab = Store.prefs(this).getBoolean("vacacionesLab", false);
+        new Ventana(this).setTitle("Vacaciones de " + year).setRows(new String[][]{{"Días que tienes", all > 0 ? "" + all : "Poner"}, {"Se cuentan", lab ? "De lunes a viernes" : "Todos los días"}}, (d, i) -> {
+            if (i == 1) {
+                new Ventana(this).setTitle("¿Qué días se cuentan?").setSingleChoiceItems(new String[]{"Todos los días", "De lunes a viernes"}, lab ? 1 : 0, (e, w) -> {
+                    Store.prefs(this).edit().putBoolean("vacacionesLab", w == 1).commit();
+                    show();
+                    holidaySettings(year);
+                }).setNegativeButton("Cancelar", null).show();
+                return;
+            }
+            EditText e = new EditText(this);
+            e.setHint("Por ejemplo, 30");
+            e.setSingleLine(true);
+            e.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+            e.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(3)});
+            e.setText(all > 0 ? "" + all : "");
+            e.setSelection(e.length());
+            new Ventana(this).setTitle("¿Cuántos días tienes en " + year + "?").setView(e).setPositiveButton("Guardar", (x, w) -> {
+                StringBuilder b = new StringBuilder();
+                for (String l : Store.prefs(this).getString("vacaciones", "").split("\n")) if (!l.isEmpty() && !l.startsWith(year + "|")) b.append(l).append('\n');
+                String s = e.getText().toString().trim();
+                if (!s.isEmpty() && Integer.parseInt(s) > 0) b.append(year).append('|').append(Integer.parseInt(s)).append('\n');
+                Store.prefs(this).edit().putString("vacaciones", b.toString()).commit();
+                show();
+            }).setNegativeButton("Cancelar", null).show();
+        }).setPositiveButton("Listo", null).show();
+    }
+
+    /** Marcar del dia tal al dia cual: vacaciones, baja, festivo o libre, o quitar lo marcado. */
+    private void mark(LocalDate first) {
+        LocalDate[] at = {first, first};
+        int[] what = {1};
+        LinearLayout l = new LinearLayout(this);
+        l.setOrientation(LinearLayout.VERTICAL);
+        Runnable[] paint = {null};
+        paint[0] = () -> {
+            l.removeAllViews();
+            for (int i : new int[]{1, 2, 3, 0, -1}) {
+                LinearLayout r = row();
+                r.setPadding(dp(16), dp(6), dp(16), dp(6));
+                r.setMinimumHeight(dp(48));
+                GradientDrawable g = box(ITEM, 14);
+                if (what[0] == i) g.setStroke(dp(2), LINK);
+                r.setBackground(g);
+                View c = new View(this);
+                c.setBackground(box(i < 0 ? 0 : Marca.ink(i), 5));
+                LinearLayout.LayoutParams p = lp(dp(16), dp(16), 0);
+                p.setMarginEnd(dp(12));
+                if (i >= 0) r.addView(c, p);
+                r.addView(text(i < 0 ? "Quitar lo marcado" : Turnos.MARKS[i], 17, i < 0 ? 0xFFFF7A7A : WHITE, what[0] == i), lp(0, -2, 1));
+                r.setSelected(what[0] == i);
+                r.setOnClickListener(v -> { what[0] = i; paint[0].run(); });
+                l.addView(r, gap(l.getChildCount() == 0 ? 0 : 7));
+            }
+            LinearLayout c = new LinearLayout(this);
+            c.setOrientation(LinearLayout.VERTICAL);
+            c.setPadding(dp(16), dp(2), dp(16), dp(2));
+            c.setBackground(box(ITEM, 14));
+            for (int i = 0; i < 2; i++) {
+                int n = i;
+                View v = value(i == 0 ? "Desde" : "Hasta", WHEN.format(at[i]).replace(".", ""), WHITE, () -> date(at[n], d -> {
+                    at[n] = d;
+                    if (n == 0 && at[1].isBefore(d) || n == 1 && d.isBefore(at[0])) at[1 - n] = d;
+                    paint[0].run();
+                }));
+                if (i == 0) ((LinearLayout) v).getChildAt(0).setVisibility(View.GONE);
+                c.addView(v);
+            }
+            l.addView(c, gap(12));
+            long days = at[1].toEpochDay() - at[0].toEpochDay() + 1;
+            l.addView(text(days == 1 ? "1 día" : days + " días", 15, DIM, false), gap(8));
+        };
+        paint[0].run();
+        new Ventana(this).setTitle("Marcar días").setView(l).setPositiveButton("Guardar", (d, w) -> {
+            if (at[1].toEpochDay() - at[0].toEpochDay() > 366) { toast("Como mucho, un año de una vez"); return; }
+            t.mark(at[0], at[1], what[0]);
+            Agenda.save(this, t);
+            Agenda.refresh(this);
+            month = at[0].withDayOfMonth(1);
+            go(MONTHS);
+        }).setNegativeButton("Cancelar", null).show();
+    }
+
+    private void date(LocalDate now, Consumer<LocalDate> done) {
+        new android.app.DatePickerDialog(this, (v, y, m, d) -> done.accept(LocalDate.of(y, m + 1, d)), now.getYear(), now.getMonthValue() - 1, now.getDayOfMonth()).show();
     }
 
     private void sum(LinearLayout c, String a, String b, int color) {
@@ -452,11 +558,11 @@ public class CuadranteActivity extends Activity {
         c.setGravity(Gravity.CENTER_HORIZONTAL);
         c.setPadding(dp(1), dp(5), dp(1), dp(5));
         c.setMinimumHeight(dp(64));
-        GradientDrawable g = box(free ? GREEN & 0xFFFFFF | (sure ? 0x55000000 : 0x2A000000) : sure ? 0xFF262D35 : 0xFF1C2228, 10);
+        GradientDrawable g = box(free ? sure ? Marca.fill(s.mark()) : GREEN & 0xFFFFFF | 0x2A000000 : sure ? 0xFF262D35 : 0xFF1C2228, 10);
         if (d.equals(today)) g.setStroke(dp(2), LINK);
         c.setBackground(g);
-        c.addView(small(d.getDayOfMonth() + (x != null && !x.note.isEmpty() ? " •" : ""), 15, free ? GREEN : sure ? WHITE : DIM, true));
-        if (s != null) c.addView(small(free ? "Libre" : s.service.isEmpty() ? "R" + s.route : Dias.brief(s.service), 11, free ? GREEN : s.service.isEmpty() ? DIM : tint(t, s.service), true));
+        c.addView(small(d.getDayOfMonth() + (x != null && !x.note.isEmpty() ? " •" : ""), 15, free ? Marca.ink(s.mark()) : sure ? WHITE : DIM, true));
+        if (s != null) c.addView(small(s.brief(), 11, free ? Marca.ink(s.mark()) : s.service.isEmpty() ? DIM : tint(t, s.service), true));
         if (!l.isEmpty()) c.addView(small(l, 12, dias.van(plate) ? AMBER : d.isAfter(today) && dias.known(d).isEmpty() ? MAYBE : 0xFFC9D1DA, false));
         else if (s != null && t.van(s)) c.addView(small("Furgón", 11, AMBER, false));
         if (x != null && x.extra > 0) c.addView(small("+" + x.extra / 60 + (x.extra % 60 > 0 ? ":" + String.format(Locale.ROOT, "%02d", x.extra % 60) : " h"), 12, GREEN, true));
@@ -561,13 +667,13 @@ public class CuadranteActivity extends Activity {
     /** Un dia suelto: cambiar el servicio, librar o salir a otra hora. */
     private void edit(LocalDate d, Turnos.Shift now) {
         Turnos.Shift s = new Turnos.Shift(d);
-        if (now != null) { s.route = now.route; s.free = now.free; s.service = now.service; s.minute = now.minute; s.van = now.van; }
+        if (now != null) { s.route = now.route; s.free = now.free; s.service = now.service; s.minute = now.minute; s.van = now.van; s.was = now.was; }
         int m = t.minute(s);
         List<String> n = new ArrayList<>();
         List<Runnable> r = new ArrayList<>();
         n.add(now == null || s.service.isEmpty() && !s.free ? "Poner el servicio" : "Cambiar el servicio");
         r.add(() -> service(s, () -> keep(s)));
-        if (!s.free) { n.add("Marcar libre"); r.add(() -> { s.free = true; s.service = ""; s.minute = -1; s.van = -1; keep(s); }); }
+        if (!s.free) { n.add("Marcar libre"); r.add(() -> { s.free = true; s.service = ""; s.minute = -1; s.van = -1; s.was = ""; keep(s); }); }
         if (!s.free && !s.service.isEmpty()) { n.add("Salir a otra hora solo este día"); r.add(() -> time(m, x -> { s.minute = x; keep(s); })); }
         if (s.minute >= 0) { n.add("Volver a la hora de siempre"); r.add(() -> { s.minute = -1; keep(s); }); }
         String day = LONG.format(d), what = now == null ? "Sin datos" : s.title() + (s.free ? "" : m < 0 ? " · sin hora" : " · " + hm(m) + (t.before(s) ? " de la noche anterior" : "")) + (t.van(s) ? " · furgón" : "") + (now.expected ? " · previsto" : "");
@@ -585,14 +691,15 @@ public class CuadranteActivity extends Activity {
     }
 
     private void service(Turnos.Shift s, Runnable done) {
-        List<String> n = new ArrayList<>();
-        n.add("Libre");
+        List<String> n = new ArrayList<>(java.util.Arrays.asList(Turnos.MARKS));
+        String under = draft == null && t.days.get(s.date) == null ? "-" : Turnos.hidden(s);
         for (String x : t.services.keySet()) if (!n.contains(x)) n.add(x);
         if (draft != null) for (Turnos.Shift x : draft) if (!x.free && !x.service.isEmpty() && !n.contains(x.service)) n.add(x.service);
         n.add("Otro…");
         new Ventana(this).setTitle("¿Qué te toca?").setItems(n.toArray(new String[0]), (d, i) -> {
             if (i == n.size() - 1) { other(s, done); return; }
-            s.free = i == 0; s.service = i == 0 ? "" : n.get(i); s.minute = -1;
+            s.free = i < Turnos.MARKS.length; s.service = i == 0 ? "" : n.get(i); s.minute = -1;
+            s.was = i > 0 && s.free ? under : "";
             done.run();
         }).show();
     }
@@ -601,7 +708,7 @@ public class CuadranteActivity extends Activity {
     private void other(Turnos.Shift s, Runnable done) {
         String old = s.service;
         ask("Otro servicio", "Nombre del servicio", old, x -> {
-            s.free = false; s.service = x; s.minute = -1;
+            s.free = false; s.service = x; s.minute = -1; s.was = "";
             List<Turnos.Shift> l = new ArrayList<>();
             if (draft != null && !old.isEmpty()) for (Turnos.Shift q : draft) if (!q.free && q.service.equals(old)) l.add(q);
             if (l.isEmpty()) { done.run(); return; }
@@ -691,7 +798,7 @@ public class CuadranteActivity extends Activity {
             for (Cuadrante.Week x : w) for (int i = 0; i < 7; i++) {
                 Turnos.Shift s = new Turnos.Shift(x.monday.plusDays(i));
                 s.route = x.route; s.free = x.days[i].free; s.service = x.days[i].service;
-                draft.add(s);
+                draft.add(t.under(s)); // lo marcado a mano no lo borra el cuadrante
             }
             fixing = false;
             go(REVIEW);
@@ -717,7 +824,7 @@ public class CuadranteActivity extends Activity {
                 Turnos.Shift s = draft.get(w + i), old = t.days.get(s.date);
                 boolean changed = old != null && !s.same(old);
                 int j = i + 1;
-                while (!fixing && !changed && !unread(s) && j < 7 && s.same(draft.get(w + j)) && (t.days.get(draft.get(w + j).date) == null || draft.get(w + j).same(t.days.get(draft.get(w + j).date)))) j++;
+                while (!fixing && !changed && !unread(s) && s.was.isEmpty() && draft.get(w + j).was.isEmpty() && j < 7 && s.same(draft.get(w + j)) && (t.days.get(draft.get(w + j).date) == null || draft.get(w + j).same(t.days.get(draft.get(w + j).date)))) j++;
                 View line = new View(this);
                 line.setBackgroundColor(0xFF2A313A);
                 LinearLayout.LayoutParams lh = lp(-1, dp(1), 0);
@@ -728,7 +835,8 @@ public class CuadranteActivity extends Activity {
                 r.addView(text(j - i == 1 ? SHORT[i] : LETTER[i] + (j - i == 2 ? " y " : " a ") + LETTER[j - 1], 14, DIM, false), lp(dp(54), -2, 0));
                 LinearLayout q = new LinearLayout(this);
                 q.setOrientation(LinearLayout.VERTICAL);
-                q.addView(text(unread(s) ? "Sin leer: tócalo" : s.title(), 16, unread(s) ? RingView.ALERT : s.free ? GREEN : WHITE, true));
+                q.addView(text(unread(s) ? "Sin leer: tócalo" : s.title(), 16, unread(s) ? RingView.ALERT : s.free ? Marca.ink(s.mark()) : WHITE, true));
+                if (!s.was.isEmpty()) q.addView(text("Lo marcaste tú. En el cuadrante: " + (s.was.startsWith("T") && s.was.length() > 1 ? s.was.substring(1) : s.was.equals("L") ? "Libre" : "sin leer"), 14, DIM, false));
                 if (changed) q.addView(text("Antes: " + old.title(), 14, AMBER, false));
                 r.addView(q, lp(0, -2, 1));
                 if (fixing || unread(s)) {

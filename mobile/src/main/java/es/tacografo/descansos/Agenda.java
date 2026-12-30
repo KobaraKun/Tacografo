@@ -36,6 +36,7 @@ final class Agenda {
         Coche.apply(c);
         Ask.check(c);
         Modo.check(c);
+        Copias.check(c);
     }
 
     // ---- Lo de cada dia: vehiculo, horas extra y nota

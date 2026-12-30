@@ -355,18 +355,31 @@ def turnos():
     sh(f'am start -W -n {P}/.MainActivity'); time.sleep(4); toca('JKL', False); comprueba('elegido', texto_en_pantalla('^JKL · Camión$')); comprueba('se quita el aviso', not aviso())
 
 
+def mete(x):
+    sh(f'am force-stop {P}'); time.sleep(1); open('/tmp/e.xml', 'w').write('<?xml version="1.0" encoding="utf-8"?><map>' + x + '</map>'); adb('push', '/tmp/e.xml', '/data/local/tmp/e.xml')
+    sh(f'chmod 644 /data/local/tmp/e.xml; run-as {P} cp /data/local/tmp/e.xml shared_prefs/estado.xml; am start -W -n {P}/.MainActivity'); time.sleep(5)
+
+
+N = ['Lago', '2ª Molino y Hosp. Montaña', '1ª Molino y Faro', 'Rio-Montealto Mar']; Q = [1, 2, 1, -1, -1, 1, 0, 3, 3, 3, 3, 2, -1, -1, 2, -1, -1, 1, 2, 1, -1]
+D = [__import__('datetime').date(2027, 1, 11) + __import__('datetime').timedelta(k) for k in range(21)]
+dias = ''.join(f"{d}|1|{int(q < 0)}|-1|{N[q] if q >= 0 else ''}|-1&#10;" for d, q in zip(D, Q)); horas = ''.join(f"{h}|-1|{n}|{'nf' if n == 'Lago' else ''}|5678 MNP&#10;" for n, h in zip(N, (1410, 570, 480, 540)))
+CUADRANTE = (f'<string name="turnos">{dias}</string><string name="servicios">{horas}</string><string name="nombre">ANA</string>')
+
+
+def abre_descarga(n, captura='35-abrir'):
+    """Desde los archivos del móvil, que es como lo abre WhatsApp: con permiso solo para ese."""
+    sh('input keyevent KEYCODE_HOME; am force-stop com.google.android.documentsui; am force-stop com.android.documentsui; am start -W -a android.intent.action.VIEW_DOWNLOADS'); time.sleep(5); foto(captura); toca(n, False); time.sleep(3); foto(captura + 'b')
+    if busca('Descansos'): toca('Descansos', False)
+    if busca('Just once'): toca('Just once', False)
+    time.sleep(4)
+
+
 def familia():
     """Los turnos que se mandan a la familia: se preparan en un móvil y se abren como si llegaran por WhatsApp en otro que solo es para verlos."""
     print('Mandar los turnos a la familia')
     barra = lambda: any(d == 'Ir a Más' for _, d, _ in nodos())
     adb('root'); time.sleep(4); sh('settings put global auto_time 0; settings put global time_12_24 24; settings put system time_12_24 24'); fecha('011110002027')
-    def mete(x):
-        sh(f'am force-stop {P}'); time.sleep(1); open('/tmp/e.xml', 'w').write('<?xml version="1.0" encoding="utf-8"?><map>' + x + '</map>'); adb('push', '/tmp/e.xml', '/data/local/tmp/e.xml')
-        sh(f'chmod 644 /data/local/tmp/e.xml; run-as {P} cp /data/local/tmp/e.xml shared_prefs/estado.xml; am start -W -n {P}/.MainActivity'); time.sleep(5)
-    N = ['Lago', '2ª Molino y Hosp. Montaña', '1ª Molino y Faro', 'Rio-Montealto Mar']; Q = [1, 2, 1, -1, -1, 1, 0, 3, 3, 3, 3, 2, -1, -1, 2, -1, -1, 1, 2, 1, -1]
-    D = [__import__('datetime').date(2027, 1, 11) + __import__('datetime').timedelta(k) for k in range(21)]
-    dias = ''.join(f"{d}|1|{int(q < 0)}|-1|{N[q] if q >= 0 else ''}|-1&#10;" for d, q in zip(D, Q)); horas = ''.join(f"{h}|-1|{n}|{'nf' if n == 'Lago' else ''}|5678 MNP&#10;" for n, h in zip(N, (1410, 570, 480, 540)))
-    mete(f'<string name="turnos">{dias}</string><string name="servicios">{horas}</string><string name="nombre">ANA</string>')
+    mete(CUADRANTE)
     pestana('Turnos'); toca('Hoja para casa'); foto('30-hoja'); toca('Aún no tiene la app: mandarle el enlace', False); time.sleep(3); foto('30b-enlace'); sh('input keyevent KEYCODE_BACK'); time.sleep(2)
     subir(); toca('Hoja para casa'); toca('Enviar a su Descansos', False); time.sleep(4); foto('31-enviar'); sh('input keyevent KEYCODE_BACK'); time.sleep(2)
     x = sh(f'run-as {P} sh -c "cat cache/hoja/*.txt"'); comprueba('el archivo', x.startswith('Descansos familia 1') and x.count('dia|') == 21 and 'MNP' not in x, x[:300])
@@ -375,12 +388,7 @@ def familia():
     subir(); comprueba('al cambiar un turno, lo recuerda', texto_en_pantalla('^Tus turnos han cambiado', 2)); subir(); foto('32b-recuerda')
     open('/tmp/f.txt', 'w').write(x.replace('\r', '')); adb('push', '/tmp/f.txt', '/sdcard/Download/turnos-ana.txt'); open('/tmp/g.txt', 'w').write('una lista cualquiera'); adb('push', '/tmp/g.txt', '/sdcard/Download/otra-cosa.txt')
     sh('content call --method scan_volume --uri content://media --arg external_primary'); time.sleep(3)
-    def abre(n, captura='35-abrir'):
-        """Desde los archivos del móvil, que es como lo abre WhatsApp: con permiso solo para ese."""
-        sh('input keyevent KEYCODE_HOME; am force-stop com.google.android.documentsui; am force-stop com.android.documentsui; am start -W -a android.intent.action.VIEW_DOWNLOADS'); time.sleep(5); foto(captura); toca(n, False); time.sleep(3); foto(captura + 'b')
-        if busca('Descansos'): toca('Descansos', False)
-        if busca('Just once'): toca('Just once', False)
-        time.sleep(4)
+    abre = abre_descarga
     abre('turnos-ana.txt'); comprueba('en el móvil de quien lo manda solo se enseña', texto_en_pantalla('^Así lo verá quien lo reciba', 1)); subir(); foto('33-muestra'); toca('Volver'); time.sleep(1)
     sh(f'am force-stop {P}; am start -W -n {P}/.MainActivity'); time.sleep(4); comprueba('y no cambia nada', barra())
 
@@ -398,25 +406,39 @@ def familia():
     toca('Usar Descansos para mis jornadas'); foto('39-cambiar'); toca('Cambiar', False); time.sleep(4); comprueba('vuelve la app entera', busca('Empecemos'))
 
 
-def ventanas():
-    def cierra(): sh('input keyevent KEYCODE_BACK'); time.sleep(1.2)
-    adb('root'); time.sleep(4); sh('settings put global auto_time 0; settings put global time_12_24 24; settings put system time_12_24 24'); fecha('011110002027')
-    ajustes(15, 5, 3); pestana('Más')
-    toca('Alarma'); foto('v01-alarma'); toca('Duración', False); foto('v02-duracion'); toca('30 segundos', False); foto('v03-alarma30'); toca('Listo', False)
-    toca('Leer la tarjeta'); foto('v04-lector'); toca('Vale', False)
-    toca('Cambiar de esfera sola'); foto('v05-esfera'); toca('Probar', False); foto('v06-probar'); cierra()
-    toca('Modo prueba'); foto('v07-prueba'); cierra(); toca('Información y avisos legales'); foto('v08-info'); toca('Vale', False)
-    toca('Borrar todo y empezar de cero'); foto('v09-borrar'); toca('Cancelar', False)
-    sh('settings put system font_scale 1.3'); time.sleep(4); sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); pestana('Más'); toca('Cambiar de esfera sola'); foto('v10-esfera-grande'); toca('Listo', False); toca('Información y avisos legales'); foto('v11-info-grande'); cierra(); sh('settings put system font_scale 1.0'); time.sleep(4); sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3)
-    pestana('Hoy'); actividad('Otros trabajos'); toca('En equipo'); foto('v12-equipo'); cierra(); toca('Elegir…'); toca('Un camión, sin apuntar cuál', False); time.sleep(1); toca('Elegir…'); toca('+ Añadir una ruta', False); time.sleep(1); foto('v13-ruta'); sh('input text Norte'); time.sleep(1); foto('v14-ruta-escrita'); toca('Guardar', False); foto('v15-rutas'); toca('08:00   Norte', False); time.sleep(1); foto('v16-cambiar-ruta'); cierra(); cierra(); cierra()
-    sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); pestana('Semana'); toca('+ Añadir actividad pasada'); foto('v17-actividad'); cierra()
-    toca('Jornada de hoy'); time.sleep(1); toca('Jornada de hoy') if not busca('Otros trabajos') else None; time.sleep(1); toca('Otros trabajos'); foto('v18-corregir'); cierra()
-    pestana('Más'); toca('Mis vehículos'); toca('Añadir vehículo'); toca('Las letras o entera', False); [(sh(f'input text {x}'), time.sleep(.6)) for x in 'fgh']; cierra(); toca('Guardar'); toca('FGH'); toca('Quitar de la lista'); foto('v19-quitar'); cierra()
-    pestana('Turnos'); toca('Leer una foto'); time.sleep(1); foto('v20-nombre'); cierra(); cierra()
+def otros():
+    """Vacaciones, baja y festivos, y la copia de seguridad."""
+    print('Marcar dias')
+    adb('root'); time.sleep(4); sh('settings put global auto_time 0; settings put global time_12_24 24; settings put system time_12_24 24'); fecha('011110002027'); mete(CUADRANTE)
+    def hasta(n): toca('Hasta', False); time.sleep(1); foto('40b-fecha'); toca(n, False); toca('OK', False); time.sleep(1)
+    cuantos = lambda t: sum(x == t for x, _, _ in nodos())
+    pestana('Turnos'); toca('Marcar días'); foto('40-marcar'); hasta('15'); comprueba('cinco días', busca('5 días')); foto('40c-marcar'); toca('Guardar', False); time.sleep(2); subir()
+    foto('41-mes'); comprueba('vacaciones en el mes', cuantos('Vacac.') == 5, cuantos('Vacac.')); toca('Vacaciones de 2027'); toca('Días que tienes', False); time.sleep(1); sh('input text 30'); time.sleep(1); foto('41b-dias'); toca('Guardar', False)
+    comprueba('la cuenta', texto_en_pantalla('^5 de 30')); comprueba('lo que queda', texto_en_pantalla('^25 días$')); foto('41c-cuenta')
+    toca('Marcar vacaciones, baja o festivos'); toca('Baja', False); hasta('12'); toca('Guardar', False); toca('Marcar vacaciones, baja o festivos'); toca('Festivo', False); toca('Guardar', False); time.sleep(1); subir(); foto('42-tres'); comprueba('los tres', (cuantos('Vacac.'), cuantos('Baja'), cuantos('Festivo')) == (3, 1, 1))
+    toca('Semanas'); toca('Hoja para casa'); toca('Enviar foto', False); time.sleep(4)
+    with open('capturas/42b-hoja.png', 'wb') as f: subprocess.run(['adb', 'exec-out', f'run-as {P} cat cache/hoja/Turnos.png'], stdout=f, timeout=40)
+    sh('input keyevent KEYCODE_BACK'); time.sleep(2); toca('Poner el widget en la pantalla de inicio'); time.sleep(2); toca('Add to home screen', False); time.sleep(2); sh('input keyevent KEYCODE_HOME'); time.sleep(4); foto('43-widget'); comprueba('en el widget', busca('Vacac.') and busca('Festivo') and any(x == 'Mañana: Baja' for x, _, _ in nodos()))
+
+    print('Copia de seguridad')
+    sh(f'am force-stop {P}; am start -W -n {P}/.MainActivity'); time.sleep(4); pestana('Más'); toca('Copia de seguridad'); foto('44-copia'); toca('Guardar copia', False); time.sleep(2); foto('44b-guardada'); comprueba('guardada', busca('Copia guardada'))
+    comprueba('en Documentos', 'Descansos copia 2027-01-11.txt' in sh('ls /sdcard/Documents/Descansos')); toca('Listo', False); toca('Copia de seguridad'); comprueba('última copia', busca('lun 11 ene')); toca('Guardar copia', False); time.sleep(1); toca('Listo', False); comprueba('la del mismo día se cambia', sh('ls /sdcard/Documents/Descansos').count('.txt') == 1, sh('ls /sdcard/Documents/Descansos'))
+    sh("cp '/sdcard/Documents/Descansos/Descansos copia 2027-01-11.txt' /sdcard/Download/copia-ana.txt; content call --method scan_volume --uri content://media --arg external_primary"); time.sleep(3)
+    mete(''); foto('45-empezar'); toca('Recuperar una copia de seguridad'); time.sleep(3)
+    if not busca('copia-ana.txt'):
+        for x, y1, x2, y2 in [b for _, d, b in nodos() if d == 'Show roots']: sh(f'input tap {(x + x2) // 2} {(y1 + y2) // 2}'); time.sleep(2)
+        toca('Downloads', False); time.sleep(2)
+    toca('copia-ana.txt', False); time.sleep(3); foto('45b-recuperar'); comprueba('dice lo que lleva', any('21 de turnos' in x for x, _, _ in nodos()), [x for x, _, _ in nodos()]); toca('Recuperar', False); time.sleep(4)
+    pestana('Turnos'); toca('Mes'); subir(); foto('45c-recuperada'); comprueba('vuelven los turnos', (cuantos('Vacac.'), cuantos('Baja'), cuantos('Festivo')) == (3, 1, 1)); comprueba('y las vacaciones', texto_en_pantalla('^3 de 30'))
+    subir(); toca('Marcar vacaciones, baja o festivos'); toca('Quitar lo marcado', False); hasta('15'); toca('Guardar', False); time.sleep(1); subir(); foto('46-quitado'); comprueba('vuelve lo de antes', (cuantos('Vacac.'), cuantos('Baja'), cuantos('Festivo'), cuantos('2ª Moli.')) == (0, 0, 0, 5), cuantos('2ª Moli.'))
+    abre_descarga('copia-ana.txt'); foto('47-abierta'); comprueba('también al tocar el archivo', busca('¿Recuperar esta copia?')); toca('Cancelar', False)
+    sh(f'am force-stop {P}'); x = sh(f'run-as {P} cat shared_prefs/estado.xml'); hoy = int(sh('date +%s')) * 1000
+    open('/tmp/e.xml', 'w').write(x.replace('<map>', f'<map><long name="copiaUltima" value="{hoy - 40 * 86400000}" />')); adb('push', '/tmp/e.xml', '/data/local/tmp/e.xml'); sh(f'chmod 644 /data/local/tmp/e.xml; run-as {P} cp /data/local/tmp/e.xml shared_prefs/estado.xml')
+    sh(f'am broadcast -n {P}/.Alerts -a {P}.CAMBIAR --ei a 1'); time.sleep(3); comprueba('avisa si la última es vieja', 'Copia de seguridad pendiente' in sh('dumpsys notification --noredact')); sh('cmd statusbar expand-notifications'); time.sleep(2); foto('48-aviso'); toca('Copia de seguridad pendiente', False); time.sleep(3); foto('48b-abre'); comprueba('y la abre', busca('Guardar copia'))
 
 
-partes = [x for x in sys.argv if x in ('cuentas', 'avisos', 'turnos', 'familia', 'ventanas')]
-for nombre, f in (('cuentas', cuentas), ('avisos', avisos), ('turnos', turnos), ('familia', familia), ('ventanas', ventanas)):
+partes = [x for x in sys.argv if x in ('cuentas', 'avisos', 'turnos', 'familia', 'otros')]
+for nombre, f in (('cuentas', cuentas), ('avisos', avisos), ('turnos', turnos), ('familia', familia), ('otros', otros)):
     if not partes or nombre in partes: f()
 c = adb('logcat', '-d', '-b', 'crash')
 comprueba('sin cierres', P not in c, c[-1500:])

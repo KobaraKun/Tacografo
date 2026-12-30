@@ -61,7 +61,7 @@ public class Widget extends AppWidgetProvider {
         List<String> free = new ArrayList<>();
         LocalDate d = today.plusDays(1);
         Turnos.Shift s = t.on(d);
-        while (s != null && s.free && free.size() < 10) { free.add(name(d, today)); d = d.plusDays(1); s = t.on(d); }
+        while (s != null && s.free && free.size() < 200) { free.add(name(d, today)); d = d.plusDays(1); s = t.on(d); }
         String what = s == null ? "" : (s.service.isEmpty() ? "Ruta " + s.route + ", previsto" : s.service) + (hour(t, s).isEmpty() ? "" : ", " + hour(t, s));
         // Empieza la noche antes del dia que pone el cuadrante: se dice cuando sale de verdad.
         if (s != null && t.before(s)) {
@@ -71,6 +71,7 @@ public class Widget extends AppWidgetProvider {
         }
         if (freeToday) return s == null ? "" : "Vuelves " + (free.isEmpty() ? "mañana" : "el " + name(d, today)) + ": " + what;
         if (free.isEmpty()) return s == null ? "" : "Mañana: " + what;
+        if (t.on(today.plusDays(1)).mark() > 0) return "Mañana: " + t.on(today.plusDays(1)).title();
         return free.size() == 1 ? "Mañana libras" : free.size() > 3 ? "Libras hasta el " + free.get(free.size() - 1) : "Libras " + join(free);
     }
 
@@ -99,7 +100,7 @@ public class Widget extends AppWidgetProvider {
         v.setTextViewText(R.id.ruta, s == null || s.route.isEmpty() ? "" : "Ruta " + s.route);
         v.setTextViewText(R.id.hoy, "Hoy, " + NAME.format(today));
         v.setTextViewText(R.id.servicio, t.days.isEmpty() ? "Sin cuadrante" : s == null ? "Sin datos" : s.title());
-        v.setTextColor(R.id.servicio, s != null && s.free ? RingView.COLORS[Engine.REST] : 0xFFFFFFFF);
+        v.setTextColor(R.id.servicio, s != null && s.free ? Marca.ink(s.mark()) : 0xFFFFFFFF);
         v.setTextViewText(R.id.hora, s == null ? "" : hour(t, s));
         String next = t.days.isEmpty() ? FamiliaActivity.on(c) ? "Abre el archivo que te manden" : "Toca para leer la foto" : after(t, today, s != null && s.free);
         boolean more = !next.isEmpty() && (room >= row + 5 || t.days.isEmpty()), head = true;
@@ -139,12 +140,12 @@ public class Widget extends AppWidgetProvider {
     private static void day(RemoteViews w, int i, Turnos t, Dias dias, LocalDate d, LocalDate today, boolean what, boolean plate) {
         Turnos.Shift x = t.on(d);
         boolean free = x != null && x.free, sure = x != null && !x.expected, now = d.equals(today);
-        int green = RingView.COLORS[Engine.REST], amber = RingView.COLORS[Engine.WORK];
-        w.setInt(CELL[i], "setBackgroundResource", free ? now ? R.drawable.dia_libre_hoy : sure ? R.drawable.dia_libre : R.drawable.dia_prev_libre
+        int green = free ? Marca.ink(x.mark()) : 0, amber = RingView.COLORS[Engine.WORK];
+        w.setInt(CELL[i], "setBackgroundResource", free ? sure || now ? Marca.cell(x.mark(), now) : R.drawable.dia_prev_libre
                 : now ? R.drawable.dia_hoy : sure ? R.drawable.dia : R.drawable.dia_prev);
         w.setTextViewText(NUM[i], d.getDayOfMonth() == 1 ? FIRST.format(d).replace(".", "") : "" + d.getDayOfMonth());
         w.setTextColor(NUM[i], free ? green : sure ? 0xFFFFFFFF : RingView.DIM);
-        String s = x == null ? "" : free ? "Libre" : x.service.isEmpty() ? "R" + x.route : Dias.brief(x.service);
+        String s = x == null ? "" : x.brief();
         w.setTextViewText(WHAT[i], s);
         w.setTextColor(WHAT[i], free ? green : x == null || x.service.isEmpty() ? RingView.DIM : CuadranteActivity.tint(t, x.service));
         w.setViewVisibility(WHAT[i], what && !s.isEmpty() ? View.VISIBLE : View.GONE);
