@@ -3,9 +3,6 @@ package es.tacografo.descansos;
 import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
-import android.app.DatePickerDialog;
-import android.app.TimePickerDialog;
-import android.content.res.ColorStateList;
 import android.graphics.Typeface;
 import android.hardware.usb.UsbDevice;
 import android.graphics.drawable.GradientDrawable;
@@ -19,7 +16,6 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
-import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 import java.time.Instant;
@@ -43,7 +39,7 @@ public class MainActivity extends Activity {
     private View stopRing, trialLink, muted, noVolume;
     private LinearLayout crew, quiet;
     private TextView crewText;
-    private Switch crewSwitch, quietSwitch;
+    private Estilo.Palanca crewSwitch, quietSwitch;
     private LinearLayout trialBox, weekly, welcome, main, cards, info, history, exit, week, more, bar;
     private final ScrollView[] tabs = new ScrollView[4];
     private int tab = Nav.TODAY;
@@ -76,31 +72,32 @@ public class MainActivity extends Activity {
 
     private TextView text(String s, float size, int color, boolean bold) {
         TextView t = new TextView(this);
-        t.setText(s); t.setTextSize(size); t.setTextColor(color);
-        if (bold) t.setTypeface(Typeface.DEFAULT_BOLD);
+        t.setText(s); t.setTextSize(Estilo.s(size)); t.setTextColor(Estilo.c(color));
+        if (bold) Estilo.bold(t);
         return t;
     }
 
     private GradientDrawable box(int color) {
         GradientDrawable g = new GradientDrawable();
-        g.setColor(color); g.setCornerRadius(dp(16));
+        g.setColor(Estilo.c(color)); g.setCornerRadius(dp(Estilo.r(16)));
         return g;
     }
 
     /** Una tarjeta con el color de lo que se esta haciendo, que se apaga hacia la esquina de abajo. */
     private GradientDrawable shade(int color) {
-        GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{color, 0xFF171C22});
-        if (Build.VERSION.SDK_INT >= 29) g.setColors(new int[]{color, 0xFF171C22, 0xFF171C22}, new float[]{0, .8f, 1});
-        g.setCornerRadius(dp(16));
+        GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{Estilo.cards == 1 ? Estilo.c(0xFF171C22) : color, Estilo.c(0xFF171C22)});
+        if (Build.VERSION.SDK_INT >= 29) g.setColors(new int[]{Estilo.cards == 1 ? Estilo.c(0xFF171C22) : color, Estilo.c(0xFF171C22), Estilo.c(0xFF171C22)}, new float[]{0, .8f, 1});
+        g.setCornerRadius(dp(Estilo.r(16)));
         return g;
     }
 
     private int tone = 0xFF171C22;
 
-    private static final int CARD = 0xFF1E242B, LINK = RingView.COLORS[Engine.AVAIL], DARK = 0xFF101418;
+    private static final int CARD = 0xFF1E242B, LINK = Estilo.LINK, DARK = 0xFF101418;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        Estilo.load(this);
         if (FamiliaActivity.instead(this)) return;
         if (b == null && Alerts.token(this).equals(getIntent().getStringExtra("parar"))) Alerts.stop(this);
         LinearLayout page = column();
@@ -166,9 +163,9 @@ public class MainActivity extends Activity {
         exit.setOnClickListener(v -> chooseExit());
         main.addView(exit, gap(8));
         crewText = text("", 14, RingView.DIM, false);
-        crewSwitch = new Switch(this);
+        crewSwitch = new Estilo.Palanca(this, RingView.COLORS[Engine.REST]);
         crew = toggle("En equipo", crewText, crewSwitch, this::askCrew);
-        quietSwitch = new Switch(this);
+        quietSwitch = new Estilo.Palanca(this, RingView.COLORS[Engine.REST]);
         quiet = toggle("Descanso largo", text("Sin sonido hasta que cambies de actividad", 14, RingView.DIM, false), quietSwitch, () -> {
             Engine.Status s = Engine.compute(Store.load(this), Store.now(this), ZoneId.systemDefault());
             Store.setQuiet(this, quietSwitch.isChecked() ? -1 : s.actStart);
@@ -204,6 +201,7 @@ public class MainActivity extends Activity {
         item(g, "Servicios y horas de salida", "La hora, el furgón y el vehículo de siempre", LINK, () -> rota(true));
         item(g, "Copia de seguridad", "Guardarla o recuperarla", LINK, () -> Copias.show(this));
         g = group("App");
+        item(g, "Personalizar", "Colores, fondo, turnos y qué sale en Hoy", LINK, () -> startActivity(new android.content.Intent(this, PersonalizarActivity.class)));
         item(g, "Buscar actualización", "Tienes la versión 1." + Update.current(this), LINK, () -> {
             toast("Buscando…");
             Update.run(this, false, true, r -> updated(r, true));
@@ -236,7 +234,7 @@ public class MainActivity extends Activity {
         trialClock.setBackgroundColor(0xFFF2C14E);
         trialClock.setOnClickListener(v -> { go(Nav.TODAY); scroll.smoothScrollTo(0, 0); });
         LinearLayout root = column();
-        root.setBackgroundColor(0xFF0F1317);
+        root.setBackgroundColor(Estilo.c(0xFF0F1317));
         root.addView(trialClock, lp(-1, -2, 0));
         android.widget.FrameLayout body = new android.widget.FrameLayout(this);
         for (ScrollView v : tabs) if (v != null) body.addView(v, new android.widget.FrameLayout.LayoutParams(-1, -1));
@@ -265,7 +263,7 @@ public class MainActivity extends Activity {
 
     private ScrollView scroller(View v) {
         ScrollView s = new ScrollView(this);
-        s.setBackgroundColor(0xFF0F1317);
+        s.setBackgroundColor(Estilo.c(0xFF0F1317));
         s.addView(v);
         return s;
     }
@@ -301,7 +299,7 @@ public class MainActivity extends Activity {
         LinearLayout o = column(), l = new LinearLayout(this), t = column();
         if (to.getChildCount() > 0) {
             View line = new View(this);
-            line.setBackgroundColor(0xFF2A313A);
+            line.setBackgroundColor(Estilo.c(0xFF2A313A));
             o.addView(line, lp(-1, Math.max(1, dp(1)), 0));
         }
         l.setGravity(Gravity.CENTER_VERTICAL);
@@ -416,7 +414,7 @@ public class MainActivity extends Activity {
         refresh();
     }
 
-    private LinearLayout toggle(String title, TextView sub, Switch sw, Runnable r) {
+    private LinearLayout toggle(String title, TextView sub, Estilo.Palanca sw, Runnable r) {
         LinearLayout l = new LinearLayout(this);
         l.setGravity(Gravity.CENTER_VERTICAL);
         l.setPadding(dp(14), dp(8), dp(14), dp(8));
@@ -427,10 +425,6 @@ public class MainActivity extends Activity {
         t.addView(sub);
         l.addView(t, lp(0, -2, 1));
         sw.setClickable(false);
-        // Colores fijos: con el tema de Samsung, encendido no se veia.
-        int[][] st = {{android.R.attr.state_checked}, {}};
-        sw.setThumbTintList(new ColorStateList(st, new int[]{0xFFFFFFFF, RingView.DIM}));
-        sw.setTrackTintList(new ColorStateList(st, new int[]{RingView.COLORS[Engine.REST], 0xFF4A535E}));
         l.addView(sw);
         l.setOnClickListener(v -> r.run());
         return l;
@@ -492,7 +486,7 @@ public class MainActivity extends Activity {
 
     private void paint(LinearLayout b, int type, boolean on) {
         GradientDrawable g = box(CARD);
-        if (on) { g = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{RingView.LIGHT[type], RingView.DEEP[type]}); g.setCornerRadius(dp(16)); }
+        if (on) { g = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{RingView.LIGHT[type], RingView.DEEP[type]}); g.setCornerRadius(dp(Estilo.r(16))); }
         b.setBackground(g);
         b.setSelected(on);
         ((ImageView) b.getChildAt(0)).setColorFilter(on ? DARK : RingView.COLORS[type]);
@@ -626,7 +620,7 @@ public class MainActivity extends Activity {
         v.setGravity(Gravity.END);
         l.addView(v);
         if (open != null) {
-            if (!bad) v.setTextColor(LINK);
+            if (!bad) v.setTextColor(Estilo.c(LINK));
             v.append("  ›");
             l.setMinimumHeight(dp(48));
             l.setOnClickListener(x -> open.run());
@@ -667,6 +661,8 @@ public class MainActivity extends Activity {
         shown = key;
         tone = s.over ? 0xFF551616 : RingView.SHADE[s.act];
         ring.setBackground(shade(tone));
+        exit.setVisibility(Estilo.shows("salida") ? View.VISIBLE : View.GONE);
+        cards.setVisibility(Estilo.shows("cuentas") ? View.VISIBLE : View.GONE);
         exit.setBackground(shade(tone));
         van.setBackground(shade(tone));
         for (int i = 0; i < 4; i++) {
@@ -689,9 +685,9 @@ public class MainActivity extends Activity {
         pair.setVisibility(s.van ? View.VISIBLE : View.GONE);
         showCards(evs, s, now);
         showExit(evs, s, now);
-        crew.setVisibility(s.dayStart >= 0 ? View.VISIBLE : View.GONE);
+        crew.setVisibility(s.dayStart >= 0 && Estilo.shows("equipo") ? View.VISIBLE : View.GONE);
         crewSwitch.setChecked(s.crewNow);
-        quiet.setVisibility(s.act == Engine.REST ? View.VISIBLE : View.GONE);
+        quiet.setVisibility(s.act == Engine.REST && Estilo.shows("largo") ? View.VISIBLE : View.GONE);
         quietSwitch.setChecked(Store.quiet(this, s.actStart, Store.testing(this)));
         crewText.setText(s.crewDay ? "Descanso dentro de 30 h" : s.crewNow ? "Esta jornada no cumple como equipo"
                 : "Con otro conductor a bordo");
@@ -858,7 +854,7 @@ public class MainActivity extends Activity {
         exit.addView(top);
         if (at == 0) return;
         View line = new View(this);
-        line.setBackgroundColor(0xFF2A313A);
+        line.setBackgroundColor(Estilo.c(0xFF2A313A));
         LinearLayout.LayoutParams p = lp(-1, dp(1), 0);
         p.topMargin = dp(11);
         exit.addView(line, p);
@@ -946,10 +942,7 @@ public class MainActivity extends Activity {
             dayChip(chips, i == 0 ? "Hoy" : i == 1 ? "Mañana" : CHIP.format(x).replace(".", ""), x.equals(day), () -> { d.dismiss(); chooseExit(x); });
         }
         dayChip(chips, listed ? "Otro día" : CHIP.format(day).replace(".", ""), !listed, () -> {
-            DatePickerDialog q = new DatePickerDialog(this, (v, y, m, dd) -> { d.dismiss(); chooseExit(java.time.LocalDate.of(y, m + 1, dd)); },
-                    day.getYear(), day.getMonthValue() - 1, day.getDayOfMonth());
-            q.getDatePicker().setMinDate(System.currentTimeMillis() - 1000);
-            q.show();
+            Fecha.pick(this, "¿Qué día sales?", day, today, null, x -> { d.dismiss(); chooseExit(x); });
         });
         l.addView(chips, gap(12));
         Store.Exit next = Store.next(this, Engine.compute(Store.load(this), now, ZoneId.systemDefault()), now, Store.testing(this));
@@ -978,7 +971,7 @@ public class MainActivity extends Activity {
             TextView v = text("Guarda tus rutas una vez y aquí las eliges con un toque.", 15, RingView.DIM, false);
             l.addView(v, gap(14));
         }
-        l.addView(choice("Otra hora…", false, () -> new TimePickerDialog(this, (v, hh, mm) -> setExit(d, at(day, hh * 60 + mm), ""), 8, 0, true).show()), gap(8));
+        l.addView(choice("Otra hora…", false, () -> Hora.pick(this, "¿A qué hora sales?", moved ? out.getHour() * 60 + out.getMinute() : 8 * 60, false, m -> setExit(d, at(day, m), ""))), gap(8));
         if (!rota) l.addView(choice("Aún no lo sé", false, () -> { Store.setExit(this, 0, ""); d.dismiss(); refresh(); }), gap(8));
         TextView e = (TextView) link(routes.isEmpty() ? "+ Añadir una ruta" : "Editar mis rutas", LINK, () -> { d.dismiss(); if (Store.routes(this).isEmpty()) editRoute(-1); else editRoutes(); });
         e.setGravity(Gravity.CENTER);
@@ -1008,7 +1001,7 @@ public class MainActivity extends Activity {
         c.setPadding(dp(14), 0, dp(14), 0);
         c.setMinimumHeight(dp(54));
         GradientDrawable g = box(0xFF20262D);
-        if (on) g.setStroke(dp(2), LINK);
+        if (on) g.setStroke(dp(2), Estilo.c(LINK));
         c.setBackground(g);
         TextView t = text(s, 17, 0xFFFFFFFF, true);
         t.setPadding(dp(4), 0, dp(10), 0);
@@ -1048,10 +1041,10 @@ public class MainActivity extends Activity {
         TextView hour = text("Sale a las " + new Store.Route("", minute[0]).time() + "  ›", 18, LINK, true);
         hour.setGravity(Gravity.CENTER_VERTICAL);
         hour.setMinHeight(dp(56));
-        hour.setOnClickListener(v -> new TimePickerDialog(this, (tv, hh, mm) -> {
-            minute[0] = hh * 60 + mm;
+        hour.setOnClickListener(v -> Hora.pick(this, "¿A qué hora sale?", minute[0], false, m -> {
+            minute[0] = m;
             hour.setText("Sale a las " + new Store.Route("", minute[0]).time() + "  ›");
-        }, minute[0] / 60, minute[0] % 60, true).show());
+        }));
         c.addView(hour);
         Ventana b = new Ventana(this);
         b.field(name);
@@ -1177,7 +1170,7 @@ public class MainActivity extends Activity {
             g.setGravity(Gravity.END);
             GradientDrawable o = box(0);
             o.setCornerRadius(dp(8));
-            o.setStroke(dp(1), (furgon ? RingView.COLORS[Engine.WORK] : LINK) & 0xFFFFFF | 0x66000000);
+            o.setStroke(dp(1), (furgon ? RingView.COLORS[Engine.WORK] : Estilo.c(LINK)) & 0xFFFFFF | 0x66000000);
             g.setBackground(o);
             LinearLayout.LayoutParams gp = lp(-2, -2, 0);
             gp.setMarginEnd(dp(8));
@@ -1204,7 +1197,7 @@ public class MainActivity extends Activity {
         c.setOnClickListener(fold);
         if (!unfolded) return c;
         View rule = new View(this);
-        rule.setBackgroundColor(0xFF2A313A);
+        rule.setBackgroundColor(Estilo.c(0xFF2A313A));
         LinearLayout.LayoutParams rp = lp(-1, Math.max(1, dp(1)), 0);
         rp.setMargins(0, dp(12), 0, dp(2));
         c.addView(rule, rp);
@@ -1311,12 +1304,13 @@ public class MainActivity extends Activity {
 
     private void pick(long initial, LongConsumer done) {
         ZonedDateTime z = Instant.ofEpochMilli(initial).atZone(ZoneId.systemDefault());
-        new DatePickerDialog(this, (v, y, m, d) -> new TimePickerDialog(this, (tv, hh, mm) -> {
-            long t = ZonedDateTime.of(y, m + 1, d, hh, mm, 0, 0, ZoneId.systemDefault()).toInstant().toEpochMilli();
+        java.time.LocalDate today = Instant.ofEpochMilli(Store.now(this)).atZone(ZoneId.systemDefault()).toLocalDate();
+        Fecha.pick(this, "¿Qué día?", z.toLocalDate(), today.minusDays(35), today, day -> Hora.pick(this, "¿A qué hora?", z.getHour() * 60 + z.getMinute(), true, m -> {
+            long t = at(day, m);
             if (t > Store.now(this)) toast("Esa hora aún no ha llegado");
             else if (t < Store.now(this) - Store.KEEP) toast("Solo se guardan los últimos 35 días");
             else done.accept(t);
-        }, z.getHour(), z.getMinute(), true).show(), z.getYear(), z.getMonthValue() - 1, z.getDayOfMonth()).show();
+        }));
     }
 
     private void message(String title, String body) {
@@ -1429,6 +1423,7 @@ public class MainActivity extends Activity {
     private void toast(String s) { Toast.makeText(this, s, Toast.LENGTH_LONG).show(); }
 
     @Override public void onRequestPermissionsResult(int c, String[] p, int[] r) { Alerts.schedule(this); }
-    @Override protected void onResume() { super.onResume(); if (Copias.pending != null) { String s = Copias.pending; Copias.pending = null; Copias.offer(this, s); } Ask.open = true; Sync.pull(this); autoUpdate(); Alerts.back(this); Alerts.schedule(this); h.post(tick); }
+    private final int look = Estilo.turn;
+    @Override protected void onResume() { super.onResume(); if (look != Estilo.turn) { recreate(); return; } if (Copias.pending != null) { String s = Copias.pending; Copias.pending = null; Copias.offer(this, s); } Ask.open = true; Sync.pull(this); autoUpdate(); Alerts.back(this); Alerts.schedule(this); h.post(tick); }
     @Override protected void onPause() { Ask.open = false; h.removeCallbacks(tick); super.onPause(); }
 }

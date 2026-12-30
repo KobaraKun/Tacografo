@@ -25,7 +25,7 @@ import java.time.ZoneId;
 /** Prueba de conexion con el tacografo por Bluetooth. Solo lee y no toca las jornadas. */
 @SuppressLint("MissingPermission")
 public class TacoActivity extends Activity {
-    private static final int WHITE = 0xFFFFFFFF, DIM = RingView.DIM, LINK = RingView.COLORS[Engine.AVAIL], GREEN = RingView.COLORS[Engine.REST],
+    private static final int WHITE = 0xFFFFFFFF, DIM = RingView.DIM, LINK = Estilo.LINK, GREEN = RingView.COLORS[Engine.REST],
             AMBER = RingView.COLORS[Engine.WORK], DARK = 0xFF101418;
     private static final int NAME = 14;
 
@@ -44,14 +44,14 @@ public class TacoActivity extends Activity {
 
     private TextView text(String s, float size, int color, boolean bold) {
         TextView v = new TextView(this);
-        v.setText(s); v.setTextSize(size); v.setTextColor(color);
-        if (bold) v.setTypeface(Typeface.DEFAULT_BOLD);
+        v.setText(s); v.setTextSize(Estilo.s(size)); v.setTextColor(Estilo.c(color));
+        if (bold) Estilo.bold(v);
         return v;
     }
 
     private GradientDrawable box(int color, int radius) {
         GradientDrawable g = new GradientDrawable();
-        g.setColor(color); g.setCornerRadius(dp(radius));
+        g.setColor(Estilo.c(color)); g.setCornerRadius(dp(Estilo.r(radius)));
         return g;
     }
 
@@ -102,11 +102,12 @@ public class TacoActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        Estilo.load(this);
         page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(dp(16), dp(14), dp(16), dp(32));
         ScrollView s = new ScrollView(this);
-        s.setBackgroundColor(0xFF0F1317);
+        s.setBackgroundColor(Estilo.c(0xFF0F1317));
         s.addView(page);
         setContentView(s);
     }

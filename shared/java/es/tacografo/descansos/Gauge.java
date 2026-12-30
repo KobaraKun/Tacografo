@@ -13,12 +13,14 @@ final class Gauge {
     private static final int[] ZONES = {RingView.COLORS[Engine.WORK], RingView.ALERT, RingView.COLORS[Engine.REST]};
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path needle = new Path();
+    /** La letra: la pone el movil al abrirse. */
+    static Typeface plain = Typeface.DEFAULT, bold = Typeface.DEFAULT_BOLD;
     private Canvas g;
     private float k, dx;
 
     private void text(String t, float x, float base, float size, float max, int color, boolean bold) {
         p.setStyle(Paint.Style.FILL); p.setTextAlign(Paint.Align.CENTER); p.setColor(color);
-        p.setTypeface(bold ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT); p.setTextSize(size * k);
+        p.setTypeface(bold ? Gauge.bold : plain); p.setTextSize(size * k);
         float w = p.measureText(t);
         if (w > max * k) p.setTextSize(size * k * max * k / w);
         g.drawText(t, dx + x * k, base * k, p);
