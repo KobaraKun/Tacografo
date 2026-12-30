@@ -26,5 +26,42 @@ Horas
 Widget
   bien: widget puesto
   bien: widget con lo que toca
-  estirado: ['', '', '', '', '', '', '', '', '', '', '', '', '', 'Hoy, lunes', 'Ruta 1', '', '2ª Faro y Hotel Ribera', '06:00', 'Mañana: 1ª Faro y Molino, 06:00', '', 'L', 'M', 'X', 'J', 'V', 'S', 'D', '', '', '', '11', '2ª Faro', 'Furgón', '', '12', '1ª Faro', 'JKL', '', '13', '2ª Faro', 'Furgón', '', '14', 'Libre', '', '15', 'Libre', '', '16', '2ª Faro', 'Furgón', '', '17', 'F. Comp.', '', '', '18', 'R2', '', '19', 'Libre', '', '20', 'Libre', '', '21', 'R2', '', '22', 'R2', '', '23', 'R2', '', '24', 'Libre', '', '', '25', 'R3', '', '26', 'R3', '', '27', 'R3', '', '28', 'R3', '', '29', 'R3', '', '30', 'R3', '', '31', 'Libre', '', '', '1 feb', 'R4', '', '2', 'R4', '', '3', 'R4', '', '4', 'R4', '', '5', 'R4', '', '6', 'Libre', '', '7', 'Libre', '', '', '8', 'R1', '', '9', 'R1', '', '10', 'R1', '', '11', 'Libre', '', '12', 'Libre', '', '13', 'R1', '', '14', 'R1', '', '', '15', 'R2', '', '16', 'Libre', '', '17', 'Libre', '', '18', 'R2', '', '19', 'R2', '', '20', 'R2', '', '21', 'Libre', '', '', '', '', 'Phone', 'Messages', 'Chrome', 'Descansos', '', '', '', '', '', '']
-FALLO en widget, mañana: 
+  estirado: 10 libres
+  bien: widget, mañana
+Proxima salida
+  bien: pregunta al empezar
+  bien: la de mañana, sola
+  bien: día de furgón
+  bien: sin conducción
+  bien: cambia a camión
+  bien: vuelve conducción
+  bien: y vuelve a furgón
+  bien: jornada con sus letras
+  bien: no pregunta dos veces
+  bien: la tarjeta ya lo sabe
+  bien: salta los libres
+  bien: semanal completo
+  bien: matrícula
+  bien: sale el de siempre al preguntar
+  bien: sale la noche anterior
+  bien: widget, esta noche
+  bien: pregunta otro día
+  bien: sin cuadrante
+  bien: widget en día libre
+Mis vehiculos
+  bien: la lista
+  bien: matrícula cambiada
+  bien: añadido
+  bien: quitado
+Volcar turnos de otra app
+  bien: dice lo que hay
+  bien: mes de antes
+  bien: lo que viene no cambia
+Empezar sin abrir la app
+  bien: descansando, sin el vehículo
+  bien: descansando no pregunta
+  bien: aviso para elegir
+  bien: elegido
+  bien: se quita el aviso
+  bien: sin cierres
+REPASO CORRECTO: 54 comprobaciones
