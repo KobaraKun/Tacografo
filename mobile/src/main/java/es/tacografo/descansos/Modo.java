@@ -14,7 +14,7 @@ import java.time.ZoneId;
  *  si, y se ponen en marcha con una notificacion que lleve esas palabras: no usarlas en ningun otro aviso. */
 public class Modo extends BroadcastReceiver {
     static final String FREE = "Día libre", WORK = "Toca trabajar";
-    private static final String CH = "modo";
+    private static final String CH = "modo2";
     private static final int ID = 9;
 
     @Override public void onReceive(Context c, Intent i) { check(c); }
@@ -53,7 +53,10 @@ public class Modo extends BroadcastReceiver {
     /** Se quita la anterior para que cada una cuente como nueva. */
     static void tell(Context c, boolean work) {
         NotificationManager nm = Alerts.manager(c);
-        nm.createNotificationChannel(new NotificationChannel(CH, "Cambio de esfera, sin sonido", NotificationManager.IMPORTANCE_LOW));
+        nm.deleteNotificationChannel("modo");
+        NotificationChannel h = new NotificationChannel(CH, "Cambio de esfera, sin sonido", NotificationManager.IMPORTANCE_LOW);
+        h.setShowBadge(false);
+        nm.createNotificationChannel(h);
         nm.cancel(ID); nm.cancel(ID + 1);
         nm.notify(ID + (work ? 1 : 0), Alerts.base(c, CH).setContentTitle(work ? WORK : FREE).setContentText("Para la rutina que cambia la esfera")
                 .setAutoCancel(true).setTimeoutAfter(Engine.H).build());
