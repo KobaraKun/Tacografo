@@ -48,6 +48,7 @@ public class HoyActivity extends Activity {
     private View four, pair;
     private LinearLayout van;
     private TextView vanTitle, vanText, vanSub, vanGo;
+    private LinearLayout vanOld;
     private Dias dias;
     private java.time.LocalDate work;
     private long asked = -1;
@@ -557,6 +558,7 @@ public class HoyActivity extends Activity {
         t.addView(vanText = text("", 14, RingView.DIM, false));
         t.addView(vanTitle = text("", 17, 0xFFFFFFFF, true));
         t.addView(vanSub = text("Lo que conduzcas cuenta como otros trabajos.", 14, RingView.DIM, false));
+        t.addView(vanOld = column());
         l.addView(t, lp(0, -2, 1));
         l.addView(vanGo = text("", 15, LINK, true));
         l.setOnClickListener(v -> { if (work != null) vehicle(work); });
@@ -568,7 +570,28 @@ public class HoyActivity extends Activity {
         Turnos.Shift s = t.on(day);
         Turnos.Hours q = s == null || s.free ? null : t.services.get(s.service);
         Picker.show(this, "¿Qué llevas hoy?", Agenda.dias(this, t).of(day, t), q == null ? "" : q.plate, s == null ? "" : s.service, false,
-                (plate, van) -> { Agenda.choose(this, day, plate, van); shown = ""; refresh(); });
+                (plate, van) -> {
+                    Runnable done = () -> { shown = ""; refresh(); };
+                    String was = Agenda.dias(this, Agenda.load(this)).known(day);
+                    long now = System.currentTimeMillis();
+                    if (Dias.letters(was).isEmpty() || Dias.letters(plate).isEmpty() || Dias.same(was, plate) || !Coche.open(Engine.compute(Store.real(this), now, ZoneId.systemDefault()))) { Agenda.choose(this, day, plate, van); done.run(); return; }
+                    new Ventana(this).setTitle("¿Has cambiado de vehículo?\nTenías apuntado " + Dias.letters(was) + ". Si has cambiado, se quedan los dos con sus horas.")
+                            .setPositiveButton("Sí, ahora llevo " + Dias.letters(plate), (d, w) -> { Agenda.change(this, day, plate, van, now); done.run(); })
+                            .setNegativeButton("No, corregirlo", (d, w) -> { Agenda.choose(this, day, plate, van); done.run(); }).show();
+                });
+    }
+
+    private boolean asking;
+    /** Lo que pregunto el aviso del Bluetooth, si sigue sin contestar. Conduciendo no sale nada. */
+    private void changed(Engine.Status s) {
+        if (asking || Store.testing(this) || !hasWindowFocus() || Ring.on || s.act == Engine.DRIVE) return;
+        String p = Coche.pending(this);
+        if (p.isEmpty()) return;
+        asking = true;
+        AlertDialog q = new Ventana(this).setTitle("¿Has cambiado a " + Dias.letters(p) + "?\nEl móvil está conectado a ese vehículo.")
+                .setPositiveButton("Sí, he cambiado", (d, w) -> { Coche.reply(this, true); shown = ""; refresh(); })
+                .setNegativeButton("No", (d, w) -> Coche.reply(this, false)).show();
+        q.setOnDismissListener(d -> asking = false);
     }
 
     /** Al empezar la jornada, una sola vez. Si ya va conduciendo, espera a que pare. */
@@ -598,6 +621,22 @@ public class HoyActivity extends Activity {
         vanTitle.setText(named || sure ? b : "¿Qué llevas hoy?");
         vanGo.setText(named || sure ? "Cambiar" : "Elegir");
         vanSub.setVisibility(how == 1 ? View.VISIBLE : View.GONE);
+        vanOld.removeAllViews();
+        if (dias.uses(work).size() < 2) return;
+        int[] at = Agenda.shift(this, rota, work);
+        java.util.List<Dias.Use> all = dias.spans(work, at[0], at[1]);
+        String since = all.get(all.size() - 1).hours();
+        if (!since.isEmpty()) vanText.setText("Hoy llevas, " + since);
+        for (int i = all.size() - 2; i >= 0; i--) {
+            Dias.Use u = all.get(i);
+            View line = new View(this);
+            line.setBackgroundColor(0x22FFFFFF);
+            LinearLayout.LayoutParams p = lp(-1, dp(1), 0);
+            p.setMargins(0, dp(9), 0, dp(8));
+            vanOld.addView(line, p);
+            vanOld.addView(text("Antes" + (u.hours().isEmpty() ? "" : ", " + u.hours()), 14, RingView.DIM, false));
+            vanOld.addView(text(Picker.name(u.plate) + " · " + (dias.van(u.plate) ? "Furgón" : "Camión"), 16, 0xFFC9D1DA, true));
+        }
     }
 
     private void card(boolean left, String title, String value, String sub, float f, int color, boolean bad) {
@@ -663,6 +702,7 @@ public class HoyActivity extends Activity {
         ring.set(s, now);
         // Lo demas solo cambia con el minuto o al tocar algo.
         ask(s, now);
+        changed(s);
         android.content.SharedPreferences q = Store.prefs(this);
         String key = now / Engine.MIN + "/" + s.elapsed / Engine.MIN + "/" + Store.stamp(this);
         for (String x : new String[]{"dias", "vehiculos", "turnos", "servicios", "camiones"}) key += "/" + q.getString(x, "").hashCode();
@@ -1190,10 +1230,12 @@ public class HoyActivity extends Activity {
         if (Store.testing(this)) return "";
         java.util.Set<String> l = new java.util.LinkedHashSet<>();
         for (Card.Vehicle v : trucks) if (v.first < b.to && v.last > b.from) l.add(Dias.letters(Dias.plate(v.plate)));
-        if (!l.isEmpty()) return String.join("\n", l);
         java.time.LocalDateTime at = Agenda.local(b.from);
-        String known = Dias.letters(dias.known(rota.day(at)));
-        if (!known.isEmpty()) return known;
+        // El furgon no sale en la tarjeta.
+        boolean card = !l.isEmpty();
+        for (Dias.Use u : dias.uses(rota.day(at))) if (!card || dias.van(u.plate)) l.add(Dias.letters(u.plate));
+        l.remove("");
+        if (!l.isEmpty()) return String.join("\n", l);
         Turnos.Shift s = b.total[Engine.DRIVE] > 0 ? null : rota.at(at);
         return s != null && rota.van(s) ? "Furgón" : "";
     }
@@ -1218,6 +1260,12 @@ public class HoyActivity extends Activity {
         if (!tag.isEmpty()) {
             boolean furgon = tag.equals("Furgón") || dias.van(tag);
             TextView g = text(tag, 14, furgon ? RingView.COLORS[Engine.WORK] : LINK, true);
+            if (tag.contains("\n")) {
+                android.text.SpannableString two = new android.text.SpannableString(tag);
+                int from = 0;
+                for (String one : tag.split("\n")) { if (dias.van(one)) two.setSpan(new android.text.style.ForegroundColorSpan(RingView.COLORS[Engine.WORK]), from, from + one.length(), 0); from += one.length() + 1; }
+                g.setText(two);
+            }
             g.setPadding(dp(9), dp(4), dp(9), dp(4));
             g.setGravity(Gravity.END);
             GradientDrawable o = box(0);
@@ -1230,6 +1278,9 @@ public class HoyActivity extends Activity {
         }
         head.addView(arrow, lp(dp(24), dp(24), 0));
         c.addView(head);
+        java.time.LocalDate on = rota.day(Agenda.local(b.from));
+        if (tag.contains("\n")) for (Dias.Use u : dias.spans(on, Dias.minutes(on, Agenda.local(b.from)), b.open ? Dias.NO : Dias.minutes(on, Agenda.local(b.to))))
+            if (!u.hours().isEmpty()) c.addView(text(Dias.letters(u.plate) + "  " + u.hours(), 15, dias.van(u.plate) ? RingView.COLORS[Engine.WORK] : LINK, true));
         LinearLayout sums = new LinearLayout(this);
         sums.setGravity(Gravity.CENTER_VERTICAL);
         sums.setPadding(0, dp(8), 0, 0);

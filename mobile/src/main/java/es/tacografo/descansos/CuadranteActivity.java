@@ -649,7 +649,9 @@ public class CuadranteActivity extends Activity {
         c.setBackground(g);
         c.addView(small(d.getDayOfMonth() + (x != null && !x.note.isEmpty() ? " •" : ""), 15, !feast.isEmpty() ? Calendario.RED : free ? Marca.ink(s.mark()) : sure ? WHITE : DIM, true));
         if (s != null) c.addView(small(s.brief(), 11, free ? Marca.ink(s.mark()) : ink(t, s), true));
-        if (!l.isEmpty()) c.addView(small(l, 12, dias.van(plate) ? AMBER : d.isAfter(today) && dias.known(d).isEmpty() ? MAYBE : 0xFFC9D1DA, false));
+        List<String> two = dias.marks(d);
+        if (two.size() > 1) for (String x2 : two.subList(0, Math.min(3, two.size()))) c.addView(small(x2, 12, dias.van(x2) ? AMBER : 0xFFC9D1DA, false));
+        else if (!l.isEmpty()) c.addView(small(l, 12, dias.van(plate) ? AMBER : d.isAfter(today) && dias.known(d).isEmpty() ? MAYBE : 0xFFC9D1DA, false));
         else if (s != null && t.van(s)) c.addView(small("Furgón", 11, AMBER, false));
         if (x != null && x.extra > 0) c.addView(small("+" + x.extra / 60 + (x.extra % 60 > 0 ? ":" + String.format(Locale.ROOT, "%02d", x.extra % 60) : " h"), 12, GREEN, true));
         for (int i = 1; i < c.getChildCount(); i++) {
@@ -657,7 +659,7 @@ public class CuadranteActivity extends Activity {
             float w = v.getPaint().measureText(v.getText().toString());
             if (w > wide) v.setTextSize(TypedValue.COMPLEX_UNIT_PX, v.getTextSize() * wide / w * .98f);
         }
-        c.setContentDescription(LONG.format(d) + (feast.isEmpty() ? "" : ", " + feast) + ": " + (s == null ? "sin datos" : s.title()) + (l.isEmpty() ? "" : ", " + l) + (x != null && x.extra > 0 ? ", " + extra(x.extra) + " extra" : ""));
+        c.setContentDescription(LONG.format(d) + (feast.isEmpty() ? "" : ", " + feast) + ": " + (s == null ? "sin datos" : s.title()) + (two.size() > 1 ? ", " + String.join(" y ", two) : l.isEmpty() ? "" : ", " + l) + (x != null && x.extra > 0 ? ", " + extra(x.extra) + " extra" : ""));
         c.setOnClickListener(v -> sheet(d));
         return c;
     }
@@ -679,8 +681,6 @@ public class CuadranteActivity extends Activity {
         Turnos.Shift now = t.on(d);
         Dias.Day old = dias.days.getOrDefault(d, new Dias.Day());
         int m = now == null ? -1 : t.minute(now);
-        String[] plate = {dias.of(d, t), null};
-        boolean[] van = {now != null && t.van(now)};
         int[] extra = {old.extra};
         LinearLayout l = new LinearLayout(this);
         l.setOrientation(LinearLayout.VERTICAL);
@@ -694,22 +694,10 @@ public class CuadranteActivity extends Activity {
         if (!feast.isEmpty()) l.addView(text(feast.startsWith("Festivo") ? feast : "Festivo: " + feast, 15, Calendario.RED, true));
         l.addView(text(now == null ? "Sin datos" : now.title() + (now.free ? "" : m < 0 ? " · sin hora" : " · " + hm(m) + (t.before(now) ? " de la noche anterior" : "")) + (!now.expected ? "" : now.maybe.isEmpty() || now.free ? " · previsto" : ". Te tocó " + (now.of == 1 ? "la última vez" : now.seen + " de las últimas " + now.of + " veces") + " en la Ruta " + now.route + "."), 15, DIM, false));
 
-        TextView what = text("", 18, WHITE, true);
-        Runnable paint = () -> {
-            String s = Dias.letters(plate[0]);
-            android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder(s.isEmpty() ? "" : Picker.name(plate[0]));
-            if (s.isEmpty()) b.append(van[0] ? "Furgón" : plate[0].equals(Dias.NONE) ? "Camión" : "Elegir"); else if (van[0]) b.append(" · Furgón");
-            what.setText(b);
-        };
-        paint.run();
-        LinearLayout r = field("Vehículo", what);
-        r.addView(text("›", 24, LINK, true));
-        r.setPadding(dp(14), dp(9), dp(16), dp(9));
-        Turnos.Hours h = now == null || now.free ? null : t.services.get(now.service);
-        r.setOnClickListener(v -> Picker.show(this, "¿Qué llevas ese día?", plate[0], h == null ? "" : h.plate, now == null ? "" : now.service, false,
-                (p, f) -> { plate[0] = plate[1] = p; van[0] = f; paint.run(); }));
-        l.addView(r, gap(14));
+        Llevados cars = new Llevados(d, now);
+        l.addView(cars.box, gap(5));
 
+        LinearLayout r;
         TextView hours = text(extra(extra[0]), 18, WHITE, true);
         r = field("Horas extra", hours);
         for (int by : new int[]{-30, 30}) {
@@ -734,7 +722,7 @@ public class CuadranteActivity extends Activity {
         l.addView(field("Nota", note), gap(9));
 
         l.addView(button("Guardar", true, () -> {
-            if (plate[1] != null) Agenda.choose(this, d, plate[1], van[0]);
+            cars.save();
             Dias x = Agenda.dias(this, Agenda.load(this));
             x.day(d).extra = extra[0];
             x.day(d).note = Dias.clean(note.getText().toString());
@@ -750,6 +738,115 @@ public class CuadranteActivity extends Activity {
         // Los campos de un dialogo no sacan el teclado si no se le dice.
         q.getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | android.view.WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM);
         q.getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN | android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+    }
+
+    /** Los vehiculos de un dia, cada uno con su hora de empezar y de acabar. Nada se guarda hasta «Guardar». */
+    private final class Llevados {
+        final LinearLayout box = new LinearLayout(CuadranteActivity.this);
+        private final LocalDate d;
+        private final Turnos.Shift now;
+        private final List<Dias.Use> all;
+        private final List<Boolean> vans = new ArrayList<>();
+        private final int[] shift;
+        private boolean touched;
+
+        Llevados(LocalDate d, Turnos.Shift now) {
+            this.d = d; this.now = now;
+            all = dias.uses(d);
+            if (all.isEmpty()) all.add(new Dias.Use(dias.of(d, t), Dias.NO, Dias.NO));
+            for (Dias.Use u : all) vans.add(dias.van(u.plate));
+            int last = all.size() - 1;
+            if (Dias.letters(all.get(last).plate).isEmpty()) vans.set(last, now != null && t.van(now));
+            shift = Agenda.shift(CuadranteActivity.this, t, d);
+            box.setOrientation(LinearLayout.VERTICAL);
+            paint();
+        }
+
+        private int from(int i) { return all.get(i).from != Dias.NO ? all.get(i).from : i == 0 ? shift[0] : all.get(i - 1).to; }
+        private int to(int i) { return all.get(i).to != Dias.NO ? all.get(i).to : i < all.size() - 1 ? all.get(i + 1).from : shift[1]; }
+
+        private void paint() {
+            box.removeAllViews();
+            boolean many = all.size() > 1;
+            for (int i = 0; i < all.size(); i++) {
+                int n = i;
+                Dias.Use u = all.get(i);
+                String s = Dias.letters(u.plate);
+                android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder(s.isEmpty() ? "" : Picker.name(u.plate));
+                if (s.isEmpty()) b.append(vans.get(i) ? "Furgón" : u.plate.equals(Dias.NONE) ? "Camión" : "Elegir"); else if (vans.get(i)) b.append(" · Furgón");
+                LinearLayout r = field(many ? "Vehículo " + (i + 1) : "Vehículo", text("", 18, WHITE, true));
+                LinearLayout q = (LinearLayout) r.getChildAt(0);
+                ((TextView) q.getChildAt(1)).setText(b);
+                String at = new Dias.Use("", from(i), to(i)).hours();
+                if (many) q.addView(text(at.isEmpty() ? "Sin hora" : at, 16, LINK, true));
+                r.addView(text("›", 24, LINK, true));
+                r.setPadding(dp(14), dp(9), dp(16), dp(9));
+                r.setOnClickListener(v -> { if (many) options(n); else pick(n); });
+                box.addView(r, gap(9));
+            }
+            if (!Dias.letters(all.get(all.size() - 1).plate).isEmpty()) {
+                TextView more = link("+ Añadir otro vehículo", () -> pick(all.size()));
+                more.setGravity(Gravity.CENTER);
+                box.addView(more, gap(2));
+            }
+        }
+
+        private void pick(int i) {
+            Turnos.Hours h = now == null || now.free ? null : t.services.get(now.service);
+            Picker.show(CuadranteActivity.this, i > 0 ? "¿Cuál más llevaste?" : "¿Qué llevas ese día?", i < all.size() ? all.get(i).plate : "", h == null ? "" : h.plate, now == null ? "" : now.service, false, (p, f) -> {
+                if (i < all.size()) { all.set(i, new Dias.Use(p, all.get(i).from, all.get(i).to)); vans.set(i, f); touched = true; paint(); return; }
+                hour("¿A qué hora cogiste " + Dias.letters(p) + "?", from(i - 1) == Dias.NO ? 12 * 60 : from(i - 1) + 60, m -> {
+                    if (all.get(i - 1).to != Dias.NO && all.get(i - 1).to > m) all.get(i - 1).to = Dias.NO;
+                    all.add(new Dias.Use(p, m, Dias.NO)); vans.add(f); sort();
+                });
+            });
+        }
+
+        private void options(int i) {
+            String s = Dias.letters(all.get(i).plate);
+            new Ventana(CuadranteActivity.this).setTitle(s.isEmpty() ? "Vehículo " + (i + 1) : s).setItems(new String[]{"Hora de empezar", "Hora de acabar", "Cambiar el vehículo", "Quitarlo"}, (x, k) -> {
+                if (k == 0) hour("¿A qué hora empezaste con " + s + "?", from(i), m -> {
+                    // El de antes acababa justo ahi: se mueve con el.
+                    if (i > 0 && all.get(i - 1).to != Dias.NO && (all.get(i - 1).to == from(i) || all.get(i - 1).to > m)) all.get(i - 1).to = m;
+                    all.get(i).from = m; sort();
+                });
+                else if (k == 1) hour("¿A qué hora acabaste con " + s + "?", to(i), m -> {
+                    if (i < all.size() - 1 && (all.get(i + 1).from == to(i) || all.get(i + 1).from < m)) all.get(i + 1).from = m;
+                    all.get(i).to = m; sort();
+                });
+                else if (k == 2) pick(i);
+                else { all.remove(i); vans.remove(i); touched = true; paint(); }
+            }).setNegativeButton("Cerrar", null).show();
+        }
+
+        private void hour(String title, int at, java.util.function.IntConsumer done) {
+            Hora.pick(CuadranteActivity.this, title, Math.floorMod(at == Dias.NO ? 12 * 60 : at, 1440), true, m -> done.accept(place(m)));
+        }
+
+        /** Las 02:00 de un turno que empieza a las 18:00 son ya del dia siguiente. */
+        private int place(int m) {
+            if (shift[0] == Dias.NO) return m;
+            int from = shift[0] - 180;
+            return from + Math.floorMod(m - from, 1440);
+        }
+
+        private void sort() {
+            touched = true;
+            for (int i = 1; i < all.size(); i++) for (int k = i; k > 0 && all.get(k).from != Dias.NO && all.get(k - 1).from != Dias.NO && all.get(k).from < all.get(k - 1).from; k--) {
+                java.util.Collections.swap(all, k, k - 1);
+                java.util.Collections.swap(vans, k, k - 1);
+            }
+            paint();
+        }
+
+        void save() {
+            if (!touched) return;
+            Turnos now = Agenda.load(CuadranteActivity.this);
+            Dias x = Agenda.dias(CuadranteActivity.this, now);
+            x.set(d, all);
+            Agenda.save(CuadranteActivity.this, x);
+            if (now.drive(d, vans.get(vans.size() - 1))) Agenda.save(CuadranteActivity.this, now);
+        }
     }
 
     /** Un dia suelto: cambiar el servicio, librar o salir a otra hora. */

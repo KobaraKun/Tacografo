@@ -172,7 +172,7 @@ public class Widget extends AppWidgetProvider {
         w.setViewVisibility(WHAT[i], what && !s.isEmpty() ? View.VISIBLE : View.GONE);
         String p = dias.of(d, t), l = Dias.letters(p);
         if (l.isEmpty() && x != null && t.van(x)) l = "Furgón";
-        w.setTextViewText(PLATE[i], l);
+        w.setTextViewText(PLATE[i], dias.marks(d).size() > 1 ? String.join(" ", dias.marks(d)) : l);
         w.setTextColor(PLATE[i], l.equals("Furgón") || dias.van(p) ? amber : d.isAfter(today) && dias.known(d).isEmpty() ? CuadranteActivity.MAYBE : 0xFFC9D1DA);
         w.setViewVisibility(PLATE[i], plate && !l.isEmpty() ? View.VISIBLE : View.GONE);
     }

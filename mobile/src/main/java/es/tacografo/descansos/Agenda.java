@@ -89,9 +89,29 @@ final class Agenda {
     static void choose(Context c, LocalDate day, String plate, boolean van) {
         Turnos t = load(c);
         Dias d = dias(c, t);
-        d.day(day).plate = plate;
+        d.fix(day, plate);
         save(c, d);
         if (t.drive(day, van)) save(c, t);
+    }
+
+    /** Coge otro vehiculo a mitad de jornada: el de antes se queda con sus horas. */
+    static void change(Context c, LocalDate day, String plate, boolean van, long at) {
+        Turnos t = load(c);
+        Dias d = dias(c, t);
+        d.change(day, plate, Dias.minutes(day, local(at)));
+        save(c, d);
+        if (t.drive(day, van)) save(c, t);
+    }
+
+    /** Inicio y fin de la jornada de ese dia, en minutos; Dias.NO lo que no se sabe. */
+    static int[] shift(Context c, Turnos t, LocalDate day) {
+        long now = System.currentTimeMillis();
+        java.util.List<Engine.Ev> l = Store.real(c);
+        for (Engine.Block b : Engine.blocks(l, Engine.compute(l, now, ZoneId.systemDefault()), now))
+            if (b.gap == null && t.day(local(b.from)).equals(day)) return new int[]{Dias.minutes(day, local(b.from)), b.open ? Dias.NO : Dias.minutes(day, local(b.to))};
+        Turnos.Shift s = t.on(day);
+        LocalDateTime at = s == null || s.free ? null : t.start(s);
+        return new int[]{at == null ? Dias.NO : Dias.minutes(day, at), Dias.NO};
     }
 
     static java.time.LocalDateTime local(long ms) { return java.time.Instant.ofEpochMilli(ms).atZone(ZoneId.systemDefault()).toLocalDateTime(); }

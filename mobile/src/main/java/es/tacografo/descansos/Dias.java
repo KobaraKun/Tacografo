@@ -18,9 +18,25 @@ final class Dias {
     private static final int TRUCK = 0, VAN = 1, HIDDEN = 2;
 
     static final class Day {
-        String plate = "", note = ""; int extra;
+        /** plate, from y to: el ultimo de ese dia; before: los de antes, en orden. */
+        String plate = "", note = ""; int extra, from = NO, to = NO;
+        final List<Use> before = new ArrayList<>();
         boolean blank() { return plate.isEmpty() && note.isEmpty() && extra == 0; }
     }
+
+    /** Hora sin apuntar. */
+    static final int NO = -9999;
+
+    /** Un vehiculo en un dia. Las horas, en minutos desde las 0:00 de ese dia: de madrugada pasan de 1440 y la noche anterior son negativas. */
+    static final class Use {
+        final String plate; int from, to;
+        Use(String plate, int from, int to) { this.plate = plate; this.from = from; this.to = to; }
+        Use copy() { return new Use(plate, from, to); }
+        /** «08:00 a 12:00»; vacio si no se sabe nada. */
+        String hours() { return from == NO ? to == NO ? "" : "hasta las " + clock(to) : to == NO ? "desde las " + clock(from) : clock(from) + " a " + clock(to); }
+    }
+    static String clock(int m) { m = Math.floorMod(m, 1440); return String.format(Locale.ROOT, "%02d:%02d", m / 60, m % 60); }
+    static int minutes(LocalDate d, LocalDateTime t) { return (int) java.time.Duration.between(d.atStartOfDay(), t).toMinutes(); }
 
     static final class Vehicle {
         final String plate; final boolean van; int uses; LocalDate last;
@@ -32,6 +48,8 @@ final class Dias {
     private final Map<String, Integer> own = new LinkedHashMap<>();
     /** Matricula que apunto la tarjeta cada dia. */
     private final TreeMap<LocalDate, String> card = new TreeMap<>();
+    /** Y todas las de cada dia, con sus horas. */
+    private final TreeMap<LocalDate, List<Use>> cards = new TreeMap<>();
 
     static Dias parse(String days, String own, List<Card.Vehicle> used, Turnos t, ZoneId z) {
         Dias r = new Dias();
@@ -40,7 +58,7 @@ final class Dias {
             if (p.length < 4) continue;
             try {
                 Day d = new Day();
-                d.plate = p[1]; d.extra = Integer.parseInt(p[2]); d.note = p[3];
+                fill(d, p[1]); d.extra = Integer.parseInt(p[2]); d.note = p[3];
                 r.days.put(LocalDate.parse(p[0]), d);
             } catch (RuntimeException ignored) { }
         }
@@ -49,7 +67,104 @@ final class Dias {
             if (p.length == 2 && !p[0].isEmpty()) r.own.put(p[0], p[1].equals("1") ? VAN : p[1].equals("2") ? HIDDEN : TRUCK);
         }
         for (Card.Vehicle v : used) for (LocalDate d : dates(v, t, z)) r.card.put(d, plate(v.plate));
+        r.cards.putAll(uses(used, t, z));
         return r;
+    }
+
+    private static TreeMap<LocalDate, List<Use>> uses(List<Card.Vehicle> used, Turnos t, ZoneId z) {
+        TreeMap<LocalDate, List<Use>> r = new TreeMap<>();
+        List<Card.Vehicle> l = new ArrayList<>(used);
+        l.sort((a, b) -> Long.compare(a.first, b.first));
+        for (Card.Vehicle v : l) {
+            List<LocalDate> on = dates(v, t, z);
+            for (int i = 0; i < on.size(); i++) {
+                LocalDate d = on.get(i);
+                List<Use> u = r.computeIfAbsent(d, k -> new ArrayList<>());
+                int to = i == on.size() - 1 && v.last > v.first ? minutes(d, at(v.last, z)) : NO;
+                // Sacar la tarjeta y volver a meterla en el mismo no es cambiar de vehiculo.
+                if (!u.isEmpty() && same(u.get(u.size() - 1).plate, plate(v.plate))) u.get(u.size() - 1).to = to;
+                else u.add(new Use(plate(v.plate), i == 0 ? minutes(d, at(v.first, z)) : NO, to));
+            }
+        }
+        return r;
+    }
+
+    /** "1234 BCD@480@720,FGH@720@": uno solo y sin horas es la matricula y nada mas, como siempre. */
+    private static void fill(Day d, String s) {
+        List<Use> l = new ArrayList<>();
+        for (String x : s.split(",")) {
+            String[] p = x.split("@", -1);
+            if (!p[0].isEmpty()) l.add(new Use(p[0], p.length > 1 && !p[1].isEmpty() ? Integer.parseInt(p[1]) : NO, p.length > 2 && !p[2].isEmpty() ? Integer.parseInt(p[2]) : NO));
+        }
+        put(d, l);
+    }
+
+    private static String plates(Day d) {
+        StringBuilder b = new StringBuilder();
+        for (Use u : of(d)) b.append(b.length() > 0 ? "," : "").append(u.plate).append(u.from == NO && u.to == NO ? "" : "@" + (u.from == NO ? "" : u.from) + "@" + (u.to == NO ? "" : u.to));
+        return b.toString();
+    }
+
+    private static List<Use> of(Day d) {
+        List<Use> l = new ArrayList<>();
+        if (d.plate.isEmpty()) return l;
+        for (Use u : d.before) l.add(u.copy());
+        l.add(new Use(d.plate, d.from, d.to));
+        return l;
+    }
+
+    private static void put(Day d, List<Use> l) {
+        d.before.clear();
+        d.plate = ""; d.from = d.to = NO;
+        for (Use u : l) {
+            if (!d.plate.isEmpty() && same(d.plate, u.plate)) { d.to = u.to; continue; } // dos seguidos del mismo son uno
+            if (!d.plate.isEmpty()) d.before.add(new Use(d.plate, d.from, d.to));
+            d.plate = u.plate; d.from = u.from; d.to = u.to;
+        }
+    }
+
+    /** Los vehiculos de ese dia, en orden y con las horas que se sepan. */
+    List<Use> uses(LocalDate d) {
+        Day x = days.get(d);
+        if (x != null && !x.plate.isEmpty()) return of(x);
+        List<Use> l = new ArrayList<>();
+        for (Use u : cards.getOrDefault(d, new ArrayList<>())) l.add(u.copy());
+        return l;
+    }
+
+    /** Lo mismo con los huecos rellenos: el primero empieza con la jornada, cada uno acaba al coger el siguiente y el ultimo, con la jornada. */
+    List<Use> spans(LocalDate d, int start, int end) {
+        List<Use> l = uses(d);
+        for (int i = 0; i < l.size(); i++) {
+            Use u = l.get(i);
+            if (u.from == NO) u.from = i == 0 ? start : l.get(i - 1).to;
+            if (u.to == NO) u.to = i < l.size() - 1 ? l.get(i + 1).from : end;
+        }
+        return l;
+    }
+
+    void set(LocalDate d, List<Use> l) { put(day(d), l); }
+
+    /** Corrige el ultimo de ese dia; los de antes se quedan. */
+    void fix(LocalDate d, String plate) {
+        List<Use> l = uses(d);
+        Use last = l.isEmpty() ? new Use("", NO, NO) : l.remove(l.size() - 1);
+        l.add(new Use(plate, last.from, last.to));
+        set(d, l);
+    }
+
+    /** Cambia de vehiculo a esa hora, sin borrar el que llevaba. */
+    void change(LocalDate d, String plate, int from) {
+        List<Use> l = uses(d);
+        l.add(new Use(plate, l.isEmpty() ? NO : from, NO));
+        set(d, l);
+    }
+
+    /** Las letras de cada uno, sin repetir. */
+    List<String> marks(LocalDate d) {
+        List<String> l = new ArrayList<>();
+        for (Use u : uses(d)) if (!letters(u.plate).isEmpty() && !l.contains(letters(u.plate))) l.add(letters(u.plate));
+        return l;
     }
 
     /** Dias de trabajo que cubre un uso de la tarjeta: puede durar mas de una noche si no se saca. */
@@ -143,7 +258,11 @@ final class Dias {
         if (old.isEmpty()) for (Vehicle v : list(today)) if (same(v.plate, plate) && v.plate.length() > plate.length()) plate = v.plate;
         String was = old.isEmpty() ? plate : old;
         boolean driving = !known(today).isEmpty() && same(known(today), was);
-        for (Day d : days.values()) if (same(d.plate, was)) d.plate = plate;
+        for (Day d : days.values()) {
+            List<Use> l = new ArrayList<>();
+            for (Use u : of(d)) l.add(same(u.plate, was) ? new Use(plate, u.from, u.to) : u);
+            put(d, l);
+        }
         own.keySet().removeIf(k -> same(k, was));
         add(plate, van);
         for (Map.Entry<String, Turnos.Hours> e : t.services.entrySet()) {
@@ -179,7 +298,7 @@ final class Dias {
         }
         java.util.TreeSet<LocalDate> all = new java.util.TreeSet<>(days.keySet());
         all.addAll(card.keySet());
-        for (LocalDate d : all.headSet(today)) for (Vehicle v : l) if (same(v.plate, known(d))) {
+        for (LocalDate d : all.headSet(today)) for (Vehicle v : l) if (wore(d, v.plate)) {
             v.last = d;
             if (d.isAfter(today.minusDays(61))) v.uses++;
         }
@@ -187,12 +306,28 @@ final class Dias {
         return l;
     }
 
-    /** La tarjeta manda sobre lo elegido a mano ese dia: es lo que de verdad condujo, y con tacografo. true si cambia el cuadrante. */
+    private boolean wore(LocalDate d, String plate) { for (Use u : uses(d)) if (same(u.plate, plate)) return true; return false; }
+
+    /** El furgon no pasa por la tarjeta: si ese dia llevo tambien un camion, los dos se quedan. La tarjeta manda sobre lo elegido a mano ese dia: es lo que de verdad condujo, y con tacografo. true si cambia el cuadrante. */
     boolean read(List<Card.Vehicle> fresh, Turnos t, ZoneId z) {
         boolean changed = false;
-        for (Card.Vehicle v : fresh) for (LocalDate d : dates(v, t, z)) {
-            if (days.containsKey(d)) days.get(d).plate = "";
-            changed |= t.drive(d, van(plate(v.plate)));
+        TreeMap<LocalDate, List<Use>> now = uses(fresh, t, z);
+        for (LocalDate d : now.keySet()) {
+            List<Use> card = cards.getOrDefault(d, now.get(d)), vans = new ArrayList<>();
+            Day x = days.get(d);
+            if (x != null) {
+                if (!x.before.isEmpty()) for (Use u : of(x)) if (van(u.plate)) vans.add(u);
+                put(x, new ArrayList<>());
+            }
+            String last = card.get(card.size() - 1).plate;
+            if (!vans.isEmpty()) {
+                List<Use> l = new ArrayList<>(vans);
+                for (Use u : card) if (!van(u.plate)) l.add(u.copy());
+                l.sort((a, b) -> Integer.compare(a.from, b.from));
+                put(x, l);
+                last = x.plate;
+            }
+            changed |= t.drive(d, van(last));
         }
         return changed;
     }
@@ -201,6 +336,7 @@ final class Dias {
     boolean van(LocalDate d, Turnos t) {
         String k = known(d);
         Turnos.Shift s = t.on(d);
+        for (Use u : uses(d)) if (van(u.plate)) return true;
         return letters(k).isEmpty() ? s != null && t.van(s) : van(k);
     }
 
@@ -223,7 +359,7 @@ final class Dias {
         StringBuilder b = new StringBuilder();
         if (!days.isEmpty()) days.headMap(days.lastKey().minusYears(2)).clear();
         for (Map.Entry<LocalDate, Day> e : days.entrySet()) if (!e.getValue().blank())
-            b.append(e.getKey()).append('|').append(e.getValue().plate).append('|').append(e.getValue().extra).append('|').append(clean(e.getValue().note)).append('\n');
+            b.append(e.getKey()).append('|').append(plates(e.getValue())).append('|').append(e.getValue().extra).append('|').append(clean(e.getValue().note)).append('\n');
         return b.toString();
     }
 

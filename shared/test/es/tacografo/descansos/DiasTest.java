@@ -100,6 +100,21 @@ public class DiasTest {
         eq("extras por turno", ex.extras(m, m.plusDays(28), o).toString(), "{Faro=120, Mar=120, En día libre=60}"); eq("suman", Dias.total(ex.extras(m, m.plusDays(28), o)), 300);
         eq("una semana sin", ex.extras(m.plusDays(7), m.plusDays(14), o).size(), 0); eq("fuera del cuadrante, la ruta prevista", ex.extras(m.plusDays(28), m.plusDays(40), o).toString(), "{Ruta 3=600}");
         Dias.SHORT.put("1ª Faro y Molino", "Faro 1"); eq("nombre corto a mano", Dias.brief("1ª Faro y Molino") + " " + Dias.brief("2ª Faro y Molino"), "Faro 1 2ª Faro"); Dias.SHORT.clear();
+        // Dos vehiculos el mismo dia.
+        Dias dv = Dias.parse("", "BCD|0\nGHJ|1\n", new ArrayList<>(), o, Z);
+        dv.fix(m, "BCD"); eq("uno, como siempre", dv.days(), "2027-01-04|BCD|0|\n");
+        dv.change(m, "GHJ", 720); eq("el segundo no borra el primero", dv.days(), "2027-01-04|BCD,GHJ@720@|0|\n"); eq("el de ahora", dv.known(m) + dv.marks(m), "GHJ[BCD, GHJ]");
+        dv = Dias.parse(dv.days(), dv.own(), new ArrayList<>(), o, Z);
+        eq("con sus horas", dv.spans(m, 480, 960).get(0).hours() + ", " + dv.spans(m, 480, 960).get(1).hours(), "08:00 a 12:00, 12:00 a 16:00"); eq("sin acabar", dv.spans(m, 480, Dias.NO).get(1).hours(), "desde las 12:00");
+        eq("cuenta como furgon", dv.van(m, o), true); eq("los dos cuentan", names(dv, m.plusDays(1)), "BCD,GHJ*,");
+        dv.fix(m, "BCD"); eq("corregir junta", dv.days(), "2027-01-04|BCD|0|\n"); dv.change(m, "GHJ", 720); dv.edit("GHJ", "JKL", true, new ArrayList<>(), o, m.plusDays(1)); eq("editar", dv.days(), "2027-01-04|BCD,JKL@720@|0|\n");
+        java.util.List<Card.Vehicle> cv = java.util.Arrays.asList(new Card.Vehicle(ms(m.atTime(8, 5)), ms(m.atTime(12, 0)), "1234BCD"), new Card.Vehicle(ms(m.atTime(12, 10)), ms(m.atTime(16, 0)), "5678FGH"));
+        Dias dc = Dias.parse("2027-01-04|JKL|0|\n", "", cv, o, Z); dc.read(cv, o, Z);
+        eq("la tarjeta, los dos camiones", dc.uses(m).get(0).plate + " " + dc.uses(m).get(0).hours() + ", " + dc.uses(m).get(1).plate + " " + dc.uses(m).get(1).hours(), "1234 BCD 08:05 a 12:00, 5678 FGH 12:10 a 16:00"); eq("y no queda lo de a mano", dc.days(), "");
+        cv = java.util.Arrays.asList(cv.get(0));
+        dc = Dias.parse("2027-01-04|BCD,NRX@720@960|0|\n", "NRX|1\n", cv, o, Z); dc.read(cv, o, Z);
+        eq("camion de la tarjeta y furgon a mano", dc.days(), "2027-01-04|1234 BCD@485@720,NRX@720@960|0|\n");
+        eq("sacar y meter la tarjeta", Dias.parse("", "", java.util.Arrays.asList(new Card.Vehicle(ms(m.atTime(8, 0)), ms(m.atTime(9, 0)), "1234BCD"), new Card.Vehicle(ms(m.atTime(9, 30)), ms(m.atTime(12, 0)), "1234BCD")), o, Z).uses(m).get(0).hours(), "08:00 a 12:00");
         System.out.println("DiasTest: " + n + " comprobaciones");
     }
 }
