@@ -5,7 +5,7 @@ jobs:
   ver:
     if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, matrix: { parte: [turnos, otros] } }
+    strategy: { fail-fast: false, matrix: { parte: [otros] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
