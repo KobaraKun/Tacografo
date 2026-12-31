@@ -5,7 +5,17 @@ Foto del cuadrante
   bien: foto en el móvil
   bien: nombre escrito
   bien: selector de fotos
-
+--------- beginning of main
+12-31 19:40:49.041  3481  3613 W Descansos: Festivos
+12-31 19:40:49.041  3481  3613 W Descansos: java.io.IOException: HTTP 404
+12-31 19:40:49.041  3481  3613 W Descansos: 	at es.tacografo.descansos.Update.open(Update.java:117)
+12-31 19:40:49.041  3481  3613 W Descansos: 	at es.tacografo.descansos.Calendario.fetch(Calendario.java:62)
+12-31 19:40:49.041  3481  3613 W Descansos: 	at es.tacografo.descansos.Esfera.online(Esfera.java:12)
+12-31 19:40:49.041  3481  3613 W Descansos: 	at es.tacografo.descansos.Update.lambda$run$3(Update.java:67)
+12-31 19:40:49.041  3481  3613 W Descansos: 	at es.tacografo.descansos.Update$$ExternalSyntheticLambda4.run(D8$$SyntheticClass:0)
+12-31 19:40:49.041  3481  3613 W Descansos: 	at java.lang.Thread.run(Thread.java:1012)
+01-11 10:00:29.052  5299  5331 W Descansos: Festivos
+01-11 10:00:29.052  5299  5331 W Descansos: java.io.IOExcep
   bien: dos semanas
   bien: ruta 4 seguida
   bien: libres juntos
@@ -68,23 +78,23 @@ Vehiculo por Bluetooth
 ('Broadcasting: Intent { flg=0x400000 cmp=es.tacografo.descansos/.Coche$Prueba (has extras) }\nBroadcast completed: result=0\n', None)
   bien: uno de fábrica no
 ('Broadcasting: Intent { flg=0x400000 cmp=es.tacografo.descansos/.Coche$Prueba (has extras) }\nBroadcast completed: result=0\n', None)
-  bien: lo apunta
+  bien: recién enganchado, espera
 ('Broadcasting: Intent { flg=0x400000 cmp=es.tacografo.descansos/.Coche$Prueba (has extras) }\nBroadcast completed: result=0\n', None)
-  bien: cambia al del mismo tipo
+('Broadcasting: Intent { flg=0x400000 cmp=es.tacografo.descansos/.Coche$Prueba (has extras) }\nBroadcast completed: result=0\n', None)
+  bien: lo apunta
+Dos vehiculos el mismo dia
+('Broadcasting: Intent { flg=0x400000 cmp=es.tacografo.descansos/.Coche$Prueba (has extras) }\nBroadcast completed: result=0\n', None)
+  bien: pregunta si ha cambiado
+  bien: el de ahora
+  bien: y el de antes, con sus horas
+  bien: los dos en la jornada
+  bien: los dos en Turnos
+  bien: los dos en el día
+  bien: y uno más
+  bien: se quita
+('Broadcasting: Intent { flg=0x400000 cmp=es.tacografo.descansos/.Coche$Prueba (has extras) }\nBroadcast completed: result=0\n', None)
+  bien: cambia y avisa
+  bien: se deshace
 Cambio de esfera
   bien: interruptor
-  bien: avisa del día libre
-  bien: avisa de que toca trabajar
-  bien: y vuelve
-Volcar turnos de otra app
-  bien: dice lo que hay
-  bien: mes de antes
-  bien: lo que viene no cambia
-Empezar sin abrir la app
-  bien: descansando, sin el vehículo
-  bien: descansando no pregunta
-  bien: aviso para elegir
-  bien: elegido
-  bien: se quita el aviso
-  bien: sin cierres
-REPASO CORRECTO: 70 comprobaciones
+FALLO en avisa del día libre: ['Need time to focus?', 'Toca trabajar', 'Otros trabajos', 'Copia de seguridad hecha', 'Serial console enabled', 'Configure AT Translated Set 2 keyboard']
