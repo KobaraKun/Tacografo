@@ -145,6 +145,8 @@ public class TurnosTest {
         eq("a su hora no apunta nada", o.move(tue.atTime(8, 0)) + " " + o.on(tue).minute, "true -1");
         eq("la noche antes", o.move(tue.atTime(22, 45)) + " " + o.minute(o.on(wed)) + " " + o.on(tue).minute, "true 1365 -1"); eq("sale", o.start(o.on(wed)), tue.atTime(22, 45));
         eq("en un dia libre", o.move(LocalDate.of(2027, 1, 7).atTime(9, 0)), false); eq("sin hora de siempre", o.move(LocalDate.of(2027, 1, 8).atTime(6, 30)) + " " + o.minute(o.on(LocalDate.of(2027, 1, 8))), "true 390");
+        Turnos hv = Turnos.parse("2027-01-04|3|0|-1|Faro|-1\n2027-01-08|3|1|-1|Vacaciones|-1\n2027-01-09|3|1|-1||-1\n2027-01-10|3|1|-1|Vacaciones|-1\n2027-01-11|3|0|-1|Faro|-1\n2027-01-20|3|1|-1|Vacaciones|-1\n", "");
+        eq("las primeras vacaciones", hv.holiday(mon)[0] + " " + hv.holiday(mon)[1], "2027-01-08 2027-01-10"); eq("en medio", hv.holiday(LocalDate.of(2027, 1, 9))[1], LocalDate.of(2027, 1, 10)); eq("no hay", hv.holiday(LocalDate.of(2027, 1, 21)), null);
         eq("sin cuadrante", new Turnos().move(tue.atTime(9, 0)), false);
         System.out.println(n + " comprobaciones correctas");
     }

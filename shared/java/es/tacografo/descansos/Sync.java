@@ -16,6 +16,9 @@ import com.google.android.gms.wearable.WearableListenerService;
 public class Sync extends WearableListenerService {
     static final String PATH = "/estado", SETTINGS = "/estado/ajustes", STOP = "/estado/parar", SNOOZE = "/estado/posponer", TEST = "/estado/probar";
 
+    /** El aspecto del reloj, que se elige en el movil. */
+    private static final String[] LOOK = {"estiloReloj", "estiloCamion", "estiloFurgon"};
+
     static void push(Context c) {
         if (Store.version(c) == 0) return;
         PutDataMapRequest r = PutDataMapRequest.create(PATH);
@@ -38,6 +41,7 @@ public class Sync extends WearableListenerService {
         m.putString("salidaRuta", p.getString("salidaRuta", ""));
         m.putString("salidas", p.getString("salidas", ""));
         m.putString("llevas", p.getString("llevas", ""));
+        for (String k : LOOK) m.putInt(k, p.getInt(k, 0));
         for (String k : new String[]{"segundos", "cada", "veces"}) if (a.contains(k)) m.putInt(k, a.getInt(k, 0));
         r.setUrgent();
         Wearable.getDataClient(c.getApplicationContext()).putDataItem(r.asPutDataRequest());
@@ -50,6 +54,9 @@ public class Sync extends WearableListenerService {
         p.edit().putLong("callado", m.getLong("callado")).putString("compensados", m.getString("compensados"))
                 .putLong("salida", m.getLong("salida")).putLong("salidaPuesta", m.getLong("salidaPuesta")).putString("salidaRuta", m.getString("salidaRuta"))
                 .putString("salidas", m.getString("salidas", "")).putString("llevas", m.getString("llevas", "")).commit();
+        android.content.SharedPreferences.Editor look = p.edit();
+        for (String k : LOOK) look.putInt(k, m.containsKey(k) ? m.getInt(k) : 0);
+        look.commit();
         android.content.SharedPreferences.Editor a = c.getSharedPreferences("alarma", MODE_PRIVATE).edit();
         for (String k : new String[]{"segundos", "cada", "veces"}) if (m.containsKey(k)) a.putInt(k, m.getInt(k));
         a.commit();

@@ -89,7 +89,7 @@ final class Picker {
             r.setBackground(g);
             LinearLayout p = new LinearLayout(a), q = new LinearLayout(a);
             p.setOrientation(LinearLayout.VERTICAL); q.setOrientation(LinearLayout.VERTICAL);
-            TextView big = text(Dias.letters(v.plate), 24, v.van ? AMBER : LINK, true);
+            TextView big = text(Dias.letters(v.plate), 24, Estilo.car(v.van), true);
             big.setMaxLines(1);
             p.addView(big);
             if (!Dias.digits(v.plate).isEmpty()) p.addView(text(Dias.digits(v.plate), 14, DIM, false));
@@ -115,6 +115,7 @@ final class Picker {
         }
         link(l, "Editar mis vehículos", () -> { dialog.dismiss(); a.startActivity(new android.content.Intent(a, VehiculosActivity.class)); });
         dialog.show();
+        Noche.paint(a, dialog);
         dialog.getWindow().setBackgroundDrawable(new ColorDrawable(0));
     }
 

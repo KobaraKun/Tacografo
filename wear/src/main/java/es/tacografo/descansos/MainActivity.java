@@ -119,6 +119,9 @@ public class MainActivity extends Activity {
             work = 0;
             if (s.van && s.dayStart >= 0) for (Engine.Block b : Engine.blocks(l, s, now)) if (b.gap == null) { if (b.open) work = b.total[Engine.WORK]; break; }
         }
+        android.content.SharedPreferences q = Store.prefs(this);
+        int look = q.getInt("estiloReloj", 0);
+        for (PageView p : pages) p.look(look, q.getInt("estiloCamion", 0), q.getInt("estiloFurgon", 0));
         for (PageView p : pages) p.set(s, plan, now, plate, work);
         // Dias de furgon: solo trabajo y descanso, salvo que diga que va con camion.
         boolean less = s.van && !all;
@@ -134,7 +137,7 @@ public class MainActivity extends Activity {
         faces.refresh();
         for (int i = 0; i < 4; i++) {
             boolean on = !s.empty && s.act == i;
-            ((GradientDrawable) buttons[i].getBackground()).setColor(on ? RingView.COLORS[i] : 0xFF1E242B);
+            ((GradientDrawable) buttons[i].getBackground()).setColor(on ? RingView.COLORS[i] : look == PageView.PLAIN ? 0xFF1E242B : RingView.COLORS[i] & 0xFFFFFF | 0x33000000);
             ((ImageView) buttons[i].getChildAt(0)).setColorFilter(on ? 0xFF101418 : RingView.COLORS[i]);
             ((TextView) buttons[i].getChildAt(1)).setTextColor(on ? 0xFF101418 : 0xFFFFFFFF);
         }

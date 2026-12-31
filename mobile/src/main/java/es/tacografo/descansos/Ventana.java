@@ -277,6 +277,7 @@ final class Ventana {
         if (e != null) e.requestFocus();
         d.show();
         d.getWindow().setBackgroundDrawable(new ColorDrawable(0));
+        Noche.paint(a, d);
         if (e != null) {
             d.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM);
             d.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE | WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);

@@ -12,9 +12,9 @@ def ev(fin, *p):
     t = fin - sum(s for _, s in p); o = []
     for ty, s in p: o.append(f'{ty}:{int(t * 1000)};'); t += s
     return ''.join(o)
-def estado(*p, salidas='', llevas=''):
+def estado(*p, salidas='', llevas='', estilo=0):
     s = ev(time.time(), *p)
-    open('/tmp/e.xml', 'w').write(f'<?xml version="1.0" encoding="utf-8"?><map><string name="s">{s}</string><long name="v" value="{int(time.time()*1000)}"/><string name="salidas">{salidas}</string><string name="llevas">{llevas}</string></map>')
+    open('/tmp/e.xml', 'w').write(f'<?xml version="1.0" encoding="utf-8"?><map><string name="s">{s}</string><long name="v" value="{int(time.time()*1000)}"/><string name="salidas">{salidas}</string><string name="llevas">{llevas}</string><int name="estiloReloj" value="{estilo}"/></map>')
     adb('push', '/tmp/e.xml', '/data/local/tmp/e.xml')
     print(sh(f'am force-stop {P}; chmod 644 /data/local/tmp/e.xml; run-as {P} mkdir -p shared_prefs; run-as {P} cp /data/local/tmp/e.xml shared_prefs/estado.xml; am start -W -n {P}/.MainActivity')[-200:]); time.sleep(5)
 def toca(x, y): sh(f'input tap {x} {y}'); time.sleep(1)
@@ -50,6 +50,10 @@ estado(*semana, (1, 2 * H), salidas=hoy + '\n' + manana, llevas=hoy.split('|')[0
 pasa(360, 90); foto('r-09b2-hoy'); avisa('letras del furgon', sale('XYZ')); pasa(90, 360)
 toca(227, 227); foto('r-09c-menu'); t = [x for x, _ in textos()]; avisa('sin conducir', 'Furgón' in t and 'Voy con camión' in t and 'Conducir' not in t, t)
 toca(227, 356); foto('r-09d-camion'); t = [x for x, _ in textos()]; avisa('con camion salen los cuatro', 'Conducir' in t and 'Dispon.' in t and 'Trabajo' in t, t)
+for n, estilo in (('cuadro', 1), ('clasico', 2)):
+    estado(*semana, (1, 10 * M), (0, 2 * H + 40 * M), salidas=manana, estilo=estilo); foto(f'r-20{n}'); avisa(f'{n}, cuenta', sale('1:4')); pasa(360, 90); foto(f'r-20{n}-hoy'); avisa(f'{n}, hoy', sale('Hoy') and sale('Acaba antes')); pasa(360, 90); foto(f'r-20{n}-semanal'); avisa(f'{n}, semanal', sale('semanal'))
+estado(*semana, (1, 10 * M), (0, 3 * H), (3, 8 * H), salidas=manana, estilo=1); foto('r-21cuadro-descanso'); pasa(360, 90); foto('r-21cuadro-hoy')
+estado(*semana, (1, 10 * M), (0, 2 * H), (1, 20 * M), salidas=manana); foto('r-22color-trabajo'); estado(*semana, (1, 10 * M), (0, 4 * H + 40 * M), salidas=manana); foto('r-22color-pasado')
 def espera_alarma(que, n):
     for _ in range(25):
         if suena(): break

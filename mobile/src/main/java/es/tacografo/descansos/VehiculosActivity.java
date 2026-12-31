@@ -126,9 +126,9 @@ public class VehiculosActivity extends Activity {
             String sub = !s.isEmpty() ? "El de siempre en " + String.join(" y ", s) : Dias.same(v.plate, dias.known(today)) ? "El último día, hoy" : v.last == null ? "" : "El último día, " + DAY.format(v.last).replace(".", "");
             if (!sub.isEmpty()) q.addView(text(sub, 14, DIM, false));
             r.addView(q, lp(0, -2, 1));
-            TextView k = text(v.van ? "Furgón" : "Camión", 14, v.van ? AMBER : LINK, true);
+            TextView k = text(v.van ? "Furgón" : "Camión", 14, Estilo.car(v.van), true);
             k.setPadding(dp(10), dp(5), dp(10), dp(5));
-            k.setBackground(box((v.van ? AMBER : LINK) & 0xFFFFFF | 0x24000000, 10));
+            k.setBackground(box(Estilo.c(Estilo.car(v.van)) & 0xFFFFFF | 0x24000000, 10));
             r.addView(k);
             TextView go = text("›", 22, LINK, true);
             go.setPadding(dp(10), 0, 0, 0);
@@ -260,7 +260,7 @@ public class VehiculosActivity extends Activity {
             boolean f = i == 1, on = van == f;
             TextView v = text(f ? "Furgón" : "Camión", 16, on ? DARK : DIM, true);
             v.setGravity(Gravity.CENTER);
-            if (on) v.setBackground(box(f ? AMBER : LINK, 11));
+            if (on) v.setBackground(box(Estilo.car(f), 11));
             v.setSelected(on);
             v.setOnClickListener(x -> { if (van != f) { van = f; form(); } });
             l.addView(v, lp(0, dp(46), 1));

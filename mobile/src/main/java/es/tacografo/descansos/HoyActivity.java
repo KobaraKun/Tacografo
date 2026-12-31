@@ -49,6 +49,10 @@ public class HoyActivity extends Activity {
     private LinearLayout van;
     private TextView vanTitle, vanText, vanSub, vanGo;
     private LinearLayout vanOld;
+    private ImageView vanIcon;
+    private Cabina cabina;
+    /** La conduccion en la que se cerro el modo cabina: no vuelve a salir hasta la siguiente. */
+    private static long cabinOff = -1;
     private Dias dias;
     private java.time.LocalDate work;
     private long asked = -1;
@@ -243,18 +247,26 @@ public class HoyActivity extends Activity {
         for (ScrollView v : tabs) if (v != null) body.addView(v, new android.widget.FrameLayout.LayoutParams(-1, -1));
         root.addView(body, lp(-1, 0, 1));
         root.addView(bar = Nav.bar(this, this::go), lp(-1, -2, 0));
-        setContentView(root);
+        android.widget.FrameLayout all = new android.widget.FrameLayout(this);
+        all.addView(root);
+        all.addView(cabina = new Cabina(this, type -> { Store.switchTo(this, type); refresh(); }, () -> { cabinOff = driving; refresh(); }));
+        cabina.setVisibility(View.GONE);
+        setContentView(all);
         go(b == null ? getIntent().getIntExtra("tab", Nav.TODAY) : b.getInt("tab"));
         fresh = true;
         if (b == null && android.content.Intent.ACTION_MAIN.equals(getIntent().getAction()) && getIntent().getExtras() == null && Estilo.opens(this) == Nav.SHIFTS) go(Nav.SHIFTS);
         if (b == null && getIntent().getBooleanExtra("copia", false)) { go(Nav.MORE); Copias.show(this); }
+        if (b == null) summary(getIntent());
         if (b == null && getIntent().getBooleanExtra("copiaFuera", false)) { go(Nav.MORE); Copias.saved(this, true); }
         if (Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
     }
 
+    /** Desde el aviso del resumen. */
+    private void summary(android.content.Intent i) { if (i.getLongExtra("jornada", 0) > 0) { go(Nav.TODAY); Resumen.show(this, i.getLongExtra("jornada", 0)); } }
+
     @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); b.putInt("tab", tab); }
 
-    @SuppressWarnings("deprecation") @Override public void onBackPressed() { if (tab != Nav.TODAY) go(Nav.TODAY); else super.onBackPressed(); }
+    @SuppressWarnings("deprecation") @Override public void onBackPressed() { if (cabina != null && cabina.getVisibility() == View.VISIBLE) { cabinOff = driving; refresh(); } else if (tab != Nav.TODAY) go(Nav.TODAY); else super.onBackPressed(); }
 
     private void go(int n) {
         if (n == Nav.SHIFTS) {
@@ -365,6 +377,7 @@ public class HoyActivity extends Activity {
         go(i.getIntExtra("tab", Nav.TODAY));
         if (i.getBooleanExtra("copia", false)) { go(Nav.MORE); Copias.show(this); }
         if (i.getBooleanExtra("copiaFuera", false)) { go(Nav.MORE); Copias.saved(this, true); }
+        summary(i);
     }
 
     @Override protected void onActivityResult(int q, int r, android.content.Intent i) {
@@ -552,7 +565,7 @@ public class HoyActivity extends Activity {
         l.setGravity(Gravity.CENTER_VERTICAL);
         l.setPadding(dp(14), dp(11), dp(14), dp(11));
         l.setBackground(box(0xFF1B2733));
-        l.addView(truck(LINK), lp(dp(26), dp(26), 0));
+        l.addView(vanIcon = truck(LINK), lp(dp(26), dp(26), 0));
         LinearLayout t = column();
         t.setPadding(dp(12), 0, dp(10), 0);
         t.addView(vanText = text("", 14, RingView.DIM, false));
@@ -616,7 +629,10 @@ public class HoyActivity extends Activity {
         boolean named = !Dias.letters(plate).isEmpty(), furgon = named ? dias.van(plate) : how == 1, sure = !known.isEmpty() || how != 0;
         android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
         if (named) b.append(Picker.name(plate)).append(" · ");
+        int from = b.length();
         b.append(furgon ? "Furgón" : "Camión");
+        b.setSpan(new android.text.style.ForegroundColorSpan(Estilo.c(Estilo.car(furgon))), from, b.length(), 0);
+        vanIcon.setColorFilter(Estilo.c(Estilo.car(furgon)));
         vanText.setText(named || sure ? named && known.isEmpty() ? "Hoy, como siempre" : "Hoy llevas" : "Toca para elegir la matrícula");
         vanTitle.setText(named || sure ? b : "¿Qué llevas hoy?");
         vanGo.setText(named || sure ? "Cambiar" : "Elegir");
@@ -696,10 +712,12 @@ public class HoyActivity extends Activity {
         weekly.setVisibility(s.empty ? View.GONE : View.VISIBLE);
         info.setVisibility(s.empty ? View.GONE : View.VISIBLE);
         if (s.empty) history.removeAllViews();
-        if (s.empty) { shown = ""; return; }
+        if (s.empty) { shown = ""; cabina.setVisibility(View.GONE); return; }
         int how = Store.van(this, s, now, trial);
         s.van = how == 1;
         ring.set(s, now);
+        driving = s.actStart;
+        cabin(s, now);
         // Lo demas solo cambia con el minuto o al tocar algo.
         ask(s, now);
         changed(s);
@@ -708,6 +726,7 @@ public class HoyActivity extends Activity {
         for (String x : new String[]{"dias", "vehiculos", "turnos", "servicios", "camiones"}) key += "/" + q.getString(x, "").hashCode();
         if (key.equals(shown)) return;
         shown = key;
+        Noche.paint(this);
         tone = s.over ? 0xFF551616 : RingView.SHADE[s.act];
         ring.setBackground(shade(tone));
         exit.setVisibility(Estilo.shows("salida") ? View.VISIBLE : View.GONE);
@@ -752,6 +771,21 @@ public class HoyActivity extends Activity {
                 s.faults.isEmpty() ? null : () -> showFaults(s));
         showHistory(evs, s, now);
     }
+
+    private long driving = -1;
+
+    /** Conduciendo, el velocimetro y los botones en grande; con el movil enchufado, sin que se apague la pantalla. */
+    private void cabin(Engine.Status s, long now) {
+        boolean on = !Store.testing(this) && s.act == Engine.DRIVE && tab == Nav.TODAY && Estilo.shows("cabina") && cabinOff != s.actStart;
+        if (on) cabina.set(s, now);
+        if (on == (cabina.getVisibility() == View.VISIBLE) && (!on || now / Engine.MIN == lit)) return;
+        lit = now / Engine.MIN;
+        cabina.setVisibility(on ? View.VISIBLE : View.GONE);
+        android.content.Intent b = on ? registerReceiver(null, new android.content.IntentFilter(android.content.Intent.ACTION_BATTERY_CHANGED)) : null;
+        if (b != null && b.getIntExtra(android.os.BatteryManager.EXTRA_PLUGGED, 0) != 0) getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        else getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+    }
+    private long lit = -1;
 
     private LinearLayout strip(float f, int color) {
         LinearLayout l = new LinearLayout(this);
@@ -927,7 +961,25 @@ public class HoyActivity extends Activity {
         exit.addView(l);
     }
 
+    /** La salida y, debajo, lo que falta para las vacaciones. */
     private void showExit(List<Engine.Ev> evs, Engine.Status s, long now) {
+        exitBody(evs, s, now);
+        java.time.LocalDate today = java.time.LocalDate.now();
+        java.time.LocalDate[] v = Store.testing(this) || !Estilo.shows("vacaciones") ? null : Agenda.load(this).holiday(today);
+        if (v == null) return;
+        View line = new View(this);
+        line.setBackgroundColor(Estilo.c(0xFF2A313A));
+        LinearLayout.LayoutParams p = lp(-1, dp(1), 0);
+        p.topMargin = dp(12);
+        exit.addView(line, p);
+        long n = java.time.temporal.ChronoUnit.DAYS.between(today, v[0]);
+        String a = LONG.format(v[0]), z = LONG.format(v[1]);
+        exitLine(n <= 0 ? "De vacaciones" : n == 1 ? "Vacaciones mañana" : "Vacaciones en " + n + " días", n <= 0 ? "hasta el " + z : "el " + a, 0xFF6FD3F2);
+    }
+
+    private static final DateTimeFormatter LONG = DateTimeFormatter.ofPattern("d 'de' MMMM", new Locale("es"));
+
+    private void exitBody(List<Engine.Ev> evs, Engine.Status s, long now) {
         exit.removeAllViews();
         boolean trial = Store.testing(this);
         Store.Exit e = Store.next(this, s, now, trial);
@@ -1071,7 +1123,7 @@ public class HoyActivity extends Activity {
         TextView q = (TextView) link("Mi cuadrante", LINK, () -> { d.dismiss(); rota(false); });
         q.setGravity(Gravity.CENTER);
         l.addView(q);
-        d.show();
+        d.show(); Noche.paint(this, d);
         d.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));
     }
 
@@ -1259,18 +1311,18 @@ public class HoyActivity extends Activity {
         String tag = tag(b);
         if (!tag.isEmpty()) {
             boolean furgon = tag.equals("Furgón") || dias.van(tag);
-            TextView g = text(tag, 14, furgon ? RingView.COLORS[Engine.WORK] : LINK, true);
+            TextView g = text(tag, 14, Estilo.car(furgon), true);
             if (tag.contains("\n")) {
                 android.text.SpannableString two = new android.text.SpannableString(tag);
                 int from = 0;
-                for (String one : tag.split("\n")) { if (dias.van(one)) two.setSpan(new android.text.style.ForegroundColorSpan(RingView.COLORS[Engine.WORK]), from, from + one.length(), 0); from += one.length() + 1; }
+                for (String one : tag.split("\n")) { two.setSpan(new android.text.style.ForegroundColorSpan(Estilo.c(Estilo.car(dias.van(one)))), from, from + one.length(), 0); from += one.length() + 1; }
                 g.setText(two);
             }
             g.setPadding(dp(9), dp(4), dp(9), dp(4));
             g.setGravity(Gravity.END);
             GradientDrawable o = box(0);
             o.setCornerRadius(dp(8));
-            o.setStroke(dp(1), (furgon ? RingView.COLORS[Engine.WORK] : Estilo.c(LINK)) & 0xFFFFFF | 0x66000000);
+            o.setStroke(dp(1), Estilo.c(Estilo.car(furgon)) & 0xFFFFFF | 0x66000000);
             g.setBackground(o);
             LinearLayout.LayoutParams gp = lp(-2, -2, 0);
             gp.setMarginEnd(dp(8));
@@ -1280,7 +1332,7 @@ public class HoyActivity extends Activity {
         c.addView(head);
         java.time.LocalDate on = rota.day(Agenda.local(b.from));
         if (tag.contains("\n")) for (Dias.Use u : dias.spans(on, Dias.minutes(on, Agenda.local(b.from)), b.open ? Dias.NO : Dias.minutes(on, Agenda.local(b.to))))
-            if (!u.hours().isEmpty()) c.addView(text(Dias.letters(u.plate) + "  " + u.hours(), 15, dias.van(u.plate) ? RingView.COLORS[Engine.WORK] : LINK, true));
+            if (!u.hours().isEmpty()) c.addView(text(Dias.letters(u.plate) + "  " + u.hours(), 15, Estilo.car(dias.van(u.plate)), true));
         LinearLayout sums = new LinearLayout(this);
         sums.setGravity(Gravity.CENTER_VERTICAL);
         sums.setPadding(0, dp(8), 0, 0);
