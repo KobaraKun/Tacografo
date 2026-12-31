@@ -20,7 +20,7 @@ import java.util.function.IntConsumer;
 /** Mas › Personalizar: el color de la app y de los turnos, el fondo, las esquinas y que sale en Hoy. Todo se ve al tocarlo. */
 public class PersonalizarActivity extends Activity {
     private static final int WHITE = 0xFFFFFFFF, DIM = RingView.DIM, DARK = 0xFF101418, CARD = 0xFF171C22;
-    private static final String[] KEYS = {"estiloColor", "estiloFondo", "estiloEsquinas", "estiloHora", "estiloLetra", "estiloTarjetas", "estiloWidget", "estiloOculto", "estiloTurnos"};
+    private static final String[] KEYS = {"estiloColor", "estiloFondo", "estiloEsquinas", "estiloHora", "estiloLetra", "estiloTarjetas", "estiloWidget", "estiloFilas", "estiloOculto", "estiloTurnos"};
     private static final String[][] PARTS = {{"salida", "Próxima salida", "A qué hora sales y cuánto habrás descansado"}, {"cuentas", "Conducción y descanso", "Las dos tarjetas con lo que llevas"},
             {"largo", "Descanso largo", "El interruptor de los avisos sin sonido"}, {"equipo", "En equipo", "Con otro conductor a bordo"}};
     private LinearLayout page;
@@ -104,9 +104,22 @@ public class PersonalizarActivity extends Activity {
     }
 
     private void fill() {
-        TextView t = text("Personalizar", 26, WHITE, true);
-        t.setPadding(0, dp(6), 0, 0);
-        page.addView(t);
+        LinearLayout head = new LinearLayout(this);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        TextView go = text("‹", 30, WHITE, true);
+        go.setGravity(Gravity.CENTER);
+        go.setPadding(0, 0, dp(2), dp(4));
+        GradientDrawable g = new GradientDrawable();
+        g.setShape(GradientDrawable.OVAL);
+        g.setColor(Estilo.c(0xFF262C34));
+        go.setBackground(g);
+        go.setContentDescription("Volver");
+        go.setOnClickListener(x -> finish());
+        head.addView(go, lp(dp(44), dp(44), 0));
+        TextView t = text("Personalizar", 24, WHITE, true);
+        t.setPadding(dp(14), 0, 0, 0);
+        head.addView(t);
+        page.addView(head);
 
         LinearLayout l = card("De una vez"), r = new LinearLayout(this);
         boolean mine = false;
@@ -114,8 +127,8 @@ public class PersonalizarActivity extends Activity {
         r.addView(choice("Como siempre", !mine, () -> { SharedPreferences.Editor e = Estilo.prefs(this).edit(); for (String k : KEYS) e.remove(k); e.commit(); changed(); }), lp(0, dp(48), 1));
         LinearLayout.LayoutParams p = lp(0, dp(48), 1);
         p.setMarginStart(dp(9));
-        r.addView(choice("Como Samsung", Estilo.accent == 1 && Estilo.back == 1 && Estilo.corners == 2, () -> {
-            Estilo.prefs(this).edit().putInt("estiloColor", 1).putInt("estiloFondo", 1).putInt("estiloEsquinas", 2).putInt("estiloHora", 0).commit();
+        r.addView(choice("Como Samsung", Estilo.accent == 1 && Estilo.back == 1 && Estilo.corners == 2 && Estilo.rows == 1, () -> {
+            Estilo.prefs(this).edit().putInt("estiloColor", 1).putInt("estiloFondo", 1).putInt("estiloEsquinas", 2).putInt("estiloHora", 0).putInt("estiloFilas", 1).commit();
             changed();
         }), p);
         l.addView(r);
@@ -129,7 +142,10 @@ public class PersonalizarActivity extends Activity {
 
         segments(card("Fondo"), Estilo.BACK, Estilo.back, "estiloFondo");
         segments(card("Esquinas"), Estilo.CORNERS, Estilo.corners, "estiloEsquinas");
-        segments(card("Letra"), Estilo.LETTER, Estilo.letter, "estiloLetra");
+        l = card("Letra");
+        segments(l, Estilo.LETTER, Estilo.letter, "estiloLetra");
+        l.addView(new View(this), lp(-1, dp(9), 0));
+        segments(l, Estilo.ROWS, Estilo.rows, "estiloFilas");
         l = card("Poner la hora");
         segments(l, Estilo.HOURS, Estilo.hours, "estiloHora");
         TextView v = text("Probar", 16, Estilo.LINK, true);
@@ -204,7 +220,9 @@ public class PersonalizarActivity extends Activity {
         r.setMinimumHeight(dp(64));
         q.setOrientation(LinearLayout.VERTICAL);
         q.setPadding(0, dp(8), dp(10), dp(8));
-        q.addView(text(s[1], 16, WHITE, true));
+        TextView name = text(s[1], 16, WHITE, false);
+        Estilo.row(name);
+        q.addView(name);
         q.addView(text(s[2], 14, DIM, false));
         r.addView(q, lp(0, -2, 1));
         Estilo.Palanca w = new Estilo.Palanca(this, Estilo.LINK);

@@ -305,7 +305,9 @@ public class MainActivity extends Activity {
         l.setGravity(Gravity.CENTER_VERTICAL);
         l.setMinimumHeight(dp(60));
         l.setPadding(0, dp(8), 0, dp(8));
-        t.addView(text(title, 16, color == LINK ? 0xFFFFFFFF : color, true));
+        TextView n = text(title, 16, color == LINK ? 0xFFFFFFFF : color, false);
+        Estilo.row(n);
+        t.addView(n);
         if (!sub.isEmpty()) t.addView(text(sub, 14, RingView.DIM, false));
         l.addView(t, lp(0, -2, 1));
         l.addView(text("›", 22, color, true));
@@ -421,7 +423,9 @@ public class MainActivity extends Activity {
         l.setMinimumHeight(dp(56));
         l.setBackground(box(0xFF171C22));
         LinearLayout t = column();
-        t.addView(text(title, 16, 0xFFFFFFFF, true));
+        TextView n = text(title, 16, 0xFFFFFFFF, false);
+        Estilo.row(n);
+        t.addView(n);
         t.addView(sub);
         l.addView(t, lp(0, -2, 1));
         sw.setClickable(false);

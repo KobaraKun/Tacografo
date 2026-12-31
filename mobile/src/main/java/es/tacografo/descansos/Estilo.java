@@ -24,11 +24,11 @@ final class Estilo {
     static final int[] SHIFTS = {0xFFC58AF9, 0xFF6FD3F2, 0xFFF2A65A, 0xFF5CC9B0, 0xFFF29CA3, 0xFF7FA8FF, 0xFFD6C46A, 0xFFB5D67A, 0xFFFF7A7A, 0xFFFF9ED8, 0xFFC9A27A, 0xFFD5DBE2};
     static final String[] SHIFT_NAMES = {"Morado", "Celeste", "Naranja", "Turquesa", "Salmón", "Azul", "Mostaza", "Lima", "Rojo", "Rosa", "Marrón", "Gris"};
     static final String[] BACK = {"Gris", "Negro", "Del color"}, CORNERS = {"Rectas", "Suaves", "Samsung"}, HOURS = {"Ruedas", "Botones"}, LETTER = {"Normal", "Grande"}, CARDS = {"Degradadas", "Lisas"},
-            WIDGET = {"Del turno", "De la app", "Gris", "Negro"};
+            ROWS = {"Negrita", "Fina"}, WIDGET = {"Del turno", "De la app", "Gris", "Negro"};
 
     /** Cambia con cada ajuste: las pantallas ya abiertas se dibujan de nuevo al volver. */
     static int turn;
-    static int accent, back, corners, hours, letter, cards, widget;
+    static int accent, back, corners, hours, letter, cards, widget, rows;
     /** Lo que no sale en Hoy. */
     static String hidden = "";
     private static final Map<String, Integer> tints = new HashMap<>();
@@ -43,7 +43,7 @@ final class Estilo {
         SharedPreferences p = prefs(c);
         accent = in(p.getInt("estiloColor", 0), APP.length); back = in(p.getInt("estiloFondo", 0), BACK.length);
         corners = in(p.getInt("estiloEsquinas", 1), CORNERS.length); hours = in(p.getInt("estiloHora", 0), HOURS.length);
-        letter = in(p.getInt("estiloLetra", 0), LETTER.length); cards = in(p.getInt("estiloTarjetas", 0), CARDS.length); widget = in(p.getInt("estiloWidget", 0), WIDGET.length);
+        letter = in(p.getInt("estiloLetra", 0), LETTER.length); cards = in(p.getInt("estiloTarjetas", 0), CARDS.length); widget = in(p.getInt("estiloWidget", 0), WIDGET.length); rows = in(p.getInt("estiloFilas", 0), ROWS.length);
         hidden = p.getString("estiloOculto", "");
         tints.clear();
         for (String x : p.getString("estiloTurnos", "").split("\n")) {
@@ -93,6 +93,8 @@ final class Estilo {
     static float r(float radius) { return corners == 0 ? radius * .35f : corners == 2 ? radius >= 15 ? 26 : radius * 1.3f : radius; }
     /** Lo pequeño no crece: va en huecos justos. */
     static float s(float size) { return letter == 1 && size >= 13.5f ? size * 1.12f : size; }
+    /** Los nombres de las filas: en los Ajustes de Samsung van sin negrita y un poco mas grandes. */
+    static void row(TextView v) { if (rows == 1) { v.setTypeface(v.getTypeface(), Typeface.NORMAL); v.setTextSize(s(17)); } else bold(v); }
     static void bold(TextView v) { v.setTypeface(v.getTypeface(), Typeface.BOLD); }
     static boolean shows(String part) { return !("," + hidden + ",").contains("," + part + ","); }
 

@@ -85,6 +85,7 @@ final class Ventana {
 
     /** on: la elegida, que sale marcada; -1 si ninguna. */
     Ventana setSingleChoiceItems(String[] s, int on, DialogInterface.OnClickListener l) {
+        if (Estilo.rows == 1) return list(s, on, l);
         for (int i = 0; i < s.length; i++) {
             int n = i;
             LinearLayout r = new LinearLayout(a);
@@ -100,6 +101,26 @@ final class Ventana {
             r.setOnClickListener(v -> press(n, l));
             body.addView(r, gap(i == 0 ? 0 : 8));
         }
+        return this;
+    }
+
+    /** Como las listas de Samsung: juntas, y la elegida en color con su marca. */
+    private Ventana list(String[] s, int on, DialogInterface.OnClickListener l) {
+        LinearLayout c = group();
+        for (int i = 0; i < s.length; i++) {
+            int n = i;
+            if (i > 0 && on < 0) { View x = new View(a); x.setBackgroundColor(Estilo.c(LINE)); c.addView(x, lp(-1, dp(1), 0)); }
+            LinearLayout r = new LinearLayout(a);
+            r.setGravity(Gravity.CENTER_VERTICAL);
+            r.setPadding(0, dp(10), 0, dp(10));
+            r.setMinimumHeight(dp(54));
+            r.addView(text(s[i], 17, i == on ? LINK : bad(s[i]) ? RED : WHITE, i == on), lp(0, -2, 1));
+            if (i == on) r.addView(text("✓", 20, LINK, true));
+            r.setSelected(i == on);
+            r.setOnClickListener(v -> press(n, l));
+            c.addView(r);
+        }
+        body.addView(c, gap(0));
         return this;
     }
 
