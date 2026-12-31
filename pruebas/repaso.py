@@ -129,7 +129,11 @@ def salta(*b):
 
 
 CORTO = {'Conducción': 'Conducir', 'Otros trabajos': 'Trabajo'}
-def actividad(a): pestana('Hoy'); subir(); toca(CORTO.get(a, a)); parar()
+def actividad(a):
+    pestana('Hoy'); subir(); toca(CORTO.get(a, a)); parar()
+    if a == 'Conducción':  # fuera del modo prueba, el modo cabina tapa lo demás
+        for _, d, b in nodos():
+            if d == 'Cerrar el modo cabina': sh(f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}'); time.sleep(1); break
 
 
 def ajustes(seg, cada, veces):

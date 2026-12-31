@@ -712,7 +712,7 @@ public class HoyActivity extends Activity {
         weekly.setVisibility(s.empty ? View.GONE : View.VISIBLE);
         info.setVisibility(s.empty ? View.GONE : View.VISIBLE);
         if (s.empty) history.removeAllViews();
-        if (s.empty) { shown = ""; cabina.setVisibility(View.GONE); return; }
+        if (s.empty) { shown = ""; cabina.setVisibility(View.GONE); ((View) bar.getParent()).setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_AUTO); return; }
         int how = Store.van(this, s, now, trial);
         s.van = how == 1;
         ring.set(s, now);
@@ -781,6 +781,8 @@ public class HoyActivity extends Activity {
         if (on == (cabina.getVisibility() == View.VISIBLE) && (!on || now / Engine.MIN == lit)) return;
         lit = now / Engine.MIN;
         cabina.setVisibility(on ? View.VISIBLE : View.GONE);
+        // Lo tapado no se lee en voz alta.
+        ((View) bar.getParent()).setImportantForAccessibility(on ? View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS : View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);
         android.content.Intent b = on ? registerReceiver(null, new android.content.IntentFilter(android.content.Intent.ACTION_BATTERY_CHANGED)) : null;
         if (b != null && b.getIntExtra(android.os.BatteryManager.EXTRA_PLUGGED, 0) != 0) getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         else getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
