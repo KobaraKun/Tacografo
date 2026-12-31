@@ -1,7 +1,15 @@
 Performing Streamed Install
 Success
 
-a sin cierres
-[('', 'Hora 9', [337, 1142, 701, 1789]), ('', 'Minutos 0', [738, 1142, 1102, 1789])]
-s sin cierres
-m sin cierres
+Ideas: compensacion, horas extra, resumen, widgets e icono
+Traceback (most recent call last):
+  File "/home/runner/work/Tacografo/Tacografo/pruebas/ideas.py", line 9, in <module>
+    try: ideas()
+         ~~~~~^^
+  File "i", line 6, in ideas
+    sh(f'run-as {P} mkdir -p shared_prefs; cmd uimode night yes'); adb('root'); time.sleep(4); sh('settings put global auto_time 0; settings put system time_12_24 24'); fecha('011320002027')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "r", line 66, in comprueba
+  File "r", line 61, in falla
+SystemExit: FALLO en lo que debe: 
+sin cierres
