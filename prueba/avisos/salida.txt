@@ -13,17 +13,4 @@ Posponer y parar
   bien: prueba del tacógrafo
 ['', '', '', '', '', 'Probar el tacógrafo', '', '', '✓', '', 'Bluetooth encendido', '', '…', '', 'Buscando el tacógrafo', 'Hasta 30 segundos', 'Cancelar', '', '']
   bien: lo dice
-  bien: ajuste de la alarma
-  bien: hasta que la pare
-  bien: pospuesta
-  bien: vuelve a sonar
-  bien: parada
-  bien: no se repite
-Botones de la notificacion y cambio de actividad
-  bien: icono de cuenta atras
-  bien: quitada a mano, no insiste
-  bien: al abrir la app vuelve
-  bien: al actualizar vuelve
-  bien: borrado
-  bien: sin cierres
-REPASO CORRECTO: 21 comprobaciones
+No encuentro "Alarma"
