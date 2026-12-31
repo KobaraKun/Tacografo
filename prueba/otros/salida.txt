@@ -16,17 +16,19 @@ Personalizar
   bien: color de la app
   bien: color de un turno
   bien: todo como al principio
-Copia de seguridad
-  bien: guardada
-  bien: en Documentos
-  bien: última copia
-  bien: la del mismo día se cambia
-  bien: dice lo que lleva
-  bien: vuelven los turnos
-  bien: y las vacaciones
-  bien: vuelve lo de antes
-  bien: también al tocar el archivo
-  bien: se hace sola si la última es vieja
-  bien: y ofrece mandarla fuera
-  bien: sin cierres
-REPASO CORRECTO: 25 comprobaciones
+Ideas: compensacion, horas extra, resumen, widgets e icono
+  bien: lo que debe
+  bien: y si puede hacer otro
+  bien: horas extra por turno
+  bien: resumen del mes
+  bien: widgets pequeños
+  bien: icono cambiado
+  bien: y abre
+  bien: y vuelve el de siempre
+Turno posible, nombre corto, cuadrante nuevo y pantalla al abrir
+  bien: turno posible
+  bien: nombre corto
+  bien: pide el cuadrante nuevo
+  bien: si libra, Turnos
+FALLO en si trabaja, Hoy:     topResumedActivity=ActivityRecord{1a35d8a u0 es.tacografo.descansos/.MainActivity t20}
+
