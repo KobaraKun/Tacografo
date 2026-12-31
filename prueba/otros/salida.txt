@@ -16,6 +16,19 @@ Personalizar
   bien: color de la app
   bien: color de un turno
   bien: todo como al principio
+Copia de seguridad
+  bien: guardada
+  bien: en Documentos
+  bien: última copia
+  bien: la del mismo día se cambia
+  bien: dice la versión
+  bien: dice lo que lleva
+  bien: vuelven los turnos
+  bien: y las vacaciones
+  bien: vuelve lo de antes
+  bien: también al tocar el archivo
+  bien: se hace sola si la última es vieja
+  bien: y ofrece mandarla fuera
 Ideas: compensacion, horas extra, resumen, widgets e icono
   bien: lo que debe
   bien: y si puede hacer otro
@@ -35,11 +48,5 @@ Festivos
   bien: Reyes en rojo y sin cambiar el turno
   bien: lo dice al tocarlo
   bien: el local
-Copia de seguridad
-  bien: guardada
-  bien: en Documentos
-  bien: última copia
-  bien: la del mismo día se cambia
-  bien: dice la versión
-  bien: dice lo que lleva
-FALLO en vuelven los turnos: 
+  bien: sin cierres
+REPASO CORRECTO: 42 comprobaciones
