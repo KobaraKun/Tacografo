@@ -30,5 +30,16 @@ Turno posible, nombre corto, cuadrante nuevo y pantalla al abrir
   bien: nombre corto
   bien: pide el cuadrante nuevo
   bien: si libra, Turnos
-FALLO en si trabaja, Hoy:     topResumedActivity=ActivityRecord{1a35d8a u0 es.tacografo.descansos/.MainActivity t20}
-
+  bien: si trabaja, Hoy
+Festivos
+  bien: Reyes en rojo y sin cambiar el turno
+  bien: lo dice al tocarlo
+  bien: el local
+Copia de seguridad
+  bien: guardada
+  bien: en Documentos
+  bien: última copia
+  bien: la del mismo día se cambia
+  bien: dice la versión
+  bien: dice lo que lleva
+FALLO en vuelven los turnos: 
