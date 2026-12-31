@@ -160,6 +160,28 @@ final class Card {
         return r;
     }
 
+    /** Donde lo marcado en la app no es lo que dice la tarjeta: {desde, hasta, marcado, tarjeta}. Los ratos de menos de 5 min no cuentan. */
+    static List<long[]> missed(List<Engine.Ev> app, List<Engine.Ev> card, long end) {
+        List<long[]> r = new ArrayList<>();
+        if (app.isEmpty() || card.isEmpty()) return r;
+        java.util.TreeSet<Long> cut = new java.util.TreeSet<>();
+        for (Engine.Ev e : app) cut.add(e.start);
+        for (Engine.Ev e : card) cut.add(e.start);
+        long from = Math.max(app.get(0).start, card.get(0).start);
+        cut.add(end);
+        Long a = cut.ceiling(from);
+        for (Long b; a != null && a < end && (b = cut.higher(a)) != null; a = b) {
+            int x = at(app, a), y = at(card, a);
+            if (x == y || x == Engine.UNKNOWN || y == Engine.UNKNOWN) continue;
+            long[] l = r.isEmpty() ? null : r.get(r.size() - 1);
+            if (l != null && l[1] == a && l[2] == x && l[3] == y) l[1] = Math.min(b, end); else r.add(new long[]{a, Math.min(b, end), x, y});
+        }
+        r.removeIf(x -> x[1] - x[0] < 5 * Engine.MIN);
+        return r;
+    }
+
+    private static int at(List<Engine.Ev> l, long t) { int r = Engine.UNKNOWN; for (Engine.Ev e : l) { if (e.start > t) break; r = e.type; } return r; }
+
     /** La tarjeta manda en lo que cubre; antes y despues se conserva lo marcado en la app. */
     static List<Engine.Ev> merge(Result c, List<Engine.Ev> local) {
         long first = c.events.get(0).start;

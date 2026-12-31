@@ -202,7 +202,7 @@ public class Alerts extends BroadcastReceiver {
         Notification.Builder b = icon(c, base(c, now && !shown ? CH_ALERT : CH_NOW).setContentTitle(title)
                 .setContentText(!again ? text : text + " · Vuelve a sonar en " + every + " min")
                 .setCategory(Notification.CATEGORY_ALARM).setAutoCancel(true).setOngoing(now).setDeleteIntent(stop)
-                .setContentIntent(PendingIntent.getActivity(c, 32, new Intent(c, MainActivity.class).putExtra("parar", token(c))
+                .setContentIntent(PendingIntent.getActivity(c, 32, new Intent(c, Esfera.HOME).putExtra("parar", token(c))
                         .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), f)), Store.load(c), Store.now(c));
         if (now || again) b.addAction(new Notification.Action.Builder(null, "PARAR", stop).build());
         if (now && every > 0) b.addAction(new Notification.Action.Builder(null, "Posponer " + every + " min",
@@ -335,7 +335,7 @@ public class Alerts extends BroadcastReceiver {
         // Local: cada dispositivo avisa por su cuenta, asi no llegan dobles al reloj.
         return new Notification.Builder(c, channel).setSmallIcon(R.drawable.ic_reloj).setLocalOnly(true)
                 .setGroup(channel) // que Android no junte el aviso con la cuenta atras
-                .setContentIntent(PendingIntent.getActivity(c, 1, new Intent(c, MainActivity.class)
+                .setContentIntent(PendingIntent.getActivity(c, 1, new Intent(c, Esfera.HOME)
                         .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE));
     }
 }

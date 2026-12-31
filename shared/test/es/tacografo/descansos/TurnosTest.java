@@ -21,7 +21,7 @@ public class TurnosTest {
 
     private static String free(Turnos t, LocalDate m) { StringBuilder b = new StringBuilder(); for (int i = 0; i < 7; i++) b.append(t.on(m.plusDays(i)).free ? 'L' : '.'); return b.toString(); }
 
-    public static void main(String[] a) {
+    public static void main(String[] a) throws Exception {
         ZoneId z = ZoneId.of("Europe/Madrid");
         LocalDate m = LocalDate.of(2027, 1, 4);
         Turnos t = new Turnos();
@@ -111,12 +111,32 @@ public class TurnosTest {
         // La copia de seguridad.
         java.util.Map<String, Object> m1 = new java.util.HashMap<>(), m2 = new java.util.HashMap<>();
         m1.put("turnos", kept); m1.put("s", "1:5;3:9;"); m1.put("nombre", "Ana | ñ\nx"); m1.put("salida", 1234567890123L); m1.put("modo", true); m1.put("clave", "secreta"); m1.put("v", 9L); m2.put("cada", 5); m2.put("raro", 1);
-        String safe = Copia.write(m1, m2, tue.atTime(18, 5, 33));
+        String safe = Copia.write(m1, m2, tue.atTime(18, 5, 33), "1.59");
         Copia cp = Copia.read("\uFEFF" + safe.replace("\n", "\r\n"));
         eq("vuelve igual", cp.broken + " " + cp.when + " " + cp.text("turnos").equals(kept) + " " + cp.text("nombre").equals("Ana | ñ\nx") + " " + cp.main.get("salida") + " " + cp.main.get("modo") + " " + cp.alarm, "false 2027-01-05T18:05 true true 1234567890123 true {cada=5}");
         eq("sin lo del momento", cp.main.containsKey("clave") || cp.main.containsKey("v") || safe.contains("clave"), false);
+        eq("con que version", cp.app, "1.59"); eq("las de antes no la llevan", Copia.read(Copia.HEAD + "1\ncuando|2027-01-05T18:05\nfin|0\n").app, "");
+        // Los festivos que trae la app.
+        String fs = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get("mobile/src/main/res/raw/festivos.txt")), java.nio.charset.StandardCharsets.UTF_8);
+        Festivos fe = Festivos.parse(fs);
+        int f26 = 0, f27 = 0, odd = 0; for (LocalDate fd : fe.days.keySet()) { if (fd.getYear() == 2026) f26++; if (fd.getYear() == 2027) f27++; if (fd.getDayOfWeek().getValue() == 7) odd++; }
+        for (String ft : fe.towns("a", 999)) { fe.town = ft; for (LocalDate fd : fe.of(ft)) if (fe.days.containsKey(fd) || fd.getDayOfWeek().getValue() == 7) odd++; if (fe.of(ft).size() != 2) odd++; }
+        fe.town = ""; eq("festivos", f26 + " " + f27 + " " + fe.count() + " " + odd, "12 12 313 0");
+        eq("Reyes y un dia normal", fe.on(LocalDate.of(2027, 1, 6)) + "|" + fe.on(LocalDate.of(2027, 1, 7)) + "|" + fe.on(LocalDate.of(2027, 2, 9)), "Reyes||");
+        fe.town = "Lugo"; eq("el local", fe.on(LocalDate.of(2027, 2, 9)) + "|" + fe.on(LocalDate.of(2027, 10, 5)), "Festivo local|Festivo local");
+        eq("buscar", fe.towns("coru", 5) + " " + fe.towns("ribadeo", 5) + " " + fe.towns("", 5), "[A Coruña] [Ribadeo] []");
+        eq("sin publicar, los de siempre", fe.known(2028) + " " + fe.on(LocalDate.of(2028, 4, 14)) + " " + fe.on(LocalDate.of(2028, 12, 25)), "false Viernes Santo Navidad");
+        eq("pascua", Festivos.easter(2026) + " " + Festivos.easter(2027) + " " + Festivos.easter(2030), "2026-04-05 2027-03-28 2030-04-21");
+        eq("a medias no vale", Festivos.parse(fs.substring(0, 60)), null); eq("ni otra cosa", Festivos.parse("<html>"), null);
         eq("cortada", Copia.read(safe.substring(0, safe.length() - 40)).broken, true); eq("cambiada", Copia.read(safe.replace("datos|B|modo|true", "datos|B|modo|false")).broken, true);
         eq("otra cosa", Copia.read("hola"), null); eq("de otra version", Copia.read("Descansos copia 2\nx").newer, true);
+        // Las semanas previstas dicen lo que suele tocar en esa ruta ese dia; si cambia siempre, nada.
+        StringBuilder gb = new StringBuilder(); String[][] wk = {{"Faro", "Mar", "A"}, {"Faro", "Lago", "B"}, {"Mar", "Lago", "C"}}; LocalDate g0 = LocalDate.of(2026, 10, 5);
+        for (int gw = 0; gw < 12; gw++) for (int gq = 0; gq < 3; gq++) gb.append(g0.plusDays(7 * gw + gq)).append('|').append(gw % 4 + 1).append("|0|-1|").append(gw % 4 == 0 ? wk[gw / 4][gq] : "Otro").append("|-1\n");
+        Turnos gt = Turnos.parse(gb.toString(), "480|-1|Faro|\n"); LocalDate g1 = g0.plusWeeks(12);
+        eq("posible", gt.on(g1).route + gt.on(g1).expected + gt.on(g1).maybe + gt.on(g1).seen + gt.on(g1).of, "1trueFaro23"); eq("el martes", gt.on(g1.plusDays(1)).maybe, "Lago"); eq("cambia siempre", gt.on(g1.plusDays(2)).maybe, "");
+        eq("no es un turno de verdad", gt.on(g1).service + gt.minute(gt.on(g1)) + gt.sure(g1), "-1false"); eq("titulo", gt.on(g1).title(), "Posiblemente Faro"); eq("ultimo dia", gt.last(), g0.plusDays(79));
+        gt.mark(g0.plusDays(90), g0.plusDays(91), 1); eq("unas vacaciones no alargan el cuadrante", gt.last(), g0.plusDays(79));
         // La salida puesta a mano en Hoy pasa al turno de ese dia. El miercoles sale el martes por la noche.
         Turnos o = Turnos.parse("2027-01-04|3|0|-1|Faro|-1\n2027-01-05|3|0|-1|Faro|-1\n2027-01-06|3|0|-1|Norte|-1\n2027-01-07|3|1|-1||-1\n2027-01-08|3|0|-1|Lago|-1\n", "480|-1|Faro|\n1410|-1|Norte|n\n");
         LocalDate wed = tue.plusDays(1);

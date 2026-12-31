@@ -20,9 +20,12 @@ import java.util.function.IntConsumer;
 /** Mas › Personalizar: el color de la app y de los turnos, el fondo, las esquinas y que sale en Hoy. Todo se ve al tocarlo. */
 public class PersonalizarActivity extends Activity {
     private static final int WHITE = 0xFFFFFFFF, DIM = RingView.DIM, DARK = 0xFF101418, CARD = 0xFF171C22;
-    private static final String[] KEYS = {"estiloColor", "estiloFondo", "estiloEsquinas", "estiloHora", "estiloLetra", "estiloTarjetas", "estiloWidget", "estiloFilas", "estiloOculto", "estiloTurnos"};
+    private static final String[] KEYS = {"estiloColor", "estiloFondo", "estiloEsquinas", "estiloHora", "estiloLetra", "estiloTarjetas", "estiloWidget", "estiloFilas", "estiloAbrir", "estiloOculto", "estiloTurnos", "estiloCortos"};
     private static final String[][] PARTS = {{"salida", "Próxima salida", "A qué hora sales y cuánto habrás descansado"}, {"cuentas", "Conducción y descanso", "Las dos tarjetas con lo que llevas"},
-            {"largo", "Descanso largo", "El interruptor de los avisos sin sonido"}, {"equipo", "En equipo", "Con otro conductor a bordo"}};
+            {"largo", "Descanso largo", "El interruptor de los avisos sin sonido"}, {"equipo", "En equipo", "Con otro conductor a bordo"}},
+            MORE = {{"compensa", "Compensación", "En Semana: lo que debes y hasta cuándo"}, {"extras", "Horas extra", "En el mes: por turno, por semanas y el total"}, {"mes", "Resumen del mes", "En Turnos, al ver el mes entero"}, {"posible", "Turno posible", "En las semanas previstas, lo que suele tocarte"},
+                {"festivos", "Festivos en rojo", "Solo el número: no cambia tu turno"}},
+            TELL = {{"cuadrante", "Cuadrante nuevo", "Un aviso cuando el tuyo se acaba"}, {"compara", "Lo que se te escapa", "Al leer la tarjeta, dónde no coincide con lo que marcaste"}};
     private LinearLayout page;
     private ScrollView scroll;
 
@@ -72,7 +75,7 @@ public class PersonalizarActivity extends Activity {
 
     private void tab(int n) {
         if (n == Nav.SHIFTS) startActivity(new Intent(this, CuadranteActivity.class).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION));
-        else startActivity(new Intent(this, MainActivity.class).putExtra("tab", n).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_NO_ANIMATION));
+        else startActivity(new Intent(this, HoyActivity.class).putExtra("tab", n).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_NO_ANIMATION));
         finish();
     }
 
@@ -154,10 +157,39 @@ public class PersonalizarActivity extends Activity {
         v.setOnClickListener(x -> Hora.pick(this, "Prueba", 8 * 60, false, m -> { }));
         l.addView(v);
 
+        l = card("Al abrir la app");
+        segments(l, Estilo.OPEN, Estilo.prefs(this).getInt("estiloAbrir", 0), "estiloAbrir");
+        v = text("Según el día: Hoy si trabajas y Turnos si libras.", 14, DIM, false);
+        v.setPadding(0, dp(10), 0, 0);
+        l.addView(v);
+
         l = card("Pantalla Hoy");
         segments(l, Estilo.CARDS, Estilo.cards, "estiloTarjetas");
         for (String[] s : PARTS) toggle(l, s);
-        segments(card("Fondo del widget"), Estilo.WIDGET, Estilo.widget, "estiloWidget");
+        l = card("Semana y Turnos");
+        l.setPadding(dp(16), dp(4), dp(16), dp(4));
+        for (String[] s : MORE) toggle(l, s);
+        String town = Estilo.prefs(this).getString("ayuntamiento", "");
+        r = new LinearLayout(this);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        r.setMinimumHeight(dp(58));
+        v = text("Festivos locales de", 16, WHITE, false);
+        Estilo.row(v);
+        r.addView(v, lp(0, -2, 1));
+        r.addView(text((town.isEmpty() ? "Elegir" : town) + "  ›", 16, Estilo.LINK, true));
+        r.setContentDescription("Festivos locales de " + (town.isEmpty() ? "ninguno" : town));
+        r.setOnClickListener(x -> Calendario.town(this, this::changed));
+        l.addView(line(), lp(-1, Math.max(1, dp(1)), 0));
+        l.addView(r);
+        l = card("Avisos y ayudas");
+        l.setPadding(dp(16), dp(4), dp(16), dp(4));
+        for (String[] s : TELL) toggle(l, s);
+        l = card("Widgets de la pantalla de inicio");
+        l.addView(text("El fondo", 15, DIM, false));
+        l.addView(new View(this), lp(-1, dp(8), 0));
+        segments(l, Estilo.WIDGET, Estilo.widget, "estiloWidget");
+        widgets(l);
+        icons();
         shifts();
     }
 
@@ -235,18 +267,72 @@ public class PersonalizarActivity extends Activity {
             Estilo.prefs(this).edit().putString("estiloOculto", String.join(",", l)).commit();
             Estilo.load(this);
             Estilo.turn++;
+            Widget.update(this);
             w.setChecked(Estilo.shows(s[0]));
         });
         LinearLayout.LayoutParams p = lp(-1, Math.max(1, dp(1)), 0);
-        if (s == PARTS[0]) to.addView(new View(this), lp(-1, dp(6), 0)); else to.addView(line(), p);
+        if (s == PARTS[0]) to.addView(new View(this), lp(-1, dp(6), 0)); else if (s != MORE[0] && s != TELL[0]) to.addView(line(), p);
         to.addView(r);
+    }
+
+    /** Un toque para ponerlos; tambien salen en la lista de widgets del movil. */
+    private void widgets(LinearLayout to) {
+        android.appwidget.AppWidgetManager m = android.appwidget.AppWidgetManager.getInstance(this);
+        if (m == null || !m.isRequestPinAppWidgetSupported()) return;
+        Class<?>[] w = {Widget.class, Widget.Salida.class, Widget.Cuenta.class};
+        String[] n = {"Mis turnos", "Próxima salida", "Cuenta atrás"};
+        to.addView(new View(this), lp(-1, dp(6), 0));
+        for (int i = 0; i < w.length; i++) {
+            Class<?> x = w[i];
+            if (i > 0) to.addView(line(), lp(-1, Math.max(1, dp(1)), 0));
+            LinearLayout r = new LinearLayout(this);
+            r.setGravity(Gravity.CENTER_VERTICAL);
+            r.setMinimumHeight(dp(52));
+            TextView v = text(n[i], 16, WHITE, false);
+            Estilo.row(v);
+            r.addView(v, lp(0, -2, 1));
+            r.addView(text("Poner", 16, Estilo.LINK, true));
+            r.setContentDescription("Poner el widget " + n[i]);
+            r.setOnClickListener(y -> m.requestPinAppWidget(new android.content.ComponentName(this, x), null, null));
+            to.addView(r);
+        }
+    }
+
+    private void icons() {
+        LinearLayout c = card("Icono de la app"), r = new LinearLayout(this);
+        int on = Estilo.icon(this), size = Math.min(dp(56), (getResources().getDisplayMetrics().widthPixels - dp(64)) / Estilo.ICON.length - dp(12));
+        for (int i = 0; i < Estilo.ICON.length; i++) {
+            int n = i;
+            LinearLayout q = new LinearLayout(this);
+            q.setOrientation(LinearLayout.VERTICAL);
+            q.setGravity(Gravity.CENTER_HORIZONTAL);
+            q.setPadding(0, dp(8), 0, dp(8));
+            if (i == on) q.setBackground(box(0xFF262C34, 14));
+            android.widget.ImageView v = new android.widget.ImageView(this);
+            v.setImageResource(Estilo.ICON[i]);
+            q.addView(v, lp(size, size, 0));
+            TextView t = text(Estilo.ICONS[i], 12, i == on ? WHITE : DIM, i == on);
+            t.setGravity(Gravity.CENTER);
+            t.setPadding(0, dp(5), 0, 0);
+            q.addView(t);
+            q.setSelected(i == on);
+            q.setContentDescription("Icono " + Estilo.ICONS[i]);
+            q.setOnClickListener(x -> {
+                if (n == Estilo.icon(this)) return;
+                new Ventana(this).setTitle("¿Cambiar el icono?").setMessage("El móvil quita el de ahora de la pantalla de inicio. El nuevo sale en la lista de aplicaciones: mantenlo pulsado para volver a ponerlo donde lo tenías.")
+                        .setPositiveButton("Cambiar", (d, w) -> { Estilo.icon(this, n); show(); }).setNegativeButton("Cancelar", null).show();
+            });
+            r.addView(q, lp(0, -2, 1));
+        }
+        c.setPadding(dp(8), dp(8), dp(8), dp(8));
+        c.addView(r);
     }
 
     private void shifts() {
         Turnos t = Agenda.load(this);
         List<String> l = t.used(LocalDate.now());
         if (l.isEmpty()) return;
-        LinearLayout c = card("Color de cada turno");
+        LinearLayout c = card("Cada turno: color y nombre corto");
         c.setPadding(dp(16), dp(2), dp(16), dp(2));
         for (String s : l) {
             if (c.getChildCount() > 0) c.addView(line(), lp(-1, Math.max(1, dp(1)), 0));
@@ -271,7 +357,29 @@ public class PersonalizarActivity extends Activity {
     private void color(Turnos t, String s) {
         AlertDialog[] d = new AlertDialog[1];
         LinearLayout l = dots(Estilo.SHIFTS, Estilo.SHIFT_NAMES, Estilo.index(Estilo.SHIFTS, CuadranteActivity.tint(t, s)), 6, n -> { d[0].dismiss(); Estilo.tint(this, s, n); changed(); });
+        LinearLayout r = new LinearLayout(this);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        r.setPadding(dp(14), 0, dp(14), 0);
+        r.setMinimumHeight(dp(56));
+        r.setBackground(box(0xFF20262D, 14));
+        r.addView(text("Nombre corto", 16, WHITE, false), lp(0, -2, 1));
+        r.addView(text(Dias.brief(s) + "  ›", 16, Estilo.LINK, true));
+        r.setContentDescription("Nombre corto de " + s);
+        r.setOnClickListener(x -> { d[0].dismiss(); rename(s); });
+        l.addView(r, gap(16));
         d[0] = new Ventana(this).setTitle(s + "\nCambia en Turnos, en el widget y en la hoja").setView(l)
                 .setPositiveButton("El de siempre", (x, w) -> { Estilo.tint(this, s, -1); changed(); }).setNegativeButton("Cerrar", null).show();
+    }
+
+    /** Hasta 9 letras: es lo que cabe en una casilla sin encogerse. */
+    private void rename(String s) {
+        android.widget.EditText e = new android.widget.EditText(this);
+        e.setSingleLine(true);
+        e.setHint("Por ejemplo, " + Dias.brief(s));
+        e.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(9)});
+        e.setText(Dias.brief(s));
+        e.setSelection(e.length());
+        new Ventana(this).setTitle("Nombre corto\n" + s).setView(e).setPositiveButton("Guardar", (x, w) -> { Estilo.brief(this, s, e.getText().toString()); changed(); })
+                .setNeutralButton("El de siempre", (x, w) -> { Estilo.brief(this, s, ""); changed(); }).setNegativeButton("Cancelar", null).show();
     }
 }

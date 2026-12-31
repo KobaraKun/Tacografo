@@ -94,6 +94,12 @@ public class DiasTest {
         eq("entera, junta", bt.heard("Lago 1234BCD", "lago", m), "1234 BCD"); eq("con espacios", bt.heard("LAGO 5678 FGH", "Lago", m), "5678 FGH"); eq("nuevo de la empresa", bt.heard("Lago-9999 XYZ", "LAGO", m), "9999 XYZ");
         eq("solo las letras", bt.heard("Lago jkl", "lago", m), "JKL"); eq("sin matricula", bt.heard("Lago camión", "lago", m), ""); eq("de fabrica", bt.heard("Radio Manos Libres", "lago", m), null);
         eq("conocido sin la palabra", bt.heard("1234 BCD", "lago", m), "1234 BCD"); eq("ajeno", bt.heard("Coche 4321 ZZZ", "lago", m), null); eq("dentro de otra", bt.heard("Villago 4321 ZZZ", "lago", m), null); eq("sin palabra", bt.heard("Lago 9999 XYZ", "", m), null);
+        // Horas extra por turno y el total, para la nomina.
+        Dias ex = Dias.parse("2027-01-04||90|\n2027-01-05||60|\n2027-01-07||120|\n2027-01-08||30|\n2027-02-01||600|\n", "", new ArrayList<>(), o, Z);
+        o = Turnos.parse("2027-01-04|3|0|-1|Faro|-1\n2027-01-05|3|1|-1||-1\n2027-01-07|3|0|-1|Mar|-1\n2027-01-08|3|0|-1|Faro|-1\n", "");
+        eq("extras por turno", ex.extras(m, m.plusDays(28), o).toString(), "{Faro=120, Mar=120, En día libre=60}"); eq("suman", Dias.total(ex.extras(m, m.plusDays(28), o)), 300);
+        eq("una semana sin", ex.extras(m.plusDays(7), m.plusDays(14), o).size(), 0); eq("fuera del cuadrante, la ruta prevista", ex.extras(m.plusDays(28), m.plusDays(40), o).toString(), "{Ruta 3=600}");
+        Dias.SHORT.put("1ª Faro y Molino", "Faro 1"); eq("nombre corto a mano", Dias.brief("1ª Faro y Molino") + " " + Dias.brief("2ª Faro y Molino"), "Faro 1 2ª Faro"); Dias.SHORT.clear();
         System.out.println("DiasTest: " + n + " comprobaciones");
     }
 }

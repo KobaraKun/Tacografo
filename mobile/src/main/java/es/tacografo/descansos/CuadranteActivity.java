@@ -17,6 +17,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
@@ -132,7 +133,7 @@ public class CuadranteActivity extends Activity {
         if (b == null) shared(getIntent());
     }
 
-    @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); shared(i); }
+    @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); fresh = true; shared(i); }
 
     /** La foto compartida desde otra app, como WhatsApp. No se guarda nada sin repasarlo antes. */
     @SuppressWarnings("deprecation") private void shared(Intent i) {
@@ -143,7 +144,9 @@ public class CuadranteActivity extends Activity {
     }
 
     private final int look = Estilo.turn;
-    @Override protected void onResume() { super.onResume(); if (look != Estilo.turn) { recreate(); return; } if (screen == WEEKS || screen == MONTHS) show(); }
+    private boolean fresh = true;
+    @Override protected void onPause() { Estilo.leave(); super.onPause(); }
+    @Override protected void onResume() { super.onResume(); if (look != Estilo.turn) { recreate(); return; } if (!fresh && draft == null && Estilo.stale() && Estilo.opens(this) == Nav.TODAY) { tab(Nav.TODAY); return; } fresh = false; if (screen == WEEKS || screen == MONTHS) show(); }
 
     @SuppressWarnings("deprecation") @Override public void onBackPressed() {
         if (screen == WEEKS || getIntent().getBooleanExtra("horas", false)) { super.onBackPressed(); return; }
@@ -155,7 +158,7 @@ public class CuadranteActivity extends Activity {
     private void tab(int n) {
         if (screen == REVIEW) { onBackPressed(); return; }
         if (n == Nav.SHIFTS) { go(WEEKS); return; }
-        startActivity(new Intent(this, MainActivity.class).putExtra("tab", n).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_NO_ANIMATION));
+        startActivity(new Intent(this, HoyActivity.class).putExtra("tab", n).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_NO_ANIMATION));
         finish();
     }
 
@@ -306,6 +309,7 @@ public class CuadranteActivity extends Activity {
         if (w.isEmpty()) return;
         String who = who();
         Hoja h = new Hoja(t, w, who);
+        h.feast = d -> !Calendario.on(this, d).isEmpty();
         List<String> no = t.noHour(w, today);
         LinearLayout l = new LinearLayout(this);
         l.setOrientation(LinearLayout.VERTICAL);
@@ -425,6 +429,7 @@ public class CuadranteActivity extends Activity {
             }
             page.addView(r, gap(5));
         }
+        feasts();
         int[] n = dias.month(month, today, t);
         LinearLayout c = card();
         sum(c, month.isAfter(today) ? "Días de trabajo" : "Días trabajados", "" + n[0], WHITE);
@@ -435,8 +440,83 @@ public class CuadranteActivity extends Activity {
         c.getChildAt(c.getChildCount() - 1).setOnClickListener(v -> holidaySettings(year));
         if (all > 0) sum(c, all >= used ? "Te quedan" : "Te pasas", Math.abs(all - used) == 1 ? "1 día" : Math.abs(all - used) + " días", all >= used ? Marca.ink(1) : RingView.ALERT);
         page.addView(c, gap(14));
+        if (Estilo.shows("extras")) extras(today);
+        if (Estilo.shows("mes")) monthly(today);
         page.addView(button("Marcar vacaciones, baja o festivos", false, () -> mark(month.isAfter(today) ? month : today)), gap(9));
         page.addView(text("Toca un día para el vehículo, las horas extra o una nota.", 14, DIM, false), gap(12));
+    }
+
+    /** Que festivos son los numeros en rojo de ese mes. */
+    private void feasts() {
+        if (!Estilo.shows("festivos")) return;
+        Festivos f = Calendario.get(this);
+        List<String> n = new ArrayList<>();
+        for (LocalDate d = month; d.getMonth() == month.getMonth(); d = d.plusDays(1)) if (!f.on(d).isEmpty()) n.add(d.getDayOfMonth() + " " + (f.on(d).startsWith("Festivo") ? "local" : f.on(d)));
+        if (!n.isEmpty()) page.addView(text("Festivos: " + String.join(" · ", n) + (f.known(month.getYear()) ? "" : ". Aún sin publicar, pueden cambiar"), 14, Calendario.RED, false), gap(8));
+        if (f.town.isEmpty()) page.addView(link("Poner los dos de tu ayuntamiento", () -> Calendario.town(this, this::show)));
+    }
+
+    /** Las horas extra del mes: por turno, el total y por semanas, para comparar con la nomina. */
+    private void extras(LocalDate today) {
+        LocalDate end = month.plusMonths(1);
+        java.util.Map<String, Integer> m = dias.extras(month, end, t);
+        if (m.isEmpty()) return;
+        LinearLayout c = card();
+        c.addView(text("Horas extra", 17, WHITE, true));
+        for (java.util.Map.Entry<String, Integer> e : m.entrySet()) sum(c, e.getKey(), extra(e.getValue()), t.services.containsKey(e.getKey()) ? tint(t, e.getKey()) : WHITE);
+        String name = WHOLE.format(month);
+        sum(c, "Total de " + name, extra(Dias.total(m)), AMBER);
+        TextView w = text("Por semanas", 14, DIM, true);
+        w.setPadding(0, dp(12), 0, 0);
+        c.addView(w);
+        for (LocalDate d = Turnos.monday(month); d.isBefore(end); d = d.plusWeeks(1)) {
+            // Solo los dias de este mes: asi las semanas suman lo mismo que el total.
+            LocalDate a = d.isBefore(month) ? month : d, b = d.plusWeeks(1).isAfter(end) ? end : d.plusWeeks(1);
+            int n = Dias.total(dias.extras(a, b, t));
+            boolean now = !today.isBefore(d) && today.isBefore(d.plusWeeks(1));
+            if (n > 0 || now) sum(c, now ? "Esta semana" : "Del " + a.getDayOfMonth() + " al " + b.minusDays(1).getDayOfMonth(), n == 0 ? "0" : extra(n), WHITE);
+        }
+        page.addView(c, gap(9));
+    }
+
+    /** El resumen del mes: que servicios ha hecho, lo que ha librado y lo que ha conducido. */
+    private void monthly(LocalDate today) {
+        java.util.Map<String, Integer> n = new java.util.HashMap<>();
+        LocalDate end = month.plusMonths(1);
+        int free = 0, all = 0;
+        for (LocalDate d = month; d.isBefore(end); d = d.plusDays(1)) {
+            Turnos.Shift s = t.on(d);
+            if (s == null || !month.isAfter(today) && d.isAfter(today)) continue;
+            if (s.free) free++;
+            else { all++; n.merge(s.service.isEmpty() ? s.route.isEmpty() ? "Sin servicio" : "Ruta " + s.route : s.service, 1, Integer::sum); }
+        }
+        if (all + free == 0) return;
+        LinearLayout c = card();
+        String name = big(WHOLE.format(month));
+        c.addView(text("Resumen de " + name.substring(0, 1).toLowerCase(ES) + name.substring(1), 17, WHITE, true));
+        List<String> l = new ArrayList<>(n.keySet());
+        l.sort((a, b) -> n.get(b).equals(n.get(a)) ? a.compareTo(b) : n.get(b) - n.get(a));
+        if (all > 0) {
+            LinearLayout bar = new LinearLayout(this);
+            for (String s : l) {
+                View v = new View(this);
+                GradientDrawable g = new GradientDrawable();
+                g.setColor(t.services.containsKey(s) ? tint(t, s) : DIM); g.setCornerRadius(dp(5));
+                v.setBackground(g);
+                LinearLayout.LayoutParams p = lp(0, dp(13), n.get(s));
+                if (bar.getChildCount() > 0) p.setMarginStart(dp(3));
+                bar.addView(v, p);
+            }
+            c.addView(bar, gap(10));
+        }
+        for (String s : l) sum(c, s, n.get(s) == 1 ? "1 día" : n.get(s) + " días", t.services.containsKey(s) ? tint(t, s) : WHITE);
+        sum(c, "Días libres", "" + free, GREEN);
+        // La app guarda 56 dias de actividades: de antes no se puede decir.
+        long from = month.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli(), now = System.currentTimeMillis(), to = Math.min(now, end.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()), drive = 0;
+        List<Engine.Ev> e = Store.real(this);
+        for (int i = 0; i < e.size(); i++) if (e.get(i).type == Engine.DRIVE) drive += Math.max(0, Math.min(to, i + 1 < e.size() ? e.get(i + 1).start : now) - Math.max(from, e.get(i).start));
+        if (drive > 0 && from >= now - Store.KEEP) sum(c, "Conduciendo", Engine.hm(drive, false), WHITE);
+        page.addView(c, gap(9));
     }
 
     /** Los dias de vacaciones que tiene ese año; 0 si no los ha puesto. Se guardan como "2027|30". */
@@ -549,11 +629,15 @@ public class CuadranteActivity extends Activity {
         return v;
     }
 
+    /** El color del servicio; apagado si solo es posible. */
+    static int ink(Turnos t, Turnos.Shift s) { return !s.service.isEmpty() ? tint(t, s.service) : s.maybe.isEmpty() ? DIM : Estilo.mix(tint(t, s.maybe), 0xFF20262D, .38f); }
+
     /** wide: sitio para las letras; las que no caben van mas pequeñas, no cortadas. */
     private View cell(LocalDate d, LocalDate today, int wide) {
         Turnos.Shift s = t.on(d);
         Dias.Day x = dias.days.get(d);
         boolean free = s != null && s.free, sure = s != null && !s.expected;
+        String feast = Calendario.on(this, d);
         String plate = dias.of(d, t), l = Dias.letters(plate);
         LinearLayout c = new LinearLayout(this);
         c.setOrientation(LinearLayout.VERTICAL);
@@ -563,8 +647,8 @@ public class CuadranteActivity extends Activity {
         GradientDrawable g = box(free ? sure ? Marca.fill(s.mark()) : GREEN & 0xFFFFFF | 0x2A000000 : sure ? 0xFF262D35 : 0xFF1C2228, 10);
         if (d.equals(today)) g.setStroke(dp(2), Estilo.c(LINK));
         c.setBackground(g);
-        c.addView(small(d.getDayOfMonth() + (x != null && !x.note.isEmpty() ? " •" : ""), 15, free ? Marca.ink(s.mark()) : sure ? WHITE : DIM, true));
-        if (s != null) c.addView(small(s.brief(), 11, free ? Marca.ink(s.mark()) : s.service.isEmpty() ? DIM : tint(t, s.service), true));
+        c.addView(small(d.getDayOfMonth() + (x != null && !x.note.isEmpty() ? " •" : ""), 15, !feast.isEmpty() ? Calendario.RED : free ? Marca.ink(s.mark()) : sure ? WHITE : DIM, true));
+        if (s != null) c.addView(small(s.brief(), 11, free ? Marca.ink(s.mark()) : ink(t, s), true));
         if (!l.isEmpty()) c.addView(small(l, 12, dias.van(plate) ? AMBER : d.isAfter(today) && dias.known(d).isEmpty() ? MAYBE : 0xFFC9D1DA, false));
         else if (s != null && t.van(s)) c.addView(small("Furgón", 11, AMBER, false));
         if (x != null && x.extra > 0) c.addView(small("+" + x.extra / 60 + (x.extra % 60 > 0 ? ":" + String.format(Locale.ROOT, "%02d", x.extra % 60) : " h"), 12, GREEN, true));
@@ -573,7 +657,7 @@ public class CuadranteActivity extends Activity {
             float w = v.getPaint().measureText(v.getText().toString());
             if (w > wide) v.setTextSize(TypedValue.COMPLEX_UNIT_PX, v.getTextSize() * wide / w * .98f);
         }
-        c.setContentDescription(LONG.format(d) + ": " + (s == null ? "sin datos" : s.title()) + (l.isEmpty() ? "" : ", " + l) + (x != null && x.extra > 0 ? ", " + extra(x.extra) + " extra" : ""));
+        c.setContentDescription(LONG.format(d) + (feast.isEmpty() ? "" : ", " + feast) + ": " + (s == null ? "sin datos" : s.title()) + (l.isEmpty() ? "" : ", " + l) + (x != null && x.extra > 0 ? ", " + extra(x.extra) + " extra" : ""));
         c.setOnClickListener(v -> sheet(d));
         return c;
     }
@@ -606,7 +690,9 @@ public class CuadranteActivity extends Activity {
         sv.addView(l);
         AlertDialog q = new AlertDialog.Builder(this).setView(sv).create();
         l.addView(text(big(LONG.format(d)), 20, WHITE, true));
-        l.addView(text(now == null ? "Sin datos" : now.title() + (now.free ? "" : m < 0 ? " · sin hora" : " · " + hm(m) + (t.before(now) ? " de la noche anterior" : "")) + (now.expected ? " · previsto" : ""), 15, DIM, false));
+        String feast = Calendario.on(this, d);
+        if (!feast.isEmpty()) l.addView(text(feast.startsWith("Festivo") ? feast : "Festivo: " + feast, 15, Calendario.RED, true));
+        l.addView(text(now == null ? "Sin datos" : now.title() + (now.free ? "" : m < 0 ? " · sin hora" : " · " + hm(m) + (t.before(now) ? " de la noche anterior" : "")) + (!now.expected ? "" : now.maybe.isEmpty() || now.free ? " · previsto" : ". Te tocó " + (now.of == 1 ? "la última vez" : now.seen + " de las últimas " + now.of + " veces") + " en la Ruta " + now.route + "."), 15, DIM, false));
 
         TextView what = text("", 18, WHITE, true);
         Runnable paint = () -> {

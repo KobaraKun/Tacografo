@@ -20,17 +20,21 @@ final class Turnos {
         int van = -1;
         /** No sale de un cuadrante: se supone por el giro de las rutas. */
         boolean expected;
+        /** Si es prevista: el servicio que suele tocar ese dia en esa ruta, y cuantas veces de las ultimas. */
+        String maybe = ""; int seen, of;
         /** Marcado a mano del dia tal al dia cual. Lo que habia antes, para poder deshacerlo: "-" nada, "L" libre, "T" y el servicio. */
         String was = "";
         Shift(LocalDate date) { this.date = date; }
         /** 1 vacaciones, 2 baja, 3 festivo; 0 si trabaja o es un dia libre normal. */
         int mark() { if (free) for (int i = 1; i < MARKS.length; i++) if (MARKS[i].equals(service)) return i; return 0; }
         /** Lo que cabe en una casilla. */
-        String brief() { return mark() == 1 ? "Vacac." : service.isEmpty() ? free ? "Libre" : "R" + route : Dias.brief(service); }
+        String brief() { return mark() == 1 ? "Vacac." : service.isEmpty() ? free ? "Libre" : maybe.isEmpty() ? "R" + route : Dias.brief(maybe) : Dias.brief(service); }
         boolean same(Shift o) { return o != null && free == o.free && service.equals(o.service); }
-        String title() { return free ? service.isEmpty() ? "Libre" : service : service.isEmpty() ? "Por saber" : service; }
+        String title() { return free ? service.isEmpty() ? "Libre" : service : service.isEmpty() ? maybe.isEmpty() ? "Por saber" : "Posiblemente " + maybe : service; }
     }
 
+    /** Enseñar el servicio posible en las semanas previstas. */
+    static boolean guesses = true;
     static final String[] MARKS = {"Libre", "Vacaciones", "Baja", "Festivo"};
 
     /** Hora normal y hora de los sabados; -1 si no esta puesta. */
@@ -117,7 +121,28 @@ final class Turnos {
         int r = (int) ((route(e.getValue().route) - 1 + weeks) % 4) + 1;
         s = new Shift(d);
         s.route = "" + r; s.expected = true; s.free = free(r, d.getDayOfWeek().getValue() - 1);
+        if (!s.free && guesses) guess(s, r);
         return s;
+    }
+
+    /** Lo que suele tocar: el servicio mas repetido ese dia de la semana en las ultimas seis veces de esa ruta. Si cambia demasiado, nada. */
+    private void guess(Shift s, int r) {
+        Map<String, Integer> n = new java.util.LinkedHashMap<>(); // de lo mas reciente a lo mas antiguo: en un empate manda lo reciente
+        for (Map.Entry<LocalDate, Shift> e : days.headMap(s.date, false).descendingMap().entrySet()) {
+            Shift x = e.getValue();
+            String was = x.was.startsWith("T") ? x.was.substring(1) : "", what = x.was.isEmpty() && !x.free ? x.service : was;
+            if (e.getKey().getDayOfWeek() != s.date.getDayOfWeek() || route(x.route) != r || what.isEmpty()) continue;
+            n.merge(what, 1, Integer::sum);
+            if (++s.of == 6) break;
+        }
+        for (Map.Entry<String, Integer> e : n.entrySet()) if (e.getValue() > s.seen) { s.seen = e.getValue(); s.maybe = e.getKey(); }
+        if (s.seen * 5 < s.of * 2) s.maybe = "";
+    }
+
+    /** El ultimo dia que se sabe por el cuadrante; null sin cuadrante. */
+    LocalDate last() {
+        for (Map.Entry<LocalDate, Shift> e : days.descendingMap().entrySet()) if (!e.getValue().was.equals("-")) return e.getKey();
+        return null;
     }
 
     /** Esa semana ya esta en el cuadrante, no solo supuesta. */

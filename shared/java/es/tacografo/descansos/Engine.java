@@ -654,6 +654,15 @@ public final class Engine {
         return compute(x, exit + MIN, z, java.util.Collections.emptySet(), ahead);
     }
 
+    /** Lo que quedaria por compensar si este descanso acaba en exit; -1 si antes vence algun plazo. */
+    public static long owedAfter(List<Ev> events, Status s, long exit, ZoneId z) {
+        if (s.act != REST || s.debts.isEmpty()) return -1;
+        for (Debt d : s.debts) if (d.by <= exit + MIN) return -1;
+        long left = 0;
+        for (Debt x : after(normalize(events), s.actStart, exit, z, java.util.Collections.emptyList()).debts) for (Debt d : s.debts) if (d.rest == x.rest) left += x.owed;
+        return left;
+    }
+
     private static String nightOf(List<Ev> l, long from, long exit, ZoneId z, List<long[]> ahead) {
         String n = after(l, from, exit, z, ahead).nights.get(from);
         return n == null || n.contains("insuficiente") ? null : n;

@@ -421,6 +421,15 @@ def familia():
     toca('Usar Descansos para mis jornadas'); foto('39-cambiar'); toca('Cambiar', False); time.sleep(4); comprueba('vuelve la app entera', busca('Empecemos'))
 
 
+def pulsa_dentro(que):
+    """Por su descripcion, bajando hasta que salga."""
+    for i in range(24):
+        for _, d, b in nodos():
+            if d == que and b[3] - b[1] > 40 and b[3] < 2780: sh(f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}'); return
+        sh('input swipe 700 2100 700 1500 600' if i < 14 else 'input swipe 700 1300 700 2100 600'); time.sleep(1.2)
+    raise SystemExit('No encuentro ' + que)
+
+
 def otros():
     """Vacaciones, baja y festivos, y la copia de seguridad."""
     print('Marcar dias')
@@ -446,15 +455,43 @@ def otros():
     toca('1ª Molino y Faro'); [sh(f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}') for _, d, b in nodos() if d == 'Rosa'][:1]; time.sleep(1); comprueba('color de un turno', '1ª Molino y Faro|9' in guardado()); foto('43c-turno')
     subir(); toca('Como siempre'); comprueba('todo como al principio', 'estilo' not in guardado()); sh('input keyevent BACK'); time.sleep(1)
 
+    print('Ideas: compensacion, horas extra, resumen, widgets e icono')
+    H = 3600000; ahora = int(sh('date +%s')) * 1000
+    mete(CUADRANTE + f'<string name="s">1:{ahora - 90 * H};3:{ahora - 80 * H};1:{ahora - 50 * H};0:{ahora - 48 * H};1:{ahora - 45 * H};3:{ahora - 40 * H};1:{ahora - 20 * H};3:{ahora - 11 * H};</string><long name="v" value="{ahora}" />'
+         '<string name="dias">2027-01-11||300|&#10;2027-01-12||60|&#10;2027-01-13||90|&#10;</string><string name="estiloOculto"></string>')
+    pestana('Semana'); foto('44-compensa'); comprueba('lo que debe', texto_en_pantalla('^Debes 15:00 h')); comprueba('y si puede hacer otro', busca('¿Puedes hacer un reducido?'))
+    pestana('Turnos'); toca('Mes'); baja_hasta = [sh('input swipe 700 2300 700 900 300') or time.sleep(1) for _ in range(2)]; foto('44b-mes'); comprueba('horas extra por turno', texto_en_pantalla('^6 h 30 min$') and texto_en_pantalla('^Total de enero')); comprueba('resumen del mes', texto_en_pantalla('^Resumen de enero'))
+    for n in ('Próxima salida', 'Cuenta atrás'):
+        pestana('Más'); toca('Personalizar'); toca('Poner el widget ' + n) if busca('Poner el widget ' + n) else pulsa_dentro('Poner el widget ' + n); time.sleep(2); toca('Add to home screen', False); time.sleep(2); sh('input keyevent BACK'); time.sleep(1)
+    sh('input keyevent KEYCODE_HOME'); time.sleep(4); foto('44c-widgets'); comprueba('widgets pequeños', busca('Próxima salida') and 'Widget$Cuenta' in sh('dumpsys appwidget'))
+    sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); pestana('Más'); toca('Personalizar'); pulsa_dentro('Icono Morado'); time.sleep(1); toca('Cambiar', False); time.sleep(3); foto('44d-icono')
+    quien = lambda: sh(f'cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER {P}')
+    comprueba('icono cambiado', 'IconoMorado' in quien(), quien()); sh(f'am force-stop {P}; am start -W -n {P}/.IconoMorado'); time.sleep(4); comprueba('y abre', texto_en_pantalla('^Próxima salida'))
+    pestana('Más'); toca('Personalizar'); pulsa_dentro('Icono Verde'); time.sleep(1); toca('Cambiar', False); time.sleep(3); comprueba('y vuelve el de siempre', 'MainActivity' in quien(), quien())
+    print('Turno posible, nombre corto, cuadrante nuevo y pantalla al abrir')
+    dia = __import__('datetime').date; un = __import__('datetime').timedelta(1); viejo = ''.join(f"{dia(2026, 12, 21) + un * k}|2|{int(k > 4)}|-1|{N[2] if k < 5 else ''}|-1&#10;" for k in range(7))
+    mete(CUADRANTE.replace('<string name="turnos">', '<string name="turnos">' + viejo)); pestana('Turnos'); toca('Mes'); toca('›', False); time.sleep(1); foto('45-posible')
+    # La semana despues del cuadrante, el 1 de febrero, es de la ruta 2: lo que hizo la ultima vez.
+    toca('1', False); time.sleep(1); foto('45b-posible'); comprueba('turno posible', texto_en_pantalla('Posiblemente 1ª Molino y Faro')); sh('input keyevent BACK'); time.sleep(1)
+    pestana('Más'); toca('Personalizar'); pulsa_dentro('Color de 1ª Molino y Faro'); toca('Nombre corto', False); time.sleep(1); sh('input keyevent KEYCODE_MOVE_END ' + 'KEYCODE_DEL ' * 10); sh('input text Faro1'); time.sleep(1); foto('45c-corto'); toca('Guardar', False); time.sleep(1)
+    pestana('Turnos'); comprueba('nombre corto', busca('Faro1')); fecha('012812002027'); sh(f'am broadcast -n {P}/.Alerts -a {P}.REFRESCO'); time.sleep(4); comprueba('pide el cuadrante nuevo', '¿Tienes el cuadrante nuevo?' in sh('dumpsys notification --noredact'))
+    # Un domingo que libra se abre por Turnos; un lunes que trabaja, por Hoy.
+    abre = lambda: (sh(f'am force-stop {P}; am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n {P}/.MainActivity'), time.sleep(5), sh('dumpsys activity activities | grep -m1 topResumedActivity'))[2]
+    fecha('011410002027'); a = abre(); comprueba('si libra, Turnos', 'CuadranteActivity' in a, a); fecha('011210002027'); a = abre(); comprueba('si trabaja, Hoy', 'HoyActivity' in a, a); fecha('011110002027'); mete(CUADRANTE)
+    print('Festivos')
+    pestana('Turnos'); toca('Mes'); toca('›', False); toca('‹', False); subir(); foto('46-festivos'); comprueba('Reyes en rojo y sin cambiar el turno', any(', Reyes: ' in d and 'Festivo' not in d for _, d, _ in nodos()), [d for _, d, _ in nodos()])
+    toca('6', False); time.sleep(1); foto('46b-dia'); comprueba('lo dice al tocarlo', busca('Festivo: Reyes')); sh('input keyevent BACK'); time.sleep(1); toca('Poner los dos de tu ayuntamiento'); sh('input text ferr'); time.sleep(2); foto('46c-ayto')
+    pulsa_dentro('Ferrol'); time.sleep(2); subir(); foto('46d-local'); comprueba('el local', texto_en_pantalla('^Festivos: 1 Año Nuevo · 6 Reyes · 7 local$')); mete(CUADRANTE)
+
     print('Copia de seguridad')
     sh(f'am force-stop {P}; am start -W -n {P}/.MainActivity'); time.sleep(4); pestana('Más'); toca('Copia de seguridad'); foto('44-copia'); toca('Guardar copia', False); time.sleep(2); foto('44b-guardada'); comprueba('guardada', busca('Copia guardada'))
-    comprueba('en Documentos', 'Descansos copia 2027-01-11.txt' in sh('ls /sdcard/Documents/Descansos')); toca('Listo', False); toca('Copia de seguridad'); comprueba('última copia', busca('lun 11 ene')); toca('Guardar copia', False); time.sleep(1); toca('Listo', False); comprueba('la del mismo día se cambia', sh('ls /sdcard/Documents/Descansos').count('.txt') == 1, sh('ls /sdcard/Documents/Descansos'))
-    sh("cp '/sdcard/Documents/Descansos/Descansos copia 2027-01-11.txt' /sdcard/Download/copia-ana.txt; content call --method scan_volume --uri content://media --arg external_primary"); time.sleep(3)
+    comprueba('en Documentos', re.search(r'Descansos copia 2027-01-11 v1\.\d+\.txt', sh('ls /sdcard/Documents/Descansos'))); toca('Listo', False); toca('Copia de seguridad'); comprueba('última copia', busca('lun 11 ene')); toca('Guardar copia', False); time.sleep(1); toca('Listo', False); comprueba('la del mismo día se cambia', sh('ls /sdcard/Documents/Descansos').count('.txt') == 1, sh('ls /sdcard/Documents/Descansos'))
+    sh("cp /sdcard/Documents/Descansos/*2027-01-11*.txt /sdcard/Download/copia-ana.txt; content call --method scan_volume --uri content://media --arg external_primary"); time.sleep(3)
     mete(''); foto('45-empezar'); toca('Recuperar una copia de seguridad'); time.sleep(3)
     if not busca('copia-ana.txt'):
         for x, y1, x2, y2 in [b for _, d, b in nodos() if d == 'Show roots']: sh(f'input tap {(x + x2) // 2} {(y1 + y2) // 2}'); time.sleep(2)
         toca('Downloads', False); time.sleep(2)
-    toca('copia-ana.txt', False); time.sleep(3); foto('45b-recuperar'); comprueba('dice lo que lleva', any('21 de turnos' in x for x, _, _ in nodos()), [x for x, _, _ in nodos()]); toca('Recuperar', False); time.sleep(4)
+    toca('copia-ana.txt', False); time.sleep(3); foto('45b-recuperar'); comprueba('dice la versión', any(re.search(r'hecha con la versión 1\.\d+', x) for x, _, _ in nodos())); comprueba('dice lo que lleva', any('21 de turnos' in x for x, _, _ in nodos()), [x for x, _, _ in nodos()]); toca('Recuperar', False); time.sleep(4)
     pestana('Turnos'); toca('Mes'); subir(); foto('45c-recuperada'); comprueba('vuelven los turnos', (cuantos('Vacac.'), cuantos('Baja'), cuantos('Festivo')) == (3, 1, 1)); comprueba('y las vacaciones', texto_en_pantalla('^3 de 30'))
     subir(); toca('Marcar vacaciones, baja o festivos'); toca('Quitar lo marcado', False); hasta('15'); toca('Guardar', False); time.sleep(1); subir(); foto('46-quitado'); comprueba('vuelve lo de antes', (cuantos('Vacac.'), cuantos('Baja'), cuantos('Festivo'), cuantos('2ª Moli.')) == (0, 0, 0, 5), cuantos('2ª Moli.'))
     abre_descarga('copia-ana.txt'); foto('47-abierta'); comprueba('también al tocar el archivo', busca('¿Recuperar esta copia?')); toca('Cancelar', False)

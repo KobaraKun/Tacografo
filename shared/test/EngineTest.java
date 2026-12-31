@@ -222,6 +222,11 @@ public class EngineTest {
         run(T0, W, 480, R, 1500); eq("fin de semana corto", sale.apply(end + 5 * h), "Semanal reducido");
         run(T0, W, 480, R, 3000); eq("pasadas las 45 h", sale.apply(end + 5 * h), "Descanso completo");
         eq("hora", Engine.at(T0, T0 - 2 * h), " a las " + Engine.clock(T0)); eq("dia", Engine.at(T0, T0 - 14 * h), " el lun " + Engine.clock(T0));
+        // Un semanal de 30 h debe 15; se paga unida a uno de 11 h o de 45 h, no con uno de 24.
+        java.util.function.LongFunction<Long> paga = x -> { Status q = Engine.compute(evs, end, Z); return Engine.owedAfter(evs, q, end + x, Z); };
+        run(T0, W, 480, R, 1800, W, 480, R, 720); eq("debe 15 h", Engine.compute(evs, end, Z).owed(), 15 * h);
+        eq("con 60 h la paga", paga.apply(48 * h), 0L); eq("con 14 h no", paga.apply(2 * h), 15 * h); eq("con 26 h tampoco", paga.apply(14 * h), 15 * h);
+        run(T0, W, 480, R, 2400, W, 480, R, 720); eq("debe 5 h", Engine.compute(evs, end, Z).owed(), 5 * h); eq("con 16 h la paga", paga.apply(4 * h), 0L); eq("con 15 h no", paga.apply(3 * h), 5 * h); eq("trabajando no se sabe", Engine.owedAfter(evs, run(T0, W, 480, R, 1800, W, 60), end + h, Z), -1L);
         s.goal = true; s.mainLabel = "Semanal y compensación"; eq("los dos", Engine.brief(s, T0 - 20 * Engine.H), "Semanal y comp. lun"); s.mainLabel = "Compensación hecha"; eq("compensa", Engine.brief(s, T0 - Engine.H), "Compensación " + Engine.clock(T0));
     }
 

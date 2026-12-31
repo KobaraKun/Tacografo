@@ -91,7 +91,7 @@ final class Fecha {
         g.setColor(free ? Marca.fill(s.mark()) : Estilo.c(0xFF262D35));
         if (d.equals(on)) g.setStroke(dp(2.5f), Estilo.c(Estilo.LINK));
         c.setBackground(g);
-        c.addView(text("" + d.getDayOfMonth(), 15.5f, free ? Marca.ink(s.mark()) : WHITE, true));
+        c.addView(text("" + d.getDayOfMonth(), 15.5f, !Calendario.on(a, d).isEmpty() ? Calendario.RED : free ? Marca.ink(s.mark()) : WHITE, true));
         if (s != null) c.addView(text(s.brief(), 9.5f, free ? Marca.ink(s.mark()) : s.service.isEmpty() ? DIM : CuadranteActivity.tint(t, s.service), true));
         c.setAlpha(ok ? 1 : .3f);
         c.setSelected(d.equals(on));

@@ -1,0 +1,338 @@
+festivos|1
+2026-01-01|Año Nuevo
+2026-01-06|Reyes
+2026-03-19|San José
+2026-04-02|Jueves Santo
+2026-04-03|Viernes Santo
+2026-05-01|Día del Trabajo
+2026-06-24|San Juan
+2026-07-25|Día de Galicia
+2026-08-15|La Asunción
+2026-10-12|Fiesta Nacional
+2026-12-08|La Inmaculada
+2026-12-25|Navidad
+2027-01-01|Año Nuevo
+2027-01-06|Reyes
+2027-03-19|San José
+2027-03-25|Jueves Santo
+2027-03-26|Viernes Santo
+2027-05-01|Día del Trabajo
+2027-05-17|Letras Gallegas
+2027-10-12|Fiesta Nacional
+2027-11-01|Todos los Santos
+2027-12-06|La Constitución
+2027-12-08|La Inmaculada
+2027-12-25|Navidad
+local|2027|A Arnoia|1501|3007
+local|2027|A Baña|2201|0909
+local|2027|A Bola|0902|0305
+local|2027|A Cañiza|2109|1510
+local|2027|A Capela|0508|1608
+local|2027|A Coruña|0902|2406
+local|2027|A Estrada|2406|2506
+local|2027|A Fonsagrada|0902|1309
+local|2027|A Guarda|1607|2309
+local|2027|A Gudiña|2502|2408
+local|2027|A Illa de Arousa|0701|0902
+local|2027|A Lama|2707|0508
+local|2027|A Laracha|0902|0809
+local|2027|A Merca|2405|1111
+local|2027|A Mezquita|0508|1111
+local|2027|A Pastoriza|0902|1810
+local|2027|A Peroxa|0902|1111
+local|2027|A Pobra de Trives|2408|1409
+local|2027|A Pobra do Brollón|0902|2708
+local|2027|A Pobra do Caramiñal|1608|2009
+local|2027|A Pontenova|0902|0410
+local|2027|A Rúa|1406|2308
+local|2027|A Teixeira|1803|1805
+local|2027|A Veiga|0902|0809
+local|2027|Abadín|0902|2709
+local|2027|Abegondo|0902|2406
+local|2027|Agolada|2906|3006
+local|2027|Alfoz|0902|0208
+local|2027|Allariz|0902|2805
+local|2027|Ames|0605|2406
+local|2027|Amoeiro|0902|1111
+local|2027|Antas de Ulla|2406|0809
+local|2027|Aranga|0902|0305
+local|2027|Arbo|0302|1608
+local|2027|Ares|1805|2406
+local|2027|Arteixo|0902|2607
+local|2027|Arzúa|2406|1607
+local|2027|As Neves|2907|0508
+local|2027|As Nogais|0902|3007
+local|2027|As Pontes de García Rodríguez|0902|1907
+local|2027|As Somozas|2307|2607
+local|2027|Avión|0902|0908
+local|2027|Baiona|1607|2709
+local|2027|Baleira|0902|1208
+local|2027|Baltar|0902|0605
+local|2027|Bande|0902|2308
+local|2027|Baños de Molgas|0608|0809
+local|2027|Baralla|0902|2708
+local|2027|Barbadás|0902|1111
+local|2027|Barreiros|0902|2408
+local|2027|Barro|1806|0110
+local|2027|Beade|0207|1608
+local|2027|Beariz|0802|1608
+local|2027|Becerreá|2406|1409
+local|2027|Begonte|0902|2806
+local|2027|Bergondo|0902|1608
+local|2027|Betanzos|0902|1608
+local|2027|Boborás|0902|2408
+local|2027|Boimorto|0902|0609
+local|2027|Boiro|1607|3108
+local|2027|Boqueixón|2201|0605
+local|2027|Bóveda|0109|1509
+local|2027|Brión|0605|2709
+local|2027|Bueu|1607|1111
+local|2027|Burela|0902|0706
+local|2027|Cabana de Bergantiños|0902|2406
+local|2027|Cabanas|0902|1111
+local|2027|Caldas de Reis|2406|1608
+local|2027|Calvos de Randín|0902|0208
+local|2027|Camariñas|2304|1607
+local|2027|Cambados|0902|1607
+local|2027|Cambre|0902|2406
+local|2027|Campo Lameiro|1406|2909
+local|2027|Cangas|1607|3008
+local|2027|Carballeda de Avia|0902|1805
+local|2027|Carballeda de Valdeorras|0902|0504
+local|2027|Carballedo|2607|1608
+local|2027|Carballo|2406|2506
+local|2027|Cariño|1607|2408
+local|2027|Carnota|1110|0712
+local|2027|Carral|0902|0809
+local|2027|Cartelle|0902|2308
+local|2027|Castrelo de Miño|0902|0508
+local|2027|Castrelo do Val|1002|0809
+local|2027|Castro Caldelas|2001|0809
+local|2027|Castro de Rei|0902|0908
+local|2027|Castroverde|0902|2607
+local|2027|Catoira|0208|0908
+local|2027|Cedeira|0902|2607
+local|2027|Cee|1606|1608
+local|2027|Celanova|0103|1608
+local|2027|Cenlle|0902|1607
+local|2027|Cerceda|0902|2406
+local|2027|Cerdedo-Cotobade|2607|2308
+local|2027|Cerdido|0902|2406
+local|2027|Cervantes|0902|2005
+local|2027|Cervo|1607|1608
+local|2027|Chandrexa de Queixa|0902|0609
+local|2027|Chantada|2408|1810
+local|2027|Coirós|0701|0902
+local|2027|Coles|0902|1111
+local|2027|Corcubión|2906|1607
+local|2027|Coristanco|0902|1012
+local|2027|Cortegada|0907|2607
+local|2027|Cospeito|0902|0809
+local|2027|Covelo|2406|1110
+local|2027|Crecente|1305|2906
+local|2027|Cualedro|0902|1002
+local|2027|Culleredo|0902|2406
+local|2027|Cuntis|2406|1708
+local|2027|Curtis|0902|0809
+local|2027|Dodro|2903|2308
+local|2027|Dozón|1907|0609
+local|2027|Dumbría|2911|1012
+local|2027|Entrimo|0902|0208
+local|2027|Esgos|0902|1111
+local|2027|Fene|1002|0608
+local|2027|Ferrol|0701|2903
+local|2027|Fisterra|2903|0809
+local|2027|Folgoso do Courel|1908|0712
+local|2027|Forcarei|3008|1111
+local|2027|Fornelos de Montes|2903|1008
+local|2027|Foz|1607|1008
+local|2027|Frades|0902|2406
+local|2027|Friol|0902|1207
+local|2027|Gomesende|0605|1608
+local|2027|Gondomar|0902|1608
+local|2027|Guitiriz|0902|2406
+local|2027|Guntín|0902|0507
+local|2027|Irixoa|0902|1008
+local|2027|Lalín|2009|2109
+local|2027|Láncara|0902|2308
+local|2027|Larouco|0809|1312
+local|2027|Laxe|1608|1708
+local|2027|Laza|1002|0305
+local|2027|Leiro|0305|2906
+local|2027|Lobeira|2201|0809
+local|2027|Lobios|0902|1208
+local|2027|Lourenzá|0902|3008
+local|2027|Lousame|1803|0110
+local|2027|Lugo|0902|0510
+local|2027|Maceda|0902|1008
+local|2027|Malpica de Bergantiños|0902|2008
+local|2027|Mañón|0902|0609
+local|2027|Manzaneda|0902|0908
+local|2027|Marín|1607|0809
+local|2027|Maside|0902|2708
+local|2027|Mazaricos|0902|2406
+local|2027|Meaño|2903|1312
+local|2027|Meira|0902|1608
+local|2027|Meis|0902|2903
+local|2027|Melide|2906|1607
+local|2027|Melón|0902|0305
+local|2027|Mesía|0902|2406
+local|2027|Miño|0902|2906
+local|2027|Moaña|1607|1111
+local|2027|Moeche|0902|2304
+local|2027|Mondariz|1805|1608
+local|2027|Mondariz-Balneario|1102|1607
+local|2027|Mondoñedo|1309|1810
+local|2027|Monfero|0802|0902
+local|2027|Monforte de Lemos|3003|1406
+local|2027|Montederramo|0902|1608
+local|2027|Monterrei|2607|1608
+local|2027|Monterroso|2406|2909
+local|2027|Moraña|1907|1312
+local|2027|Mos|1406|0908
+local|2027|Mugardos|0701|1805
+local|2027|Muíños|0902|1111
+local|2027|Muras|0902|2806
+local|2027|Muros|2906|1607
+local|2027|Muxía|2903|1309
+local|2027|Narón|2406|2311
+local|2027|Navia de Suarna|0902|2009
+local|2027|Neda|0902|0809
+local|2027|Negreira|0907|2009
+local|2027|Negueira de Muñiz|0902|1608
+local|2027|Nigrán|2406|2906
+local|2027|Nogueira de Ramuín|1608|1111
+local|2027|Noia|2406|1607
+local|2027|O Barco de Valdeorras|2405|1409
+local|2027|O Bolo|1608|1312
+local|2027|O Carballiño|0902|1709
+local|2027|O Corgo|0902|0510
+local|2027|O Grove|1607|1111
+local|2027|O Incio|0902|2406
+local|2027|O Irixo|0902|1608
+local|2027|O Páramo|0902|1106
+local|2027|O Pereiro de Aguiar|0902|1111
+local|2027|O Pino|2906|2207
+local|2027|O Porriño|1207|2709
+local|2027|O Porto do Son|0802|0909
+local|2027|O Rosal|0902|2607
+local|2027|O Saviñao|0902|0308
+local|2027|O Valadouro|0902|0909
+local|2027|O Vicedo|0902|0208
+local|2027|Oia|2909|2712
+local|2027|Oímbra|1002|2607
+local|2027|Oleiros|0902|2406
+local|2027|Ordes|0902|1608
+local|2027|Oroso|0902|1609
+local|2027|Ortigueira|0902|2907
+local|2027|Os Blancos|0902|1509
+local|2027|Ourense|0902|1111
+local|2027|Ourol|1305|2308
+local|2027|Outeiro de Rei|0902|0507
+local|2027|Outes|1002|2909
+local|2027|Oza Cesuras|0902|2406
+local|2027|Paderne|0902|1608
+local|2027|Paderne de Allariz|0902|1111
+local|2027|Padrenda|1501|2406
+local|2027|Padrón|2903|0605
+local|2027|Palas de Rei|2801|1409
+local|2027|Pantón|1005|2308
+local|2027|Parada de Sil|0902|3108
+local|2027|Paradela|0902|2909
+local|2027|Pazos de Borbén|1501|2903
+local|2027|Pedrafita do Cebreiro|0902|0909
+local|2027|Petín|1801|2607
+local|2027|Piñor|0902|1111
+local|2027|Poio|2406|2409
+local|2027|Pol|0902|2408
+local|2027|Ponte Caldelas|2903|0109
+local|2027|Ponteareas|3105|2909
+local|2027|Ponteceso|0809|1309
+local|2027|Pontecesures|0701|0507
+local|2027|Pontedeume|0809|1009
+local|2027|Pontedeva|0902|2207
+local|2027|Pontevedra|1002|2903
+local|2027|Porqueira|0902|1607
+local|2027|Portas|2903|0302
+local|2027|Portomarín|2906|0609
+local|2027|Punxín|0902|0504
+local|2027|Quintela de Leirado|0902|2906
+local|2027|Quiroga|2903|1111
+local|2027|Rábade|0902|1308
+local|2027|Rairiz de Veiga|2406|2409
+local|2027|Ramirás|0902|1111
+local|2027|Redondela|0504|2705
+local|2027|Rianxo|1607|1709
+local|2027|Ribadavia|0902|0809
+local|2027|Ribadeo|1608|0809
+local|2027|Ribadumia|2903|0406
+local|2027|Ribas de Sil|2903|1608
+local|2027|Ribeira|0902|2407
+local|2027|Ribeira de Piquín|0902|2304
+local|2027|Riós|1608|1509
+local|2027|Riotorto|0902|2906
+local|2027|Rodeiro|1406|0809
+local|2027|Rois|2903|1505
+local|2027|Rubiá|0605|2408
+local|2027|Sada|0902|1608
+local|2027|Salceda de Caselas|0902|1907
+local|2027|Salvaterra de Miño|1406|1008
+local|2027|Samos|0902|1207
+local|2027|San Amaro|0902|1507
+local|2027|San Cibrao das Viñas|0902|1111
+local|2027|San Cristovo de Cea|0902|2709
+local|2027|San Sadurniño|0902|0207
+local|2027|San Xoán de Río|0902|2406
+local|2027|Sandiás|0902|2903
+local|2027|Santa Comba|2406|2906
+local|2027|Santiago de Compostela|0605|1608
+local|2027|Santiso|2406|1409
+local|2027|Sanxenxo|2903|1608
+local|2027|Sarreaus|0802|1309
+local|2027|Sarria|2406|0809
+local|2027|Silleda|0907|2308
+local|2027|Sober|0809|2009
+local|2027|Sobrado|0902|2906
+local|2027|Soutomaior|2903|0608
+local|2027|Taboada|0902|0908
+local|2027|Taboadela|0902|1111
+local|2027|Teo|0605|1111
+local|2027|Toén|0902|1111
+local|2027|Tomiño|0902|1309
+local|2027|Toques|0902|0209
+local|2027|Tordoia|0902|2406
+local|2027|Touro|2903|2406
+local|2027|Trabada|0902|1608
+local|2027|Trasmiras|0902|2406
+local|2027|Trazo|1608|2109
+local|2027|Triacastela|0902|1708
+local|2027|Tui|0902|0504
+local|2027|Val do Dubra|0605|0608
+local|2027|Valdoviño|2406|1708
+local|2027|Valga|2607|1608
+local|2027|Vedra|2009|1012
+local|2027|Verea|0902|0712
+local|2027|Verín|1002|0809
+local|2027|Viana do Bolo|1002|1608
+local|2027|Vigo|2903|1608
+local|2027|Vila de Cruces|0908|1008
+local|2027|Vilaboa|0902|1111
+local|2027|Vilagarcía de Arousa|2205|1608
+local|2027|Vilalba|3108|0109
+local|2027|Vilamarín|0902|1111
+local|2027|Vilamartín de Valdeorras|2304|2207
+local|2027|Vilanova de Arousa|1501|1609
+local|2027|Vilar de Barrio|1406|0208
+local|2027|Vilar de Santos|2903|0508
+local|2027|Vilardevós|1002|1608
+local|2027|Vilariño de Conso|0802|1111
+local|2027|Vilarmaior|0802|0902
+local|2027|Vilasantar|0902|1308
+local|2027|Vimianzo|2201|0908
+local|2027|Viveiro|0902|1608
+local|2027|Xermade|0902|0908
+local|2027|Xinzo de Limia|0902|1907
+local|2027|Xove|0902|3008
+local|2027|Xunqueira de Ambía|2904|1608
+local|2027|Xunqueira de Espadañedo|0902|0507
+local|2027|Zas|1607|2607

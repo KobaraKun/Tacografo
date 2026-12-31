@@ -35,7 +35,9 @@ public class Widget extends AppWidgetProvider {
     static void update(Context c) {
         AppWidgetManager m = AppWidgetManager.getInstance(c);
         ComponentName me = new ComponentName(c, Widget.class);
-        if (m == null || m.getAppWidgetIds(me).length == 0) return;
+        if (m == null) return;
+        small(c, m);
+        if (m.getAppWidgetIds(me).length == 0) return;
         for (int id : m.getAppWidgetIds(me)) m.updateAppWidget(id, sized(c, m.getAppWidgetOptions(id)));
         // Al cambiar el dia, en cuanto el movil este despierto.
         long at = LocalDate.now().plusDays(1).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli() + 1000;
@@ -62,7 +64,7 @@ public class Widget extends AppWidgetProvider {
         LocalDate d = today.plusDays(1);
         Turnos.Shift s = t.on(d);
         while (s != null && s.free && free.size() < 200) { free.add(name(d, today)); d = d.plusDays(1); s = t.on(d); }
-        String what = s == null ? "" : (s.service.isEmpty() ? "Ruta " + s.route + ", previsto" : s.service) + (hour(t, s).isEmpty() ? "" : ", " + hour(t, s));
+        String what = s == null ? "" : (s.service.isEmpty() ? s.maybe.isEmpty() ? "Ruta " + s.route + ", previsto" : "posiblemente " + s.maybe : s.service) + (hour(t, s).isEmpty() ? "" : ", " + hour(t, s));
         // Empieza la noche antes del dia que pone el cuadrante: se dice cuando sale de verdad.
         if (s != null && t.before(s)) {
             LocalDate out = d.minusDays(1);
@@ -141,6 +143,7 @@ public class Widget extends AppWidgetProvider {
             for (int i = 0; i < 7; i++) {
                 LocalDate d = m.plusDays(7 * k + i);
                 day(w, i, t, dias, d, today, what, plate);
+                if (!Calendario.on(c, d).isEmpty()) w.setTextColor(NUM[i], Calendario.RED);
                 // En una casilla alta, el numero crece; «1 ene» no, que no cabe.
                 if (each > 85 && !small && d.getDayOfMonth() > 1) w.setTextViewTextSize(NUM[i], TypedValue.COMPLEX_UNIT_SP, each > 120 ? 24 : 19);
                 Turnos.Shift x = t.on(d);
@@ -165,12 +168,98 @@ public class Widget extends AppWidgetProvider {
         w.setTextColor(NUM[i], free ? green : sure ? 0xFFFFFFFF : RingView.DIM);
         String s = x == null ? "" : x.brief();
         w.setTextViewText(WHAT[i], s);
-        w.setTextColor(WHAT[i], free ? green : x == null || x.service.isEmpty() ? RingView.DIM : CuadranteActivity.tint(t, x.service));
+        w.setTextColor(WHAT[i], free ? green : x == null ? RingView.DIM : CuadranteActivity.ink(t, x));
         w.setViewVisibility(WHAT[i], what && !s.isEmpty() ? View.VISIBLE : View.GONE);
         String p = dias.of(d, t), l = Dias.letters(p);
         if (l.isEmpty() && x != null && t.van(x)) l = "Furgón";
         w.setTextViewText(PLATE[i], l);
         w.setTextColor(PLATE[i], l.equals("Furgón") || dias.van(p) ? amber : d.isAfter(today) && dias.known(d).isEmpty() ? CuadranteActivity.MAYBE : 0xFFC9D1DA);
         w.setViewVisibility(PLATE[i], plate && !l.isEmpty() ? View.VISIBLE : View.GONE);
+    }
+
+    // --- Los pequeños: la proxima salida y la cuenta atras ---
+
+    /** Cuadrado o, si no hay alto, en una tira. */
+    public static class Salida extends AppWidgetProvider {
+        @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) { Agenda.refresh(c); }
+        @Override public void onAppWidgetOptionsChanged(Context c, AppWidgetManager m, int id, Bundle o) { small(c, m); }
+    }
+
+    public static class Cuenta extends AppWidgetProvider {
+        @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) { Agenda.refresh(c); }
+        @Override public void onAppWidgetOptionsChanged(Context c, AppWidgetManager m, int id, Bundle o) { small(c, m); }
+    }
+
+    private static void small(Context c, AppWidgetManager m) {
+        int[] out = m.getAppWidgetIds(new ComponentName(c, Salida.class)), left = m.getAppWidgetIds(new ComponentName(c, Cuenta.class));
+        if (out.length == 0 && left.length == 0) return;
+        Estilo.load(c);
+        long now = System.currentTimeMillis();
+        Engine.Status s = Engine.compute(Store.real(c), now, ZoneId.systemDefault());
+        for (int id : out) m.updateAppWidget(id, exit(c, strip(m, id), s, now));
+        for (int id : left) m.updateAppWidget(id, count(c, strip(m, id), s, now));
+    }
+
+    private static boolean strip(AppWidgetManager m, int id) {
+        int h = m.getAppWidgetOptions(id).getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT);
+        return h > 0 && h < 105;
+    }
+
+    private static RemoteViews base(Context c, boolean strip, int color, Class<?> to, int code) {
+        RemoteViews v = new RemoteViews(c.getPackageName(), strip ? R.layout.widget_tira : R.layout.widget_pequeno);
+        v.setInt(R.id.todo, "setBackgroundResource", Estilo.widget == 3 ? R.drawable.widget_negro : R.drawable.widget_fondo);
+        if (Estilo.widget > 0) color = Estilo.widget == 1 ? Estilo.c(Estilo.LINK) : 0;
+        v.setViewVisibility(R.id.brillo, color == 0 ? View.GONE : View.VISIBLE);
+        if (color != 0) v.setInt(R.id.brillo, "setColorFilter", deep(color));
+        v.setOnClickPendingIntent(R.id.todo, PendingIntent.getActivity(c, code, new Intent(c, to), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+        return v;
+    }
+
+    private static void line(RemoteViews v, int id, String s) {
+        v.setTextViewText(id, s);
+        v.setViewVisibility(id, s.isEmpty() ? View.GONE : View.VISIBLE);
+    }
+
+    private static RemoteViews exit(Context c, boolean strip, Engine.Status s, long now) {
+        Turnos t = Agenda.load(c);
+        Store.Exit e = Store.next(c, s, now, false);
+        LocalDate today = LocalDate.now(), d = e == null ? today : Agenda.local(e.at).toLocalDate();
+        boolean known = e != null && t.services.containsKey(e.name);
+        RemoteViews v = base(c, strip, known ? CuadranteActivity.tint(t, e.name) : 0, CuadranteActivity.class, 54);
+        v.setTextViewText(R.id.q_titulo, e == null || !e.untimed ? "Próxima salida" : "Sin hora puesta");
+        v.setTextViewText(R.id.q_grande, e == null || e.untimed ? "–" : Engine.clock(e.at));
+        line(v, R.id.q_linea, e == null ? t.days.isEmpty() ? "Sin cuadrante" : "Sin salidas" : !e.name.isEmpty() ? strip || e.name.length() <= 14 ? e.name : Dias.brief(e.name) : e.route.isEmpty() ? "" : "Ruta " + e.route);
+        line(v, R.id.q_pie, e == null ? "" : d.equals(today) ? "Hoy" : d.equals(today.plusDays(1)) ? "Mañana" : cap(name(d, today)));
+        return v;
+    }
+
+    private static String cap(String s) { return s.substring(0, 1).toUpperCase(Locale.ROOT) + s.substring(1); }
+
+    private static RemoteViews count(Context c, boolean strip, Engine.Status s, long now) {
+        RemoteViews v = base(c, strip, s.empty ? 0 : s.over ? RingView.ALERT : RingView.COLORS[s.act], HoyActivity.class, 55);
+        if (s.empty) {
+            v.setTextViewText(R.id.q_titulo, "Cuenta atrás");
+            v.setTextViewText(R.id.q_grande, "–");
+            line(v, R.id.q_linea, "Toca para empezar");
+            line(v, R.id.q_pie, "");
+            return v;
+        }
+        // Lo mismo que cuenta la Now Bar: con el descanso hecho, lo que falta para salir.
+        Engine.Plan p = Store.plan(c, Store.real(c), s, now, false);
+        String leaving = Engine.leaving(s, p, now);
+        long at = leaving == null ? s.mainAt : p.exit, from = leaving == null ? s.mainFrom : s.actStart, up = android.os.SystemClock.elapsedRealtime();
+        boolean down = at > now && !s.over;
+        v.setTextViewText(R.id.q_titulo, leaving != null ? leaving : s.name());
+        v.setViewVisibility(R.id.q_grande, View.GONE);
+        v.setViewVisibility(R.id.q_crono, View.VISIBLE);
+        v.setChronometer(R.id.q_crono, down ? up + at - now : up - (now - s.actStart), null, true);
+        v.setChronometerCountDown(R.id.q_crono, down);
+        if (!strip) {
+            v.setViewVisibility(R.id.q_barra, down && at > from ? View.VISIBLE : View.GONE);
+            if (down && at > from) v.setProgressBar(R.id.q_barra, 1000, (int) Math.max(0, Math.min(1000, (now - from) * 1000 / (at - from))), false);
+        }
+        line(v, R.id.q_linea, leaving != null ? "Sales" + Engine.at(at, now) : down ? Engine.brief(s, now) : s.over ? "Pasado de hora" : "Hecho");
+        line(v, R.id.q_pie, "");
+        return v;
     }
 }

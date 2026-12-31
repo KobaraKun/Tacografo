@@ -3,6 +3,7 @@ package es.tacografo.descansos;
 import android.content.Context;
 import android.content.SharedPreferences;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.ZoneId;
 
 /** Guarda el cuadrante en el movil y saca de el las proximas salidas, que tambien van al reloj. */
@@ -50,6 +51,25 @@ final class Agenda {
         Ask.check(c);
         Modo.check(c);
         Copias.check(c);
+        remind(c);
+    }
+
+    /** Cuando se acaba el cuadrante, un aviso sin sonido para leer el nuevo. Uno por cuadrante, de dia y nunca conduciendo. */
+    private static void remind(Context c) {
+        SharedPreferences p = Store.prefs(c);
+        if (p.getBoolean("familia", false) || ("," + p.getString("estiloOculto", "") + ",").contains(",cuadrante,")) return;
+        Turnos t = load(c);
+        LocalDate last = t.last(), today = LocalDate.now();
+        int h = LocalDateTime.now().getHour();
+        if (last == null || last.isAfter(today.plusDays(4)) || last.isBefore(today.minusDays(10)) || h < 10 || h >= 21 || last.toString().equals(p.getString("cuadranteAviso", ""))) return;
+        Engine.Status s = Engine.compute(Store.real(c), System.currentTimeMillis(), ZoneId.systemDefault());
+        if (!s.empty && s.act == Engine.DRIVE) return;
+        p.edit().putString("cuadranteAviso", last.toString()).commit();
+        String day = CuadranteActivity.LONG.format(last);
+        Alerts.manager(c).notify(12, Alerts.base(c, Alerts.CH_NOW).setContentTitle("¿Tienes el cuadrante nuevo?")
+                .setContentText((last.isBefore(today) ? "El tuyo acabó el " : "El tuyo acaba el ") + day + ". Toca para leer la foto.")
+                .setContentIntent(android.app.PendingIntent.getActivity(c, 56, new android.content.Intent(c, CuadranteActivity.class), android.app.PendingIntent.FLAG_UPDATE_CURRENT | android.app.PendingIntent.FLAG_IMMUTABLE))
+                .setAutoCancel(true).build());
     }
 
     // ---- Lo de cada dia: vehiculo, horas extra y nota

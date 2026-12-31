@@ -14,7 +14,11 @@ import java.util.concurrent.TimeUnit;
 
 /** La cuenta atras en la esfera del reloj. Los minutos los descuenta la propia esfera, sin despertar la app. */
 public class Esfera extends Fuente {
+    /** La pantalla de inicio de este aparato. */
+    static final Class<?> HOME = MainActivity.class;
+
     static void update(Context c) { Fuente.update(c); }
+    static void online(Context c) { }
 
     /** Para que, en muy corto. */
     static String goal(String label) {

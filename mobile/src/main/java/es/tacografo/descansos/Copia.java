@@ -12,17 +12,19 @@ import java.util.Set;
 import java.util.TreeMap;
 import java.util.zip.CRC32;
 
-/** La copia de seguridad, en un archivo de texto. Primera linea «Descansos copia 1»; luego "cuando|fecha y hora", una linea "donde|tipo|nombre|valor"
+/** La copia de seguridad, en un archivo de texto. Primera linea «Descansos copia 1»; luego "cuando|fecha y hora", "app|version", una linea "donde|tipo|nombre|valor"
  *  por cada cosa guardada y, al final, "fin|suma" para saber que esta entera. Sin Android, para poder probarlo. */
 final class Copia {
     static final String HEAD = "Descansos copia ";
     private static final int VERSION = 1;
     /** Lo que se copia. Lo demas es del momento (avisos, enlace con el reloj) y no pinta nada en otro movil. */
     static final List<String> MAIN = Arrays.asList("s", "compensados", "callado", "salida", "salidaPuesta", "salidaRuta", "rutas", "nombre", "turnos", "servicios", "dias", "vehiculos", "camiones",
-            "modo", "coche", "cochePalabra", "familiaEnviado", "vacaciones", "vacacionesLab", "copiaCada",
-            "estiloColor", "estiloFondo", "estiloEsquinas", "estiloHora", "estiloLetra", "estiloTarjetas", "estiloWidget", "estiloFilas", "estiloOculto", "estiloTurnos"), ALARM = Arrays.asList("segundos", "cada", "veces");
+            "modo", "coche", "cochePalabra", "familiaEnviado", "vacaciones", "vacacionesLab", "copiaCada", "ayuntamiento",
+            "estiloColor", "estiloFondo", "estiloEsquinas", "estiloHora", "estiloLetra", "estiloTarjetas", "estiloWidget", "estiloFilas", "estiloAbrir", "estiloOculto", "estiloTurnos", "estiloCortos"), ALARM = Arrays.asList("segundos", "cada", "veces");
 
     LocalDateTime when;
+    /** La version de la app con la que se hizo; vacia en las de antes de la 1.59. */
+    String app = "";
     /** Hecha con una version posterior; o cortada o cambiada por el camino. */
     boolean newer, broken;
     final Map<String, Object> main = new TreeMap<>(), alarm = new TreeMap<>();
@@ -37,8 +39,8 @@ final class Copia {
         }
     }
 
-    static String write(Map<String, ?> main, Map<String, ?> alarm, LocalDateTime now) {
-        StringBuilder b = new StringBuilder(HEAD + VERSION + "\ncuando|" + now.truncatedTo(ChronoUnit.MINUTES) + "\n");
+    static String write(Map<String, ?> main, Map<String, ?> alarm, LocalDateTime now, String app) {
+        StringBuilder b = new StringBuilder(HEAD + VERSION + "\ncuando|" + now.truncatedTo(ChronoUnit.MINUTES) + "\napp|" + app + "\n");
         put(b, "datos", MAIN, main);
         put(b, "alarma", ALARM, alarm);
         return b + "fin|" + sum(b.toString()) + "\n";
@@ -58,6 +60,7 @@ final class Copia {
             String[] p = l.split("\\|", 4);
             try {
                 if (p[0].equals("cuando")) c.when = LocalDateTime.parse(p[1]);
+                if (p[0].equals("app")) c.app = p[1];
                 if (p.length < 4) continue;
                 Map<String, Object> to = p[0].equals("datos") && main.contains(p[2]) ? c.main : p[0].equals("alarma") && alarm.contains(p[2]) ? c.alarm : null;
                 if (to == null) continue;
