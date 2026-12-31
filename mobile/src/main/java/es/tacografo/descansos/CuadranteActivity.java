@@ -887,9 +887,11 @@ public class CuadranteActivity extends Activity {
             r.addView(q, lp(0, -2, 1));
             r.addView(text(h.normal < 0 ? "Poner" : hm(h.normal), 18, h.normal < 0 ? LINK : WHITE, true));
             if (h.normal >= 0) {
-                TextView v = text(on ? "⌃" : "⌄", 18, DIM, true);
-                v.setPadding(dp(10), 0, 0, 0);
-                r.addView(v);
+                TextView v = text("›", 22, LINK, true);
+                v.setRotation(on ? -90 : 90);
+                LinearLayout.LayoutParams vp = lp(-2, -2, 0);
+                vp.setMarginStart(dp(12));
+                r.addView(v, vp);
             }
             r.setOnClickListener(v -> {
                 if (h.normal < 0) { time(-1, x -> { h.normal = x; saveHours(); }); return; }

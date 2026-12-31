@@ -827,7 +827,7 @@ public class MainActivity extends Activity {
     private ImageView truck(int color) {
         ImageView v = new ImageView(this);
         v.setImageResource(R.drawable.ic_camion);
-        v.setColorFilter(color);
+        v.setColorFilter(Estilo.c(color));
         return v;
     }
 

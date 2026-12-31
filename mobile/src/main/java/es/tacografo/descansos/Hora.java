@@ -69,7 +69,7 @@ final class Hora {
             invalidate();
         }
 
-        @Override protected void onMeasure(int w, int h) { setMeasuredDimension(MeasureSpec.getSize(w), Math.round(row * 3.7f)); }
+        @Override protected void onMeasure(int w, int h) { setMeasuredDimension(MeasureSpec.getSize(w), Math.round(row * 3.3f)); }
 
         @Override public boolean onTouchEvent(MotionEvent e) {
             if (speed == null) speed = VelocityTracker.obtain();
@@ -106,7 +106,7 @@ final class Hora {
                 float off = i - at, k = Math.min(1, Math.abs(off));
                 p.setTextSize((44 - 13 * k) * d);
                 p.setColor(WHITE);
-                p.setAlpha(Math.round(255 * Math.max(0, k <= 1 && Math.abs(off) < 1 ? 1 - .62f * k : .38f - .3f * Math.min(1, Math.abs(off) - 1))));
+                p.setAlpha(Math.round(255 * Math.max(0, Math.abs(off) < 1 ? 1 - .62f * k : .38f - .38f * Math.min(1, (Math.abs(off) - 1) / .45f))));
                 int n = Math.floorMod(i, count) * step;
                 g.drawText((n < 10 ? "0" : "") + n, getWidth() / 2f, mid + off * row * (1 - .04f * Math.abs(off)) - (p.ascent() + p.descent()) / 2, p);
             }
