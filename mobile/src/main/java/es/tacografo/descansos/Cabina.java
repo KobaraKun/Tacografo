@@ -111,7 +111,7 @@ final class Cabina extends LinearLayout {
     void set(Engine.Status s, long now) {
         ring.set(s, now);
         clock.setText(Engine.clock(now));
-        String today = Engine.hm(s.dayDrive, false), of = s.dayLimit / Engine.H + ":00";
+        String today = Engine.hm(s.dayDrive, false), of = (s.dayDrive > 9 * Engine.H ? "10" : "9") + ":00";
         side.setText(wide ? "Hoy " + today + " de " + of : "Conducción");
         cont.setText(Engine.hm(s.cont, false));
         day.setText(today);
