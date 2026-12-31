@@ -1,12 +1,33 @@
 Performing Streamed Install
 Success
 
-36.1
-
-## manana | en directo: True | marca: True | ['Descanso completo\xa0\xa0)', 'Sales a las 01:48)']
-## reducido | en directo: True | marca: True | ['Descanso reducido\xa0\xa0)', 'Sales a las 00:48)']
-## antes | en directo: True | marca: True | ['Descanso\xa0\xa0)', '9 h a las 03:48)']
-## libro | en directo: True | marca: True | ['Descanso\xa0\xa0)', 'Compensación 03:48)']
-## finde | en directo: True | marca: True | ['Descanso\xa0\xa0)', 'Semanal y comp. 09:48)']
-## conducir | en directo: True | marca: True | ['Conducción\xa0\xa0)', 'Pausa, tope 03:18)']
-
+Traceback (most recent call last):
+  File "/home/runner/work/Tacografo/Tacografo/pruebas/estilo.py", line 28, in <module>
+    try: serie(n, x)
+         ~~~~~^^^^^^
+  File "/home/runner/work/Tacografo/Tacografo/pruebas/estilo.py", line 22, in serie
+    pestana('Más'); toca('Personalizar'); time.sleep(1); foto(n + '9-personalizar'); abajo(); foto(n + '9b-personalizar'); abajo(2); foto(n + '9c-personalizar')
+    ~~~~~~~^^^^^^^
+  File "r", line 93, in pestana
+SystemExit: No encuentro la pestaña Más
+a sin cierres
+Traceback (most recent call last):
+  File "/home/runner/work/Tacografo/Tacografo/pruebas/estilo.py", line 28, in <module>
+    try: serie(n, x)
+         ~~~~~^^^^^^
+  File "/home/runner/work/Tacografo/Tacografo/pruebas/estilo.py", line 14, in serie
+    mete(BASE + extra); foto(n + '1-hoy'); pestana('Turnos'); foto(n + '2-turnos'); toca('Mes'); foto(n + '2b-mes'); toca('Marcar días') if busca('Marcar días') else toca('Marcar vacaciones, baja o festivos'); foto(n + '3-marcar'); toca('Hasta', False); time.sleep(1); foto(n + '3b-calendario'); toca('Cancelar', False); time.sleep(1); toca('Cancelar', False); time.sleep(1)
+                                           ~~~~~~~^^^^^^^^^^
+  File "r", line 93, in pestana
+SystemExit: No encuentro la pestaña Turnos
+s sin cierres
+Traceback (most recent call last):
+  File "/home/runner/work/Tacografo/Tacografo/pruebas/estilo.py", line 28, in <module>
+    try: serie(n, x)
+         ~~~~~^^^^^^
+  File "/home/runner/work/Tacografo/Tacografo/pruebas/estilo.py", line 14, in serie
+    mete(BASE + extra); foto(n + '1-hoy'); pestana('Turnos'); foto(n + '2-turnos'); toca('Mes'); foto(n + '2b-mes'); toca('Marcar días') if busca('Marcar días') else toca('Marcar vacaciones, baja o festivos'); foto(n + '3-marcar'); toca('Hasta', False); time.sleep(1); foto(n + '3b-calendario'); toca('Cancelar', False); time.sleep(1); toca('Cancelar', False); time.sleep(1)
+                                           ~~~~~~~^^^^^^^^^^
+  File "r", line 93, in pestana
+SystemExit: No encuentro la pestaña Turnos
+m sin cierres
