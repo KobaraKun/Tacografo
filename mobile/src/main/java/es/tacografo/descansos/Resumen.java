@@ -57,7 +57,7 @@ public class Resumen extends BroadcastReceiver {
         Alerts.manager(c).notify(ID, b.build());
     }
 
-    private static String hours(long ms) { long m = ms / Engine.MIN; return m / 60 + " h" + (m % 60 > 0 ? " " + m % 60 : ""); }
+    private static String hours(long ms) { return CuadranteActivity.extra((int) (ms / Engine.MIN)); }
 
     /** Desde cuando puede salir y que le toca. */
     private static String next(Context c, Engine.Status s, long now) {
