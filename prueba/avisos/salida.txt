@@ -1,12 +1,29 @@
 Performing Streamed Install
 Success
 
-36.1
-
-## descanso | en directo: True | marca: True | ['Descanso)', '9 h a las 02:51)']
-## pausa | en directo: True | marca: True | ['Descanso)', '15 min a las 22:56)']
-## conducir | en directo: True | marca: True | ['Conducción)', 'Pausa, tope 02:21)']
-## trabajo | en directo: True | marca: True | ['Otros trabajos)', 'Descanso, tope 07:51)']
-## opcion encendida | en directo: True | marca: False | ['Otros trabajos)', 'Descanso, tope 07:51)']
-## opcion apagada | en directo: True | marca: True | ['Otros trabajos)', 'Descanso, tope 07:51)']
-
+Revision con el movil bloqueado
+  bien: suena bloqueado
+  bien: pantalla completa
+  bien: deslizar poco no la para
+  bien: deslizar la para, aunque sea muy rapido
+  bien: resultado puntual
+  bien: resultado sonido
+  bien: resultado pantalla
+Posponer y parar
+  bien: prueba del tacógrafo
+['', '', '', '', '', 'Probar el tacógrafo', '', '', '✓', '', 'Bluetooth encendido', '', '…', '', 'Buscando el tacógrafo', 'Hasta 30 segundos', 'Cancelar', '', '']
+  bien: lo dice
+  bien: ajuste de la alarma
+  bien: hasta que la pare
+  bien: pospuesta
+  bien: vuelve a sonar
+  bien: parada
+  bien: no se repite
+Botones de la notificacion y cambio de actividad
+  bien: icono de cuenta atras
+  bien: quitada a mano, no insiste
+  bien: al abrir la app vuelve
+  bien: al actualizar vuelve
+  bien: borrado
+  bien: sin cierres
+REPASO CORRECTO: 21 comprobaciones
