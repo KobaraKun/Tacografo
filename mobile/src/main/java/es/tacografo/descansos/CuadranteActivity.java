@@ -309,6 +309,7 @@ public class CuadranteActivity extends Activity {
         if (w.isEmpty()) return;
         String who = who();
         Hoja h = new Hoja(t, w, who);
+        h.feast = d -> !Calendario.on(this, d).isEmpty();
         List<String> no = t.noHour(w, today);
         LinearLayout l = new LinearLayout(this);
         l.setOrientation(LinearLayout.VERTICAL);
@@ -428,6 +429,7 @@ public class CuadranteActivity extends Activity {
             }
             page.addView(r, gap(5));
         }
+        feasts();
         int[] n = dias.month(month, today, t);
         LinearLayout c = card();
         sum(c, month.isAfter(today) ? "Días de trabajo" : "Días trabajados", "" + n[0], WHITE);
@@ -442,6 +444,16 @@ public class CuadranteActivity extends Activity {
         if (Estilo.shows("mes")) monthly(today);
         page.addView(button("Marcar vacaciones, baja o festivos", false, () -> mark(month.isAfter(today) ? month : today)), gap(9));
         page.addView(text("Toca un día para el vehículo, las horas extra o una nota.", 14, DIM, false), gap(12));
+    }
+
+    /** Que festivos son los numeros en rojo de ese mes. */
+    private void feasts() {
+        if (!Estilo.shows("festivos")) return;
+        Festivos f = Calendario.get(this);
+        List<String> n = new ArrayList<>();
+        for (LocalDate d = month; d.getMonth() == month.getMonth(); d = d.plusDays(1)) if (!f.on(d).isEmpty()) n.add(d.getDayOfMonth() + " " + (f.on(d).startsWith("Festivo") ? "local" : f.on(d)));
+        if (!n.isEmpty()) page.addView(text("Festivos: " + String.join(" · ", n) + (f.known(month.getYear()) ? "" : ". Aún sin publicar, pueden cambiar"), 14, Calendario.RED, false), gap(8));
+        if (f.town.isEmpty()) page.addView(link("Poner los dos de tu ayuntamiento", () -> Calendario.town(this, this::show)));
     }
 
     /** Las horas extra del mes: por turno, el total y por semanas, para comparar con la nomina. */
@@ -625,6 +637,7 @@ public class CuadranteActivity extends Activity {
         Turnos.Shift s = t.on(d);
         Dias.Day x = dias.days.get(d);
         boolean free = s != null && s.free, sure = s != null && !s.expected;
+        String feast = Calendario.on(this, d);
         String plate = dias.of(d, t), l = Dias.letters(plate);
         LinearLayout c = new LinearLayout(this);
         c.setOrientation(LinearLayout.VERTICAL);
@@ -634,7 +647,7 @@ public class CuadranteActivity extends Activity {
         GradientDrawable g = box(free ? sure ? Marca.fill(s.mark()) : GREEN & 0xFFFFFF | 0x2A000000 : sure ? 0xFF262D35 : 0xFF1C2228, 10);
         if (d.equals(today)) g.setStroke(dp(2), Estilo.c(LINK));
         c.setBackground(g);
-        c.addView(small(d.getDayOfMonth() + (x != null && !x.note.isEmpty() ? " •" : ""), 15, free ? Marca.ink(s.mark()) : sure ? WHITE : DIM, true));
+        c.addView(small(d.getDayOfMonth() + (x != null && !x.note.isEmpty() ? " •" : ""), 15, !feast.isEmpty() ? Calendario.RED : free ? Marca.ink(s.mark()) : sure ? WHITE : DIM, true));
         if (s != null) c.addView(small(s.brief(), 11, free ? Marca.ink(s.mark()) : ink(t, s), true));
         if (!l.isEmpty()) c.addView(small(l, 12, dias.van(plate) ? AMBER : d.isAfter(today) && dias.known(d).isEmpty() ? MAYBE : 0xFFC9D1DA, false));
         else if (s != null && t.van(s)) c.addView(small("Furgón", 11, AMBER, false));
@@ -644,7 +657,7 @@ public class CuadranteActivity extends Activity {
             float w = v.getPaint().measureText(v.getText().toString());
             if (w > wide) v.setTextSize(TypedValue.COMPLEX_UNIT_PX, v.getTextSize() * wide / w * .98f);
         }
-        c.setContentDescription(LONG.format(d) + ": " + (s == null ? "sin datos" : s.title()) + (l.isEmpty() ? "" : ", " + l) + (x != null && x.extra > 0 ? ", " + extra(x.extra) + " extra" : ""));
+        c.setContentDescription(LONG.format(d) + (feast.isEmpty() ? "" : ", " + feast) + ": " + (s == null ? "sin datos" : s.title()) + (l.isEmpty() ? "" : ", " + l) + (x != null && x.extra > 0 ? ", " + extra(x.extra) + " extra" : ""));
         c.setOnClickListener(v -> sheet(d));
         return c;
     }
@@ -677,6 +690,8 @@ public class CuadranteActivity extends Activity {
         sv.addView(l);
         AlertDialog q = new AlertDialog.Builder(this).setView(sv).create();
         l.addView(text(big(LONG.format(d)), 20, WHITE, true));
+        String feast = Calendario.on(this, d);
+        if (!feast.isEmpty()) l.addView(text(feast.startsWith("Festivo") ? feast : "Festivo: " + feast, 15, Calendario.RED, true));
         l.addView(text(now == null ? "Sin datos" : now.title() + (now.free ? "" : m < 0 ? " · sin hora" : " · " + hm(m) + (t.before(now) ? " de la noche anterior" : "")) + (!now.expected ? "" : now.maybe.isEmpty() || now.free ? " · previsto" : ". Te tocó " + (now.of == 1 ? "la última vez" : now.seen + " de las últimas " + now.of + " veces") + " en la Ruta " + now.route + "."), 15, DIM, false));
 
         TextView what = text("", 18, WHITE, true);

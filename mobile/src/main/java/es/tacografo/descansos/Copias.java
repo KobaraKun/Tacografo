@@ -55,10 +55,12 @@ final class Copias {
                 .setPositiveButton("Guardar copia", (d, w) -> save(a)).setNeutralButton("Recuperar", (d, w) -> pick(a)).show();
     }
 
-    private static String text(Context c) { return Copia.write(Store.prefs(c).getAll(), alarm(c).getAll(), LocalDateTime.now()); }
+    private static String text(Context c) { return Copia.write(Store.prefs(c).getAll(), alarm(c).getAll(), LocalDateTime.now(), "1." + Update.current(c)); }
+    /** Con la version, para saber de cual es sin abrirla. */
+    private static String name(Context c) { return "Descansos copia " + LocalDate.now() + " v1." + Update.current(c) + ".txt"; }
 
     private static void save(Activity a) {
-        String s = text(a), name = "Descansos copia " + LocalDate.now() + ".txt";
+        String s = text(a), name = name(a);
         boolean kept = keep(a, name, s);
         Store.prefs(a).edit().putLong("copiaUltima", System.currentTimeMillis()).commit();
         Alerts.manager(a).cancel(ID);
@@ -67,7 +69,7 @@ final class Copias {
 
     /** Ya esta en Documentos: falta sacarla del movil. */
     static void saved(Activity a, boolean kept) {
-        String s = text(a), name = "Descansos copia " + LocalDate.now() + ".txt";
+        String s = text(a), name = name(a);
         new Ventana(a).setTitle(kept ? "Copia guardada" : "Copia hecha")
                 .setMessage((kept ? "Está en Mis archivos, en Documentos › Descansos.\n\nSi el móvil se rompe o se pierde, esa copia se va con él. " : "No se ha podido guardar en Documentos. ")
                         + "Mándala también fuera: a OneDrive, a tu correo o a tu propio WhatsApp.")
@@ -133,7 +135,7 @@ final class Copias {
         int cars = 0;
         for (String x : c.text("vehiculos").split("\n")) if (!x.isEmpty() && !x.endsWith("|2")) cars++;
         new Ventana(a).setTitle("¿Recuperar esta copia?")
-                .setMessage((c.when == null ? "" : "Es del " + LONG.format(c.when) + ".\n\n") + "Lleva " + days.size() + (days.size() == 1 ? " día" : " días") + " de jornadas" + (cars > 0 ? ", " : " y ") + t.days.size() + " de turnos"
+                .setMessage((c.when == null ? "" : "Es del " + LONG.format(c.when) + (c.app.isEmpty() ? "" : ", hecha con la versión " + c.app) + ".\n\n") + "Lleva " + days.size() + (days.size() == 1 ? " día" : " días") + " de jornadas" + (cars > 0 ? ", " : " y ") + t.days.size() + " de turnos"
                         + (cars > 0 ? " y " + cars + (cars == 1 ? " vehículo tuyo" : " vehículos tuyos") : "") + ".\n\nCambia lo que hay ahora en la app.")
                 .setPositiveButton("Recuperar", (d, w) -> restore(a, c)).setNegativeButton("Cancelar", null).show();
     }
@@ -181,7 +183,7 @@ final class Copias {
         if (days == 0 || p.getBoolean("familia", false) || l.isEmpty() || now - (last == 0 ? l.get(0).start : last) < (last == 0 ? 7 : days) * day) return;
         Engine.Status s = Engine.compute(l, now, ZoneId.systemDefault());
         if (!s.empty && s.act == Engine.DRIVE) return;
-        if (keep(c, "Descansos copia " + LocalDate.now() + ".txt", text(c))) {
+        if (keep(c, name(c), text(c))) {
             p.edit().putLong("copiaUltima", now).commit();
             tell(c, "Copia de seguridad hecha", "Toca para mandarla también fuera del móvil", "copiaFuera");
         } else if (now - p.getLong("copiaAviso", 0) >= 7 * day) {

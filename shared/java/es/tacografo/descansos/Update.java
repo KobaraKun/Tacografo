@@ -64,6 +64,7 @@ public class Update extends JobService {
         new Thread(() -> {
             int r;
             try { r = work(c, install, asked); } catch (Exception e) { r = FAILED; why = reason(e); android.util.Log.w("Descansos", "Actualizar", e); }
+            try { if (!install) Esfera.online(c); } catch (Exception e) { android.util.Log.w("Descansos", "Festivos", e); }
             busy = false;
             int res = r;
             h.post(() -> done.accept(res));

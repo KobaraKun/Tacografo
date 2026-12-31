@@ -143,6 +143,7 @@ public class Widget extends AppWidgetProvider {
             for (int i = 0; i < 7; i++) {
                 LocalDate d = m.plusDays(7 * k + i);
                 day(w, i, t, dias, d, today, what, plate);
+                if (!Calendario.on(c, d).isEmpty()) w.setTextColor(NUM[i], Calendario.RED);
                 // En una casilla alta, el numero crece; «1 ene» no, que no cabe.
                 if (each > 85 && !small && d.getDayOfMonth() > 1) w.setTextViewTextSize(NUM[i], TypedValue.COMPLEX_UNIT_SP, each > 120 ? 24 : 19);
                 Turnos.Shift x = t.on(d);

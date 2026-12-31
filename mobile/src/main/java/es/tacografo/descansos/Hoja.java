@@ -46,6 +46,9 @@ final class Hoja {
     private final List<LocalDate> weeks;
     private final String name;
 
+    /** Los dias que van con el numero en rojo. */
+    java.util.function.Predicate<LocalDate> feast = d -> false;
+
     Hoja(Turnos t, List<LocalDate> weeks, String name) { this.t = t; this.weeks = weeks; this.name = name; }
 
     private LocalDate end() { return weeks.get(weeks.size() - 1).plusDays(6); }
@@ -116,7 +119,7 @@ final class Hoja {
         p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(1); p.setColor(free ? Marca.edge(s.mark()) : LINE);
         c.drawRoundRect(r, 7, 7, p);
         float in = 8, room = w - 2 * in, small = h < 95 ? 12 : 14;
-        c.drawText(month ? MONTH.format(d).replace(".", "") : "" + d.getDayOfMonth(), x + in, y + small + 5, pen(small, SOFT, true));
+        c.drawText(month ? MONTH.format(d).replace(".", "") : "" + d.getDayOfMonth(), x + in, y + small + 5, pen(small, feast.test(d) ? 0xFFC62828 : SOFT, true));
         if (s == null) return;
         int m = t.minute(s);
         String eve = t.eve(s);

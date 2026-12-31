@@ -23,7 +23,8 @@ public class PersonalizarActivity extends Activity {
     private static final String[] KEYS = {"estiloColor", "estiloFondo", "estiloEsquinas", "estiloHora", "estiloLetra", "estiloTarjetas", "estiloWidget", "estiloFilas", "estiloAbrir", "estiloOculto", "estiloTurnos", "estiloCortos"};
     private static final String[][] PARTS = {{"salida", "Próxima salida", "A qué hora sales y cuánto habrás descansado"}, {"cuentas", "Conducción y descanso", "Las dos tarjetas con lo que llevas"},
             {"largo", "Descanso largo", "El interruptor de los avisos sin sonido"}, {"equipo", "En equipo", "Con otro conductor a bordo"}},
-            MORE = {{"compensa", "Compensación", "En Semana: lo que debes y hasta cuándo"}, {"extras", "Horas extra", "En el mes: por turno, por semanas y el total"}, {"mes", "Resumen del mes", "En Turnos, al ver el mes entero"}, {"posible", "Turno posible", "En las semanas previstas, lo que suele tocarte"}},
+            MORE = {{"compensa", "Compensación", "En Semana: lo que debes y hasta cuándo"}, {"extras", "Horas extra", "En el mes: por turno, por semanas y el total"}, {"mes", "Resumen del mes", "En Turnos, al ver el mes entero"}, {"posible", "Turno posible", "En las semanas previstas, lo que suele tocarte"},
+                {"festivos", "Festivos en rojo", "Solo el número: no cambia tu turno"}},
             TELL = {{"cuadrante", "Cuadrante nuevo", "Un aviso cuando el tuyo se acaba"}, {"compara", "Lo que se te escapa", "Al leer la tarjeta, dónde no coincide con lo que marcaste"}};
     private LinearLayout page;
     private ScrollView scroll;
@@ -168,6 +169,18 @@ public class PersonalizarActivity extends Activity {
         l = card("Semana y Turnos");
         l.setPadding(dp(16), dp(4), dp(16), dp(4));
         for (String[] s : MORE) toggle(l, s);
+        String town = Estilo.prefs(this).getString("ayuntamiento", "");
+        r = new LinearLayout(this);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        r.setMinimumHeight(dp(58));
+        v = text("Festivos locales de", 16, WHITE, false);
+        Estilo.row(v);
+        r.addView(v, lp(0, -2, 1));
+        r.addView(text((town.isEmpty() ? "Elegir" : town) + "  ›", 16, Estilo.LINK, true));
+        r.setContentDescription("Festivos locales de " + (town.isEmpty() ? "ninguno" : town));
+        r.setOnClickListener(x -> Calendario.town(this, this::changed));
+        l.addView(line(), lp(-1, Math.max(1, dp(1)), 0));
+        l.addView(r);
         l = card("Avisos y ayudas");
         l.setPadding(dp(16), dp(4), dp(16), dp(4));
         for (String[] s : TELL) toggle(l, s);

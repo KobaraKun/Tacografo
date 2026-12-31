@@ -8,6 +8,8 @@ final class Esfera {
     static final Class<?> HOME = HoyActivity.class;
 
     static void update(Context c) { Agenda.refresh(c); }
+    /** Con internet, al mirar si hay version nueva. */
+    static void online(Context c) throws java.io.IOException { Calendario.fetch(c); }
 
     private Esfera() { }
 }

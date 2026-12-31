@@ -18,6 +18,7 @@ public class Esfera extends Fuente {
     static final Class<?> HOME = MainActivity.class;
 
     static void update(Context c) { Fuente.update(c); }
+    static void online(Context c) { }
 
     /** Para que, en muy corto. */
     static String goal(String label) {
