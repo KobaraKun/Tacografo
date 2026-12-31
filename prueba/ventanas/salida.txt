@@ -1,33 +1,16 @@
 Performing Streamed Install
 Success
 
+a sin cierres
+[('', 'Hora 9', [337, 1062, 701, 1787]), ('', 'Minutos 0', [738, 1062, 1102, 1787])]
+s sin cierres
 Traceback (most recent call last):
-  File "/home/runner/work/Tacografo/Tacografo/pruebas/estilo.py", line 28, in <module>
+  File "/home/runner/work/Tacografo/Tacografo/pruebas/estilo.py", line 30, in <module>
     try: serie(n, x)
          ~~~~~^^^^^^
-  File "/home/runner/work/Tacografo/Tacografo/pruebas/estilo.py", line 22, in serie
+  File "/home/runner/work/Tacografo/Tacografo/pruebas/estilo.py", line 24, in serie
     pestana('Más'); toca('Personalizar'); time.sleep(1); foto(n + '9-personalizar'); abajo(); foto(n + '9b-personalizar'); abajo(2); foto(n + '9c-personalizar')
     ~~~~~~~^^^^^^^
   File "r", line 93, in pestana
 SystemExit: No encuentro la pestaña Más
-a sin cierres
-Traceback (most recent call last):
-  File "/home/runner/work/Tacografo/Tacografo/pruebas/estilo.py", line 28, in <module>
-    try: serie(n, x)
-         ~~~~~^^^^^^
-  File "/home/runner/work/Tacografo/Tacografo/pruebas/estilo.py", line 14, in serie
-    mete(BASE + extra); foto(n + '1-hoy'); pestana('Turnos'); foto(n + '2-turnos'); toca('Mes'); foto(n + '2b-mes'); toca('Marcar días') if busca('Marcar días') else toca('Marcar vacaciones, baja o festivos'); foto(n + '3-marcar'); toca('Hasta', False); time.sleep(1); foto(n + '3b-calendario'); toca('Cancelar', False); time.sleep(1); toca('Cancelar', False); time.sleep(1)
-                                           ~~~~~~~^^^^^^^^^^
-  File "r", line 93, in pestana
-SystemExit: No encuentro la pestaña Turnos
-s sin cierres
-Traceback (most recent call last):
-  File "/home/runner/work/Tacografo/Tacografo/pruebas/estilo.py", line 28, in <module>
-    try: serie(n, x)
-         ~~~~~^^^^^^
-  File "/home/runner/work/Tacografo/Tacografo/pruebas/estilo.py", line 14, in serie
-    mete(BASE + extra); foto(n + '1-hoy'); pestana('Turnos'); foto(n + '2-turnos'); toca('Mes'); foto(n + '2b-mes'); toca('Marcar días') if busca('Marcar días') else toca('Marcar vacaciones, baja o festivos'); foto(n + '3-marcar'); toca('Hasta', False); time.sleep(1); foto(n + '3b-calendario'); toca('Cancelar', False); time.sleep(1); toca('Cancelar', False); time.sleep(1)
-                                           ~~~~~~~^^^^^^^^^^
-  File "r", line 93, in pestana
-SystemExit: No encuentro la pestaña Turnos
 m sin cierres
