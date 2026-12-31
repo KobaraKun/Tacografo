@@ -2,15 +2,6 @@ Performing Streamed Install
 Success
 
 a sin cierres
-[('', 'Hora 9', [337, 1062, 701, 1787]), ('', 'Minutos 0', [738, 1062, 1102, 1787])]
+[('', 'Hora 9', [337, 1142, 701, 1789]), ('', 'Minutos 0', [738, 1142, 1102, 1789])]
 s sin cierres
-Traceback (most recent call last):
-  File "/home/runner/work/Tacografo/Tacografo/pruebas/estilo.py", line 30, in <module>
-    try: serie(n, x)
-         ~~~~~^^^^^^
-  File "/home/runner/work/Tacografo/Tacografo/pruebas/estilo.py", line 24, in serie
-    pestana('Más'); toca('Personalizar'); time.sleep(1); foto(n + '9-personalizar'); abajo(); foto(n + '9b-personalizar'); abajo(2); foto(n + '9c-personalizar')
-    ~~~~~~~^^^^^^^
-  File "r", line 93, in pestana
-SystemExit: No encuentro la pestaña Más
 m sin cierres
