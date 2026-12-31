@@ -459,7 +459,7 @@ def otros():
     H = 3600000; ahora = int(sh('date +%s')) * 1000
     mete(CUADRANTE + f'<string name="s">1:{ahora - 90 * H};3:{ahora - 80 * H};1:{ahora - 50 * H};0:{ahora - 48 * H};1:{ahora - 45 * H};3:{ahora - 40 * H};1:{ahora - 20 * H};3:{ahora - 11 * H};</string><long name="v" value="{ahora}" />'
          '<string name="dias">2027-01-11||300|&#10;2027-01-12||60|&#10;2027-01-13||90|&#10;</string><string name="estiloOculto"></string>')
-    pestana('Semana'); foto('44-compensa'); comprueba('lo que debe', texto_en_pantalla('^Debes 15 h')); comprueba('y si puede hacer otro', busca('¿Puedes hacer un reducido?'))
+    pestana('Semana'); foto('44-compensa'); comprueba('lo que debe', texto_en_pantalla('^Debes 15:00 h')); comprueba('y si puede hacer otro', busca('¿Puedes hacer un reducido?'))
     pestana('Turnos'); toca('Mes'); baja_hasta = [sh('input swipe 700 2300 700 900 300') or time.sleep(1) for _ in range(2)]; foto('44b-mes'); comprueba('horas extra por turno', texto_en_pantalla('^6 h 30 min$') and texto_en_pantalla('^Total de enero')); comprueba('resumen del mes', texto_en_pantalla('^Resumen de enero'))
     for n in ('Próxima salida', 'Cuenta atrás'):
         pestana('Más'); toca('Personalizar'); toca('Poner el widget ' + n) if busca('Poner el widget ' + n) else pulsa_dentro('Poner el widget ' + n); time.sleep(2); toca('Add to home screen', False); time.sleep(2); sh('input keyevent BACK'); time.sleep(1)
