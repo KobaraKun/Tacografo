@@ -28,7 +28,7 @@ import java.util.Locale;
 import java.util.function.IntConsumer;
 import java.util.function.LongConsumer;
 
-public class MainActivity extends Activity {
+public class HoyActivity extends Activity {
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("EEE d MMM, HH:mm", new Locale("es"));
     private final Handler h = new Handler(Looper.getMainLooper());
     private RingView ring;
@@ -40,7 +40,7 @@ public class MainActivity extends Activity {
     private LinearLayout crew, quiet;
     private TextView crewText;
     private Estilo.Palanca crewSwitch, quietSwitch;
-    private LinearLayout trialBox, weekly, welcome, main, cards, info, history, exit, week, more, bar;
+    private LinearLayout trialBox, debt, weekly, welcome, main, cards, info, history, exit, week, more, bar;
     private final ScrollView[] tabs = new ScrollView[4];
     private int tab = Nav.TODAY;
     private TextView noWeek;
@@ -178,8 +178,10 @@ public class MainActivity extends Activity {
         week = page("Semana");
         noWeek = text("Aún no hay datos. Empieza una actividad o lee tu tarjeta.", 16, RingView.DIM, false);
         week.addView(noWeek);
+        debt = panel();
+        week.addView(debt, gap(2));
         weekly = panel();
-        week.addView(weekly, gap(2));
+        week.addView(weekly, gap(9));
         info = panel();
         week.addView(info, gap(9));
         week.addView(header("Jornadas"));
@@ -695,6 +697,7 @@ public class MainActivity extends Activity {
         quietSwitch.setChecked(Store.quiet(this, s.actStart, Store.testing(this)));
         crewText.setText(s.crewDay ? "Descanso dentro de 30 h" : s.crewNow ? "Esta jornada no cumple como equipo"
                 : "Con otro conductor a bordo");
+        showDebt(s, now);
         showWeekly(s, now);
         info.removeAllViews();
         long hour = Engine.H;
@@ -735,6 +738,47 @@ public class MainActivity extends Activity {
         weekly.addView(v);
     }
 
+    private void debtRow(String name, String value, int color) {
+        LinearLayout l = new LinearLayout(this);
+        l.setGravity(Gravity.CENTER_VERTICAL);
+        l.setPadding(0, dp(9), 0, dp(3));
+        l.addView(text(name, 15, 0xFFC9D1DA, false), lp(0, -2, 1));
+        TextView v = text(value, 15.5f, color, true);
+        v.setPadding(dp(8), 0, 0, 0);
+        l.addView(v);
+        debt.addView(l);
+    }
+
+    /** Lo que se debe de los semanales reducidos, hasta cuando, si con la proxima salida queda pagado y si se puede hacer otro. */
+    private void showDebt(Engine.Status s, long now) {
+        boolean on = !s.empty && Estilo.shows("compensa");
+        debt.setVisibility(on ? View.VISIBLE : View.GONE);
+        debt.removeAllViews();
+        if (!on) return;
+        int white = 0xFFFFFFFF, green = RingView.COLORS[Engine.REST], amber = RingView.COLORS[Engine.WORK];
+        long owed = s.owed();
+        debt.addView(text("Compensación", 14, RingView.DIM, false));
+        debt.addView(text(owed > 0 ? "Debes " + Engine.hm(owed, true) + " h" : "No debes nada", 26, owed > 0 ? white : green, true));
+        for (Engine.Debt d : s.debts) {
+            debtRow("Descanso del " + fmt("EEE d MMM", d.rest).replace(".", ""), Engine.hm(45 * Engine.H - d.owed, true) + " de 45 h", white);
+            debt.addView(strip((45 * Engine.H - d.owed) / (45f * Engine.H), amber), lp(-1, dp(6), 0));
+            debtRow("Págala antes del", dayOnly(d.by), d.by - now < 7 * 24 * Engine.H ? RingView.ALERT : white);
+        }
+        if (owed > 0) {
+            Store.Exit e = Store.next(this, s, now, Store.testing(this));
+            long left = e == null || e.untimed || e.at <= now ? -1 : Engine.owedAfter(Store.load(this), s, e.at, ZoneId.systemDefault());
+            if (left >= 0) debtRow("Si sales el " + day(e.at), left == 0 ? "pagada" : left < owed ? "quedan " + Engine.hm(left, true) + " h" : "sigue igual", left == 0 ? green : amber);
+        }
+        debtRow("¿Puedes hacer un reducido?", s.needFull ? "No, toca de 45 h" : "Sí", s.needFull ? amber : green);
+        if (owed > 0) {
+            TextView v = text("Se paga de una vez, unida a un descanso de " + (s.debts.get(0).owed < 13 * Engine.H ? "11 h o de 45 h" : "45 h") + ".  ›", 14, LINK, false);
+            v.setPadding(0, dp(8), 0, 0);
+            debt.addView(v);
+        }
+        debt.setOnClickListener(owed > 0 ? v -> showDebts(s) : null);
+        debt.setClickable(owed > 0);
+    }
+
     /** Cuanto tiene que durar el proximo descanso semanal, con lo que se debe de los reducidos. */
     private void showWeekly(Engine.Status s, long now) {
         weekly.removeAllViews();
@@ -768,6 +812,7 @@ public class MainActivity extends Activity {
         if (!daily.isEmpty()) weeklyLine(daily.size() == 1 ? "El descanso del " + daily.get(0) + " cuenta como diario: el semanal es otro más largo."
                 : "Los descansos del " + Widget.join(daily) + " cuentan como diarios: el semanal es otro más largo.", RingView.DIM);
         if (!resting && s.weeklyBy >= 0) weeklyLine("Empiézalo antes del " + day(s.weeklyBy), now > s.weeklyBy ? RingView.ALERT : RingView.DIM);
+        if (owed > 0 && Estilo.shows("compensa")) return;
         if (owed > 0) weeklyLine("Compensa" + (s.debts.size() > 1 ? " la primera" : "") + " antes del " + dayOnly(s.debts.get(0).by) + "  ›", LINK);
         else if (s.weeklyBy < 0 && !inWeekly) weeklyLine("Añade tu último descanso semanal  ›", LINK);
         weekly.setOnClickListener(owed > 0 ? v -> showDebts(s) : s.weeklyBy < 0 ? v -> lastRest() : null);

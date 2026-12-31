@@ -421,6 +421,15 @@ def familia():
     toca('Usar Descansos para mis jornadas'); foto('39-cambiar'); toca('Cambiar', False); time.sleep(4); comprueba('vuelve la app entera', busca('Empecemos'))
 
 
+def pulsa_dentro(que):
+    """Por su descripcion, bajando hasta que salga."""
+    for _ in range(9):
+        for _, d, b in nodos():
+            if d == que and b[3] - b[1] > 40: sh(f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}'); return
+        sh('input swipe 700 2100 700 1300 300'); time.sleep(1)
+    raise SystemExit('No encuentro ' + que)
+
+
 def otros():
     """Vacaciones, baja y festivos, y la copia de seguridad."""
     print('Marcar dias')
@@ -445,6 +454,20 @@ def otros():
     toca('Morado', False) if busca('Morado') else [sh(f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}') for _, d, b in nodos() if d == 'Morado'][:1]; time.sleep(1); comprueba('color de la app', busca('Morado'))
     toca('1ª Molino y Faro'); [sh(f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}') for _, d, b in nodos() if d == 'Rosa'][:1]; time.sleep(1); comprueba('color de un turno', '1ª Molino y Faro|9' in guardado()); foto('43c-turno')
     subir(); toca('Como siempre'); comprueba('todo como al principio', 'estilo' not in guardado()); sh('input keyevent BACK'); time.sleep(1)
+
+    print('Ideas: compensacion, horas extra, resumen, widgets e icono')
+    H = 3600000; ahora = int(sh('date +%s')) * 1000
+    mete(CUADRANTE + f'<string name="s">1:{ahora - 90 * H};3:{ahora - 80 * H};1:{ahora - 50 * H};0:{ahora - 48 * H};1:{ahora - 45 * H};3:{ahora - 40 * H};1:{ahora - 20 * H};3:{ahora - 11 * H};</string><long name="v" value="{ahora}" />'
+         '<string name="dias">2027-01-11||300|&#10;2027-01-12||60|&#10;2027-01-13||90|&#10;</string><string name="estiloOculto"></string>')
+    pestana('Semana'); foto('44-compensa'); comprueba('lo que debe', texto_en_pantalla('^Debes 15 h')); comprueba('y si puede hacer otro', busca('¿Puedes hacer un reducido?'))
+    pestana('Turnos'); toca('Mes'); baja_hasta = [sh('input swipe 700 2300 700 900 300') or time.sleep(1) for _ in range(2)]; foto('44b-mes'); comprueba('horas extra por turno', texto_en_pantalla('^6 h 30 min$') and texto_en_pantalla('^Total de enero')); comprueba('resumen del mes', texto_en_pantalla('^Resumen de enero'))
+    for n in ('Próxima salida', 'Cuenta atrás'):
+        pestana('Más'); toca('Personalizar'); toca('Poner el widget ' + n) if busca('Poner el widget ' + n) else pulsa_dentro('Poner el widget ' + n); time.sleep(2); toca('Add to home screen', False); time.sleep(2); sh('input keyevent BACK'); time.sleep(1)
+    sh('input keyevent KEYCODE_HOME'); time.sleep(4); foto('44c-widgets'); comprueba('widgets pequeños', busca('Próxima salida') and 'Widget$Cuenta' in sh('dumpsys appwidget'))
+    sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); pestana('Más'); toca('Personalizar'); pulsa_dentro('Icono Morado'); time.sleep(1); toca('Cambiar', False); time.sleep(3); foto('44d-icono')
+    quien = lambda: sh(f'cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER {P}')
+    comprueba('icono cambiado', 'IconoMorado' in quien(), quien()); sh(f'am force-stop {P}; am start -W -n {P}/.IconoMorado'); time.sleep(4); comprueba('y abre', busca('Hoy') and busca('Turnos'))
+    pestana('Más'); toca('Personalizar'); pulsa_dentro('Icono Verde'); time.sleep(1); toca('Cambiar', False); time.sleep(3); comprueba('y vuelve el de siempre', 'MainActivity' in quien(), quien()); mete(CUADRANTE)
 
     print('Copia de seguridad')
     sh(f'am force-stop {P}; am start -W -n {P}/.MainActivity'); time.sleep(4); pestana('Más'); toca('Copia de seguridad'); foto('44-copia'); toca('Guardar copia', False); time.sleep(2); foto('44b-guardada'); comprueba('guardada', busca('Copia guardada'))

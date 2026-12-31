@@ -17,6 +17,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
@@ -155,7 +156,7 @@ public class CuadranteActivity extends Activity {
     private void tab(int n) {
         if (screen == REVIEW) { onBackPressed(); return; }
         if (n == Nav.SHIFTS) { go(WEEKS); return; }
-        startActivity(new Intent(this, MainActivity.class).putExtra("tab", n).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_NO_ANIMATION));
+        startActivity(new Intent(this, HoyActivity.class).putExtra("tab", n).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_NO_ANIMATION));
         finish();
     }
 
@@ -435,8 +436,73 @@ public class CuadranteActivity extends Activity {
         c.getChildAt(c.getChildCount() - 1).setOnClickListener(v -> holidaySettings(year));
         if (all > 0) sum(c, all >= used ? "Te quedan" : "Te pasas", Math.abs(all - used) == 1 ? "1 día" : Math.abs(all - used) + " días", all >= used ? Marca.ink(1) : RingView.ALERT);
         page.addView(c, gap(14));
+        if (Estilo.shows("extras")) extras(today);
+        if (Estilo.shows("mes")) monthly(today);
         page.addView(button("Marcar vacaciones, baja o festivos", false, () -> mark(month.isAfter(today) ? month : today)), gap(9));
         page.addView(text("Toca un día para el vehículo, las horas extra o una nota.", 14, DIM, false), gap(12));
+    }
+
+    /** Las horas extra del mes: por turno, el total y por semanas, para comparar con la nomina. */
+    private void extras(LocalDate today) {
+        LocalDate end = month.plusMonths(1);
+        java.util.Map<String, Integer> m = dias.extras(month, end, t);
+        if (m.isEmpty()) return;
+        LinearLayout c = card();
+        c.addView(text("Horas extra", 17, WHITE, true));
+        for (java.util.Map.Entry<String, Integer> e : m.entrySet()) sum(c, e.getKey(), extra(e.getValue()), t.services.containsKey(e.getKey()) ? tint(t, e.getKey()) : WHITE);
+        String name = WHOLE.format(month);
+        sum(c, "Total de " + name, extra(Dias.total(m)), AMBER);
+        TextView w = text("Por semanas", 14, DIM, true);
+        w.setPadding(0, dp(12), 0, 0);
+        c.addView(w);
+        for (LocalDate d = Turnos.monday(month); d.isBefore(end); d = d.plusWeeks(1)) {
+            // Solo los dias de este mes: asi las semanas suman lo mismo que el total.
+            LocalDate a = d.isBefore(month) ? month : d, b = d.plusWeeks(1).isAfter(end) ? end : d.plusWeeks(1);
+            int n = Dias.total(dias.extras(a, b, t));
+            boolean now = !today.isBefore(d) && today.isBefore(d.plusWeeks(1));
+            if (n > 0 || now) sum(c, now ? "Esta semana" : "Del " + a.getDayOfMonth() + " al " + b.minusDays(1).getDayOfMonth(), n == 0 ? "0" : extra(n), WHITE);
+        }
+        page.addView(c, gap(9));
+    }
+
+    /** El resumen del mes: que servicios ha hecho, lo que ha librado y lo que ha conducido. */
+    private void monthly(LocalDate today) {
+        java.util.Map<String, Integer> n = new java.util.HashMap<>();
+        LocalDate end = month.plusMonths(1);
+        int free = 0, all = 0;
+        for (LocalDate d = month; d.isBefore(end); d = d.plusDays(1)) {
+            Turnos.Shift s = t.on(d);
+            if (s == null || !month.isAfter(today) && d.isAfter(today)) continue;
+            if (s.free) free++;
+            else { all++; n.merge(s.service.isEmpty() ? s.route.isEmpty() ? "Sin servicio" : "Ruta " + s.route : s.service, 1, Integer::sum); }
+        }
+        if (all + free == 0) return;
+        LinearLayout c = card();
+        String name = big(WHOLE.format(month));
+        c.addView(text("Resumen de " + name.substring(0, 1).toLowerCase(ES) + name.substring(1), 17, WHITE, true));
+        List<String> l = new ArrayList<>(n.keySet());
+        l.sort((a, b) -> n.get(b).equals(n.get(a)) ? a.compareTo(b) : n.get(b) - n.get(a));
+        if (all > 0) {
+            LinearLayout bar = new LinearLayout(this);
+            for (String s : l) {
+                View v = new View(this);
+                GradientDrawable g = new GradientDrawable();
+                g.setColor(t.services.containsKey(s) ? tint(t, s) : DIM); g.setCornerRadius(dp(5));
+                v.setBackground(g);
+                LinearLayout.LayoutParams p = lp(0, dp(13), n.get(s));
+                if (bar.getChildCount() > 0) p.setMarginStart(dp(3));
+                bar.addView(v, p);
+            }
+            c.addView(bar, gap(10));
+        }
+        for (String s : l) sum(c, s, n.get(s) == 1 ? "1 día" : n.get(s) + " días", t.services.containsKey(s) ? tint(t, s) : WHITE);
+        sum(c, "Días libres", "" + free, GREEN);
+        // La app guarda 56 dias de actividades: de antes no se puede decir.
+        long from = month.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli(), now = System.currentTimeMillis(), to = Math.min(now, end.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()), drive = 0;
+        List<Engine.Ev> e = Store.real(this);
+        for (int i = 0; i < e.size(); i++) if (e.get(i).type == Engine.DRIVE) drive += Math.max(0, Math.min(to, i + 1 < e.size() ? e.get(i + 1).start : now) - Math.max(from, e.get(i).start));
+        if (drive > 0 && from >= now - Store.KEEP) sum(c, "Conduciendo", Engine.hm(drive, false), WHITE);
+        page.addView(c, gap(9));
     }
 
     /** Los dias de vacaciones que tiene ese año; 0 si no los ha puesto. Se guardan como "2027|30". */

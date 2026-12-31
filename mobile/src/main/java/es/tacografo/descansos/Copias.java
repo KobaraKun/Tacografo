@@ -167,7 +167,7 @@ final class Copias {
         Sync.settings(a);
         toast(a, "Copia recuperada");
         a.finish();
-        a.startActivity(new Intent(a, MainActivity.class));
+        a.startActivity(new Intent(a, HoyActivity.class));
     }
 
     /** Cuando la ultima ya es vieja se hace otra sola, nunca conduciendo, y se avisa sin sonido para mandarla fuera.
@@ -192,7 +192,7 @@ final class Copias {
 
     private static void tell(Context c, String title, String text, String extra) {
         Alerts.manager(c).notify(ID, Alerts.base(c, Alerts.CH_NOW).setContentTitle(title).setContentText(text)
-                .setContentIntent(android.app.PendingIntent.getActivity(c, 53, new Intent(c, MainActivity.class).putExtra(extra, true).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
+                .setContentIntent(android.app.PendingIntent.getActivity(c, 53, new Intent(c, HoyActivity.class).putExtra(extra, true).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
                         android.app.PendingIntent.FLAG_UPDATE_CURRENT | android.app.PendingIntent.FLAG_IMMUTABLE)).setAutoCancel(true).build());
     }
 

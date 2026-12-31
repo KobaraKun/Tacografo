@@ -1,2 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources><string name="widget_turnos">Qué te toca hoy, lo siguiente y tu semana</string></resources>
+<resources>
+    <string name="widget_turnos">Qué te toca hoy, lo siguiente y tu semana</string>
+    <string name="widget_salida">A qué hora sales y con qué servicio</string>
+    <string name="widget_cuenta">Lo que falta de descanso, conducción o trabajo</string>
+    <color name="icono_azul">#0F1317</color><color name="icono_morado">#0F1317</color><color name="icono_verde">#4CD08A</color><color name="icono_lleno">#3E72F0</color>
+</resources>

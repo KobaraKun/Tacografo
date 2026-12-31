@@ -248,6 +248,21 @@ final class Dias {
         return r;
     }
 
+    /** Los minutos extra apuntados entre dos dias (el segundo no cuenta), por servicio y de mas a menos. */
+    java.util.LinkedHashMap<String, Integer> extras(LocalDate from, LocalDate to, Turnos t) {
+        Map<String, Integer> m = new java.util.HashMap<>();
+        for (Map.Entry<LocalDate, Day> e : days.entrySet()) {
+            LocalDate d = e.getKey();
+            if (e.getValue().extra == 0 || d.isBefore(from) || !d.isBefore(to)) continue;
+            Turnos.Shift s = t.on(d);
+            m.merge(s == null ? "Sin turno" : s.free ? "En día libre" : !s.service.isEmpty() ? s.service : s.route.isEmpty() ? "Sin turno" : "Ruta " + s.route, e.getValue().extra, Integer::sum);
+        }
+        java.util.LinkedHashMap<String, Integer> r = new java.util.LinkedHashMap<>();
+        m.entrySet().stream().sorted((a, b) -> b.getValue().equals(a.getValue()) ? a.getKey().compareTo(b.getKey()) : b.getValue() - a.getValue()).forEach(e -> r.put(e.getKey(), e.getValue()));
+        return r;
+    }
+    static int total(Map<String, Integer> m) { int n = 0; for (int x : m.values()) n += x; return n; }
+
     /** Nombre de un servicio en una casilla pequeña: «1ª Faro y Molino» es «1ª Faro»; «Pequeños Mar», «P. Mar». */
     static String brief(String s) {
         if (s.length() <= 8) return s;

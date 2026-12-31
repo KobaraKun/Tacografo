@@ -118,7 +118,7 @@ public class FamiliaActivity extends Activity {
             runOnUiThread(() -> {
                 if (isFinishing()) return;
                 if (f != null) got(f);
-                else if (x != null && x.replace("\uFEFF", "").startsWith(Copia.HEAD) && !on(this)) { Copias.pending = x; startActivity(new Intent(this, MainActivity.class)); finish(); }
+                else if (x != null && x.replace("\uFEFF", "").startsWith(Copia.HEAD) && !on(this)) { Copias.pending = x; startActivity(new Intent(this, HoyActivity.class)); finish(); }
                 else other(u);
             });
         }).start();
@@ -198,7 +198,7 @@ public class FamiliaActivity extends Activity {
                 .setPositiveButton("Cambiar", (d, w) -> {
                     Store.prefs(this).edit().remove("familia").remove("familiaDe").remove("familiaCuando").remove("turnos").remove("servicios").commit();
                     Widget.update(this);
-                    startActivity(new Intent(this, MainActivity.class));
+                    startActivity(new Intent(this, HoyActivity.class));
                     finish();
                 }).setNegativeButton("Cancelar", null).show()));
     }

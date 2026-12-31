@@ -1,8 +1,10 @@
 package es.tacografo.descansos;
 
 import android.animation.ValueAnimator;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
@@ -31,6 +33,10 @@ final class Estilo {
     static int accent, back, corners, hours, letter, cards, widget, rows;
     /** Lo que no sale en Hoy. */
     static String hidden = "";
+    /** De entrada, el resumen del mes no sale. */
+    private static final String HIDDEN = "mes";
+    static final String[] ICONS = {"Verde", "Azul", "Morado", "Verde lleno", "Azul lleno"}, ALIAS = {"MainActivity", "IconoAzul", "IconoMorado", "IconoVerde", "IconoLleno"};
+    static final int[] ICON = {R.mipmap.ic_launcher, R.mipmap.ic_azul, R.mipmap.ic_morado, R.mipmap.ic_verde, R.mipmap.ic_lleno};
     private static final Map<String, Integer> tints = new HashMap<>();
     private static int bg, card, high, item, gray, line, nav, cell, soft;
 
@@ -44,7 +50,7 @@ final class Estilo {
         accent = in(p.getInt("estiloColor", 0), APP.length); back = in(p.getInt("estiloFondo", 0), BACK.length);
         corners = in(p.getInt("estiloEsquinas", 1), CORNERS.length); hours = in(p.getInt("estiloHora", 0), HOURS.length);
         letter = in(p.getInt("estiloLetra", 0), LETTER.length); cards = in(p.getInt("estiloTarjetas", 0), CARDS.length); widget = in(p.getInt("estiloWidget", 0), WIDGET.length); rows = in(p.getInt("estiloFilas", 0), ROWS.length);
-        hidden = p.getString("estiloOculto", "");
+        hidden = p.getString("estiloOculto", HIDDEN);
         tints.clear();
         for (String x : p.getString("estiloTurnos", "").split("\n")) {
             int i = x.lastIndexOf('|');
@@ -97,6 +103,21 @@ final class Estilo {
     static void row(TextView v) { if (rows == 1) { v.setTypeface(v.getTypeface(), Typeface.NORMAL); v.setTextSize(s(17)); } else bold(v); }
     static void bold(TextView v) { v.setTypeface(v.getTypeface(), Typeface.BOLD); }
     static boolean shows(String part) { return !("," + hidden + ",").contains("," + part + ","); }
+
+    private static ComponentName alias(Context c, int i) { return new ComponentName(c, "es.tacografo.descansos." + ALIAS[i]); }
+
+    /** El icono encendido. */
+    static int icon(Context c) {
+        for (int i = 1; i < ALIAS.length; i++) if (c.getPackageManager().getComponentEnabledSetting(alias(c, i)) == PackageManager.COMPONENT_ENABLED_STATE_ENABLED) return i;
+        return 0;
+    }
+
+    /** Primero se enciende el nuevo, para no quedarse nunca sin icono. */
+    static void icon(Context c, int n) {
+        PackageManager m = c.getPackageManager();
+        m.setComponentEnabledSetting(alias(c, n), n == 0 ? PackageManager.COMPONENT_ENABLED_STATE_DEFAULT : PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP);
+        for (int i = 0; i < ALIAS.length; i++) if (i != n) m.setComponentEnabledSetting(alias(c, i), i == 0 ? PackageManager.COMPONENT_ENABLED_STATE_DISABLED : PackageManager.COMPONENT_ENABLED_STATE_DEFAULT, PackageManager.DONT_KILL_APP);
+    }
 
     /** El color elegido para un servicio; 0 si es el de siempre. */
     static int tint(String service) { return tints.getOrDefault(service, 0); }
