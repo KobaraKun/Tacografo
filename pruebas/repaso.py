@@ -466,8 +466,18 @@ def otros():
     sh('input keyevent KEYCODE_HOME'); time.sleep(4); foto('44c-widgets'); comprueba('widgets pequeños', busca('Próxima salida') and 'Widget$Cuenta' in sh('dumpsys appwidget'))
     sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); pestana('Más'); toca('Personalizar'); pulsa_dentro('Icono Morado'); time.sleep(1); toca('Cambiar', False); time.sleep(3); foto('44d-icono')
     quien = lambda: sh(f'cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER {P}')
-    comprueba('icono cambiado', 'IconoMorado' in quien(), quien()); sh(f'am force-stop {P}; am start -W -n {P}/.IconoMorado'); time.sleep(4); comprueba('y abre', busca('Hoy') and busca('Turnos'))
-    pestana('Más'); toca('Personalizar'); pulsa_dentro('Icono Verde'); time.sleep(1); toca('Cambiar', False); time.sleep(3); comprueba('y vuelve el de siempre', 'MainActivity' in quien(), quien()); mete(CUADRANTE)
+    comprueba('icono cambiado', 'IconoMorado' in quien(), quien()); sh(f'am force-stop {P}; am start -W -n {P}/.IconoMorado'); time.sleep(4); comprueba('y abre', texto_en_pantalla('^Próxima salida'))
+    pestana('Más'); toca('Personalizar'); pulsa_dentro('Icono Verde'); time.sleep(1); toca('Cambiar', False); time.sleep(3); comprueba('y vuelve el de siempre', 'MainActivity' in quien(), quien())
+    print('Turno posible, nombre corto, cuadrante nuevo y pantalla al abrir')
+    dia = __import__('datetime').date; un = __import__('datetime').timedelta(1); viejo = ''.join(f"{dia(2026, 12, 21) + un * k}|2|{int(k > 4)}|-1|{N[2] if k < 5 else ''}|-1&#10;" for k in range(7))
+    mete(CUADRANTE.replace('<string name="turnos">', '<string name="turnos">' + viejo)); pestana('Turnos'); toca('Mes'); toca('›', False); time.sleep(1); foto('45-posible')
+    # La semana despues del cuadrante, el 1 de febrero, es de la ruta 2: lo que hizo la ultima vez.
+    toca('1', False); time.sleep(1); foto('45b-posible'); comprueba('turno posible', texto_en_pantalla('Posiblemente 1ª Molino y Faro')); sh('input keyevent BACK'); time.sleep(1)
+    pestana('Más'); toca('Personalizar'); pulsa_dentro('Color de 1ª Molino y Faro'); toca('Nombre corto', False); time.sleep(1); sh('input keyevent KEYCODE_MOVE_END ' + 'KEYCODE_DEL ' * 10); sh('input text Faro1'); time.sleep(1); foto('45c-corto'); toca('Guardar', False); time.sleep(1)
+    pestana('Turnos'); comprueba('nombre corto', busca('Faro1')); fecha('012812002027'); sh(f'am broadcast -n {P}/.Alerts -a {P}.REFRESCO'); time.sleep(4); comprueba('pide el cuadrante nuevo', '¿Tienes el cuadrante nuevo?' in sh('dumpsys notification --noredact'))
+    # Un domingo que libra se abre por Turnos; un lunes que trabaja, por Hoy.
+    abre = lambda: (sh(f'am force-stop {P}; am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n {P}/.MainActivity'), time.sleep(5), sh('dumpsys activity activities | grep -m1 topResumedActivity'))[2]
+    fecha('011410002027'); a = abre(); comprueba('si libra, Turnos', 'CuadranteActivity' in a, a); fecha('011210002027'); a = abre(); comprueba('si trabaja, Hoy', 'HoyActivity' in a, a); fecha('011110002027'); mete(CUADRANTE)
 
     print('Copia de seguridad')
     sh(f'am force-stop {P}; am start -W -n {P}/.MainActivity'); time.sleep(4); pestana('Más'); toca('Copia de seguridad'); foto('44-copia'); toca('Guardar copia', False); time.sleep(2); foto('44b-guardada'); comprueba('guardada', busca('Copia guardada'))

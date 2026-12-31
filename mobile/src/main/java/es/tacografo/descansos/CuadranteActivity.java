@@ -133,7 +133,7 @@ public class CuadranteActivity extends Activity {
         if (b == null) shared(getIntent());
     }
 
-    @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); shared(i); }
+    @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); fresh = true; shared(i); }
 
     /** La foto compartida desde otra app, como WhatsApp. No se guarda nada sin repasarlo antes. */
     @SuppressWarnings("deprecation") private void shared(Intent i) {
@@ -144,7 +144,9 @@ public class CuadranteActivity extends Activity {
     }
 
     private final int look = Estilo.turn;
-    @Override protected void onResume() { super.onResume(); if (look != Estilo.turn) { recreate(); return; } if (screen == WEEKS || screen == MONTHS) show(); }
+    private boolean fresh = true;
+    @Override protected void onPause() { Estilo.leave(); super.onPause(); }
+    @Override protected void onResume() { super.onResume(); if (look != Estilo.turn) { recreate(); return; } if (!fresh && draft == null && Estilo.stale() && Estilo.opens(this) == Nav.TODAY) { tab(Nav.TODAY); return; } fresh = false; if (screen == WEEKS || screen == MONTHS) show(); }
 
     @SuppressWarnings("deprecation") @Override public void onBackPressed() {
         if (screen == WEEKS || getIntent().getBooleanExtra("horas", false)) { super.onBackPressed(); return; }
@@ -615,6 +617,9 @@ public class CuadranteActivity extends Activity {
         return v;
     }
 
+    /** El color del servicio; apagado si solo es posible. */
+    static int ink(Turnos t, Turnos.Shift s) { return !s.service.isEmpty() ? tint(t, s.service) : s.maybe.isEmpty() ? DIM : Estilo.mix(tint(t, s.maybe), 0xFF20262D, .38f); }
+
     /** wide: sitio para las letras; las que no caben van mas pequeñas, no cortadas. */
     private View cell(LocalDate d, LocalDate today, int wide) {
         Turnos.Shift s = t.on(d);
@@ -630,7 +635,7 @@ public class CuadranteActivity extends Activity {
         if (d.equals(today)) g.setStroke(dp(2), Estilo.c(LINK));
         c.setBackground(g);
         c.addView(small(d.getDayOfMonth() + (x != null && !x.note.isEmpty() ? " •" : ""), 15, free ? Marca.ink(s.mark()) : sure ? WHITE : DIM, true));
-        if (s != null) c.addView(small(s.brief(), 11, free ? Marca.ink(s.mark()) : s.service.isEmpty() ? DIM : tint(t, s.service), true));
+        if (s != null) c.addView(small(s.brief(), 11, free ? Marca.ink(s.mark()) : ink(t, s), true));
         if (!l.isEmpty()) c.addView(small(l, 12, dias.van(plate) ? AMBER : d.isAfter(today) && dias.known(d).isEmpty() ? MAYBE : 0xFFC9D1DA, false));
         else if (s != null && t.van(s)) c.addView(small("Furgón", 11, AMBER, false));
         if (x != null && x.extra > 0) c.addView(small("+" + x.extra / 60 + (x.extra % 60 > 0 ? ":" + String.format(Locale.ROOT, "%02d", x.extra % 60) : " h"), 12, GREEN, true));
@@ -672,7 +677,7 @@ public class CuadranteActivity extends Activity {
         sv.addView(l);
         AlertDialog q = new AlertDialog.Builder(this).setView(sv).create();
         l.addView(text(big(LONG.format(d)), 20, WHITE, true));
-        l.addView(text(now == null ? "Sin datos" : now.title() + (now.free ? "" : m < 0 ? " · sin hora" : " · " + hm(m) + (t.before(now) ? " de la noche anterior" : "")) + (now.expected ? " · previsto" : ""), 15, DIM, false));
+        l.addView(text(now == null ? "Sin datos" : now.title() + (now.free ? "" : m < 0 ? " · sin hora" : " · " + hm(m) + (t.before(now) ? " de la noche anterior" : "")) + (!now.expected ? "" : now.maybe.isEmpty() || now.free ? " · previsto" : ". Te tocó " + (now.of == 1 ? "la última vez" : now.seen + " de las últimas " + now.of + " veces") + " en la Ruta " + now.route + "."), 15, DIM, false));
 
         TextView what = text("", 18, WHITE, true);
         Runnable paint = () -> {

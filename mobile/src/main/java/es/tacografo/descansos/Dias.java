@@ -263,8 +263,13 @@ final class Dias {
     }
     static int total(Map<String, Integer> m) { int n = 0; for (int x : m.values()) n += x; return n; }
 
+    /** Los nombres cortos puestos a mano. */
+    static final Map<String, String> SHORT = new java.util.concurrent.ConcurrentHashMap<>();
+
     /** Nombre de un servicio en una casilla pequeña: «1ª Faro y Molino» es «1ª Faro»; «Pequeños Mar», «P. Mar». */
     static String brief(String s) {
+        String own = SHORT.get(s);
+        if (own != null) return own;
         if (s.length() <= 8) return s;
         String[] w = s.split("[\\s-]+");
         if (w.length > 1 && w[0].length() <= 3) return w[0] + (s.charAt(w[0].length()) == '-' ? "-" : " ") + cut(w[1], 7 - w[0].length());

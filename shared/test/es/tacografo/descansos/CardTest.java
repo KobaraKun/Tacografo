@@ -155,6 +155,12 @@ public class CardTest {
         s.act[0] = file(1000, 0, dates, c); s.type = 4; eq("empresa", error(s, false), "Esta tarjeta no es de conductor");
         byte[] desc = new byte[18 + 54]; desc[0] = 18; desc[1] = 1; desc[18] = 0x36; desc[19] = 0x21; desc[18 + 42] = 1;
         eq("descriptor", Ccid.features(desc), 0x10000);
+        // Lo que se marco mal, comparado con la tarjeta.
+        long c0 = 1_800_000_000_000L, mi = Engine.MIN; List<Engine.Ev> ap = java.util.Arrays.asList(new Engine.Ev(1, c0), new Engine.Ev(3, c0 + 300 * mi)),
+                ca = java.util.Arrays.asList(new Engine.Ev(1, c0), new Engine.Ev(0, c0 + 60 * mi), new Engine.Ev(1, c0 + 95 * mi), new Engine.Ev(0, c0 + 200 * mi), new Engine.Ev(1, c0 + 203 * mi), new Engine.Ev(3, c0 + 302 * mi));
+        List<long[]> mm = Card.missed(ap, ca, c0 + 600 * mi);
+        if (mm.size() != 1 || mm.get(0)[0] != c0 + 60 * mi || mm.get(0)[1] != c0 + 95 * mi || mm.get(0)[2] != 1 || mm.get(0)[3] != 0) throw new AssertionError("comparar: " + mm.size());
+        if (!Card.missed(ca, ca, c0 + 600 * mi).isEmpty() || !Card.missed(new java.util.ArrayList<>(), ca, c0).isEmpty()) throw new AssertionError("comparar iguales");
         System.out.println(n + " comprobaciones de tarjeta correctas");
     }
 }

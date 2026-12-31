@@ -64,7 +64,7 @@ public class Widget extends AppWidgetProvider {
         LocalDate d = today.plusDays(1);
         Turnos.Shift s = t.on(d);
         while (s != null && s.free && free.size() < 200) { free.add(name(d, today)); d = d.plusDays(1); s = t.on(d); }
-        String what = s == null ? "" : (s.service.isEmpty() ? "Ruta " + s.route + ", previsto" : s.service) + (hour(t, s).isEmpty() ? "" : ", " + hour(t, s));
+        String what = s == null ? "" : (s.service.isEmpty() ? s.maybe.isEmpty() ? "Ruta " + s.route + ", previsto" : "posiblemente " + s.maybe : s.service) + (hour(t, s).isEmpty() ? "" : ", " + hour(t, s));
         // Empieza la noche antes del dia que pone el cuadrante: se dice cuando sale de verdad.
         if (s != null && t.before(s)) {
             LocalDate out = d.minusDays(1);
@@ -167,7 +167,7 @@ public class Widget extends AppWidgetProvider {
         w.setTextColor(NUM[i], free ? green : sure ? 0xFFFFFFFF : RingView.DIM);
         String s = x == null ? "" : x.brief();
         w.setTextViewText(WHAT[i], s);
-        w.setTextColor(WHAT[i], free ? green : x == null || x.service.isEmpty() ? RingView.DIM : CuadranteActivity.tint(t, x.service));
+        w.setTextColor(WHAT[i], free ? green : x == null ? RingView.DIM : CuadranteActivity.ink(t, x));
         w.setViewVisibility(WHAT[i], what && !s.isEmpty() ? View.VISIBLE : View.GONE);
         String p = dias.of(d, t), l = Dias.letters(p);
         if (l.isEmpty() && x != null && t.van(x)) l = "Furgón";

@@ -244,6 +244,8 @@ public class HoyActivity extends Activity {
         root.addView(bar = Nav.bar(this, this::go), lp(-1, -2, 0));
         setContentView(root);
         go(b == null ? getIntent().getIntExtra("tab", Nav.TODAY) : b.getInt("tab"));
+        fresh = true;
+        if (b == null && android.content.Intent.ACTION_MAIN.equals(getIntent().getAction()) && getIntent().getExtras() == null && Estilo.opens(this) == Nav.SHIFTS) go(Nav.SHIFTS);
         if (b == null && getIntent().getBooleanExtra("copia", false)) { go(Nav.MORE); Copias.show(this); }
         if (b == null && getIntent().getBooleanExtra("copiaFuera", false)) { go(Nav.MORE); Copias.saved(this, true); }
         if (Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
@@ -357,6 +359,7 @@ public class HoyActivity extends Activity {
 
     @Override protected void onNewIntent(android.content.Intent i) {
         super.onNewIntent(i);
+        fresh = true;
         if (Alerts.token(this).equals(i.getStringExtra("parar"))) Alerts.stop(this);
         go(i.getIntExtra("tab", Nav.TODAY));
         if (i.getBooleanExtra("copia", false)) { go(Nav.MORE); Copias.show(this); }
@@ -1441,7 +1444,30 @@ public class HoyActivity extends Activity {
         return Widget.join(r);
     }
 
-    private void store(List<Engine.Ev> l, Card.Result r) { if (!Store.testing(this)) Agenda.addTrucks(this, r.vehicles); shown = ""; Store.save(this, l); refresh(); toast("Tarjeta importada"); }
+    private void store(List<Engine.Ev> l, Card.Result r) {
+        List<long[]> m = Estilo.shows("compara") && !Store.testing(this) ? Card.missed(Store.load(this), l, r.end) : java.util.Collections.emptyList();
+        if (!Store.testing(this)) Agenda.addTrucks(this, r.vehicles);
+        shown = "";
+        Store.save(this, l);
+        refresh();
+        toast("Tarjeta importada");
+        if (!m.isEmpty()) missed(m);
+    }
+
+    /** Lo que se escapo al marcar, de lo mas reciente a lo mas antiguo. Ya queda corregido con lo de la tarjeta. */
+    private void missed(List<long[]> l) {
+        StringBuilder b = new StringBuilder("Ya está corregido con lo que dice la tarjeta.");
+        long drive = 0;
+        for (long[] x : l) if (x[3] == Engine.DRIVE) drive += x[1] - x[0];
+        if (drive > 0) b.append(" Conducción sin marcar: ").append(Engine.hm(drive, false)).append(" h.");
+        for (int i = l.size() - 1; i >= 0 && i >= l.size() - 12; i--) {
+            long[] x = l.get(i);
+            b.append("\n\n").append(day(x[0])).append(" – ").append(Engine.clock(x[1])).append("\nMarcaste ").append(Engine.NAMES[(int) x[2]].toLowerCase(CuadranteActivity.ES))
+                    .append(" y era ").append(Engine.NAMES[(int) x[3]].toLowerCase(CuadranteActivity.ES)).append(".");
+        }
+        if (l.size() > 12) b.append("\n\nY ").append(l.size() - 12).append(" más antiguos.");
+        message("Donde se te escapó algo", b.toString());
+    }
 
     private void autoUpdate() { Update.plan(this); Update.run(this, false, false, r -> updated(r, false)); }
 
@@ -1473,6 +1499,8 @@ public class HoyActivity extends Activity {
 
     @Override public void onRequestPermissionsResult(int c, String[] p, int[] r) { Alerts.schedule(this); }
     private final int look = Estilo.turn;
-    @Override protected void onResume() { super.onResume(); if (look != Estilo.turn) { recreate(); return; } if (Copias.pending != null) { String s = Copias.pending; Copias.pending = null; Copias.offer(this, s); } Ask.open = true; Sync.pull(this); autoUpdate(); Alerts.back(this); Alerts.schedule(this); h.post(tick); }
-    @Override protected void onPause() { Ask.open = false; h.removeCallbacks(tick); super.onPause(); }
+    /** Recien abierta, o abierta a proposito en esta pantalla. */
+    private boolean fresh;
+    @Override protected void onResume() { super.onResume(); if (look != Estilo.turn) { recreate(); return; } if (!fresh && Estilo.stale() && Estilo.opens(this) == Nav.SHIFTS) go(Nav.SHIFTS); fresh = false; if (Copias.pending != null) { String s = Copias.pending; Copias.pending = null; Copias.offer(this, s); } Ask.open = true; Sync.pull(this); autoUpdate(); Alerts.back(this); Alerts.schedule(this); h.post(tick); }
+    @Override protected void onPause() { Estilo.leave(); Ask.open = false; h.removeCallbacks(tick); super.onPause(); }
 }

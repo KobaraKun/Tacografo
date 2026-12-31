@@ -99,6 +99,7 @@ public class DiasTest {
         o = Turnos.parse("2027-01-04|3|0|-1|Faro|-1\n2027-01-05|3|1|-1||-1\n2027-01-07|3|0|-1|Mar|-1\n2027-01-08|3|0|-1|Faro|-1\n", "");
         eq("extras por turno", ex.extras(m, m.plusDays(28), o).toString(), "{Faro=120, Mar=120, En día libre=60}"); eq("suman", Dias.total(ex.extras(m, m.plusDays(28), o)), 300);
         eq("una semana sin", ex.extras(m.plusDays(7), m.plusDays(14), o).size(), 0); eq("fuera del cuadrante, la ruta prevista", ex.extras(m.plusDays(28), m.plusDays(40), o).toString(), "{Ruta 3=600}");
+        Dias.SHORT.put("1ª Faro y Molino", "Faro 1"); eq("nombre corto a mano", Dias.brief("1ª Faro y Molino") + " " + Dias.brief("2ª Faro y Molino"), "Faro 1 2ª Faro"); Dias.SHORT.clear();
         System.out.println("DiasTest: " + n + " comprobaciones");
     }
 }

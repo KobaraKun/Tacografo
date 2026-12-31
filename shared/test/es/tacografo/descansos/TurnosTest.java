@@ -117,6 +117,13 @@ public class TurnosTest {
         eq("sin lo del momento", cp.main.containsKey("clave") || cp.main.containsKey("v") || safe.contains("clave"), false);
         eq("cortada", Copia.read(safe.substring(0, safe.length() - 40)).broken, true); eq("cambiada", Copia.read(safe.replace("datos|B|modo|true", "datos|B|modo|false")).broken, true);
         eq("otra cosa", Copia.read("hola"), null); eq("de otra version", Copia.read("Descansos copia 2\nx").newer, true);
+        // Las semanas previstas dicen lo que suele tocar en esa ruta ese dia; si cambia siempre, nada.
+        StringBuilder gb = new StringBuilder(); String[][] wk = {{"Faro", "Mar", "A"}, {"Faro", "Lago", "B"}, {"Mar", "Lago", "C"}}; LocalDate g0 = LocalDate.of(2026, 10, 5);
+        for (int gw = 0; gw < 12; gw++) for (int gq = 0; gq < 3; gq++) gb.append(g0.plusDays(7 * gw + gq)).append('|').append(gw % 4 + 1).append("|0|-1|").append(gw % 4 == 0 ? wk[gw / 4][gq] : "Otro").append("|-1\n");
+        Turnos gt = Turnos.parse(gb.toString(), "480|-1|Faro|\n"); LocalDate g1 = g0.plusWeeks(12);
+        eq("posible", gt.on(g1).route + gt.on(g1).expected + gt.on(g1).maybe + gt.on(g1).seen + gt.on(g1).of, "1trueFaro23"); eq("el martes", gt.on(g1.plusDays(1)).maybe, "Lago"); eq("cambia siempre", gt.on(g1.plusDays(2)).maybe, "");
+        eq("no es un turno de verdad", gt.on(g1).service + gt.minute(gt.on(g1)) + gt.sure(g1), "-1false"); eq("titulo", gt.on(g1).title(), "Posiblemente Faro"); eq("ultimo dia", gt.last(), g0.plusDays(79));
+        gt.mark(g0.plusDays(90), g0.plusDays(91), 1); eq("unas vacaciones no alargan el cuadrante", gt.last(), g0.plusDays(79));
         // La salida puesta a mano en Hoy pasa al turno de ese dia. El miercoles sale el martes por la noche.
         Turnos o = Turnos.parse("2027-01-04|3|0|-1|Faro|-1\n2027-01-05|3|0|-1|Faro|-1\n2027-01-06|3|0|-1|Norte|-1\n2027-01-07|3|1|-1||-1\n2027-01-08|3|0|-1|Lago|-1\n", "480|-1|Faro|\n1410|-1|Norte|n\n");
         LocalDate wed = tue.plusDays(1);

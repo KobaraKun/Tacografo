@@ -35,12 +35,29 @@ final class Estilo {
     static String hidden = "";
     /** De entrada, el resumen del mes no sale. */
     private static final String HIDDEN = "mes";
+    static final String[] OPEN = {"Según el día", "Hoy", "Turnos"};
     static final String[] ICONS = {"Verde", "Azul", "Morado", "Verde lleno", "Azul lleno"}, ALIAS = {"MainActivity", "IconoAzul", "IconoMorado", "IconoVerde", "IconoLleno"};
     static final int[] ICON = {R.mipmap.ic_launcher, R.mipmap.ic_azul, R.mipmap.ic_morado, R.mipmap.ic_verde, R.mipmap.ic_lleno};
     private static final Map<String, Integer> tints = new HashMap<>();
     private static int bg, card, high, item, gray, line, nav, cell, soft;
 
     static { apply(0, 0); }
+
+    /** Cuando se dejo de ver la app. Al volver al cabo de un rato es como abrirla. */
+    private static long left;
+    static void leave() { left = android.os.SystemClock.elapsedRealtime(); }
+    static boolean stale() { return left > 0 && android.os.SystemClock.elapsedRealtime() - left > 30 * Engine.MIN; }
+
+    /** La pantalla que toca al abrir. Segun el dia: Turnos si hoy libra y no ha empezado la jornada; si trabaja, Hoy. */
+    static int opens(Context c) {
+        int n = in(prefs(c).getInt("estiloAbrir", 0), OPEN.length);
+        if (n > 0) return n == 1 ? Nav.TODAY : Nav.SHIFTS;
+        long now = Store.now(c);
+        Engine.Status s = Engine.compute(Store.load(c), now, java.time.ZoneId.systemDefault());
+        if (Store.testing(c) || !s.empty && s.dayStart >= 0) return Nav.TODAY;
+        Turnos.Shift x = Agenda.load(c).on(java.time.LocalDate.now());
+        return x != null && x.free ? Nav.SHIFTS : Nav.TODAY;
+    }
 
     static SharedPreferences prefs(Context c) { return Store.prefs(c); }
 
@@ -51,11 +68,16 @@ final class Estilo {
         corners = in(p.getInt("estiloEsquinas", 1), CORNERS.length); hours = in(p.getInt("estiloHora", 0), HOURS.length);
         letter = in(p.getInt("estiloLetra", 0), LETTER.length); cards = in(p.getInt("estiloTarjetas", 0), CARDS.length); widget = in(p.getInt("estiloWidget", 0), WIDGET.length); rows = in(p.getInt("estiloFilas", 0), ROWS.length);
         hidden = p.getString("estiloOculto", HIDDEN);
+        Turnos.guesses = shows("posible");
         tints.clear();
         for (String x : p.getString("estiloTurnos", "").split("\n")) {
             int i = x.lastIndexOf('|');
             if (i > 0) try { tints.put(x.substring(0, i), SHIFTS[in(Integer.parseInt(x.substring(i + 1)), SHIFTS.length)]); } catch (NumberFormatException ignored) { }
         }
+        Map<String, String> own = new HashMap<>();
+        for (String x : p.getString("estiloCortos", "").split("\n")) { int i = x.lastIndexOf('|'); if (i > 0 && i < x.length() - 1) own.put(x.substring(0, i), x.substring(i + 1)); }
+        Dias.SHORT.keySet().retainAll(own.keySet());
+        Dias.SHORT.putAll(own);
         apply(accent, back);
         // La letra de Samsung, tambien en negrita; en otros moviles, la de siempre.
         TextView v = new TextView(c);
@@ -122,6 +144,17 @@ final class Estilo {
     /** El color elegido para un servicio; 0 si es el de siempre. */
     static int tint(String service) { return tints.getOrDefault(service, 0); }
     static int index(int[] of, int color) { for (int i = 0; i < of.length; i++) if (of[i] == color) return i; return -1; }
+
+    /** El nombre corto de un servicio en las casillas; vacio, el que pone la app. */
+    static void brief(Context c, String service, String name) {
+        Map<String, String> m = new HashMap<>(Dias.SHORT);
+        name = Dias.clean(name);
+        if (name.isEmpty()) m.remove(service); else m.put(service, name);
+        StringBuilder b = new StringBuilder();
+        for (Map.Entry<String, String> e : m.entrySet()) b.append(e.getKey()).append('|').append(e.getValue()).append('\n');
+        prefs(c).edit().putString("estiloCortos", b.toString()).commit();
+        load(c);
+    }
 
     static void tint(Context c, String service, int n) {
         StringBuilder b = new StringBuilder();
