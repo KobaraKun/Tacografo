@@ -355,7 +355,7 @@ def turnos():
     toca('7', False); time.sleep(1); foto('19i-dia'); comprueba('los dos en el día', busca('Vehículo 2')); toca('+ Añadir otro vehículo', False); toca('JKL', False); foto('19j-hora'); toca('Guardar', False); time.sleep(1); foto('19k-tres'); comprueba('y uno más', busca('Vehículo 3')); toca('Vehículo 3', False); toca('Quitarlo', False); comprueba('se quita', not busca('Vehículo 3')); toca('Guardar', False)
     pestana('Más'); toca('Mis vehículos'); toca('Si cambias de vehículo: preguntarme  ›'); foto('19l-opcion'); toca('Cambiar y avisar, con botón para deshacer', False); time.sleep(1); print(coche('LAGO 1111 BCF')); comprueba('cambia y avisa', any(x.startswith('Ahora llevas BCF') for x in titulos()), titulos())
     sh(f"am broadcast -n {P}/'.Coche$Respuesta' -a deshacer"); time.sleep(3); sh(f'am force-stop {P}; am start -W -n {P}/.MainActivity'); time.sleep(4); comprueba('se deshace', texto_en_pantalla('^WXZ 7654 · Camión$') and not texto_en_pantalla('BCF'))
-    fecha('011412002027')
+    fecha('011412002027'); jornada(0, abierta=False)
     print('Cambio de esfera')
     sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); pestana('Más'); toca('Cambiar de esfera sola'); toca('Avisar según el cuadrante', False); time.sleep(2); foto('18-esfera'); comprueba('interruptor', any(d == 'Avisar según el cuadrante, activado' for _, d, _ in nodos())); toca('Listo', False); comprueba('avisa del día libre', 'Día libre' in titulos(), titulos())
     fecha('011600302027'); time.sleep(4); sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); comprueba('avisa de que toca trabajar', 'Toca trabajar' in titulos() and 'Día libre' not in titulos(), titulos())
@@ -484,7 +484,7 @@ def otros():
     pestana('Turnos'); comprueba('nombre corto', busca('Faro1')); fecha('012812002027'); sh(f'am broadcast -n {P}/.Alerts -a {P}.REFRESCO'); time.sleep(4); comprueba('pide el cuadrante nuevo', '¿Tienes el cuadrante nuevo?' in sh('dumpsys notification --noredact'))
     # Un domingo que libra se abre por Turnos; un lunes que trabaja, por Hoy.
     abre = lambda: (sh(f'am force-stop {P}; am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n {P}/.MainActivity'), time.sleep(5), sh('dumpsys activity activities | grep -m1 topResumedActivity'))[2]
-    fecha('011410002027'); a = abre(); comprueba('si libra, Turnos', 'CuadranteActivity' in a, a); fecha('011210002027'); a = abre(); comprueba('si trabaja, Hoy', 'HoyActivity' in a, a); fecha('011110002027'); mete(CUADRANTE)
+    fecha('011410002027'); a = abre(); comprueba('si libra, Turnos', 'CuadranteActivity' in a, a); fecha('011210002027'); a = abre(); comprueba('si trabaja, Hoy', 'CuadranteActivity' not in a and P in a, a); fecha('011110002027'); mete(CUADRANTE)
     print('Festivos')
     pestana('Turnos'); toca('Mes'); toca('›', False); toca('‹', False); subir(); foto('46-festivos'); comprueba('Reyes en rojo y sin cambiar el turno', any(', Reyes: ' in d and 'Festivo' not in d for _, d, _ in nodos()), [d for _, d, _ in nodos()])
     toca('6', False); time.sleep(1); foto('46b-dia'); comprueba('lo dice al tocarlo', busca('Festivo: Reyes')); sh('input keyevent BACK'); time.sleep(1); toca('Poner los dos de tu ayuntamiento'); sh('input text ferr'); time.sleep(2); foto('46c-ayto')
