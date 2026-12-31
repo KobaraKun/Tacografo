@@ -153,7 +153,7 @@ public class VehiculosActivity extends Activity {
         r.setMinimumHeight(dp(60));
         q.setOrientation(LinearLayout.VERTICAL);
         q.addView(text("Reconocer por Bluetooth", 17, WHITE, true));
-        q.addView(text(on ? "Al conectarte al vehículo, se apunta solo." : "Lee la matrícula en el nombre que le has puesto.", 14, DIM, false));
+        q.addView(text(on ? "Se apunta solo cuando llevas un minuto conectado." : "Lee la matrícula en el nombre que le has puesto.", 14, DIM, false));
         r.addView(q, lp(0, -2, 1));
         Estilo.Palanca s = new Estilo.Palanca(this, LINK);
         s.setChecked(on);
@@ -173,6 +173,13 @@ public class VehiculosActivity extends Activity {
             v.setGravity(Gravity.CENTER_VERTICAL);
             v.setMinHeight(dp(48));
             v.setOnClickListener(x -> word());
+            c.addView(v);
+            v = text("Si cambias de vehículo: " + (Coche.alone(this) ? "cambiar y avisar" : "preguntarme") + "  ›", 16, LINK, true);
+            v.setGravity(Gravity.CENTER_VERTICAL);
+            v.setMinHeight(dp(48));
+            v.setOnClickListener(x -> new Ventana(this).setTitle("Si te conectas a otro con la jornada empezada")
+                    .setSingleChoiceItems(new String[]{"Preguntarme", "Cambiar y avisar, con botón para deshacer"}, Coche.alone(this) ? 1 : 0, (d, i) -> { Coche.alone(this, i == 1); d.dismiss(); list(); scroll.post(() -> scroll.fullScroll(View.FOCUS_DOWN)); })
+                    .setNegativeButton("Cancelar", null).show());
             c.addView(v);
             int n = 0;
             for (String name : Coche.saved(this)) {
