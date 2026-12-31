@@ -4,20 +4,14 @@ Success
 Ideas: compensacion, horas extra, resumen, widgets e icono
   bien: lo que debe
   bien: y si puede hacer otro
-  bien: horas extra por turno
-  bien: resumen del mes
-  bien: widgets pequeños
-  bien: icono cambiado
-  bien: y abre
 Traceback (most recent call last):
   File "/home/runner/work/Tacografo/Tacografo/pruebas/ideas.py", line 9, in <module>
     try: ideas()
          ~~~~~^^
-  File "i", line 14, in ideas
-    pestana('Semana'); foto('s1-semana'); pestana('Turnos'); toca('Mes'); [sh('input swipe 700 2300 700 900 300') or time.sleep(1) for _ in range(2)]; foto('s2-mes'); pestana('Más'); toca('Personalizar'); [sh('input swipe 700 2300 700 700 300') or time.sleep(1) for _ in range(2)]; foto('s3-pers'); sh('input swipe 700 2300 700 1000 300'); time.sleep(1); foto('s4-pers')
-                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "p", line 7, in pulsa_dentro
+  File "i", line 7, in ideas
     exec(compile('def ideas():\n' + o, 'i', 'exec'))
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-SystemExit: No encuentro Icono Verde
-No encuentro la pestaña Semana
+    
+  File "r", line 66, in comprueba
+  File "r", line 61, in falla
+SystemExit: FALLO en horas extra por turno: 
+sin cierres
