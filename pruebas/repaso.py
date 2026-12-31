@@ -430,10 +430,10 @@ def familia():
 
 def pulsa_dentro(que):
     """Por su descripcion, bajando hasta que salga."""
-    for i in range(24):
+    for i in range(36):
         for _, d, b in nodos():
             if d == que and b[3] - b[1] > 40 and b[3] < 2780: sh(f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}'); return
-        sh('input swipe 700 2100 700 1500 600' if i < 14 else 'input swipe 700 1300 700 2100 600'); time.sleep(1.2)
+        sh('input swipe 700 2300 700 1200 600' if i < 22 else 'input swipe 700 1200 700 2300 600'); time.sleep(1.2)
     raise SystemExit('No encuentro ' + que)
 
 
@@ -459,7 +459,7 @@ def otros():
     guardado = lambda: sh(f'run-as {P} cat shared_prefs/estado.xml')
     sh(f'am force-stop {P}; am start -W -n {P}/.MainActivity'); time.sleep(4); pestana('Más'); toca('Personalizar'); toca('Como Samsung'); foto('43b-samsung'); comprueba('como Samsung', busca('Azul Samsung') and 'name="estiloFondo" value="1"' in guardado())
     toca('Morado', False) if busca('Morado') else [sh(f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}') for _, d, b in nodos() if d == 'Morado'][:1]; time.sleep(1); comprueba('color de la app', busca('Morado'))
-    toca('1ª Molino y Faro'); [sh(f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}') for _, d, b in nodos() if d == 'Rosa'][:1]; time.sleep(1); comprueba('color de un turno', '1ª Molino y Faro|9' in guardado()); foto('43c-turno')
+    pulsa_dentro('Color de 1ª Molino y Faro'); time.sleep(1); [sh(f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}') for _, d, b in nodos() if d == 'Rosa'][:1]; time.sleep(1); comprueba('color de un turno', '1ª Molino y Faro|9' in guardado()); foto('43c-turno')
     subir(); toca('Como siempre'); comprueba('todo como al principio', 'estilo' not in guardado()); sh('input keyevent BACK'); time.sleep(1)
 
     print('Copia de seguridad')
