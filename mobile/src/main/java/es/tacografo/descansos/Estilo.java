@@ -28,6 +28,15 @@ final class Estilo {
     static final String[] BACK = {"Gris", "Negro", "Del color"}, CORNERS = {"Rectas", "Suaves", "Samsung"}, HOURS = {"Ruedas", "Botones"}, LETTER = {"Normal", "Grande"}, CARDS = {"Degradadas", "Lisas"},
             ROWS = {"Negrita", "Fina"}, WIDGET = {"Del turno", "De la app", "Gris", "Negro"};
 
+    static final int[] CARS = {0xFF6FB1FF, 0xFF5B8CFF, 0xFF5CD6C0, 0xFF4CD08A, 0xFFF2C14E, 0xFFFF9E6B, 0xFFFF8FB3, 0xFFB79CFF, 0xFFD5DBE2};
+    static final String[] WATCH = {"De color", "Cuadro", "Clásico"}, NIGHT = {"Nunca", "De noche", "Siempre"};
+    /** 0: el de siempre. */
+    private static int truck, van;
+    /** El color de un vehiculo. */
+    static int car(boolean isVan) { return isVan ? van != 0 ? van : 0xFFF2C14E : truck != 0 ? truck : LINK; }
+    /** Las letras en una casilla: las del camion van en gris si no se le ha puesto color. */
+    static int plate(boolean isVan) { return isVan || truck != 0 ? car(isVan) : 0xFFC9D1DA; }
+
     /** Cambia con cada ajuste: las pantallas ya abiertas se dibujan de nuevo al volver. */
     static int turn;
     static int accent, back, corners, hours, letter, cards, widget, rows;
@@ -68,6 +77,7 @@ final class Estilo {
         corners = in(p.getInt("estiloEsquinas", 1), CORNERS.length); hours = in(p.getInt("estiloHora", 0), HOURS.length);
         letter = in(p.getInt("estiloLetra", 0), LETTER.length); cards = in(p.getInt("estiloTarjetas", 0), CARDS.length); widget = in(p.getInt("estiloWidget", 0), WIDGET.length); rows = in(p.getInt("estiloFilas", 0), ROWS.length);
         hidden = p.getString("estiloOculto", HIDDEN);
+        truck = p.getInt("estiloCamion", 0); van = p.getInt("estiloFurgon", 0);
         Turnos.guesses = shows("posible");
         tints.clear();
         for (String x : p.getString("estiloTurnos", "").split("\n")) {

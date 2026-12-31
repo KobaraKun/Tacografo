@@ -20,12 +20,13 @@ import java.util.function.IntConsumer;
 /** Mas › Personalizar: el color de la app y de los turnos, el fondo, las esquinas y que sale en Hoy. Todo se ve al tocarlo. */
 public class PersonalizarActivity extends Activity {
     private static final int WHITE = 0xFFFFFFFF, DIM = RingView.DIM, DARK = 0xFF101418, CARD = 0xFF171C22;
-    private static final String[] KEYS = {"estiloColor", "estiloFondo", "estiloEsquinas", "estiloHora", "estiloLetra", "estiloTarjetas", "estiloWidget", "estiloFilas", "estiloAbrir", "estiloOculto", "estiloTurnos", "estiloCortos"};
+    private static final String[] KEYS = {"estiloColor", "estiloFondo", "estiloEsquinas", "estiloHora", "estiloLetra", "estiloTarjetas", "estiloWidget", "estiloFilas", "estiloAbrir", "estiloOculto", "estiloTurnos", "estiloCortos", "estiloCamion", "estiloFurgon", "estiloNoche", "estiloNocheDe", "estiloNocheA", "estiloReloj"};
     private static final String[][] PARTS = {{"salida", "Próxima salida", "A qué hora sales y cuánto habrás descansado"}, {"cuentas", "Conducción y descanso", "Las dos tarjetas con lo que llevas"},
-            {"largo", "Descanso largo", "El interruptor de los avisos sin sonido"}, {"equipo", "En equipo", "Con otro conductor a bordo"}},
+            {"largo", "Descanso largo", "El interruptor de los avisos sin sonido"}, {"equipo", "En equipo", "Con otro conductor a bordo"}, {"vacaciones", "Vacaciones", "Los días que faltan, cuando las tengas marcadas"}},
+            CAB = {{"cabina", "Modo cabina", "Al marcar Conducción, el velocímetro y los botones en grande"}},
             MORE = {{"compensa", "Compensación", "En Semana: lo que debes y hasta cuándo"}, {"extras", "Horas extra", "En el mes: por turno, por semanas y el total"}, {"mes", "Resumen del mes", "En Turnos, al ver el mes entero"}, {"posible", "Turno posible", "En las semanas previstas, lo que suele tocarte"},
                 {"festivos", "Festivos en rojo", "Solo el número: no cambia tu turno"}},
-            TELL = {{"cuadrante", "Cuadrante nuevo", "Un aviso cuando el tuyo se acaba"}, {"compara", "Lo que se te escapa", "Al leer la tarjeta, dónde no coincide con lo que marcaste"}};
+            TELL = {{"jornada", "Resumen de la jornada", "Un aviso sin sonido con una hora de descanso"}, {"cuadrante", "Cuadrante nuevo", "Un aviso cuando el tuyo se acaba"}, {"compara", "Lo que se te escapa", "Al leer la tarjeta, dónde no coincide con lo que marcaste"}};
     private LinearLayout page;
     private ScrollView scroll;
 
@@ -83,6 +84,8 @@ public class PersonalizarActivity extends Activity {
         Estilo.load(this);
         Estilo.turn++;
         Widget.update(this);
+        Sync.settings(this);
+        Noche.paint(this);
         show();
     }
 
@@ -166,6 +169,33 @@ public class PersonalizarActivity extends Activity {
         l = card("Pantalla Hoy");
         segments(l, Estilo.CARDS, Estilo.cards, "estiloTarjetas");
         for (String[] s : PARTS) toggle(l, s);
+        l = card("Conduciendo");
+        l.setPadding(dp(16), dp(4), dp(16), dp(14));
+        for (String[] s : CAB) toggle(l, s);
+        l.addView(line(), lp(-1, Math.max(1, dp(1)), 0));
+        v = text("Modo noche", 16, WHITE, false);
+        Estilo.row(v);
+        l.addView(v, gap(13));
+        int night = Noche.mode(this);
+        l.addView(text(night == Noche.NEVER ? "La app en rojo tenue, para que no deslumbre" : night == Noche.ALWAYS ? "En rojo tenue a todas horas" : "En rojo tenue si estás trabajando a esas horas", 14, DIM, false), gap(2));
+        l.addView(new View(this), lp(-1, dp(10), 0));
+        segments(l, Estilo.NIGHT, night, "estiloNoche");
+        if (night == Noche.WORKING) {
+            r = new LinearLayout(this);
+            r.addView(time("Desde", Noche.from(this), "estiloNocheDe"), lp(0, dp(52), 1));
+            r.addView(time("Hasta", Noche.to(this), "estiloNocheA"), lp(0, dp(52), 1));
+            l.addView(r, gap(4));
+        }
+        l = card("Camión y furgón");
+        cars(l, "Camión", false);
+        l.addView(new View(this), lp(-1, dp(14), 0));
+        cars(l, "Furgón", true);
+        l = card("Reloj");
+        segments(l, Estilo.WATCH, Estilo.prefs(this).getInt("estiloReloj", 0), "estiloReloj");
+        v = text("El aspecto de Descansos en el reloj. Los datos son los mismos.", 14, DIM, false);
+        v.setPadding(0, dp(10), 0, 0);
+        l.addView(v);
+
         l = card("Semana y Turnos");
         l.setPadding(dp(16), dp(4), dp(16), dp(4));
         for (String[] s : MORE) toggle(l, s);
@@ -191,6 +221,26 @@ public class PersonalizarActivity extends Activity {
         widgets(l);
         icons();
         shifts();
+    }
+
+    private View time(String name, int at, String key) {
+        TextView v = text(name + "  " + Hora.text(at) + "  ›", 16, Estilo.LINK, true);
+        v.setGravity(Gravity.CENTER);
+        v.setOnClickListener(x -> Hora.pick(this, name.equals("Desde") ? "¿Desde qué hora?" : "¿Hasta qué hora?", at, false, m -> put(key, m)));
+        return v;
+    }
+
+    /** Se guarda el color y no su numero: asi tambien lo entiende el reloj. */
+    private void cars(LinearLayout l, String name, boolean van) {
+        String key = van ? "estiloFurgon" : "estiloCamion";
+        int own = Estilo.prefs(this).getInt(key, 0), on = own != 0 ? Estilo.index(Estilo.CARS, own) : van ? 4 : Estilo.accent;
+        LinearLayout r = new LinearLayout(this);
+        r.addView(text(name, 15, DIM, false), lp(0, -2, 1));
+        r.addView(text(on < 0 ? "" : Estilo.NAMES[on], 15, Estilo.car(van), true));
+        l.addView(r);
+        String[] names = new String[Estilo.CARS.length];
+        for (int i = 0; i < names.length; i++) names[i] = name + " " + Estilo.NAMES[i].toLowerCase();
+        l.addView(dots(Estilo.CARS, names, on, 9, n -> put(key, Estilo.CARS[n])), gap(10));
     }
 
     private TextView choice(String s, boolean on, Runnable r) {
@@ -271,7 +321,7 @@ public class PersonalizarActivity extends Activity {
             w.setChecked(Estilo.shows(s[0]));
         });
         LinearLayout.LayoutParams p = lp(-1, Math.max(1, dp(1)), 0);
-        if (s == PARTS[0]) to.addView(new View(this), lp(-1, dp(6), 0)); else if (s != MORE[0] && s != TELL[0]) to.addView(line(), p);
+        if (s == PARTS[0]) to.addView(new View(this), lp(-1, dp(6), 0)); else if (s != MORE[0] && s != TELL[0] && s != CAB[0]) to.addView(line(), p);
         to.addView(r);
     }
 

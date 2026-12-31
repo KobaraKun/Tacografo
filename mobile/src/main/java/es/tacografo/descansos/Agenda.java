@@ -52,6 +52,7 @@ final class Agenda {
         Modo.check(c);
         Copias.check(c);
         remind(c);
+        Resumen.check(c);
     }
 
     /** Cuando se acaba el cuadrante, un aviso sin sonido para leer el nuevo. Uno por cuadrante, de dia y nunca conduciendo. */

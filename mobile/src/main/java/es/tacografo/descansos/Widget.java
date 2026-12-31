@@ -161,7 +161,7 @@ public class Widget extends AppWidgetProvider {
     private static void day(RemoteViews w, int i, Turnos t, Dias dias, LocalDate d, LocalDate today, boolean what, boolean plate) {
         Turnos.Shift x = t.on(d);
         boolean free = x != null && x.free, sure = x != null && !x.expected, now = d.equals(today);
-        int green = free ? Marca.ink(x.mark()) : 0, amber = RingView.COLORS[Engine.WORK];
+        int green = free ? Marca.ink(x.mark()) : 0;
         w.setInt(CELL[i], "setBackgroundResource", free ? sure || now ? Marca.cell(x.mark(), now) : R.drawable.dia_prev_libre
                 : now ? R.drawable.dia_hoy : sure ? R.drawable.dia : R.drawable.dia_prev);
         w.setTextViewText(NUM[i], d.getDayOfMonth() == 1 ? FIRST.format(d).replace(".", "") : "" + d.getDayOfMonth());
@@ -173,7 +173,7 @@ public class Widget extends AppWidgetProvider {
         String p = dias.of(d, t), l = Dias.letters(p);
         if (l.isEmpty() && x != null && t.van(x)) l = "Furgón";
         w.setTextViewText(PLATE[i], dias.marks(d).size() > 1 ? String.join(" ", dias.marks(d)) : l);
-        w.setTextColor(PLATE[i], l.equals("Furgón") || dias.van(p) ? amber : d.isAfter(today) && dias.known(d).isEmpty() ? CuadranteActivity.MAYBE : 0xFFC9D1DA);
+        w.setTextColor(PLATE[i], l.equals("Furgón") || dias.van(p) ? Estilo.car(true) : d.isAfter(today) && dias.known(d).isEmpty() ? CuadranteActivity.MAYBE : Estilo.plate(false));
         w.setViewVisibility(PLATE[i], plate && !l.isEmpty() ? View.VISIBLE : View.GONE);
     }
 

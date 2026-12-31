@@ -131,9 +131,13 @@ public class CuadranteActivity extends Activity {
         if (getIntent().getBooleanExtra("horas", false)) screen = HOURS;
         show();
         if (b == null) shared(getIntent());
+        if (b == null) day(getIntent());
     }
 
-    @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); fresh = true; shared(i); }
+    @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); fresh = true; shared(i); day(i); }
+
+    /** Desde el resumen de la jornada, a apuntar las horas extra. */
+    private void day(Intent i) { try { if (i.getStringExtra("dia") != null) sheet(LocalDate.parse(i.getStringExtra("dia"))); } catch (java.time.DateTimeException ignored) { } }
 
     /** La foto compartida desde otra app, como WhatsApp. No se guarda nada sin repasarlo antes. */
     @SuppressWarnings("deprecation") private void shared(Intent i) {
@@ -348,6 +352,7 @@ public class CuadranteActivity extends Activity {
         v.setGravity(Gravity.CENTER);
         l.addView(v, gap(4));
         q.show();
+        Noche.paint(this, q);
         q.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));
     }
 
@@ -433,7 +438,7 @@ public class CuadranteActivity extends Activity {
         int[] n = dias.month(month, today, t);
         LinearLayout c = card();
         sum(c, month.isAfter(today) ? "Días de trabajo" : "Días trabajados", "" + n[0], WHITE);
-        sum(c, "Días de furgón", "" + n[1], n[1] > 0 ? AMBER : WHITE);
+        sum(c, "Días de furgón", "" + n[1], n[1] > 0 ? Estilo.car(true) : WHITE);
         sum(c, "Horas extra apuntadas", extra(n[2]), WHITE);
         int year = month.getYear(), used = t.holidays(year, Store.prefs(this).getBoolean("vacacionesLab", false)), all = holidays(year);
         sum(c, "Vacaciones de " + year, (all > 0 ? used + " de " + all : used == 1 ? "1 día" : used + " días") + "  ›", used > 0 ? Marca.ink(1) : LINK);
@@ -650,9 +655,9 @@ public class CuadranteActivity extends Activity {
         c.addView(small(d.getDayOfMonth() + (x != null && !x.note.isEmpty() ? " •" : ""), 15, !feast.isEmpty() ? Calendario.RED : free ? Marca.ink(s.mark()) : sure ? WHITE : DIM, true));
         if (s != null) c.addView(small(s.brief(), 11, free ? Marca.ink(s.mark()) : ink(t, s), true));
         List<String> two = dias.marks(d);
-        if (two.size() > 1) for (String x2 : two.subList(0, Math.min(3, two.size()))) c.addView(small(x2, 12, dias.van(x2) ? AMBER : 0xFFC9D1DA, false));
-        else if (!l.isEmpty()) c.addView(small(l, 12, dias.van(plate) ? AMBER : d.isAfter(today) && dias.known(d).isEmpty() ? MAYBE : 0xFFC9D1DA, false));
-        else if (s != null && t.van(s)) c.addView(small("Furgón", 11, AMBER, false));
+        if (two.size() > 1) for (String x2 : two.subList(0, Math.min(3, two.size()))) c.addView(small(x2, 12, Estilo.plate(dias.van(x2)), false));
+        else if (!l.isEmpty()) c.addView(small(l, 12, dias.van(plate) ? Estilo.car(true) : d.isAfter(today) && dias.known(d).isEmpty() ? MAYBE : Estilo.plate(false), false));
+        else if (s != null && t.van(s)) c.addView(small("Furgón", 11, Estilo.car(true), false));
         if (x != null && x.extra > 0) c.addView(small("+" + x.extra / 60 + (x.extra % 60 > 0 ? ":" + String.format(Locale.ROOT, "%02d", x.extra % 60) : " h"), 12, GREEN, true));
         for (int i = 1; i < c.getChildCount(); i++) {
             TextView v = (TextView) c.getChildAt(i);
@@ -734,6 +739,7 @@ public class CuadranteActivity extends Activity {
         e.setGravity(Gravity.CENTER);
         l.addView(e, gap(2));
         q.show();
+        Noche.paint(this, q);
         q.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0));
         // Los campos de un dialogo no sacan el teclado si no se le dice.
         q.getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | android.view.WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM);
@@ -1088,7 +1094,7 @@ public class CuadranteActivity extends Activity {
                 c.addView(toggle("Sale la noche anterior", "El lunes del cuadrante empieza el domingo", h.before, x -> h.before = x));
                 c.addView(toggle("Con furgón", "Sin tacógrafo", h.van, x -> { h.van = x; if (dias.van(h.plate) != x) h.plate = ""; }));
                 // El de siempre sale el primero al elegir y, si no se elige otro, es el que se apunta.
-                c.addView(value("Vehículo de siempre", h.plate.isEmpty() ? "Cambia" : Dias.letters(h.plate), h.plate.isEmpty() ? DIM : dias.van(h.plate) ? AMBER : LINK,
+                c.addView(value("Vehículo de siempre", h.plate.isEmpty() ? "Cambia" : Dias.letters(h.plate), h.plate.isEmpty() ? DIM : Estilo.car(dias.van(h.plate)),
                         () -> Picker.show(this, s, h.plate, h.plate, s, true, (p, van) -> { h.plate = p; if (!p.isEmpty()) h.van = van; saveHours(); })));
             }
             page.addView(c, gap(10));

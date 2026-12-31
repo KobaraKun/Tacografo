@@ -305,6 +305,16 @@ final class Turnos {
         return s != null && !s.free ? s : null;
     }
 
+    /** Las primeras vacaciones desde hoy: {primer dia, ultimo}; los libres de en medio no las cortan. null si no hay. */
+    LocalDate[] holiday(LocalDate today) {
+        LocalDate a = null, z = null;
+        for (Shift s : days.tailMap(today).values()) {
+            if (s.mark() == 1) { if (a == null) a = s.date; z = s.date; }
+            else if (a != null && !s.free) break;
+        }
+        return a == null ? null : new LocalDate[]{a, z};
+    }
+
     /** Ese dia va con furgon o con camion; si no estaba en el cuadrante, se apunta. */
     boolean drive(LocalDate d, boolean van) {
         Shift s = on(d);

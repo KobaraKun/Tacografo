@@ -17,7 +17,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED"/>
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT"/>
-    <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:allowBackup="true" android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+    <application android:name=".Noche" android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:allowBackup="true" android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
 
         <activity android:name=".HoyActivity" android:exported="true" android:launchMode="singleTop">
             <intent-filter><action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"/></intent-filter>
@@ -83,6 +83,7 @@
         <receiver android:name=".Coche$Prueba" android:exported="false"/>
         <receiver android:name=".Coche$Respuesta" android:exported="false"/>
         <receiver android:name=".Modo" android:exported="false"/>
+        <receiver android:name=".Resumen" android:exported="false"/>
         <receiver android:name=".Widget" android:exported="false" android:label="Mis turnos">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_turnos"/>

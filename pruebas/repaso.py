@@ -504,7 +504,18 @@ def otros():
     pestana('Turnos'); toca('Mes'); toca('›', False); toca('‹', False); subir(); foto('46-festivos'); comprueba('Reyes en rojo y sin cambiar el turno', any(', Reyes: ' in d and 'Festivo' not in d for _, d, _ in nodos()), [d for _, d, _ in nodos()])
     toca('6', False); time.sleep(1); foto('46b-dia'); comprueba('lo dice al tocarlo', busca('Festivo: Reyes')); sh('input keyevent BACK'); time.sleep(1); toca('Poner los dos de tu ayuntamiento'); sh('input text ferr'); time.sleep(2); foto('46c-ayto')
     pulsa_dentro('Ferrol'); time.sleep(2); subir(); foto('46d-local'); comprueba('el local', texto_en_pantalla('^Festivos: 1 Año Nuevo · 6 Reyes · 7 local$')); mete(CUADRANTE)
-
+    print('Cabina, noche, resumen, vacaciones y colores')
+    ev = lambda *p: (lambda t: ''.join(f'{a}:{t - m * 60000};' for a, m in p))(int(sh('date +%s')) * 1000)
+    fecha('011123002027'); mete(CUADRANTE + f'<string name="s">{ev((1, 5000), (3, 4700), (1, 130), (0, 114))}</string><long name="v" value="9" />')
+    comprueba('modo cabina', any(d == 'Cerrar el modo cabina' for _, d, _ in nodos())); foto('50-cabina-noche'); sh('settings put system accelerometer_rotation 0; settings put system user_rotation 1'); time.sleep(4); foto('50b-tumbado'); sh('settings put system user_rotation 0'); time.sleep(4)
+    pulsa_dentro('Cerrar el modo cabina'); comprueba('se cierra', texto_en_pantalla('^Próxima salida')); subir(); foto('50c-hoy-noche'); pestana('Turnos'); foto('50d-turnos-noche'); toca('12', False); foto('50e-dia-noche'); sh('input keyevent BACK')
+    fecha('011212002027'); mete(CUADRANTE.replace('</string><string name="servicios">', '2027-02-10|1|1|-1|Vacaciones|-1&#10;</string><string name="servicios">') + f'<string name="s">{ev((1, 5000), (3, 4700), (1, 250), (0, 230), (3, 170), (1, 150), (0, 120), (1, 90), (3, 65))}</string><long name="v" value="9" />')
+    comprueba('de día, sin cabina', not any(d == 'Cerrar el modo cabina' for _, d, _ in nodos())); sh(f'am broadcast -n {P}/.Alerts -a {P}.REFRESCO'); time.sleep(3); comprueba('avisa del resumen', 'Jornada de hoy: 3 h 5' in sh('dumpsys notification --noredact')); sh('cmd statusbar expand-notifications'); time.sleep(2); foto('51-aviso'); sh('cmd statusbar collapse')
+    comprueba('vacaciones', texto_en_pantalla('^Vacaciones en 29 días$')); foto('51b-vacaciones')
+    fin = int(re.search(r';3:(\d+);</string>', sh(f'run-as {P} cat shared_prefs/estado.xml')).group(1)); sh(f'am start -W -n {P}/.HoyActivity --el jornada {fin}'); time.sleep(3); foto('51c-resumen'); comprueba('resumen de la jornada', any(x.startswith('Jornada de hoy: 3 h 5') for x, _, _ in nodos()) and busca('Pausas')); toca('Apuntar  ›', False); time.sleep(2); foto('51d-extra'); comprueba('lleva a las horas extra', busca('Martes 12 de enero')); sh('input keyevent BACK')
+    pestana('Más'); toca('Personalizar'); pulsa_dentro('Camión turquesa'); time.sleep(1); foto('52-personalizar'); pulsa_dentro('Furgón morado'); time.sleep(1); foto('52b-reloj'); x = sh(f'run-as {P} cat shared_prefs/estado.xml'); comprueba('colores guardados', 'estiloCamion' in x and 'estiloFurgon' in x)
+    toca('Siempre', False); time.sleep(2); foto('52c-noche'); toca('Nunca', False); time.sleep(1); comprueba('noche nunca', re.search(r'estiloNoche" value="0"', sh(f'run-as {P} cat shared_prefs/estado.xml')))
+    pestana('Turnos'); foto('52d-turnos'); mete(CUADRANTE)
 
 partes = [x for x in sys.argv if x in ('cuentas', 'avisos', 'turnos', 'familia', 'otros')]
 for nombre, f in (('cuentas', cuentas), ('avisos', avisos), ('turnos', turnos), ('familia', familia), ('otros', otros)):
