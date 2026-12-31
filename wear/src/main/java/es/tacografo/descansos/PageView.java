@@ -108,7 +108,7 @@ final class PageView extends View {
     }
 
     private void glow(int in, int out) {
-        p.setStyle(Paint.Style.FILL);
+        p.setStyle(Paint.Style.FILL); p.setColor(0xFF000000); // la transparencia de la pintura apagaria el resplandor
         p.setShader(new android.graphics.RadialGradient(227 * k, 470 * k, 440 * k, in, out, android.graphics.Shader.TileMode.CLAMP));
         g.drawRect(0, 0, 454 * k, 454 * k, p);
         p.setShader(null);
@@ -265,6 +265,7 @@ final class PageView extends View {
 
     private void weekly() {
         if (style == COLOR) glow(ROWS[Engine.REST], 0xFF050807);
+        L = style == PLAIN ? 56 : 76; R = 454 - L;
         if (style != PLAIN && !s.empty) {
             boolean off = s.act == Engine.REST;
             int c = RingView.COLORS[off ? Engine.REST : Engine.DRIVE];
