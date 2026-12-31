@@ -3,7 +3,6 @@ Success
 
 Marcar dias
   bien: la hora puesta a mano pasa al turno
-  (el Android virtual se ha atascado)
   bien: dice que es solo ese día
   bien: y vuelve a la de siempre
   bien: cinco días
@@ -12,6 +11,11 @@ Marcar dias
   bien: lo que queda
   bien: los tres
   bien: en el widget
+Personalizar
+  bien: como Samsung
+  bien: color de la app
+  bien: color de un turno
+  bien: todo como al principio
 Copia de seguridad
   bien: guardada
   bien: en Documentos
@@ -25,4 +29,4 @@ Copia de seguridad
   bien: se hace sola si la última es vieja
   bien: y ofrece mandarla fuera
   bien: sin cierres
-REPASO CORRECTO: 21 comprobaciones
+REPASO CORRECTO: 25 comprobaciones
