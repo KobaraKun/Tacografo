@@ -5,23 +5,23 @@
 <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
     android:orientation="vertical" android:gravity="center_vertical" android:padding="14dp">
     <LinearLayout android:id="@+id/cab" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
-        <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_camion" android:tint="#6FB1FF" android:importantForAccessibility="no"/>
-        <TextView android:id="@+id/hoy" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="8dp" android:textSize="15sp" android:textColor="#B4BCC6" android:maxLines="1" android:text="Mis turnos"/>
-        <TextView android:id="@+id/ruta" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="15sp" android:textStyle="bold" android:textColor="#6FB1FF"/>
+        <ImageView android:id="@+id/camion" android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_camion" android:tint="#6FB1FF" android:importantForAccessibility="no"/>
+        <TextView android:fontFamily="sec" android:id="@+id/hoy" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="8dp" android:textSize="15sp" android:textColor="#B4BCC6" android:maxLines="1" android:text="Mis turnos"/>
+        <TextView android:fontFamily="sec" android:id="@+id/ruta" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="15sp" android:textStyle="bold" android:textColor="#6FB1FF"/>
     </LinearLayout>
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:gravity="center_vertical">
-        <TextView android:id="@+id/servicio" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="22sp" android:textStyle="bold" android:textColor="#FFFFFF" android:maxLines="1" android:ellipsize="end" android:text="Tu servicio de hoy"/>
-        <TextView android:id="@+id/hora" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:textSize="22sp" android:textStyle="bold" android:textColor="#FFFFFF"/>
+        <TextView android:fontFamily="sec" android:id="@+id/servicio" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="22sp" android:textStyle="bold" android:textColor="#FFFFFF" android:maxLines="1" android:ellipsize="end" android:text="Tu servicio de hoy"/>
+        <TextView android:fontFamily="sec" android:id="@+id/hora" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:textSize="22sp" android:textStyle="bold" android:textColor="#FFFFFF"/>
     </LinearLayout>
-    <TextView android:id="@+id/luego" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textSize="15sp" android:textColor="#C3CAD2" android:maxLines="1" android:ellipsize="end"/>
+    <TextView android:fontFamily="sec" android:id="@+id/luego" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textSize="15sp" android:textColor="#C3CAD2" android:maxLines="1" android:ellipsize="end"/>
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
-        <TextView android:text="L" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:includeFontPadding="false" android:textSize="12sp" android:textColor="#B4BCC6"/>
-        <TextView android:text="M" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:includeFontPadding="false" android:textSize="12sp" android:textColor="#B4BCC6"/>
-        <TextView android:text="X" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:includeFontPadding="false" android:textSize="12sp" android:textColor="#B4BCC6"/>
-        <TextView android:text="J" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:includeFontPadding="false" android:textSize="12sp" android:textColor="#B4BCC6"/>
-        <TextView android:text="V" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:includeFontPadding="false" android:textSize="12sp" android:textColor="#B4BCC6"/>
-        <TextView android:text="S" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:includeFontPadding="false" android:textSize="12sp" android:textColor="#B4BCC6"/>
-        <TextView android:text="D" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:includeFontPadding="false" android:textSize="12sp" android:textColor="#B4BCC6"/>
+        <TextView android:fontFamily="sec" android:text="L" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:includeFontPadding="false" android:textSize="12sp" android:textColor="#B4BCC6"/>
+        <TextView android:fontFamily="sec" android:text="M" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:includeFontPadding="false" android:textSize="12sp" android:textColor="#B4BCC6"/>
+        <TextView android:fontFamily="sec" android:text="X" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:includeFontPadding="false" android:textSize="12sp" android:textColor="#B4BCC6"/>
+        <TextView android:fontFamily="sec" android:text="J" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:includeFontPadding="false" android:textSize="12sp" android:textColor="#B4BCC6"/>
+        <TextView android:fontFamily="sec" android:text="V" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:includeFontPadding="false" android:textSize="12sp" android:textColor="#B4BCC6"/>
+        <TextView android:fontFamily="sec" android:text="S" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:includeFontPadding="false" android:textSize="12sp" android:textColor="#B4BCC6"/>
+        <TextView android:fontFamily="sec" android:text="D" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:includeFontPadding="false" android:textSize="12sp" android:textColor="#B4BCC6"/>
     </LinearLayout>
     <LinearLayout android:id="@+id/semanas" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical">
         <include layout="@layout/widget_semana"/>

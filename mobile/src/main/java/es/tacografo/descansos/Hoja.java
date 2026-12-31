@@ -85,7 +85,9 @@ final class Hoja {
     }
 
     private int tint(String service) {
-        int i = 0;
+        int own = Estilo.tint(service), i = 0;
+        // El elegido, oscurecido para que se lea en papel.
+        if (own != 0) { float[] v = new float[3]; android.graphics.Color.colorToHSV(own, v); v[1] = v[1] < .1f ? v[1] : Math.min(1, v[1] * 1.7f); v[2] = .6f; return android.graphics.Color.HSVToColor(v); }
         for (String x : t.services.keySet()) { if (x.equals(service)) return TINT[i % TINT.length]; i++; }
         return INK;
     }

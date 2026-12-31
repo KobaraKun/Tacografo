@@ -97,7 +97,12 @@ public class Widget extends AppWidgetProvider {
 
     /** Medidas en dp. Arriba, hoy; debajo, las semanas del cuadrante que quepan y, si sobra sitio, la hora de cada dia. Si no cabe ni una entera, se va quitando lo menos importante. */
     private static RemoteViews views(Context c, float wide, float high) {
+        Estilo.load(c);
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget_turnos);
+        int link = Estilo.c(Estilo.LINK);
+        v.setInt(R.id.todo, "setBackgroundResource", Estilo.widget == 3 ? R.drawable.widget_negro : R.drawable.widget_fondo);
+        v.setInt(R.id.camion, "setColorFilter", link);
+        v.setTextColor(R.id.ruta, link);
         Turnos t = Agenda.load(c);
         Dias dias = Agenda.dias(c, t);
         LocalDate today = LocalDate.now(), m = Turnos.monday(today);
@@ -111,6 +116,7 @@ public class Widget extends AppWidgetProvider {
         v.setTextColor(R.id.servicio, s != null && s.free ? Marca.ink(s.mark()) : 0xFFFFFFFF);
         // El fondo, del color del turno de hoy: el mismo que tiene en la pantalla Turnos.
         int color = s == null ? 0 : s.free ? Marca.ink(s.mark()) : s.service.isEmpty() ? 0 : CuadranteActivity.tint(t, s.service);
+        if (Estilo.widget > 0) color = Estilo.widget == 1 ? link : 0;
         v.setViewVisibility(R.id.brillo, color == 0 ? View.GONE : View.VISIBLE);
         if (color != 0) v.setInt(R.id.brillo, "setColorFilter", deep(color));
         v.setTextViewText(R.id.hora, s == null ? "" : hour(t, s));

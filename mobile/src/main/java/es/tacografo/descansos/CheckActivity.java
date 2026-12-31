@@ -38,24 +38,25 @@ public class CheckActivity extends Activity {
 
     private TextView text(String s, float size, int color, boolean bold) {
         TextView t = new TextView(this);
-        t.setText(s); t.setTextSize(size); t.setTextColor(color);
-        if (bold) t.setTypeface(Typeface.DEFAULT_BOLD);
+        t.setText(s); t.setTextSize(Estilo.s(size)); t.setTextColor(Estilo.c(color));
+        if (bold) Estilo.bold(t);
         return t;
     }
 
     private GradientDrawable box(int color) {
         GradientDrawable g = new GradientDrawable();
-        g.setColor(color); g.setCornerRadius(dp(16));
+        g.setColor(Estilo.c(color)); g.setCornerRadius(dp(Estilo.r(16)));
         return g;
     }
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        Estilo.load(this);
         list = new LinearLayout(this);
         list.setOrientation(LinearLayout.VERTICAL);
         list.setPadding(dp(16), dp(20), dp(16), dp(32));
         ScrollView s = new ScrollView(this);
-        s.setBackgroundColor(0xFF0F1317);
+        s.setBackgroundColor(Estilo.c(0xFF0F1317));
         s.addView(list);
         setContentView(s);
     }

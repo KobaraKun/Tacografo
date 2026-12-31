@@ -32,7 +32,7 @@ public class FamiliaActivity extends Activity {
     private static final Locale ES = CuadranteActivity.ES;
     private static final DateTimeFormatter LONG = DateTimeFormatter.ofPattern("EEEE d 'de' MMMM", ES), NAME = DateTimeFormatter.ofPattern("EEEE", ES),
             WHOLE = DateTimeFormatter.ofPattern("MMMM yyyy", ES), SENT = DateTimeFormatter.ofPattern("EEEE d 'de' MMMM, HH:mm", ES), DOW = DateTimeFormatter.ofPattern("EEE", ES);
-    private static final int WHITE = 0xFFFFFFFF, DIM = RingView.DIM, LINK = RingView.COLORS[Engine.AVAIL], CARD = 0xFF171C22;
+    private static final int WHITE = 0xFFFFFFFF, DIM = RingView.DIM, LINK = Estilo.LINK, CARD = 0xFF171C22;
 
     private LinearLayout page;
     private Turnos t;
@@ -81,11 +81,12 @@ public class FamiliaActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        Estilo.load(this);
         page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(dp(16), dp(14), dp(16), dp(32));
         ScrollView s = new ScrollView(this);
-        s.setBackgroundColor(0xFF0F1317);
+        s.setBackgroundColor(Estilo.c(0xFF0F1317));
         s.addView(page);
         setContentView(s);
         show();
@@ -271,7 +272,7 @@ public class FamiliaActivity extends Activity {
         c.setPadding(dp(1), dp(6), dp(1), dp(6));
         c.setMinimumHeight(dp(66));
         GradientDrawable g = box(free ? Marca.fill(s.mark()) : s != null ? 0xFF262D35 : 0xFF1C2228, 10);
-        if (d.equals(LocalDate.now())) g.setStroke(dp(2), LINK);
+        if (d.equals(LocalDate.now())) g.setStroke(dp(2), Estilo.c(LINK));
         c.setBackground(g);
         small(c, "" + d.getDayOfMonth(), 16, free ? Marca.ink(s.mark()) : s != null ? WHITE : DIM);
         if (s != null) small(c, !free && s.service.isEmpty() ? "?" : s.brief(), 11.5f, free ? Marca.ink(s.mark()) : s.service.isEmpty() ? DIM : CuadranteActivity.tint(t, s.service));
@@ -312,14 +313,14 @@ public class FamiliaActivity extends Activity {
 
     private TextView text(CharSequence s, float size, int color, boolean bold) {
         TextView v = new TextView(this);
-        v.setText(s); v.setTextSize(size); v.setTextColor(color);
-        if (bold) v.setTypeface(Typeface.DEFAULT_BOLD);
+        v.setText(s); v.setTextSize(Estilo.s(size)); v.setTextColor(Estilo.c(color));
+        if (bold) Estilo.bold(v);
         return v;
     }
 
     private GradientDrawable box(int color, int radius) {
         GradientDrawable g = new GradientDrawable();
-        g.setColor(color); g.setCornerRadius(dp(radius));
+        g.setColor(Estilo.c(color)); g.setCornerRadius(dp(Estilo.r(radius)));
         return g;
     }
 

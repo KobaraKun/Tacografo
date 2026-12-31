@@ -24,7 +24,7 @@ import java.util.TreeSet;
 
 /** Mis vehiculos: la lista y, al tocar uno, su ficha para cambiarlo o quitarlo. */
 public class VehiculosActivity extends Activity {
-    private static final int WHITE = 0xFFFFFFFF, DIM = RingView.DIM, LINK = RingView.COLORS[Engine.AVAIL], AMBER = RingView.COLORS[Engine.WORK], RED = 0xFFFF7A7A,
+    private static final int WHITE = 0xFFFFFFFF, DIM = RingView.DIM, LINK = Estilo.LINK, AMBER = RingView.COLORS[Engine.WORK], RED = 0xFFFF7A7A,
             CARD = 0xFF171C22, ITEM = 0xFF20262D, DARK = 0xFF101418;
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("EEE d MMM", new Locale("es"));
     private LinearLayout page;
@@ -43,14 +43,14 @@ public class VehiculosActivity extends Activity {
 
     private TextView text(CharSequence s, float size, int color, boolean bold) {
         TextView v = new TextView(this);
-        v.setText(s); v.setTextSize(size); v.setTextColor(color);
-        if (bold) v.setTypeface(Typeface.DEFAULT_BOLD);
+        v.setText(s); v.setTextSize(Estilo.s(size)); v.setTextColor(Estilo.c(color));
+        if (bold) Estilo.bold(v);
         return v;
     }
 
     private GradientDrawable box(int color, int radius) {
         GradientDrawable g = new GradientDrawable();
-        g.setColor(color); g.setCornerRadius(dp(radius));
+        g.setColor(Estilo.c(color)); g.setCornerRadius(dp(Estilo.r(radius)));
         return g;
     }
 
@@ -74,15 +74,16 @@ public class VehiculosActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        Estilo.load(this);
         page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(dp(16), dp(14), dp(16), dp(32));
         scroll = new ScrollView(this);
-        scroll.setBackgroundColor(0xFF0F1317);
+        scroll.setBackgroundColor(Estilo.c(0xFF0F1317));
         scroll.addView(page);
         LinearLayout root = new LinearLayout(this), bar = Nav.bar(this, this::tab);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(0xFF0F1317);
+        root.setBackgroundColor(Estilo.c(0xFF0F1317));
         root.addView(scroll, lp(-1, 0, 1));
         root.addView(bar, lp(-1, -2, 0));
         Nav.select(bar, Nav.MORE);
@@ -154,13 +155,10 @@ public class VehiculosActivity extends Activity {
         q.addView(text("Reconocer por Bluetooth", 17, WHITE, true));
         q.addView(text(on ? "Al conectarte al vehículo, se apunta solo." : "Lee la matrícula en el nombre que le has puesto.", 14, DIM, false));
         r.addView(q, lp(0, -2, 1));
-        android.widget.Switch s = new android.widget.Switch(this);
+        Estilo.Palanca s = new Estilo.Palanca(this, LINK);
         s.setChecked(on);
         s.setClickable(false);
         s.setFocusable(false);
-        int[][] st = {{android.R.attr.state_checked}, {}};
-        s.setThumbTintList(new android.content.res.ColorStateList(st, new int[]{WHITE, DIM}));
-        s.setTrackTintList(new android.content.res.ColorStateList(st, new int[]{LINK, 0xFF3A424C}));
         r.addView(s);
         r.setContentDescription("Reconocer por Bluetooth" + (on ? ", activado" : ", desactivado"));
         r.setOnClickListener(v -> {
@@ -238,7 +236,7 @@ public class VehiculosActivity extends Activity {
         } else {
             plate = new EditText(this);
             plate.setText(typed);
-            plate.setTextSize(22); plate.setTextColor(WHITE); plate.setTypeface(Typeface.DEFAULT_BOLD);
+            plate.setTextSize(22); plate.setTextColor(WHITE); Estilo.bold(plate);
             plate.setHint("Las letras o entera"); plate.setHintTextColor(0xFF7B858F);
             plate.setSingleLine(true);
             plate.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
@@ -274,7 +272,7 @@ public class VehiculosActivity extends Activity {
                 String other = t.services.get(s).plate;
                 if (c.getChildCount() > 0) {
                     View line = new View(this);
-                    line.setBackgroundColor(0xFF2A313A);
+                    line.setBackgroundColor(Estilo.c(0xFF2A313A));
                     c.addView(line, lp(-1, dp(1), 0));
                 }
                 LinearLayout r = new LinearLayout(this);

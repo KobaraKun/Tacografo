@@ -24,7 +24,7 @@ import java.util.Locale;
 final class Picker {
     interface Done { void pick(String plate, boolean van); }
 
-    private static final int WHITE = 0xFFFFFFFF, DIM = RingView.DIM, LINK = RingView.COLORS[Engine.AVAIL], AMBER = RingView.COLORS[Engine.WORK];
+    private static final int WHITE = 0xFFFFFFFF, DIM = RingView.DIM, LINK = Estilo.LINK, AMBER = RingView.COLORS[Engine.WORK];
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("d MMM", new Locale("es"));
     private final Activity a;
     private final Dias dias;
@@ -39,14 +39,14 @@ final class Picker {
 
     private TextView text(String s, float size, int color, boolean bold) {
         TextView v = new TextView(a);
-        v.setText(s); v.setTextSize(size); v.setTextColor(color);
-        if (bold) v.setTypeface(Typeface.DEFAULT_BOLD);
+        v.setText(s); v.setTextSize(Estilo.s(size)); v.setTextColor(Estilo.c(color));
+        if (bold) Estilo.bold(v);
         return v;
     }
 
     private GradientDrawable box(int color, int radius) {
         GradientDrawable g = new GradientDrawable();
-        g.setColor(color); g.setCornerRadius(dp(radius));
+        g.setColor(Estilo.c(color)); g.setCornerRadius(dp(Estilo.r(radius)));
         return g;
     }
 
@@ -85,7 +85,7 @@ final class Picker {
             r.setMinimumHeight(dp(64));
             boolean on = !now.isEmpty() && Dias.same(v.plate, now);
             GradientDrawable g = box(0xFF20262D, 16);
-            if (on) g.setStroke(dp(2), LINK);
+            if (on) g.setStroke(dp(2), Estilo.c(LINK));
             r.setBackground(g);
             LinearLayout p = new LinearLayout(a), q = new LinearLayout(a);
             p.setOrientation(LinearLayout.VERTICAL); q.setOrientation(LinearLayout.VERTICAL);

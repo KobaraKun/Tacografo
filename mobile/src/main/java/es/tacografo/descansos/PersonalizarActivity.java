@@ -1,0 +1,277 @@
+package es.tacografo.descansos;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.graphics.drawable.GradientDrawable;
+import android.os.Bundle;
+import android.view.Gravity;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.function.IntConsumer;
+
+/** Mas › Personalizar: el color de la app y de los turnos, el fondo, las esquinas y que sale en Hoy. Todo se ve al tocarlo. */
+public class PersonalizarActivity extends Activity {
+    private static final int WHITE = 0xFFFFFFFF, DIM = RingView.DIM, DARK = 0xFF101418, CARD = 0xFF171C22;
+    private static final String[] KEYS = {"estiloColor", "estiloFondo", "estiloEsquinas", "estiloHora", "estiloLetra", "estiloTarjetas", "estiloWidget", "estiloFilas", "estiloOculto", "estiloTurnos"};
+    private static final String[][] PARTS = {{"salida", "Próxima salida", "A qué hora sales y cuánto habrás descansado"}, {"cuentas", "Conducción y descanso", "Las dos tarjetas con lo que llevas"},
+            {"largo", "Descanso largo", "El interruptor de los avisos sin sonido"}, {"equipo", "En equipo", "Con otro conductor a bordo"}};
+    private LinearLayout page;
+    private ScrollView scroll;
+
+    private int dp(float v) { return Math.round(v * getResources().getDisplayMetrics().density); }
+    private static LinearLayout.LayoutParams lp(int w, int h, float weight) { return new LinearLayout.LayoutParams(w, h, weight); }
+    private LinearLayout.LayoutParams gap(int top) { LinearLayout.LayoutParams p = lp(-1, -2, 0); p.topMargin = dp(top); return p; }
+
+    private TextView text(String s, float size, int color, boolean bold) {
+        TextView v = new TextView(this);
+        v.setText(s); v.setTextSize(Estilo.s(size)); v.setTextColor(Estilo.c(color));
+        if (bold) Estilo.bold(v);
+        return v;
+    }
+
+    private GradientDrawable box(int color, float radius) {
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(Estilo.c(color)); g.setCornerRadius(dp(Estilo.r(radius)));
+        return g;
+    }
+
+    @Override protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        Estilo.load(this);
+        page = new LinearLayout(this);
+        page.setOrientation(LinearLayout.VERTICAL);
+        page.setPadding(dp(16), dp(14), dp(16), dp(32));
+        scroll = new ScrollView(this);
+        scroll.addView(page);
+        show();
+    }
+
+    /** Se vuelve a dibujar entera, sin moverse del sitio. */
+    private void show() {
+        int at = scroll.getScrollY();
+        if (scroll.getParent() != null) ((LinearLayout) scroll.getParent()).removeView(scroll);
+        LinearLayout root = new LinearLayout(this), bar = Nav.bar(this, this::tab);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setBackgroundColor(Estilo.c(0xFF0F1317));
+        root.addView(scroll, lp(-1, 0, 1));
+        root.addView(bar, lp(-1, -2, 0));
+        Nav.select(bar, Nav.MORE);
+        setContentView(root);
+        page.removeAllViews();
+        fill();
+        scroll.post(() -> scroll.scrollTo(0, at));
+    }
+
+    private void tab(int n) {
+        if (n == Nav.SHIFTS) startActivity(new Intent(this, CuadranteActivity.class).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION));
+        else startActivity(new Intent(this, MainActivity.class).putExtra("tab", n).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_NO_ANIMATION));
+        finish();
+    }
+
+    private void changed() {
+        Estilo.load(this);
+        Estilo.turn++;
+        Widget.update(this);
+        show();
+    }
+
+    private void put(String key, int n) { Estilo.prefs(this).edit().putInt(key, n).commit(); changed(); }
+
+    private LinearLayout card(String title) {
+        TextView t = text(title, 14, DIM, true);
+        t.setPadding(dp(4), dp(18), 0, dp(7));
+        page.addView(t);
+        LinearLayout l = new LinearLayout(this);
+        l.setOrientation(LinearLayout.VERTICAL);
+        l.setPadding(dp(16), dp(14), dp(16), dp(14));
+        l.setBackground(box(CARD, 16));
+        page.addView(l, lp(-1, -2, 0));
+        return l;
+    }
+
+    private View line() {
+        View v = new View(this);
+        v.setBackgroundColor(Estilo.c(0xFF2A313A));
+        return v;
+    }
+
+    private void fill() {
+        LinearLayout head = new LinearLayout(this);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        TextView go = text("‹", 30, WHITE, true);
+        go.setGravity(Gravity.CENTER);
+        go.setPadding(0, 0, dp(2), dp(4));
+        GradientDrawable g = new GradientDrawable();
+        g.setShape(GradientDrawable.OVAL);
+        g.setColor(Estilo.c(0xFF262C34));
+        go.setBackground(g);
+        go.setContentDescription("Volver");
+        go.setOnClickListener(x -> finish());
+        head.addView(go, lp(dp(44), dp(44), 0));
+        TextView t = text("Personalizar", 24, WHITE, true);
+        t.setPadding(dp(14), 0, 0, 0);
+        head.addView(t);
+        page.addView(head);
+
+        LinearLayout l = card("De una vez"), r = new LinearLayout(this);
+        boolean mine = false;
+        for (String k : KEYS) mine |= Estilo.prefs(this).contains(k);
+        r.addView(choice("Como siempre", !mine, () -> { SharedPreferences.Editor e = Estilo.prefs(this).edit(); for (String k : KEYS) e.remove(k); e.commit(); changed(); }), lp(0, dp(48), 1));
+        LinearLayout.LayoutParams p = lp(0, dp(48), 1);
+        p.setMarginStart(dp(9));
+        r.addView(choice("Como Samsung", Estilo.accent == 1 && Estilo.back == 1 && Estilo.corners == 2 && Estilo.rows == 1, () -> {
+            Estilo.prefs(this).edit().putInt("estiloColor", 1).putInt("estiloFondo", 1).putInt("estiloEsquinas", 2).putInt("estiloHora", 0).putInt("estiloFilas", 1).commit();
+            changed();
+        }), p);
+        l.addView(r);
+
+        l = card("Color de la app");
+        r = new LinearLayout(this);
+        r.addView(text("Botones, enlaces y marcas", 15, DIM, false), lp(0, -2, 1));
+        r.addView(text(Estilo.NAMES[Estilo.accent], 15, WHITE, true));
+        l.addView(r);
+        l.addView(dots(Estilo.APP, Estilo.NAMES, Estilo.accent, 9, n -> put("estiloColor", n)), gap(12));
+
+        segments(card("Fondo"), Estilo.BACK, Estilo.back, "estiloFondo");
+        segments(card("Esquinas"), Estilo.CORNERS, Estilo.corners, "estiloEsquinas");
+        l = card("Letra");
+        segments(l, Estilo.LETTER, Estilo.letter, "estiloLetra");
+        l.addView(new View(this), lp(-1, dp(9), 0));
+        segments(l, Estilo.ROWS, Estilo.rows, "estiloFilas");
+        l = card("Poner la hora");
+        segments(l, Estilo.HOURS, Estilo.hours, "estiloHora");
+        TextView v = text("Probar", 16, Estilo.LINK, true);
+        v.setGravity(Gravity.CENTER);
+        v.setPadding(0, dp(14), 0, 0);
+        v.setOnClickListener(x -> Hora.pick(this, "Prueba", 8 * 60, false, m -> { }));
+        l.addView(v);
+
+        l = card("Pantalla Hoy");
+        segments(l, Estilo.CARDS, Estilo.cards, "estiloTarjetas");
+        for (String[] s : PARTS) toggle(l, s);
+        segments(card("Fondo del widget"), Estilo.WIDGET, Estilo.widget, "estiloWidget");
+        shifts();
+    }
+
+    private TextView choice(String s, boolean on, Runnable r) {
+        TextView v = text(s, 16, on ? DARK : WHITE, true);
+        v.setGravity(Gravity.CENTER);
+        v.setMaxLines(1);
+        v.setBackground(box(on ? Estilo.LINK : 0xFF262C34, 14));
+        v.setSelected(on);
+        v.setOnClickListener(x -> r.run());
+        return v;
+    }
+
+    private void segments(LinearLayout to, String[] names, int on, String key) {
+        LinearLayout l = new LinearLayout(this);
+        l.setPadding(dp(3), dp(3), dp(3), dp(3));
+        l.setBackground(box(0xFF20262D, 14));
+        for (int i = 0; i < names.length; i++) {
+            int n = i;
+            TextView v = text(names[i], names.length > 3 ? 14 : 15.5f, i == on ? DARK : 0xFFC3CAD2, true);
+            v.setGravity(Gravity.CENTER);
+            v.setMaxLines(1);
+            if (i == on) v.setBackground(box(Estilo.LINK, 11));
+            v.setSelected(i == on);
+            v.setOnClickListener(x -> put(key, n));
+            l.addView(v, lp(0, dp(42), 1));
+        }
+        to.addView(l);
+    }
+
+    private LinearLayout dots(int[] colors, String[] names, int on, int each, IntConsumer done) {
+        LinearLayout all = new LinearLayout(this), r = null;
+        all.setOrientation(LinearLayout.VERTICAL);
+        int size = (getResources().getDisplayMetrics().widthPixels - dp(76)) / each - dp(6);
+        size = Math.min(size, dp(46));
+        for (int i = 0; i < colors.length; i++) {
+            int n = i;
+            if (i % each == 0) all.addView(r = new LinearLayout(this), gap(i == 0 ? 0 : 10));
+            TextView v = text(i == on ? "✓" : "", 15, DARK, true);
+            v.setGravity(Gravity.CENTER);
+            GradientDrawable g = new GradientDrawable();
+            g.setShape(GradientDrawable.OVAL);
+            g.setColor(colors[i]);
+            if (i == on) g.setStroke(dp(3), WHITE);
+            v.setBackground(g);
+            v.setSelected(i == on);
+            v.setContentDescription(names[i]);
+            v.setOnClickListener(x -> done.accept(n));
+            LinearLayout cell = new LinearLayout(this);
+            cell.setGravity(Gravity.CENTER);
+            cell.addView(v, new LinearLayout.LayoutParams(size, size));
+            r.addView(cell, lp(0, -2, 1));
+        }
+        return all;
+    }
+
+    private void toggle(LinearLayout to, String[] s) {
+        LinearLayout r = new LinearLayout(this), q = new LinearLayout(this);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        r.setMinimumHeight(dp(64));
+        q.setOrientation(LinearLayout.VERTICAL);
+        q.setPadding(0, dp(8), dp(10), dp(8));
+        TextView name = text(s[1], 16, WHITE, false);
+        Estilo.row(name);
+        q.addView(name);
+        q.addView(text(s[2], 14, DIM, false));
+        r.addView(q, lp(0, -2, 1));
+        Estilo.Palanca w = new Estilo.Palanca(this, Estilo.LINK);
+        w.setChecked(Estilo.shows(s[0]));
+        r.addView(w);
+        r.setOnClickListener(v -> {
+            List<String> l = new ArrayList<>(Arrays.asList(Estilo.hidden.split(",")));
+            l.remove("");
+            if (Estilo.shows(s[0])) l.add(s[0]); else l.remove(s[0]);
+            Estilo.prefs(this).edit().putString("estiloOculto", String.join(",", l)).commit();
+            Estilo.load(this);
+            Estilo.turn++;
+            w.setChecked(Estilo.shows(s[0]));
+        });
+        LinearLayout.LayoutParams p = lp(-1, Math.max(1, dp(1)), 0);
+        if (s == PARTS[0]) to.addView(new View(this), lp(-1, dp(6), 0)); else to.addView(line(), p);
+        to.addView(r);
+    }
+
+    private void shifts() {
+        Turnos t = Agenda.load(this);
+        List<String> l = t.used(LocalDate.now());
+        if (l.isEmpty()) return;
+        LinearLayout c = card("Color de cada turno");
+        c.setPadding(dp(16), dp(2), dp(16), dp(2));
+        for (String s : l) {
+            if (c.getChildCount() > 0) c.addView(line(), lp(-1, Math.max(1, dp(1)), 0));
+            LinearLayout r = new LinearLayout(this);
+            r.setGravity(Gravity.CENTER_VERTICAL);
+            r.setMinimumHeight(dp(56));
+            View d = new View(this);
+            GradientDrawable g = new GradientDrawable();
+            g.setColor(CuadranteActivity.tint(t, s)); g.setCornerRadius(dp(7));
+            d.setBackground(g);
+            r.addView(d, lp(dp(22), dp(22), 0));
+            TextView v = text(s, 16.5f, WHITE, false);
+            v.setPadding(dp(13), 0, dp(8), 0);
+            r.addView(v, lp(0, -2, 1));
+            r.addView(text("›", 22, Estilo.LINK, true));
+            r.setContentDescription("Color de " + s);
+            r.setOnClickListener(x -> color(t, s));
+            c.addView(r);
+        }
+    }
+
+    private void color(Turnos t, String s) {
+        AlertDialog[] d = new AlertDialog[1];
+        LinearLayout l = dots(Estilo.SHIFTS, Estilo.SHIFT_NAMES, Estilo.index(Estilo.SHIFTS, CuadranteActivity.tint(t, s)), 6, n -> { d[0].dismiss(); Estilo.tint(this, s, n); changed(); });
+        d[0] = new Ventana(this).setTitle(s + "\nCambia en Turnos, en el widget y en la hoja").setView(l)
+                .setPositiveButton("El de siempre", (x, w) -> { Estilo.tint(this, s, -1); changed(); }).setNegativeButton("Cerrar", null).show();
+    }
+}

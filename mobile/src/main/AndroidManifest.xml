@@ -28,6 +28,7 @@
             <meta-data android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" android:resource="@xml/lector"/>
         </activity>
         <activity android:name=".CheckActivity" android:exported="false"/>
+        <activity android:name=".PersonalizarActivity" android:exported="false" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"/>
         <activity android:name=".VehiculosActivity" android:exported="false" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"/>
         <activity android:name=".TacoActivity" android:exported="false" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"/>
         <!-- Se abre desde Compartir con la foto del cuadrante. No guarda nada sin que el usuario lo repase. -->

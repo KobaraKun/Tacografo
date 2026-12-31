@@ -1,7 +1,6 @@
 package es.tacografo.descansos;
 
 import android.app.Activity;
-import android.graphics.Typeface;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.ImageView;
@@ -18,7 +17,7 @@ final class Nav {
     static LinearLayout bar(Activity a, IntConsumer go) {
         float d = a.getResources().getDisplayMetrics().density;
         LinearLayout l = new LinearLayout(a);
-        l.setBackgroundColor(0xFF151A1F);
+        l.setBackgroundColor(Estilo.c(0xFF151A1F));
         for (int i = 0; i < 4; i++) {
             int n = i;
             LinearLayout c = new LinearLayout(a);
@@ -28,7 +27,7 @@ final class Nav {
             v.setImageResource(ICONS[i]);
             c.addView(v, new LinearLayout.LayoutParams(Math.round(25 * d), Math.round(25 * d)));
             TextView t = new TextView(a);
-            t.setText(NAMES[i]); t.setTextSize(13); t.setTypeface(Typeface.DEFAULT_BOLD); t.setMaxLines(1); t.setGravity(Gravity.CENTER);
+            t.setText(NAMES[i]); t.setTextSize(13); Estilo.bold(t); t.setMaxLines(1); t.setGravity(Gravity.CENTER);
             t.setPadding(0, Math.round(3 * d), 0, 0);
             c.addView(t);
             c.setContentDescription("Ir a " + NAMES[i]);
@@ -41,7 +40,7 @@ final class Nav {
     static void select(LinearLayout bar, int on) {
         for (int i = 0; i < 4; i++) {
             LinearLayout c = (LinearLayout) bar.getChildAt(i);
-            int color = i == on ? RingView.COLORS[Engine.AVAIL] : RingView.DIM;
+            int color = i == on ? Estilo.c(Estilo.LINK) : RingView.DIM;
             ((ImageView) c.getChildAt(0)).setColorFilter(color);
             ((TextView) c.getChildAt(1)).setTextColor(color);
             c.setSelected(i == on);

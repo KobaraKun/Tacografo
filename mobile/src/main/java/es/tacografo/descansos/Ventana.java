@@ -20,7 +20,7 @@ import java.util.function.Consumer;
 
 /** Las ventanas de la app, todas con el mismo aspecto. Se usa como AlertDialog.Builder. Lo que borra o quita algo sale en rojo solo. */
 final class Ventana {
-    private static final int WHITE = 0xFFFFFFFF, DIM = RingView.DIM, BODY = 0xFFDDE2E7, LINK = RingView.COLORS[Engine.AVAIL], RED = 0xFFFF7A7A,
+    private static final int WHITE = 0xFFFFFFFF, DIM = RingView.DIM, BODY = 0xFFDDE2E7, LINK = Estilo.LINK, RED = 0xFFFF7A7A,
             DARK = 0xFF101418, CARD = 0xFF171C22, ITEM = 0xFF20262D, GRAY = 0xFF262C34, LINE = 0xFF323A43;
     private static final String TEXT = "texto";
 
@@ -45,14 +45,14 @@ final class Ventana {
 
     private TextView text(CharSequence s, float size, int color, boolean bold) {
         TextView v = new TextView(a);
-        v.setText(s); v.setTextSize(size); v.setTextColor(color);
-        if (bold) v.setTypeface(Typeface.DEFAULT_BOLD);
+        v.setText(s); v.setTextSize(Estilo.s(size)); v.setTextColor(Estilo.c(color));
+        if (bold) Estilo.bold(v);
         return v;
     }
 
     private GradientDrawable box(int color, int radius) {
         GradientDrawable g = new GradientDrawable();
-        g.setColor(color); g.setCornerRadius(dp(radius));
+        g.setColor(Estilo.c(color)); g.setCornerRadius(dp(Estilo.r(radius)));
         return g;
     }
 
@@ -85,6 +85,7 @@ final class Ventana {
 
     /** on: la elegida, que sale marcada; -1 si ninguna. */
     Ventana setSingleChoiceItems(String[] s, int on, DialogInterface.OnClickListener l) {
+        if (Estilo.rows == 1) return list(s, on, l);
         for (int i = 0; i < s.length; i++) {
             int n = i;
             LinearLayout r = new LinearLayout(a);
@@ -92,7 +93,7 @@ final class Ventana {
             r.setPadding(dp(16), dp(10), dp(16), dp(10));
             r.setMinimumHeight(dp(54));
             GradientDrawable g = box(ITEM, 14);
-            if (i == on) g.setStroke(dp(2), LINK);
+            if (i == on) g.setStroke(dp(2), Estilo.c(LINK));
             r.setBackground(g);
             r.addView(text(s[i], 17, bad(s[i]) ? RED : WHITE, i == on), lp(0, -2, 1));
             if (i == on) r.addView(text("✓", 19, LINK, true));
@@ -100,6 +101,26 @@ final class Ventana {
             r.setOnClickListener(v -> press(n, l));
             body.addView(r, gap(i == 0 ? 0 : 8));
         }
+        return this;
+    }
+
+    /** Como las listas de Samsung: juntas, y la elegida en color con su marca. */
+    private Ventana list(String[] s, int on, DialogInterface.OnClickListener l) {
+        LinearLayout c = group();
+        for (int i = 0; i < s.length; i++) {
+            int n = i;
+            if (i > 0 && on < 0) { View x = new View(a); x.setBackgroundColor(Estilo.c(LINE)); c.addView(x, lp(-1, dp(1), 0)); }
+            LinearLayout r = new LinearLayout(a);
+            r.setGravity(Gravity.CENTER_VERTICAL);
+            r.setPadding(0, dp(10), 0, dp(10));
+            r.setMinimumHeight(dp(54));
+            r.addView(text(s[i], 17, i == on ? LINK : bad(s[i]) ? RED : WHITE, i == on), lp(0, -2, 1));
+            if (i == on) r.addView(text("✓", 20, LINK, true));
+            r.setSelected(i == on);
+            r.setOnClickListener(v -> press(n, l));
+            c.addView(r);
+        }
+        body.addView(c, gap(0));
         return this;
     }
 
@@ -116,7 +137,7 @@ final class Ventana {
         LinearLayout c = group();
         for (int i = 0; i < s.length; i++) {
             int n = i;
-            if (i > 0) { View x = new View(a); x.setBackgroundColor(LINE); c.addView(x, lp(-1, dp(1), 0)); }
+            if (i > 0) { View x = new View(a); x.setBackgroundColor(Estilo.c(LINE)); c.addView(x, lp(-1, dp(1), 0)); }
             LinearLayout r = new LinearLayout(a);
             r.setGravity(Gravity.CENTER_VERTICAL);
             r.setMinimumHeight(dp(58));
@@ -144,13 +165,10 @@ final class Ventana {
         q.addView(text(title, 17, WHITE, true));
         q.addView(text(sub, 14, DIM, false));
         r.addView(q, lp(0, -2, 1));
-        android.widget.Switch s = new android.widget.Switch(a);
+        Estilo.Palanca s = new Estilo.Palanca(a, LINK);
         s.setChecked(on);
         s.setClickable(false);
         s.setFocusable(false);
-        int[][] st = {{android.R.attr.state_checked}, {}};
-        s.setThumbTintList(new android.content.res.ColorStateList(st, new int[]{WHITE, DIM}));
-        s.setTrackTintList(new android.content.res.ColorStateList(st, new int[]{LINK, 0xFF3A424C}));
         r.addView(s);
         r.setContentDescription(title + (on ? ", activado" : ", desactivado"));
         r.setOnClickListener(v -> {

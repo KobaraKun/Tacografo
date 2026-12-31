@@ -278,8 +278,8 @@ def turnos():
     comprueba('pide las horas', texto_en_pantalla('^Hora de salida$'))
     for _ in range(8):
         if not busca('Poner'): break
-        toca('Poner', False); toca('OK', False)
-    comprueba('todas puestas', not busca('Poner')); toca('1ª Faro y Molino'); toca('Los sábados'); toca('OK', False); comprueba('sábado aparte', texto_en_pantalla('^Sábados a las 06:00$'))
+        toca('Poner', False); toca('Guardar', False)
+    comprueba('todas puestas', not busca('Poner')); toca('1ª Faro y Molino'); toca('Los sábados'); toca('Guardar', False); comprueba('sábado aparte', texto_en_pantalla('^Sábados a las 06:00$'))
     subir(); toca('2ª Faro y Hotel Ribera'); toca('Con furgón'); time.sleep(1); comprueba('furgón puesto', any(d == 'Con furgón, activado' for _, d, _ in nodos()))
     foto('8b-abierto'); subir(); toca('1ª Faro y Molino'); toca('Vehículo de siempre'); foto('8a-lista'); vehiculo('jkl', 'Es camión'); comprueba('vehículo de siempre', texto_en_pantalla('^JKL  ›$'))
     subir(); foto('8-horas'); toca('Listo'); comprueba('semana prevista', texto_en_pantalla('^previsto$')); subir(); foto('9-cuadrante')
@@ -429,7 +429,7 @@ def otros():
     mete(CUADRANTE + f'<string name="s">3:{ahora - 60 * 3600000};1:{ahora - 20 * 3600000};3:{ahora - 12 * 3600000};</string><long name="v" value="{ahora}" /><long name="salida" value="{nueve}" /><long name="salidaPuesta" value="{ahora}" />')
     comprueba('la hora puesta a mano pasa al turno', '2027-01-12|1|0|540|' in sh(f'run-as {P} cat shared_prefs/estado.xml')); toca('1ª Molino y Faro'); time.sleep(1); foto('39b-salida'); comprueba('dice que es solo ese día', busca('09:00, solo ese día'))
     toca('La hora de siempre', False); time.sleep(2); comprueba('y vuelve a la de siempre', '2027-01-12|1|0|-1|' in sh(f'run-as {P} cat shared_prefs/estado.xml')); mete(CUADRANTE)
-    def hasta(n): toca('Hasta', False); time.sleep(1); foto('40b-fecha'); toca(n, False); toca('OK', False); time.sleep(1)
+    def hasta(n): toca('Hasta', False); time.sleep(1); foto('40b-fecha'); toca(n, False); toca('Guardar', False); time.sleep(1)
     cuantos = lambda t: sum(x == t for x, _, _ in nodos())
     pestana('Turnos'); toca('Marcar días'); foto('40-marcar'); hasta('15'); comprueba('cinco días', busca('5 días')); foto('40c-marcar'); toca('Guardar', False); time.sleep(2); subir()
     foto('41-mes'); comprueba('vacaciones en el mes', cuantos('Vacac.') == 5, cuantos('Vacac.')); toca('Vacaciones de 2027'); toca('Días que tienes', False); time.sleep(1); sh('input text 30'); time.sleep(1); foto('41b-dias'); toca('Guardar', False)
@@ -438,6 +438,13 @@ def otros():
     toca('Semanas'); toca('Hoja para casa'); toca('Enviar foto', False); time.sleep(4)
     with open('capturas/42b-hoja.png', 'wb') as f: subprocess.run(['adb', 'exec-out', f'run-as {P} cat cache/hoja/Turnos.png'], stdout=f, timeout=40)
     sh('input keyevent KEYCODE_BACK'); time.sleep(2); toca('Poner el widget en la pantalla de inicio'); time.sleep(2); toca('Add to home screen', False); time.sleep(2); sh('input keyevent KEYCODE_HOME'); time.sleep(4); foto('43-widget'); comprueba('en el widget', busca('Vacac.') and busca('Festivo') and any(x.startswith('Vuelves el sábado') for x, _, _ in nodos()))
+
+    print('Personalizar')
+    guardado = lambda: sh(f'run-as {P} cat shared_prefs/estado.xml')
+    sh(f'am force-stop {P}; am start -W -n {P}/.MainActivity'); time.sleep(4); pestana('Más'); toca('Personalizar'); toca('Como Samsung'); foto('43b-samsung'); comprueba('como Samsung', busca('Azul Samsung') and 'name="estiloFondo" value="1"' in guardado())
+    toca('Morado', False) if busca('Morado') else [sh(f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}') for _, d, b in nodos() if d == 'Morado'][:1]; time.sleep(1); comprueba('color de la app', busca('Morado'))
+    toca('1ª Molino y Faro'); [sh(f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}') for _, d, b in nodos() if d == 'Rosa'][:1]; time.sleep(1); comprueba('color de un turno', '1ª Molino y Faro|9' in guardado()); foto('43c-turno')
+    subir(); toca('Como siempre'); comprueba('todo como al principio', 'estilo' not in guardado()); sh('input keyevent BACK'); time.sleep(1)
 
     print('Copia de seguridad')
     sh(f'am force-stop {P}; am start -W -n {P}/.MainActivity'); time.sleep(4); pestana('Más'); toca('Copia de seguridad'); foto('44-copia'); toca('Guardar copia', False); time.sleep(2); foto('44b-guardada'); comprueba('guardada', busca('Copia guardada'))

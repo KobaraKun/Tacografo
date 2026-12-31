@@ -2,7 +2,6 @@ package es.tacografo.descansos;
 
 import android.app.Activity;
 import android.app.AlertDialog;
-import android.app.TimePickerDialog;
 import android.content.Intent;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -28,8 +27,8 @@ import java.util.function.Consumer;
 public class CuadranteActivity extends Activity {
     static final Locale ES = new Locale("es");
     private static final String[] SHORT = {"Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"}, LETTER = {"L", "M", "X", "J", "V", "S", "D"};
-    private static final DateTimeFormatter LONG = DateTimeFormatter.ofPattern("EEEE d 'de' MMMM", ES), MONTH = DateTimeFormatter.ofPattern("d MMM", ES);
-    private static final int WHITE = 0xFFFFFFFF, DIM = RingView.DIM, LINK = RingView.COLORS[Engine.AVAIL], GREEN = RingView.COLORS[Engine.REST],
+    static final DateTimeFormatter LONG = DateTimeFormatter.ofPattern("EEEE d 'de' MMMM", ES), MONTH = DateTimeFormatter.ofPattern("d MMM", ES);
+    private static final int WHITE = 0xFFFFFFFF, DIM = RingView.DIM, LINK = Estilo.LINK, GREEN = RingView.COLORS[Engine.REST],
             AMBER = RingView.COLORS[Engine.WORK], DARK = 0xFF101418, CARD = 0xFF171C22, ITEM = 0xFF20262D;
     private static final int WEEKS = 0, READING = 1, REVIEW = 2, HOURS = 3, MONTHS = 4;
     private static final DateTimeFormatter WHEN = DateTimeFormatter.ofPattern("EEE d MMM yyyy", ES), WHOLE = DateTimeFormatter.ofPattern("MMMM yyyy", ES);
@@ -60,14 +59,14 @@ public class CuadranteActivity extends Activity {
 
     private TextView text(String s, float size, int color, boolean bold) {
         TextView v = new TextView(this);
-        v.setText(s); v.setTextSize(size); v.setTextColor(color);
-        if (bold) v.setTypeface(Typeface.DEFAULT_BOLD);
+        v.setText(s); v.setTextSize(Estilo.s(size)); v.setTextColor(Estilo.c(color));
+        if (bold) Estilo.bold(v);
         return v;
     }
 
     private GradientDrawable box(int color, int radius) {
         GradientDrawable g = new GradientDrawable();
-        g.setColor(color); g.setCornerRadius(dp(radius));
+        g.setColor(Estilo.c(color)); g.setCornerRadius(dp(Estilo.r(radius)));
         return g;
     }
 
@@ -113,16 +112,17 @@ public class CuadranteActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        Estilo.load(this);
         if (!Intent.ACTION_SEND.equals(getIntent().getAction()) && FamiliaActivity.instead(this)) return;
         page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(dp(16), dp(14), dp(16), dp(32));
         scroll = new ScrollView(this);
-        scroll.setBackgroundColor(0xFF0F1317);
+        scroll.setBackgroundColor(Estilo.c(0xFF0F1317));
         scroll.addView(page);
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(0xFF0F1317);
+        root.setBackgroundColor(Estilo.c(0xFF0F1317));
         root.addView(scroll, lp(-1, 0, 1));
         root.addView(bar = Nav.bar(this, this::tab), lp(-1, -2, 0));
         Nav.select(bar, getIntent().getBooleanExtra("horas", false) ? Nav.MORE : Nav.SHIFTS);
@@ -142,7 +142,8 @@ public class CuadranteActivity extends Activity {
         if (i.getType() != null && i.getType().startsWith("image/")) withName(() -> read((Uri) u)); else pour((Uri) u);
     }
 
-    @Override protected void onResume() { super.onResume(); if (screen == WEEKS || screen == MONTHS) show(); }
+    private final int look = Estilo.turn;
+    @Override protected void onResume() { super.onResume(); if (look != Estilo.turn) { recreate(); return; } if (screen == WEEKS || screen == MONTHS) show(); }
 
     @SuppressWarnings("deprecation") @Override public void onBackPressed() {
         if (screen == WEEKS || getIntent().getBooleanExtra("horas", false)) { super.onBackPressed(); return; }
@@ -232,14 +233,14 @@ public class CuadranteActivity extends Activity {
         if (Familia.stale(Store.prefs(this).getString("familiaEnviado", ""), t, today)) {
             TextView v = text("Tus turnos han cambiado desde que los enviaste. Toca para mandarlos otra vez.", 15, LINK, true);
             v.setPadding(dp(14), dp(12), dp(14), dp(12));
-            v.setBackground(box(0x246FB1FF, 14));
+            v.setBackground(box(0x246FB1FE, 14));
             v.setOnClickListener(x -> family());
             page.addView(v, gap(4));
         }
         for (int w = 0; w < 5; w++) {
             LocalDate mon = m.plusWeeks(w);
             LinearLayout c = card();
-            if (w == 0) ((GradientDrawable) c.getBackground()).setStroke(dp(2), LINK);
+            if (w == 0) ((GradientDrawable) c.getBackground()).setStroke(dp(2), Estilo.c(LINK));
             String route = "";
             boolean expected = true;
             Turnos.Shift[] s = new Turnos.Shift[7];
@@ -373,7 +374,7 @@ public class CuadranteActivity extends Activity {
 
     private void time(int now, java.util.function.IntConsumer done) {
         int m = now < 0 ? 6 * 60 : now;
-        new TimePickerDialog(this, (v, h, x) -> done.accept(h * 60 + x), m / 60, m % 60, true).show();
+        Hora.pick(this, "¿A qué hora sales?", m, false, done);
     }
 
     // ---- El mes entero y la ficha de cada dia
@@ -388,6 +389,7 @@ public class CuadranteActivity extends Activity {
 
     /** El color de cada servicio, el mismo aqui y en el widget. */
     static int tint(Turnos t, String service) {
+        if (Estilo.tint(service) != 0) return Estilo.tint(service);
         int i = 0;
         for (String x : t.services.keySet()) { if (x.equals(service)) return TINT[i % TINT.length]; i++; }
         return WHITE;
@@ -487,7 +489,7 @@ public class CuadranteActivity extends Activity {
                 r.setPadding(dp(16), dp(6), dp(16), dp(6));
                 r.setMinimumHeight(dp(48));
                 GradientDrawable g = box(ITEM, 14);
-                if (what[0] == i) g.setStroke(dp(2), LINK);
+                if (what[0] == i) g.setStroke(dp(2), Estilo.c(LINK));
                 r.setBackground(g);
                 View c = new View(this);
                 c.setBackground(box(i < 0 ? 0 : Marca.ink(i), 5));
@@ -529,7 +531,7 @@ public class CuadranteActivity extends Activity {
     }
 
     private void date(LocalDate now, Consumer<LocalDate> done) {
-        new android.app.DatePickerDialog(this, (v, y, m, d) -> done.accept(LocalDate.of(y, m + 1, d)), now.getYear(), now.getMonthValue() - 1, now.getDayOfMonth()).show();
+        Fecha.pick(this, "Elige el día", now, null, null, done);
     }
 
     private void sum(LinearLayout c, String a, String b, int color) {
@@ -559,7 +561,7 @@ public class CuadranteActivity extends Activity {
         c.setPadding(dp(1), dp(5), dp(1), dp(5));
         c.setMinimumHeight(dp(64));
         GradientDrawable g = box(free ? sure ? Marca.fill(s.mark()) : GREEN & 0xFFFFFF | 0x2A000000 : sure ? 0xFF262D35 : 0xFF1C2228, 10);
-        if (d.equals(today)) g.setStroke(dp(2), LINK);
+        if (d.equals(today)) g.setStroke(dp(2), Estilo.c(LINK));
         c.setBackground(g);
         c.addView(small(d.getDayOfMonth() + (x != null && !x.note.isEmpty() ? " •" : ""), 15, free ? Marca.ink(s.mark()) : sure ? WHITE : DIM, true));
         if (s != null) c.addView(small(s.brief(), 11, free ? Marca.ink(s.mark()) : s.service.isEmpty() ? DIM : tint(t, s.service), true));
@@ -826,7 +828,7 @@ public class CuadranteActivity extends Activity {
                 int j = i + 1;
                 while (j < 7 && !fixing && !changed && !unread(s) && s.was.isEmpty() && draft.get(w + j).was.isEmpty() && s.same(draft.get(w + j)) && (t.days.get(draft.get(w + j).date) == null || draft.get(w + j).same(t.days.get(draft.get(w + j).date)))) j++;
                 View line = new View(this);
-                line.setBackgroundColor(0xFF2A313A);
+                line.setBackgroundColor(Estilo.c(0xFF2A313A));
                 LinearLayout.LayoutParams lh = lp(-1, dp(1), 0);
                 lh.topMargin = i == 0 ? dp(8) : 0;
                 c.addView(line, lh);
@@ -885,9 +887,11 @@ public class CuadranteActivity extends Activity {
             r.addView(q, lp(0, -2, 1));
             r.addView(text(h.normal < 0 ? "Poner" : hm(h.normal), 18, h.normal < 0 ? LINK : WHITE, true));
             if (h.normal >= 0) {
-                TextView v = text(on ? "⌃" : "⌄", 18, DIM, true);
-                v.setPadding(dp(10), 0, 0, 0);
-                r.addView(v);
+                TextView v = text("›", 22, LINK, true);
+                v.setRotation(on ? -90 : 90);
+                LinearLayout.LayoutParams vp = lp(-2, -2, 0);
+                vp.setMarginStart(dp(12));
+                r.addView(v, vp);
             }
             r.setOnClickListener(v -> {
                 if (h.normal < 0) { time(-1, x -> { h.normal = x; saveHours(); }); return; }
@@ -914,7 +918,7 @@ public class CuadranteActivity extends Activity {
         LinearLayout o = new LinearLayout(this), l = row();
         o.setOrientation(LinearLayout.VERTICAL);
         View line = new View(this);
-        line.setBackgroundColor(0xFF2A313A);
+        line.setBackgroundColor(Estilo.c(0xFF2A313A));
         o.addView(line, lp(-1, dp(1), 0));
         l.setMinimumHeight(dp(52));
         l.addView(text(title, 15, WHITE, true), lp(0, -2, 1));
@@ -936,7 +940,7 @@ public class CuadranteActivity extends Activity {
         LinearLayout o = new LinearLayout(this);
         o.setOrientation(LinearLayout.VERTICAL);
         View line = new View(this);
-        line.setBackgroundColor(0xFF2A313A);
+        line.setBackgroundColor(Estilo.c(0xFF2A313A));
         o.addView(line, lp(-1, dp(1), 0));
         LinearLayout l = row();
         l.setMinimumHeight(dp(56));
@@ -945,13 +949,10 @@ public class CuadranteActivity extends Activity {
         q.addView(text(title, 15, WHITE, true));
         q.addView(text(sub, 13.5f, DIM, false));
         l.addView(q, lp(0, -2, 1));
-        android.widget.Switch s = new android.widget.Switch(this);
+        Estilo.Palanca s = new Estilo.Palanca(this, LINK);
         s.setChecked(on);
         s.setClickable(false);
         s.setFocusable(false);
-        int[][] st = {{android.R.attr.state_checked}, {}};
-        s.setThumbTintList(new android.content.res.ColorStateList(st, new int[]{WHITE, DIM}));
-        s.setTrackTintList(new android.content.res.ColorStateList(st, new int[]{LINK, 0xFF3A424C}));
         l.addView(s);
         l.setContentDescription(title + (on ? ", activado" : ", desactivado"));
         l.setOnClickListener(v -> { set.accept(!on); saveHours(); });
