@@ -2,14 +2,20 @@ Performing Streamed Install
 Success
 
 Ideas: compensacion, horas extra, resumen, widgets e icono
+  bien: lo que debe
+  bien: y si puede hacer otro
+  bien: horas extra por turno
+  bien: resumen del mes
+  bien: widgets pequeños
+  bien: icono cambiado
 Traceback (most recent call last):
   File "/home/runner/work/Tacografo/Tacografo/pruebas/ideas.py", line 9, in <module>
     try: ideas()
          ~~~~~^^
-  File "i", line 6, in ideas
-    sh(f'run-as {P} mkdir -p shared_prefs; cmd uimode night yes'); adb('root'); time.sleep(4); sh('settings put global auto_time 0; settings put system time_12_24 24'); fecha('011320002027')
-                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "i", line 13, in ideas
+    mete(CUADRANTE + SAM + f'<string name="s">1:{ahora - 90 * H};3:{ahora - 80 * H};1:{ahora - 50 * H};0:{ahora - 48 * H};1:{ahora - 45 * H};3:{ahora - 40 * H};1:{ahora - 20 * H};3:{ahora - 7 * H};</string><long name="v" value="{ahora}" /><string name="dias">2027-01-11||300|&#10;2027-01-12||60|&#10;2027-01-13||90|&#10;</string>')
+                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "r", line 66, in comprueba
   File "r", line 61, in falla
-SystemExit: FALLO en lo que debe: 
-sin cierres
+SystemExit: FALLO en y abre: 
+No encuentro la pestaña Semana
