@@ -1,67 +1,17 @@
 Performing Streamed Install
 Success
 
-Marcar dias
-  bien: la hora puesta a mano pasa al turno
-  bien: dice que es solo ese día
-  bien: y vuelve a la de siempre
-  bien: cinco días
-  bien: vacaciones en el mes
-  bien: la cuenta
-  bien: lo que queda
-  bien: los tres
-  bien: en el widget
-Personalizar
-  bien: como Samsung
-  bien: color de la app
-  bien: color de un turno
-  bien: todo como al principio
-Copia de seguridad
-  bien: guardada
-  bien: en Documentos
-  bien: última copia
-  bien: la del mismo día se cambia
-  bien: dice la versión
-  bien: dice lo que lleva
-  bien: vuelven los turnos
-  bien: y las vacaciones
-  bien: vuelve lo de antes
-  bien: también al tocar el archivo
-  bien: se hace sola si la última es vieja
-  bien: y ofrece mandarla fuera
-Ideas: compensacion, horas extra, resumen, widgets e icono
-  bien: lo que debe
-  bien: y si puede hacer otro
-  bien: horas extra por turno
-  bien: resumen del mes
-  bien: widgets pequeños
-  bien: icono cambiado
-  bien: y abre
-  bien: y vuelve el de siempre
-Turno posible, nombre corto, cuadrante nuevo y pantalla al abrir
-  bien: turno posible
-  bien: nombre corto
-  bien: pide el cuadrante nuevo
-  bien: si libra, Turnos
-  bien: si trabaja, Hoy
-Festivos
-  bien: Reyes en rojo y sin cambiar el turno
-  bien: lo dice al tocarlo
-  bien: el local
-Cabina, noche, resumen, vacaciones y colores
-  bien: modo cabina
-  bien: se cierra
-  bien: de día, sin cabina
-  bien: avisa del resumen
-  bien: vacaciones
-  bien: resumen de la jornada
-  bien: lleva a las horas extra
-  bien: colores guardados
-  bien: noche nunca
 Novedades
   bien: recién instalada no sale
   bien: todas en Más
 Performing Streamed Install
 Success
 
-FALLO en al actualizar sale en Turnos: 
+  bien: al actualizar sale en Turnos
+  bien: y solo una vez
+  bien: al actualizar sale en Hoy
+  bien: y solo una vez
+  bien: si se salta una, las dos
+  bien: conduciendo no sale
+  bien: sin cierres
+REPASO CORRECTO: 9 comprobaciones
