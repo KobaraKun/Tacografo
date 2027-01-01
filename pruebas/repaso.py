@@ -530,6 +530,14 @@ def otros():
     pestana('Más'); toca('Personalizar'); pulsa_dentro('Camión turquesa'); time.sleep(1); foto('52-personalizar'); pulsa_dentro('Furgón morado'); time.sleep(1); foto('52b-reloj'); x = sh(f'run-as {P} cat shared_prefs/estado.xml'); comprueba('colores guardados', 'estiloCamion' in x and 'estiloFurgon' in x)
     toca('Siempre', False); time.sleep(2); foto('52c-noche'); toca('Nunca', False); time.sleep(1); comprueba('noche nunca', re.search(r'estiloNoche" value="0"', sh(f'run-as {P} cat shared_prefs/estado.xml')))
     pestana('Turnos'); foto('52d-turnos'); mete(CUADRANTE)
+    print('Novedades')
+    vista = lambda: re.search(r'novedadesVista" value="(\d+)"', sh(f'run-as {P} cat shared_prefs/estado.xml')); abierta = lambda: busca('Novedades') and busca('Listo')
+    abre(); time.sleep(3); comprueba('recién instalada no sale', vista() and not abierta()); n = int(vista().group(1)); pestana('Más'); toca('Novedades'); foto('53-todas'); comprueba('todas en Más', busca(f'Versión 1.{n}') and busca(f'Versión 1.{n - 1}')); toca('Listo', False)
+    print(adb('install', '-r', '-g', 'mobile/build/outputs/apk/debug/mobile-debug.apk', t=180)); mete(CUADRANTE)
+    for d, donde in (('011410002027', 'Turnos'), ('011210002027', 'Hoy')):
+        fecha(d); mete(CUADRANTE); abre(); time.sleep(3); foto('53b-' + donde); comprueba('al actualizar sale en ' + donde, abierta() and busca(f'Versión 1.{n}') and not busca(f'Versión 1.{n - 1}')); toca('Listo', False); time.sleep(1)
+        abre(); time.sleep(3); comprueba('y solo una vez', not abierta())
+    mete(CUADRANTE + f'<int name="novedadesVista" value="{n - 2}" />'); time.sleep(4); foto('53c-dos'); comprueba('si se salta una, las dos', busca(f'Versión 1.{n}') and busca(f'Versión 1.{n - 1}') and not busca(f'Versión 1.{n - 2}')); toca('Listo', False)
 
 partes = [x for x in sys.argv if x in ('cuentas', 'avisos', 'turnos', 'familia', 'otros')]
 for nombre, f in (('cuentas', cuentas), ('avisos', avisos), ('turnos', turnos), ('familia', familia), ('otros', otros)):

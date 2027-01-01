@@ -206,6 +206,29 @@ final class Ventana {
         return this;
     }
 
+    /** Un apartado dentro de la ventana. */
+    Ventana setHead(String s) { body.addView(text(s, 15, DIM, false), gap(body.getChildCount() == 0 ? 0 : 20)); return this; }
+
+    /** Un cambio de la version: su icono en color, el titulo y la explicacion. */
+    Ventana setNews(int icon, int color, String title, String sub) {
+        LinearLayout r = new LinearLayout(a), q = new LinearLayout(a);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        android.widget.ImageView i = new android.widget.ImageView(a);
+        i.setImageResource(icon);
+        i.setColorFilter(Estilo.c(color));
+        i.setPadding(dp(9), dp(9), dp(9), dp(9));
+        i.setBackground(box(color, 12));
+        i.getBackground().setAlpha(38);
+        r.addView(i, lp(dp(40), dp(40), 0));
+        q.setOrientation(LinearLayout.VERTICAL);
+        q.setPadding(dp(13), 0, 0, 0);
+        q.addView(text(title, 17, WHITE, true));
+        q.addView(text(sub, 15, DIM, false));
+        r.addView(q, lp(0, -2, 1));
+        body.addView(r, gap(body.getChildCount() == 0 ? 2 : 14));
+        return this;
+    }
+
     private TextView button(int i) {
         boolean red = bad(name[i]);
         TextView v = text(name[i], 17, i == 0 ? DARK : red ? RED : WHITE, true);

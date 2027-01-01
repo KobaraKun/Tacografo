@@ -213,6 +213,7 @@ public class HoyActivity extends Activity {
             toast("Buscando…");
             Update.run(this, false, true, r -> updated(r, true));
         });
+        item(g, "Novedades", "Qué ha cambiado en cada versión", LINK, () -> Novedades.showAll(this));
         trialLink = item(g, "Modo prueba", "Para ver las cuentas sin tocar tus datos", LINK, () -> new Ventana(this).setTitle("Modo prueba")
                 .setMessage("Empieza vacío y puedes adelantar el reloj para ver las cuentas y los avisos. "
                         + "Tus datos reales no cambian y sus avisos siguen funcionando.\n\n"
@@ -1606,6 +1607,6 @@ public class HoyActivity extends Activity {
     private final int look = Estilo.turn;
     /** Recien abierta, o abierta a proposito en esta pantalla. */
     private boolean fresh;
-    @Override protected void onResume() { super.onResume(); if (look != Estilo.turn) { recreate(); return; } if (!fresh && Estilo.stale() && Estilo.opens(this) == Nav.SHIFTS) go(Nav.SHIFTS); fresh = false; if (Copias.pending != null) { String s = Copias.pending; Copias.pending = null; Copias.offer(this, s); } Ask.open = true; Sync.pull(this); autoUpdate(); Alerts.back(this); Alerts.schedule(this); h.post(tick); }
+    @Override protected void onResume() { super.onResume(); if (look != Estilo.turn) { recreate(); return; } if (!fresh && Estilo.stale() && Estilo.opens(this) == Nav.SHIFTS) go(Nav.SHIFTS); fresh = false; if (Copias.pending != null) { String s = Copias.pending; Copias.pending = null; Copias.offer(this, s); } Ask.open = true; Sync.pull(this); autoUpdate(); Novedades.check(this); Alerts.back(this); Alerts.schedule(this); h.post(tick); }
     @Override protected void onPause() { Estilo.leave(); Ask.open = false; h.removeCallbacks(tick); super.onPause(); }
 }
