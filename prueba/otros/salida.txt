@@ -8,9 +8,6 @@ Animación entre pestañas
   bien: suave: de Más a Hoy queda solo Hoy
   bien: suave: con prisa, también
   bien: suave: y pasando por Turnos
-MIRA suave saliendo de Turnos con prisa ['Hoy']
-MIRA suave saliendo de Turnos con prisa ['Hoy']
-MIRA suave saliendo de Turnos con prisa ['Hoy']
   bien: suave: atrás desde Turnos
   bien: deslizar: de Hoy a Semana queda solo Semana
   bien: deslizar: de Semana a Turnos queda solo Turnos
@@ -18,9 +15,6 @@ MIRA suave saliendo de Turnos con prisa ['Hoy']
   bien: deslizar: de Más a Hoy queda solo Hoy
   bien: deslizar: con prisa, también
   bien: deslizar: y pasando por Turnos
-MIRA deslizar saliendo de Turnos con prisa ['Hoy']
-MIRA deslizar saliendo de Turnos con prisa ['Hoy']
-MIRA deslizar saliendo de Turnos con prisa ['Hoy']
   bien: deslizar: atrás desde Turnos
   bien: fundido: de Hoy a Semana queda solo Semana
   bien: fundido: de Semana a Turnos queda solo Turnos
@@ -28,9 +22,6 @@ MIRA deslizar saliendo de Turnos con prisa ['Hoy']
   bien: fundido: de Más a Hoy queda solo Hoy
   bien: fundido: con prisa, también
   bien: fundido: y pasando por Turnos
-MIRA fundido saliendo de Turnos con prisa ['Hoy']
-MIRA fundido saliendo de Turnos con prisa ['Hoy']
-MIRA fundido saliendo de Turnos con prisa ['Hoy']
   bien: fundido: atrás desde Turnos
   bien: nada: de Hoy a Semana queda solo Semana
   bien: nada: de Semana a Turnos queda solo Turnos
@@ -38,8 +29,14 @@ MIRA fundido saliendo de Turnos con prisa ['Hoy']
   bien: nada: de Más a Hoy queda solo Hoy
   bien: nada: con prisa, también
   bien: nada: y pasando por Turnos
-MIRA nada saliendo de Turnos con prisa ['Hoy']
-MIRA nada saliendo de Turnos con prisa ['Hoy']
-MIRA nada saliendo de Turnos con prisa ['Hoy']
   bien: nada: atrás desde Turnos
-No encuentro Deslizar
+  bien: se guarda
+Barra de abajo
+  bien: flotante: lo último no queda tapado
+  bien: marca: lo último no queda tapado
+  bien: iconos: lo último no queda tapado
+  bien: antes: lo último no queda tapado
+  bien: color fijo
+  bien: y vuelve a Automático
+  bien: sin cierres
+REPASO CORRECTO: 36 comprobaciones
