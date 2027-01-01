@@ -48,7 +48,7 @@ final class Caras extends ScrollView {
     private TextView text(String s, float size, int color, boolean bold) {
         TextView t = new TextView(getContext());
         t.setText(s); t.setTextColor(color); t.setTextSize(TypedValue.COMPLEX_UNIT_PX, size * k);
-        if (bold) t.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        t.setTypeface(bold ? android.graphics.Typeface.DEFAULT_BOLD : android.graphics.Typeface.DEFAULT);
         return t;
     }
 

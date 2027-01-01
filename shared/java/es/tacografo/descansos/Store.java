@@ -130,6 +130,9 @@ final class Store {
         return e;
     }
 
+    /** Descansando con la jornada ya cerrada: lo de antes de ese descanso es de ayer, aunque no hayan pasado las horas. */
+    private static boolean gone(Engine.Status s, long at) { return !s.empty && s.act == Engine.REST && s.dayStart < 0 && at <= s.actStart; }
+
     /** La salida del cuadrante a la que corresponde la jornada en marcha o, descansando, la de hoy; null si no hay. */
     static Exit current(Context c, Engine.Status s, long now) {
         long ref = !s.empty && s.dayStart >= 0 ? s.dayStart : now;
@@ -138,7 +141,7 @@ final class Store {
             String[] p = x.split("\\|", 6);
             if (p.length < 6) continue;
             long at = Long.parseLong(p[0]);
-            if (at > ref + 5 * Engine.H || at <= ref - 20 * Engine.H || e != null && at < e.at) continue;
+            if (at > ref + 5 * Engine.H || at <= ref - 20 * Engine.H || e != null && at < e.at || gone(s, at)) continue;
             e = new Exit();
             e.at = at; e.untimed = p[1].equals("0"); e.route = p[2]; e.name = p[4]; e.auto = true;
             e.van = Integer.parseInt(p[5]);
@@ -155,6 +158,7 @@ final class Store {
             String[] p = x.split("\\|", 3);
             if (p.length < 2) continue;
             long at = Long.parseLong(p[0]);
+            if (gone(s, at)) continue;
             if (e != null ? at == e.at : java.time.Instant.ofEpochMilli(at).atZone(z).toLocalDate().equals(day)) return p[1];
         }
         return "";
