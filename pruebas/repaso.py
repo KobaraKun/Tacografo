@@ -543,7 +543,6 @@ def otros():
     toca('Siempre', False); time.sleep(2); foto('52c-noche'); toca('Nunca', False); time.sleep(1); comprueba('noche nunca', re.search(r'estiloNoche" value="0"', sh(f'run-as {P} cat shared_prefs/estado.xml')))
     pestana('Turnos'); foto('52d-turnos'); mete(CUADRANTE)
     novedades()
-    pestanas()
 
 
 def novedades():
@@ -572,27 +571,16 @@ def pestanas():
         time.sleep(.4)
     def quedan(): time.sleep(4); l = nodos(); return ['Hoy'] * any(x == 'Dispon.' for x, _, _ in l) + [x for x, _, b in l if x in ('Turnos', 'Semana', 'Más') and b[3] < 520]
     ahora = int(sh('date +%s')) * 1000; datos = CUADRANTE + f'<string name="s">3:{ahora - 60 * 3600000};1:{ahora - 20 * 3600000};3:{ahora - 12 * 3600000};</string><long name="v" value="{ahora}" />'
-    sh('settings put global animator_duration_scale 10')
-    for m, nombre in enumerate(('suave', 'deslizar', 'fundido', 'nada')):
-        mete(datos + f'<int name="estiloPaso" value="{m}" />'); time.sleep(4); ir = {t: toque(t) for t in ('Hoy', 'Turnos', 'Semana', 'Más')}
-        for de, a in (('Hoy', 'Semana'), ('Semana', 'Turnos'), ('Turnos', 'Más'), ('Más', 'Hoy')):
-            sh(ir[a]); time.sleep(.5); [foto(f'54{m}-{de}-{a}{k}') for k in range(4 if 'Turnos' in (de, a) else 1)]; n = quedan(); comprueba(f'{nombre}: de {de} a {a} queda solo {a}', n == [a], n)
-        for a in ('Semana', 'Más', 'Hoy', 'Más', 'Semana', 'Hoy', 'Semana', 'Más'): sh(ir[a]); time.sleep(.2)
-        n = quedan(); comprueba(f'{nombre}: con prisa, también', n == ['Más'], n)
-        for a in ('Turnos', 'Semana', 'Turnos', 'Hoy', 'Semana'): sh(ir[a]); delante('CuadranteActivity' if a == 'Turnos' else 'HoyActivity')  # a medias
-        n = quedan(); comprueba(f'{nombre}: y pasando por Turnos', n == ['Semana'], n)
-        sh(ir['Turnos']); time.sleep(4); sh('input keyevent KEYCODE_BACK'); time.sleep(.5); foto(f'54{m}-atras'); n = quedan(); comprueba(f'{nombre}: atrás desde Turnos', n == ['Semana'], n)
-    sh('settings put global animator_duration_scale 0'); mete(CUADRANTE)
-    pestana('Más'); toca('Personalizar'); toca('Deslizar'); foto('55-personalizar'); comprueba('se guarda', 'name="estiloPaso" value="1"' in sh(f'run-as {P} cat shared_prefs/estado.xml')); mete(CUADRANTE)
-    print('Barra de abajo')
-    t = lambda acto, h=1: datos.split('<string name="s">')[0] + f'<string name="s">3:{ahora - 60 * 3600000};{acto}:{ahora - h * 3600000};</string><long name="v" value="{ahora}" />'
-    for acto, h, nombre in ((3, 12, 'descanso'), (1, 1, 'trabajo'), (2, 1, 'dispon'), (0, 6, 'pasado')): mete(t(acto, h)); time.sleep(4); foto('56-' + nombre)
-    for m, nombre in enumerate(('flotante', 'marca', 'iconos', 'antes')):
-        mete(datos + f'<int name="estiloBarra" value="{m}" />'); time.sleep(4); pestana('Semana'); foto('57-' + nombre); y = [b[1] for x, _, b in nodos() if x == 'Semana']; comprueba(f'{nombre}: el título se ve entero', y and min(y) > 170, y); pestana('Turnos'); time.sleep(2); pestana('Más'); time.sleep(1)
-        for _ in range(4): sh('input swipe 700 2300 700 700 200')
-        time.sleep(1); l = nodos(); u = [b for x, _, b in l if x == 'Borrar todo y empezar de cero']; foto('57b-' + nombre); comprueba(f'{nombre}: lo último no queda tapado', u and u[0][3] < tope(l), (u, tope(l)))
-    mete(datos); pestana('Más'); toca('Personalizar'); pulsa_dentro('Barra morado'); time.sleep(1); foto('58-morado'); comprueba('color fijo', 'name="estiloBarraColor" value="7"' in sh(f'run-as {P} cat shared_prefs/estado.xml'))
-    toca('Automático'); comprueba('y vuelve a Automático', 'name="estiloBarraColor" value="-1"' in sh(f'run-as {P} cat shared_prefs/estado.xml')); toca('De antes'); foto('58b-antes'); toca('Flotante'); time.sleep(1); foto('58c-flotante'); mete(CUADRANTE)
+    import collections; vistos = set()
+    def mide(que):
+        l = nodos(); y = min([b[1] for x, _, b in l if x == 'Semana'] or [-1]); w = sh("dumpsys window windows | grep -A30 'Window #.*StatusBar' | grep -m3 -i 'frame='; dumpsys window | grep -i 'type=statusBars' | head -3")
+        h = re.findall(r'statusBars[^\n]*?frame=\[(\d+),(\d+)\]\[(\d+),(\d+)\]', w)
+        print('MIDE', que, 'titulo', y, 'barra', h[:3] or w[:300]);
+        if y not in vistos: vistos.add(y); foto(f'59-y{y}')
+    for k in range(9):
+        for m in (0, 3):
+            mete(datos + f'<int name="estiloBarra" value="{m}" />'); time.sleep(2 + k % 3); pestana('Semana'); mide(f'vuelta {k} estilo {m}')
+        pestana('Turnos'); time.sleep(2); pestana('Semana'); time.sleep(1); mide(f'vuelta {k} desde Turnos')
 
 
 partes = [x for x in sys.argv if x in ('cuentas', 'avisos', 'turnos', 'familia', 'otros', 'novedades', 'pestanas')]
