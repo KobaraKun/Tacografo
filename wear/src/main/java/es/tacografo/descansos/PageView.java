@@ -200,7 +200,7 @@ final class PageView extends View {
         dots(432);
         if (s.empty) { none(); return; }
         java.util.List<String> foot = new java.util.ArrayList<>();
-        dial(149, 134, done / (float) lim, col, Engine.hm(done, false), isVan ? "trabajo" : "de " + lim / Engine.H + " h");
+        dial(149, 134, done / (float) lim, col, Engine.hm(done, false), isVan ? "Trabajo" : "de " + lim / Engine.H + " h");
         if (s.act == Engine.REST) {
             int h = s.elapsed < 9 * Engine.H ? 9 : s.elapsed < 11 * Engine.H ? 11 : s.elapsed < 24 * Engine.H ? 24 : 45;
             long at = s.actStart + h * Engine.H;
@@ -211,7 +211,7 @@ final class PageView extends View {
             long by = planned ? full || plan.byReduced < 0 ? plan.by : plan.byReduced : full ? s.restNormalBy : s.restReducedBy;
             dial(305, 134, Math.max(0, by - now) / (13f * Engine.H), full ? green : less ? amber : RingView.ALERT, Engine.clock(by), planned || full ? "Acaba antes" : "9 h antes de");
         }
-        dial(149, 278, s.weekDrive / (56f * Engine.H), s.weekDrive > 56 * Engine.H ? RingView.ALERT : RingView.COLORS[Engine.DRIVE], Engine.hm(s.weekDrive, false), "semana");
+        dial(149, 278, s.weekDrive / (56f * Engine.H), s.weekDrive > 56 * Engine.H ? RingView.ALERT : RingView.COLORS[Engine.DRIVE], Engine.hm(s.weekDrive, false), "Semana");
         dial(305, 278, s.reducedUsed / 3f, RingView.COLORS[Engine.AVAIL], s.reducedUsed + " de 3", "Reducidos");
         if (!plate.isEmpty() || s.van) foot.add(plate.isEmpty() ? "Furgón" : plate); else if (s.act != Engine.REST) foot.add("10 h: " + s.extendedUsed + " de 2");
         if (plan != null) foot.add((sameNext() ? "Mañana " : "Salida ") + (sameNext() ? Engine.clock(plan.exit) : day(plan.exit)));

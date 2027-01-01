@@ -54,6 +54,8 @@ for n, estilo in (('cuadro', 1), ('clasico', 2)):
     estado(*semana, (1, 10 * M), (0, 2 * H + 40 * M), salidas=manana, estilo=estilo); foto(f'r-20{n}'); avisa(f'{n}, cuenta', sale('1:4')); pasa(360, 90); foto(f'r-20{n}-hoy'); avisa(f'{n}, hoy', sale('Hoy') and sale('Acaba antes')); pasa(360, 90); foto(f'r-20{n}-semanal'); avisa(f'{n}, semanal', sale('semanal'))
 estado(*semana, (1, 10 * M), (0, 3 * H), (3, 8 * H), salidas=manana, estilo=1); foto('r-21cuadro-descanso'); pasa(360, 90); foto('r-21cuadro-hoy')
 estado(*semana, (1, 10 * M), (0, 2 * H), (1, 20 * M), salidas=manana); foto('r-22color-trabajo'); estado(*semana, (1, 10 * M), (0, 4 * H + 40 * M), salidas=manana); foto('r-22color-pasado')
+ayer = f'{int(time.time() - 17 * H) * 1000}|1|4|0|Mar-Norte|1'
+estado(*semana, (1, 7 * H), (3, 9 * H + 10 * M), salidas=ayer + '\n' + manana, llevas=ayer.split('|')[0] + '|XYZ'); pasa(360, 90); foto('r-23cerrada'); t = [x for x, _ in textos()]; avisa('con la jornada cerrada, el furgon de ayer no cuenta', not any('XYZ' in x or 'sin tac' in x for x in t), t)
 def espera_alarma(que, n):
     for _ in range(25):
         if suena(): break
