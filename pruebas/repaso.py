@@ -565,8 +565,10 @@ def pestanas():
         mete(datos + f'<int name="estiloPaso" value="{m}" />'); time.sleep(4); ir = {t: toque(t) for t in ('Hoy', 'Turnos', 'Semana', 'Más')}
         for de, a in (('Hoy', 'Semana'), ('Semana', 'Turnos'), ('Turnos', 'Más'), ('Más', 'Hoy')):
             sh(ir[a]); time.sleep(.5); [foto(f'54{m}-{de}-{a}{k}') for k in range(4 if 'Turnos' in (de, a) else 1)]; n = quedan(); comprueba(f'{nombre}: de {de} a {a} queda solo {a}', n == [a], n)
-        for a in ('Semana', 'Turnos', 'Más', 'Hoy', 'Más', 'Semana'): sh(ir[a]); time.sleep(2 if a == 'Turnos' else .3)  # Turnos es otra pantalla y aqui tarda en abrirse
-        time.sleep(3); n = quedan(); comprueba(f'{nombre}: con prisa, también', n == ['Semana'], n)
+        for a in ('Semana', 'Más', 'Hoy', 'Más', 'Semana', 'Hoy', 'Semana', 'Más'): sh(ir[a]); time.sleep(.2)
+        n = quedan(); comprueba(f'{nombre}: con prisa, también', n == ['Más'], n)
+        for a in ('Turnos', 'Semana', 'Turnos', 'Hoy', 'Semana'): sh(ir[a]); time.sleep(.2 if a == 'Hoy' else 2)  # a medias; Turnos es otra pantalla y aqui tarda en abrirse
+        n = quedan(); comprueba(f'{nombre}: y pasando por Turnos', n == ['Semana'], n)
         sh(ir['Turnos']); time.sleep(4); sh('input keyevent KEYCODE_BACK'); time.sleep(.5); foto(f'54{m}-atras'); n = quedan(); comprueba(f'{nombre}: atrás desde Turnos', n == ['Semana'], n)
     sh('settings put global animator_duration_scale 0'); mete(CUADRANTE)
     pestana('Más'); toca('Personalizar'); pulsa_dentro('Deslizar'); foto('55-personalizar'); comprueba('se guarda', 'name="estiloPaso" value="1"' in sh(f'run-as {P} cat shared_prefs/estado.xml')); mete(CUADRANTE)
