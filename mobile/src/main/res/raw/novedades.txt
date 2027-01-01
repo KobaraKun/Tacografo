@@ -1,4 +1,4 @@
-62
+63
 reloj|Aviso de la esfera|Se borra solo a los 10 segundos.
 nuevo|Ventana de novedades|Al actualizar te cuenta qué ha cambiado.
 texto|Instrucciones más claras|Para cambiar de esfera, la palabra clave va escrita tal cual, con su tilde.

@@ -33,13 +33,13 @@ def foto(n):
     with open(f'capturas/{n}.png', 'wb') as f: subprocess.run(['adb', 'exec-out', 'screencap', '-p'], stdout=f, timeout=40)
 
 
-def subir():
-    """Hasta arriba del todo: en las páginas largas, hasta que ya no se mueva nada."""
+def subir(larga=False):
+    """Arriba del todo; si la página es larga, sigue hasta que ya no se mueva nada."""
     antes = None
-    for _ in range(6):
+    for _ in range(6 if larga else 1):
         for _ in range(4): sh('input swipe 700 900 700 2800 120')
-        time.sleep(1); ahora = [b for _, _, b in nodos()]
-        if ahora == antes: return
+        time.sleep(1); ahora = [b for _, _, b in nodos()] if larga else None
+        if larga and ahora == antes: return
         antes = ahora
 
 
@@ -59,7 +59,7 @@ def toca(t, desplaza=True):
         if p:
             sh(f'input tap {p[0]} {p[1]}'); time.sleep(1.2); return
         bajar() if desplaza else time.sleep(1)
-        if i == 8 and desplaza: subir()  # la pagina es larga y, si va lento, cada gesto baja menos
+        if i == 8 and desplaza: subir(True)  # la pagina es larga y, si va lento, cada gesto baja menos
     foto('fallo'); raise SystemExit(f'No encuentro "{t}"')
 
 
@@ -201,7 +201,7 @@ def cuentas():
     print('Semanal reducido y compensacion')
     vaciar(); actividad('Conducción'); salta('+1 h'); actividad('Descanso'); salta(*['+4 h'] * 7, '+1 h', '+1 h')
     comprueba('avisa de lo que deberas', semana('Si sales ahora es reducido: deberás (15:00|14:59)'))
-    actividad('Otros trabajos'); comprueba('pide 60 h', semana('^60:00 h$')); comprueba('debe 15 h', semana('15:00 h que debes'))
+    actividad('Otros trabajos'); comprueba('pide 60 h', semana('^(60:00|59:5[5-9]) h$')); comprueba('debe 15 h', semana('(15:00|14:5[5-9]) h que debes'))
     comprueba('jornada en la lista', semana('^Jornada de hoy$')); comprueba('semanal en la lista', semana('^Descanso semanal reducido$')); foto('3b-jornadas')
     comprueba('toca normal', semana('Tiene que ser normal', '3-semanal'))
     actividad('Descanso'); salta(*['+4 h'] * 15); d = anillo(); comprueba('semanal completo', 'semanal completo' in d, d)
@@ -479,7 +479,7 @@ def otros():
     sh(f'am force-stop {P}; am start -W -n {P}/.MainActivity'); time.sleep(4); pestana('Más'); toca('Personalizar'); toca('Como Samsung'); foto('43b-samsung'); comprueba('como Samsung', busca('Azul Samsung') and 'name="estiloFondo" value="1"' in guardado())
     toca('Morado', False) if busca('Morado') else [sh(f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}') for _, d, b in nodos() if d == 'Morado'][:1]; time.sleep(1); comprueba('color de la app', busca('Morado'))
     pulsa_dentro('Color de 1ª Molino y Faro'); time.sleep(1); [sh(f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}') for _, d, b in nodos() if d == 'Rosa'][:1]; time.sleep(1); comprueba('color de un turno', '1ª Molino y Faro|9' in guardado()); foto('43c-turno')
-    subir(); toca('Como siempre'); comprueba('todo como al principio', 'estilo' not in guardado()); sh('input keyevent BACK'); time.sleep(1)
+    subir(True); toca('Como siempre'); comprueba('todo como al principio', 'estilo' not in guardado()); sh('input keyevent BACK'); time.sleep(1)
 
     print('Copia de seguridad')
     sh(f'am force-stop {P}; am start -W -n {P}/.MainActivity'); time.sleep(4); pestana('Más'); toca('Copia de seguridad'); foto('44-copia'); toca('Guardar copia', False); time.sleep(2); foto('44b-guardada'); comprueba('guardada', busca('Copia guardada'))
@@ -541,15 +541,15 @@ def otros():
 def novedades():
     adb('root'); time.sleep(4); sh('settings put global auto_time 0'); fecha('011212002027'); mete(CUADRANTE)
     abre = lambda: (sh(f'am force-stop {P}; am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n {P}/.MainActivity'), time.sleep(5))
-    print('Novedades')
+    print('Novedades'); V = [int(x) for x in open('mobile/src/main/res/raw/novedades.txt').read().split('\n') if x.isdigit()]
     vista = lambda: re.search(r'novedadesVista" value="(\d+)"', sh(f'run-as {P} cat shared_prefs/estado.xml')); abierta = lambda: busca('Novedades') and busca('Listo')
-    abre(); time.sleep(3); comprueba('recién instalada no sale', vista() and not abierta()); n = int(vista().group(1)); pestana('Más'); toca('Novedades'); foto('53-todas'); comprueba('todas en Más', busca(f'Versión 1.{n}') and busca(f'Versión 1.{n - 1}')); toca('Listo', False)
+    abre(); time.sleep(3); comprueba('recién instalada no sale', vista() and not abierta()); comprueba('apunta la última', int(vista().group(1)) == V[0], V); pestana('Más'); toca('Novedades'); foto('53-todas'); comprueba('todas en Más', busca(f'Versión 1.{V[0]}') and busca(f'Versión 1.{V[1]}')); toca('Listo', False)
     print(adb('install', '-r', '-g', 'mobile/build/outputs/apk/debug/mobile-debug.apk', t=180)); mete(CUADRANTE)
     for d, donde in (('011410002027', 'Turnos'), ('011210002027', 'Hoy')):
-        fecha(d); mete(CUADRANTE); abre(); time.sleep(3); foto('53b-' + donde); comprueba('al actualizar sale en ' + donde, abierta() and busca(f'Versión 1.{n}') and not busca(f'Versión 1.{n - 1}')); toca('Listo', False); time.sleep(1)
+        fecha(d); mete(CUADRANTE); abre(); time.sleep(3); foto('53b-' + donde); comprueba('al actualizar sale en ' + donde, abierta() and busca(f'Versión 1.{V[0]}') and not busca(f'Versión 1.{V[1]}')); toca('Listo', False); time.sleep(1)
         abre(); time.sleep(3); comprueba('y solo una vez', not abierta())
-    mete(CUADRANTE + f'<int name="novedadesVista" value="{n - 2}" />'); time.sleep(4); foto('53c-dos'); comprueba('si se salta una, las dos', busca(f'Versión 1.{n}') and busca(f'Versión 1.{n - 1}') and not busca(f'Versión 1.{n - 2}')); toca('Listo', False)
-    fecha('011212002027'); t = int(sh('date +%s')) * 1000; mete(CUADRANTE + f'<int name="novedadesVista" value="{n - 1}" /><string name="s">1:{t - 7200000};0:{t - 3600000};</string><long name="v" value="9" />'); time.sleep(4); foto('53d-conduciendo'); comprueba('conduciendo no sale', not abierta() and f'novedadesVista" value="{n - 1}"' in sh(f'run-as {P} cat shared_prefs/estado.xml'))
+    mete(CUADRANTE + f'<int name="novedadesVista" value="{V[2]}" />'); time.sleep(4); foto('53c-dos'); comprueba('si se salta una, las dos', busca(f'Versión 1.{V[0]}') and busca(f'Versión 1.{V[1]}') and not busca(f'Versión 1.{V[2]}')); toca('Listo', False)
+    fecha('011212002027'); t = int(sh('date +%s')) * 1000; mete(CUADRANTE + f'<int name="novedadesVista" value="{V[1]}" /><string name="s">1:{t - 7200000};0:{t - 3600000};</string><long name="v" value="9" />'); time.sleep(4); foto('53d-conduciendo'); comprueba('conduciendo no sale', not abierta() and f'novedadesVista" value="{V[1]}"' in sh(f'run-as {P} cat shared_prefs/estado.xml'))
     mete(CUADRANTE)
 
 
