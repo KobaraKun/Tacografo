@@ -3,6 +3,7 @@ Success
 
 Novedades
   bien: recién instalada no sale
+  bien: apunta la última
   bien: todas en Más
 Performing Streamed Install
 Success
@@ -14,4 +15,4 @@ Success
   bien: si se salta una, las dos
   bien: conduciendo no sale
   bien: sin cierres
-REPASO CORRECTO: 9 comprobaciones
+REPASO CORRECTO: 10 comprobaciones
