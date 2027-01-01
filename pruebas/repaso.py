@@ -543,7 +543,6 @@ def otros():
     toca('Siempre', False); time.sleep(2); foto('52c-noche'); toca('Nunca', False); time.sleep(1); comprueba('noche nunca', re.search(r'estiloNoche" value="0"', sh(f'run-as {P} cat shared_prefs/estado.xml')))
     pestana('Turnos'); foto('52d-turnos'); mete(CUADRANTE)
     novedades()
-    pestanas()
 
 
 def novedades():

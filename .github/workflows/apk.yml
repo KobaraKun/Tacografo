@@ -28,6 +28,7 @@ jobs:
           - { parte: avisos, modulo: mobile, sistema: google_apis, aparato: pixel_6, guion: repaso.py avisos }
           - { parte: familia, modulo: mobile, sistema: google_apis, aparato: pixel_6, guion: repaso.py familia }
           - { parte: otros, modulo: mobile, sistema: google_apis, aparato: pixel_6, guion: repaso.py otros }
+          - { parte: pestanas, modulo: mobile, sistema: google_apis, aparato: pixel_6, guion: repaso.py pestanas }
           - { parte: reloj, modulo: wear, sistema: android-wear, aparato: wearos_large_round, guion: reloj.py }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
