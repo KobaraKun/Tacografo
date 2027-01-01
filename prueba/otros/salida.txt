@@ -7,4 +7,39 @@ Animación entre pestañas
   bien: suave: de Turnos a Más queda solo Más
   bien: suave: de Más a Hoy queda solo Hoy
   bien: suave: con prisa, también
-FALLO en suave: y pasando por Turnos: ['Hoy']
+  bien: suave: y pasando por Turnos
+MIRA suave saliendo de Turnos con prisa ['Hoy']
+MIRA suave saliendo de Turnos con prisa ['Hoy']
+MIRA suave saliendo de Turnos con prisa ['Hoy']
+  bien: suave: atrás desde Turnos
+  bien: deslizar: de Hoy a Semana queda solo Semana
+  bien: deslizar: de Semana a Turnos queda solo Turnos
+  bien: deslizar: de Turnos a Más queda solo Más
+  bien: deslizar: de Más a Hoy queda solo Hoy
+  bien: deslizar: con prisa, también
+  bien: deslizar: y pasando por Turnos
+MIRA deslizar saliendo de Turnos con prisa ['Hoy']
+MIRA deslizar saliendo de Turnos con prisa ['Hoy']
+MIRA deslizar saliendo de Turnos con prisa ['Hoy']
+  bien: deslizar: atrás desde Turnos
+  bien: fundido: de Hoy a Semana queda solo Semana
+  bien: fundido: de Semana a Turnos queda solo Turnos
+  bien: fundido: de Turnos a Más queda solo Más
+  bien: fundido: de Más a Hoy queda solo Hoy
+  bien: fundido: con prisa, también
+  bien: fundido: y pasando por Turnos
+MIRA fundido saliendo de Turnos con prisa ['Hoy']
+MIRA fundido saliendo de Turnos con prisa ['Hoy']
+MIRA fundido saliendo de Turnos con prisa ['Hoy']
+  bien: fundido: atrás desde Turnos
+  bien: nada: de Hoy a Semana queda solo Semana
+  bien: nada: de Semana a Turnos queda solo Turnos
+  bien: nada: de Turnos a Más queda solo Más
+  bien: nada: de Más a Hoy queda solo Hoy
+  bien: nada: con prisa, también
+  bien: nada: y pasando por Turnos
+MIRA nada saliendo de Turnos con prisa ['Hoy']
+MIRA nada saliendo de Turnos con prisa ['Hoy']
+MIRA nada saliendo de Turnos con prisa ['Hoy']
+  bien: nada: atrás desde Turnos
+No encuentro Deslizar
