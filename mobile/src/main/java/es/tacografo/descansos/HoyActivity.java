@@ -339,8 +339,8 @@ public class HoyActivity extends Activity {
         new Ventana(this).setTitle("Cambiar de esfera sola")
                 .setSwitch("Avisar según el cuadrante", "«" + Modo.FREE + "» o «" + Modo.WORK + "», sin sonido", Modo.on(this), on -> Modo.set(this, on))
                 .setSteps("Las dos rutinas de Samsung, solo una vez", "*Ajustes → Modos y rutinas → Rutinas*, toca\u00a0+",
-                        "En «Si»: *Notificación recibida*, la app Descansos y la palabra clave *" + Modo.FREE + "*",
-                        "En «Entonces»: la esfera del Galaxy Watch para librar. Guarda", "Haz otra con *" + Modo.WORK + "* y tu esfera de trabajo", "Vuelve aquí y toca *Probar*")
+                        "En «Si»: *Notificación recibida*, la app Descansos y la palabra clave *" + Modo.FREE + "*, escrita tal cual, con su tilde",
+                        "En «Entonces»: la esfera del Galaxy Watch para librar. Guarda", "Haz otra con *" + Modo.WORK + "*, también tal cual, y tu esfera de trabajo", "Vuelve aquí y toca *Probar*")
                 .setPositiveButton("Listo", null)
                 .setNeutralButton("Probar", (d, w) -> new Ventana(this).setTitle("¿Qué aviso mando?").setItems(new String[]{Modo.FREE, Modo.WORK}, (e, i) -> {
                     Modo.tell(this, i == 1);

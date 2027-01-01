@@ -50,7 +50,7 @@ public class Modo extends BroadcastReceiver {
         am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, wake(c));
     }
 
-    /** Se quita la anterior para que cada una cuente como nueva. */
+    /** Se quita la anterior para que cada una cuente como nueva. La rutina la ve al llegar: a los 10 s sobra y se borra sola. */
     static void tell(Context c, boolean work) {
         NotificationManager nm = Alerts.manager(c);
         nm.deleteNotificationChannel("modo");
@@ -59,6 +59,6 @@ public class Modo extends BroadcastReceiver {
         nm.createNotificationChannel(h);
         nm.cancel(ID); nm.cancel(ID + 1);
         nm.notify(ID + (work ? 1 : 0), Alerts.base(c, CH).setContentTitle(work ? WORK : FREE).setContentText("Para la rutina que cambia la esfera")
-                .setAutoCancel(true).setTimeoutAfter(Engine.H).build());
+                .setAutoCancel(true).setTimeoutAfter(10_000).build());
     }
 }

@@ -58,6 +58,16 @@ def toca(t, desplaza=True):
     foto('fallo'); raise SystemExit(f'No encuentro "{t}"')
 
 
+def sale(que, t, titulos):
+    """Un aviso que dura pocos segundos: se mira seguido hasta verlo."""
+    fin, vi = time.time() + 20, []
+    while time.time() < fin:
+        vi = titulos()
+        if t in vi: break
+        time.sleep(.3)
+    comprueba(que, t in vi, vi)
+
+
 def falla(que, vi): foto('fallo'); raise SystemExit(f'FALLO en {que}: {vi}')
 
 
@@ -361,9 +371,9 @@ def turnos():
     sh(f"am broadcast -n {P}/'.Coche$Respuesta' -a deshacer"); time.sleep(3); sh(f'am force-stop {P}; am start -W -n {P}/.MainActivity'); time.sleep(4); comprueba('se deshace', texto_en_pantalla('^WXZ 7654 · Camión$') and not texto_en_pantalla('BCF'))
     fecha('011412002027'); jornada(0, abierta=False)
     print('Cambio de esfera')
-    sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); pestana('Más'); toca('Cambiar de esfera sola'); toca('Avisar según el cuadrante', False); time.sleep(2); foto('18-esfera'); comprueba('interruptor', any(d == 'Avisar según el cuadrante, activado' for _, d, _ in nodos())); toca('Listo', False); comprueba('avisa del día libre', 'Día libre' in titulos(), titulos())
-    fecha('011600302027'); time.sleep(4); sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); comprueba('avisa de que toca trabajar', 'Toca trabajar' in titulos() and 'Día libre' not in titulos(), titulos())
-    fecha('011412002027'); time.sleep(3); sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); comprueba('y vuelve', 'Día libre' in titulos(), titulos())
+    sh(f'am start -W -n {P}/.MainActivity'); time.sleep(3); pestana('Más'); toca('Cambiar de esfera sola'); toca('Avisar según el cuadrante', False); sale('avisa del día libre', 'Día libre', titulos); foto('18-esfera'); comprueba('interruptor', any(d == 'Avisar según el cuadrante, activado' for _, d, _ in nodos())); toca('Listo', False); time.sleep(8); comprueba('y se borra solo', 'Día libre' not in titulos(), titulos())
+    fecha('011600302027'); sh(f'am start -n {P}/.MainActivity'); sale('avisa de que toca trabajar', 'Toca trabajar', titulos); time.sleep(11)
+    fecha('011412002027'); sh(f'am start -n {P}/.MainActivity'); sale('y vuelve', 'Día libre', titulos)
     print('Volcar turnos de otra app')
     open('/tmp/t.txt', 'w').write('Descansos turnos 1\nvehiculo|5678 MNP|furgon\ndia|2026-12-14|3|0|Lago|5678 MNP|60|\ndia|2026-12-15|3|1|||0|\ndia|2027-01-16|3|1|||0|\n')
     adb('push', '/tmp/t.txt', '/sdcard/Download/turnos-lago.txt'); sh('content call --method scan_volume --uri content://media --arg external_primary'); time.sleep(3)
