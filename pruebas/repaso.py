@@ -583,7 +583,7 @@ def pestanas():
     t = lambda acto, h=1: datos.split('<string name="s">')[0] + f'<string name="s">3:{ahora - 60 * 3600000};{acto}:{ahora - h * 3600000};</string><long name="v" value="{ahora}" />'
     for acto, h, nombre in ((3, 12, 'descanso'), (1, 1, 'trabajo'), (2, 1, 'dispon'), (0, 6, 'pasado')): mete(t(acto, h)); time.sleep(4); foto('56-' + nombre)
     for m, nombre in enumerate(('flotante', 'marca', 'iconos', 'antes')):
-        mete(datos + f'<int name="estiloBarra" value="{m}" />'); time.sleep(4); pestana('Semana'); foto('57-' + nombre); pestana('Turnos'); time.sleep(2); pestana('Más'); time.sleep(1)
+        mete(datos + f'<int name="estiloBarra" value="{m}" />'); time.sleep(4); pestana('Semana'); foto('57-' + nombre); y = [b[1] for x, _, b in nodos() if x == 'Semana']; comprueba(f'{nombre}: el título se ve entero', y and min(y) > 170, y); pestana('Turnos'); time.sleep(2); pestana('Más'); time.sleep(1)
         for _ in range(4): sh('input swipe 700 2300 700 700 200')
         time.sleep(1); l = nodos(); u = [b for x, _, b in l if x == 'Borrar todo y empezar de cero']; foto('57b-' + nombre); comprueba(f'{nombre}: lo último no queda tapado', u and u[0][3] < tope(l), (u, tope(l)))
     mete(datos); pestana('Más'); toca('Personalizar'); pulsa_dentro('Barra morado'); time.sleep(1); foto('58-morado'); comprueba('color fijo', 'name="estiloBarraColor" value="7"' in sh(f'run-as {P} cat shared_prefs/estado.xml'))

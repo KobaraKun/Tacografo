@@ -100,7 +100,8 @@ final class Nav {
         FrameLayout.LayoutParams p = new FrameLayout.LayoutParams(b.dp(b.look == SMALL ? 232 : Math.min(screen - 28, 440)), high, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
         both.addView(bar, p);
         under(bar, content, 0);
-        both.setOnApplyWindowInsetsListener((v, i) -> { under(bar, content, i.getSystemWindowInsetBottom()); return i; });
+        // Al pasar por detras de los gestos, Android deja de apartar tambien la barra de la hora: se aparta aqui.
+        root.setOnApplyWindowInsetsListener((v, i) -> { root.setPadding(0, i.getSystemWindowInsetTop(), 0, 0); under(bar, content, i.getSystemWindowInsetBottom()); return i; });
         root.addView(both, new LinearLayout.LayoutParams(-1, 0, 1));
     }
 

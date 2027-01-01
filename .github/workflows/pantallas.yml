@@ -9,6 +9,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - { parte: cuentas, modulo: mobile, sistema: google_apis, aparato: pixel_6, guion: repaso.py cuentas }
+          - { parte: turnos, modulo: mobile, sistema: google_apis, aparato: pixel_6, guion: repaso.py turnos }
+          - { parte: avisos, modulo: mobile, sistema: google_apis, aparato: pixel_6, guion: repaso.py avisos }
           - { parte: otros, modulo: mobile, sistema: google_apis, aparato: pixel_6, guion: repaso.py pestanas }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
