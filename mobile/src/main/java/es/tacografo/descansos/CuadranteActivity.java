@@ -130,6 +130,7 @@ public class CuadranteActivity extends Activity {
         setContentView(root);
         if (getIntent().getBooleanExtra("horas", false)) screen = HOURS;
         show();
+        Paso.enter(scroll, Nav.SHIFTS);
         if (b == null) shared(getIntent());
         if (b == null) day(getIntent());
     }
@@ -149,11 +150,17 @@ public class CuadranteActivity extends Activity {
 
     private final int look = Estilo.turn;
     private boolean fresh = true;
-    @Override protected void onPause() { Estilo.leave(); super.onPause(); }
-    @Override protected void onResume() { super.onResume(); if (look != Estilo.turn) { recreate(); return; } if (!fresh && draft == null && Estilo.stale() && Estilo.opens(this) == Nav.TODAY) { tab(Nav.TODAY); return; } fresh = false; if (screen == WEEKS || screen == MONTHS) { show(); if (!Intent.ACTION_SEND.equals(getIntent().getAction())) Novedades.check(this); } }
+    @Override protected void onPause() { Estilo.leave(); Paso.finish(); super.onPause(); }
+    @Override protected void onResume() { super.onResume(); if (look != Estilo.turn) { recreate(); return; } if (!fresh && draft == null && Estilo.stale() && Estilo.opens(this) == Nav.TODAY) { open(Nav.TODAY); return; } fresh = false; if (screen == WEEKS || screen == MONTHS) { show(); if (!Intent.ACTION_SEND.equals(getIntent().getAction())) Novedades.check(this); } }
 
     @SuppressWarnings("deprecation") @Override public void onBackPressed() {
-        if (screen == WEEKS || getIntent().getBooleanExtra("horas", false)) { super.onBackPressed(); return; }
+        boolean apart = getIntent().getBooleanExtra("horas", false);
+        if (screen == WEEKS || apart) {
+            if (!apart && !isTaskRoot() && !Intent.ACTION_SEND.equals(getIntent().getAction())) Paso.leave(scroll, Nav.SHIFTS);
+            super.onBackPressed();
+            Paso.quiet(this);
+            return;
+        }
         if (screen == REVIEW) new Ventana(this).setTitle("¿Salir sin guardar?").setPositiveButton("Salir", (d, w) -> go(WEEKS)).setNegativeButton("Seguir", null).show();
         else go(WEEKS);
     }
@@ -162,6 +169,11 @@ public class CuadranteActivity extends Activity {
     private void tab(int n) {
         if (screen == REVIEW) { onBackPressed(); return; }
         if (n == Nav.SHIFTS) { go(WEEKS); return; }
+        Paso.leave(scroll, getIntent().getBooleanExtra("horas", false) ? Nav.MORE : Nav.SHIFTS);
+        open(n);
+    }
+
+    private void open(int n) {
         startActivity(new Intent(this, HoyActivity.class).putExtra("tab", n).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_NO_ANIMATION));
         finish();
     }

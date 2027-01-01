@@ -89,6 +89,7 @@ final class Novedades {
             case "calendario": return R.drawable.ic_nav_turnos;
             case "bluetooth": return R.drawable.nv_bluetooth;
             case "copia": return R.drawable.nv_copia;
+            case "paso": return R.drawable.nv_paso;
             default: return R.drawable.nv_nuevo;
         }
     }
