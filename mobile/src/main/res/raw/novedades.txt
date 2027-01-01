@@ -1,3 +1,5 @@
+66
+paso|Animación entre pestañas|Al salir de Turnos la barra de abajo ya no se mueve con la pantalla.
 65
 barra|Barra de abajo flotante|Con el color de lo que estés haciendo. La de antes y otras dos, en Personalizar.
 paso|Animación entre pestañas|Al pasar de una a otra. Se cambia o se quita en Personalizar.

@@ -571,16 +571,20 @@ def pestanas():
         time.sleep(.4)
     def quedan(): time.sleep(4); l = nodos(); return ['Hoy'] * any(x == 'Dispon.' for x, _, _ in l) + [x for x, _, b in l if x in ('Turnos', 'Semana', 'Más') and b[3] < 520]
     ahora = int(sh('date +%s')) * 1000; datos = CUADRANTE + f'<string name="s">3:{ahora - 60 * 3600000};1:{ahora - 20 * 3600000};3:{ahora - 12 * 3600000};</string><long name="v" value="{ahora}" />'
-    import collections; vistos = set()
-    def mide(que):
-        l = nodos(); y = min([b[1] for x, _, b in l if x == 'Semana'] or [-1]); w = sh("dumpsys window windows | grep -A30 'Window #.*StatusBar' | grep -m3 -i 'frame='; dumpsys window | grep -i 'type=statusBars' | head -3")
-        h = re.findall(r'statusBars[^\n]*?frame=\[(\d+),(\d+)\]\[(\d+),(\d+)\]', w)
-        print('MIDE', que, 'titulo', y, 'barra', h[:3] or w[:300]);
-        if y not in vistos: vistos.add(y); foto(f'59-y{y}')
-    for k in range(9):
-        for m in (0, 3):
-            mete(datos + f'<int name="estiloBarra" value="{m}" />'); time.sleep(2 + k % 3); pestana('Semana'); mide(f'vuelta {k} estilo {m}')
-        pestana('Turnos'); time.sleep(2); pestana('Semana'); time.sleep(1); mide(f'vuelta {k} desde Turnos')
+    # Con los efectos del movil encendidos, que los hay que arrastran la pantalla entera: la barra no se tiene que mover.
+    for x in ('window_animation_scale', 'transition_animation_scale', 'animator_duration_scale'): sh(f'settings put global {x} 10')
+    mete(datos + '<boolean name="viejo" value="true" />'); time.sleep(3); ir = {t: toque(t) for t in ('Hoy', 'Turnos', 'Semana', 'Más')}
+    for a in ('Turnos', 'Semana', 'Turnos', 'Hoy'):
+        sh(ir[a]); [foto(f'61-{a}{k}') for k in range(5)]; n = quedan(); comprueba(f'VIEJO con los efectos del móvil, a {a}', n == [a], n)
+    sh(ir['Turnos']); time.sleep(5); sh('input keyevent KEYCODE_BACK'); [foto(f'61-atras{k}') for k in range(5)]; n = quedan(); comprueba('VIEJO con los efectos del móvil, atrás', n == ['Hoy'], n)
+    for x in ('window_animation_scale', 'transition_animation_scale', 'animator_duration_scale'): sh(f'settings put global {x} 0')
+    # Con los efectos del movil encendidos, que los hay que arrastran la pantalla entera: la barra no se tiene que mover.
+    for x in ('window_animation_scale', 'transition_animation_scale', 'animator_duration_scale'): sh(f'settings put global {x} 10')
+    mete(datos); time.sleep(3); ir = {t: toque(t) for t in ('Hoy', 'Turnos', 'Semana', 'Más')}
+    for a in ('Turnos', 'Semana', 'Turnos', 'Hoy'):
+        sh(ir[a]); [foto(f'60-{a}{k}') for k in range(5)]; n = quedan(); comprueba(f'con los efectos del móvil, a {a}', n == [a], n)
+    sh(ir['Turnos']); time.sleep(5); sh('input keyevent KEYCODE_BACK'); [foto(f'60-atras{k}') for k in range(5)]; n = quedan(); comprueba('con los efectos del móvil, atrás', n == ['Hoy'], n)
+    for x in ('window_animation_scale', 'transition_animation_scale', 'animator_duration_scale'): sh(f'settings put global {x} 0')
 
 
 partes = [x for x in sys.argv if x in ('cuentas', 'avisos', 'turnos', 'familia', 'otros', 'novedades', 'pestanas')]
