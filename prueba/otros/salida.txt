@@ -2,32 +2,15 @@ Performing Streamed Install
 Success
 
 Animación entre pestañas
-MIDE vuelta 0 estilo 0 titulo 215 barra [('0', '0', '1440', '166'), ('0', '0', '1440', '166')]
-MIDE vuelta 0 estilo 3 titulo 215 barra [('0', '0', '1440', '166'), ('0', '0', '1440', '166')]
-MIDE vuelta 0 desde Turnos titulo 215 barra [('0', '0', '1440', '166'), ('0', '0', '1440', '166')]
-MIDE vuelta 1 estilo 0 titulo 215 barra [('0', '0', '1440', '166'), ('0', '0', '1440', '166')]
-MIDE vuelta 1 estilo 3 titulo 215 barra [('0', '0', '1440', '166'), ('0', '0', '1440', '166')]
-MIDE vuelta 1 desde Turnos titulo 215 barra [('0', '0', '1440', '166'), ('0', '0', '1440', '166')]
-MIDE vuelta 2 estilo 0 titulo 215 barra [('0', '0', '1440', '166'), ('0', '0', '1440', '166')]
-MIDE vuelta 2 estilo 3 titulo 215 barra [('0', '0', '1440', '166'), ('0', '0', '1440', '166')]
-MIDE vuelta 2 desde Turnos titulo 215 barra [('0', '0', '1440', '166'), ('0', '0', '1440', '166')]
-MIDE vuelta 3 estilo 0 titulo 215 barra [('0', '0', '1440', '166'), ('0', '0', '1440', '166')]
-MIDE vuelta 3 estilo 3 titulo 215 barra [('0', '0', '1440', '166'), ('0', '0', '1440', '166')]
-MIDE vuelta 3 desde Turnos titulo 215 barra [('0', '0', '1440', '166'), ('0', '0', '1440', '166')]
-MIDE vuelta 4 estilo 0 titulo 215 barra [('0', '0', '1440', '166'), ('0', '0', '1440', '166')]
-MIDE vuelta 4 estilo 3 titulo 215 barra [('0', '0', '1440', '166'), ('0', '0', '1440', '166')]
-MIDE vuelta 4 desde Turnos titulo 215 barra [('0', '0', '1440', '166'), ('0', '0', '1440', '166')]
-MIDE vuelta 5 estilo 0 titulo 215 barra [('0', '0', '1440', '166'), ('0', '0', '1440', '166')]
-MIDE vuelta 5 estilo 3 titulo 215 barra [('0', '0', '1440', '166'), ('0', '0', '1440', '166')]
-MIDE vuelta 5 desde Turnos titulo 215 barra [('0', '0', '1440', '166'), ('0', '0', '1440', '166')]
-MIDE vuelta 6 estilo 0 titulo 215 barra [('0', '0', '1440', '166'), ('0', '0', '1440', '166')]
-MIDE vuelta 6 estilo 3 titulo 215 barra [('0', '0', '1440', '166'), ('0', '0', '1440', '166')]
-MIDE vuelta 6 desde Turnos titulo 215 barra [('0', '0', '1440', '166'), ('0', '0', '1440', '166')]
-MIDE vuelta 7 estilo 0 titulo 215 barra [('0', '0', '1440', '166'), ('0', '0', '1440', '166')]
-MIDE vuelta 7 estilo 3 titulo 215 barra [('0', '0', '1440', '166'), ('0', '0', '1440', '166')]
-MIDE vuelta 7 desde Turnos titulo 215 barra [('0', '0', '1440', '166'), ('0', '0', '1440', '166')]
-MIDE vuelta 8 estilo 0 titulo 215 barra [('0', '0', '1440', '166'), ('0', '0', '1440', '166')]
-MIDE vuelta 8 estilo 3 titulo 215 barra [('0', '0', '1440', '166'), ('0', '0', '1440', '166')]
-MIDE vuelta 8 desde Turnos titulo 215 barra [('0', '0', '1440', '166'), ('0', '0', '1440', '166')]
+  bien: VIEJO con los efectos del móvil, a Turnos
+  bien: VIEJO con los efectos del móvil, a Semana
+  bien: VIEJO con los efectos del móvil, a Turnos
+  bien: VIEJO con los efectos del móvil, a Hoy
+  bien: VIEJO con los efectos del móvil, atrás
+  bien: con los efectos del móvil, a Turnos
+  bien: con los efectos del móvil, a Semana
+  bien: con los efectos del móvil, a Turnos
+  bien: con los efectos del móvil, a Hoy
+  bien: con los efectos del móvil, atrás
   bien: sin cierres
-REPASO CORRECTO: 1 comprobaciones
+REPASO CORRECTO: 11 comprobaciones
