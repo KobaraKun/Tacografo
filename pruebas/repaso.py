@@ -535,6 +535,12 @@ def otros():
     pestana('Más'); toca('Personalizar'); pulsa_dentro('Camión turquesa'); time.sleep(1); foto('52-personalizar'); pulsa_dentro('Furgón morado'); time.sleep(1); foto('52b-reloj'); x = sh(f'run-as {P} cat shared_prefs/estado.xml'); comprueba('colores guardados', 'estiloCamion' in x and 'estiloFurgon' in x)
     toca('Siempre', False); time.sleep(2); foto('52c-noche'); toca('Nunca', False); time.sleep(1); comprueba('noche nunca', re.search(r'estiloNoche" value="0"', sh(f'run-as {P} cat shared_prefs/estado.xml')))
     pestana('Turnos'); foto('52d-turnos'); mete(CUADRANTE)
+    novedades()
+
+
+def novedades():
+    adb('root'); time.sleep(4); sh('settings put global auto_time 0'); fecha('011212002027'); mete(CUADRANTE)
+    abre = lambda: (sh(f'am force-stop {P}; am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n {P}/.MainActivity'), time.sleep(5))
     print('Novedades')
     vista = lambda: re.search(r'novedadesVista" value="(\d+)"', sh(f'run-as {P} cat shared_prefs/estado.xml')); abierta = lambda: busca('Novedades') and busca('Listo')
     abre(); time.sleep(3); comprueba('recién instalada no sale', vista() and not abierta()); n = int(vista().group(1)); pestana('Más'); toca('Novedades'); foto('53-todas'); comprueba('todas en Más', busca(f'Versión 1.{n}') and busca(f'Versión 1.{n - 1}')); toca('Listo', False)
@@ -543,9 +549,12 @@ def otros():
         fecha(d); mete(CUADRANTE); abre(); time.sleep(3); foto('53b-' + donde); comprueba('al actualizar sale en ' + donde, abierta() and busca(f'Versión 1.{n}') and not busca(f'Versión 1.{n - 1}')); toca('Listo', False); time.sleep(1)
         abre(); time.sleep(3); comprueba('y solo una vez', not abierta())
     mete(CUADRANTE + f'<int name="novedadesVista" value="{n - 2}" />'); time.sleep(4); foto('53c-dos'); comprueba('si se salta una, las dos', busca(f'Versión 1.{n}') and busca(f'Versión 1.{n - 1}') and not busca(f'Versión 1.{n - 2}')); toca('Listo', False)
+    fecha('011212002027'); t = int(sh('date +%s')) * 1000; mete(CUADRANTE + f'<int name="novedadesVista" value="{n - 1}" /><string name="s">1:{t - 7200000};0:{t - 3600000};</string><long name="v" value="9" />'); time.sleep(4); foto('53d-conduciendo'); comprueba('conduciendo no sale', not abierta() and f'novedadesVista" value="{n - 1}"' in sh(f'run-as {P} cat shared_prefs/estado.xml'))
+    mete(CUADRANTE)
 
-partes = [x for x in sys.argv if x in ('cuentas', 'avisos', 'turnos', 'familia', 'otros')]
-for nombre, f in (('cuentas', cuentas), ('avisos', avisos), ('turnos', turnos), ('familia', familia), ('otros', otros)):
+
+partes = [x for x in sys.argv if x in ('cuentas', 'avisos', 'turnos', 'familia', 'otros', 'novedades')]
+for nombre, f in (('cuentas', cuentas), ('avisos', avisos), ('turnos', turnos), ('familia', familia), ('otros', otros), ('novedades', novedades)):
     if not partes or nombre in partes: f()
 c = adb('logcat', '-d', '-b', 'crash')
 comprueba('sin cierres', P not in c, c[-1500:])

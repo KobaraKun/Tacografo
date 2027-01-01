@@ -58,8 +58,8 @@ final class Novedades {
             int top = l.get(0).number, last = Store.prefs(a).getInt(SEEN, -1);
             if (last >= top) return;
             if (FamiliaActivity.on(a) || last < 0 && !updated(a)) { seen(a, top); return; }
-            long now = System.currentTimeMillis();
-            if (Engine.compute(Store.real(a), now, java.time.ZoneId.systemDefault()).act == Engine.DRIVE) return;
+            Engine.Status s = Engine.compute(Store.real(a), System.currentTimeMillis(), java.time.ZoneId.systemDefault());
+            if (!s.empty && s.act == Engine.DRIVE) return;
             // Si se ha saltado alguna version, las de todas. La primera vez no se sabe de cual viene: solo la ultima.
             for (Version x : l) if (last < 0 ? x == l.get(0) : x.number > last) fresh.add(x);
             show(a, fresh).setOnDismissListener(d -> seen(a, top));
