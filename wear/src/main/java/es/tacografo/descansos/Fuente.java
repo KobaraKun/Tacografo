@@ -37,6 +37,13 @@ abstract class Fuente extends ComplicationDataSourceService {
 
     @Override public final ComplicationData getPreviewData(ComplicationType type) { return make(type, null, 0); }
 
+    /** La salida, si llega antes que el siguiente descanso por completar, como en la cuenta del movil; si no, 0. Con todo hecho, solo el ultimo dia. */
+    final long leaving(Engine.Status s, long now) {
+        if (s.empty || s.act != Engine.REST) return 0;
+        Engine.Plan p = Store.plan(this, Store.real(this), s, now, false);
+        return Engine.leaving(s, p, now) == null || s.complete && p.exit - now > 24 * Engine.H ? 0 : p.exit;
+    }
+
     static ComplicationText plain(String s) { return new PlainComplicationText.Builder(s).build(); }
 
     PendingIntent open() { return PendingIntent.getActivity(this, 2, new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE); }

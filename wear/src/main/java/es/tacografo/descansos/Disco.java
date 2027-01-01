@@ -32,7 +32,8 @@ public class Disco extends Fuente {
                 if (l.get(i).start < to) arc(g, RingView.COLORS[l.get(i).type], minute(l.get(i).start, today, z), minute(to, today, z));
             }
             // En claro, lo que queda hasta el proximo limite u objetivo
-            if (!s.complete && s.mainAt > now) arc(g, RingView.COLORS[s.act] & 0xFFFFFF | 0x55000000, minute(now, today, z), minute(s.mainAt, today, z));
+            long exit = leaving(s, now), to = exit > 0 ? exit : s.complete ? 0 : s.mainAt;
+            if (to > now) arc(g, RingView.COLORS[s.act] & 0xFFFFFF | 0x55000000, minute(now, today, z), minute(to, today, z));
         }
         ByteArrayOutputStream o = new ByteArrayOutputStream();
         b.compress(Bitmap.CompressFormat.PNG, 100, o); // comprimida: suelta no cabe en un envio entre apps
