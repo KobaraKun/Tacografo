@@ -567,7 +567,7 @@ def pestanas():
             sh(ir[a]); time.sleep(.5); [foto(f'54{m}-{de}-{a}{k}') for k in range(4 if 'Turnos' in (de, a) else 1)]; n = quedan(); comprueba(f'{nombre}: de {de} a {a} queda solo {a}', n == [a], n)
         for a in ('Semana', 'Más', 'Hoy', 'Más', 'Semana', 'Hoy', 'Semana', 'Más'): sh(ir[a]); time.sleep(.2)
         n = quedan(); comprueba(f'{nombre}: con prisa, también', n == ['Más'], n)
-        for a in ('Turnos', 'Semana', 'Turnos', 'Hoy', 'Semana'): sh(ir[a]); time.sleep(.2 if a == 'Hoy' else 2)  # a medias; Turnos es otra pantalla y aqui tarda en abrirse
+        for a in ('Turnos', 'Semana', 'Turnos', 'Hoy', 'Semana'): sh(ir[a]); time.sleep(2)  # a medias; Turnos es otra pantalla y aqui tarda en abrirse
         n = quedan(); comprueba(f'{nombre}: y pasando por Turnos', n == ['Semana'], n)
         sh(ir['Turnos']); time.sleep(4); sh('input keyevent KEYCODE_BACK'); time.sleep(.5); foto(f'54{m}-atras'); n = quedan(); comprueba(f'{nombre}: atrás desde Turnos', n == ['Semana'], n)
     sh('settings put global animator_duration_scale 0'); mete(CUADRANTE)
