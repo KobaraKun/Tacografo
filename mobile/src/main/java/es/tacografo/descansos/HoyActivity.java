@@ -251,7 +251,7 @@ public class HoyActivity extends Activity {
         all.addView(root);
         all.addView(cabina = new Cabina(this, type -> { Store.switchTo(this, type); refresh(); }, () -> { cabinOff = driving; refresh(); }));
         cabina.setVisibility(View.GONE);
-        cabina.setOnApplyWindowInsetsListener((v, i) -> { v.setPadding(v.getPaddingLeft(), v.getPaddingTop(), v.getPaddingRight(), dp(16) + i.getSystemWindowInsetBottom()); return i; });
+        cabina.setOnApplyWindowInsetsListener((v, i) -> { v.setPadding(v.getPaddingLeft(), dp(10) + i.getSystemWindowInsetTop(), v.getPaddingRight(), dp(16) + i.getSystemWindowInsetBottom()); return i; });
         setContentView(all);
         go(b == null ? getIntent().getIntExtra("tab", Nav.TODAY) : b.getInt("tab"));
         fresh = true;
