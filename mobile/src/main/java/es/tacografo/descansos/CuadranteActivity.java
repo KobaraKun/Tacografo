@@ -150,7 +150,7 @@ public class CuadranteActivity extends Activity {
     private final int look = Estilo.turn;
     private boolean fresh = true;
     @Override protected void onPause() { Estilo.leave(); super.onPause(); }
-    @Override protected void onResume() { super.onResume(); if (look != Estilo.turn) { recreate(); return; } if (!fresh && draft == null && Estilo.stale() && Estilo.opens(this) == Nav.TODAY) { tab(Nav.TODAY); return; } fresh = false; if (screen == WEEKS || screen == MONTHS) show(); }
+    @Override protected void onResume() { super.onResume(); if (look != Estilo.turn) { recreate(); return; } if (!fresh && draft == null && Estilo.stale() && Estilo.opens(this) == Nav.TODAY) { tab(Nav.TODAY); return; } fresh = false; if (screen == WEEKS || screen == MONTHS) { show(); if (!Intent.ACTION_SEND.equals(getIntent().getAction())) Novedades.check(this); } }
 
     @SuppressWarnings("deprecation") @Override public void onBackPressed() {
         if (screen == WEEKS || getIntent().getBooleanExtra("horas", false)) { super.onBackPressed(); return; }

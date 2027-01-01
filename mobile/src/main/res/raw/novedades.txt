@@ -1,0 +1,19 @@
+62
+reloj|Aviso de la esfera|Se borra solo a los 10 segundos.
+nuevo|Ventana de novedades|Al actualizar te cuenta qué ha cambiado.
+texto|Instrucciones más claras|Para cambiar de esfera, la palabra clave va escrita tal cual, con su tilde.
+61
+camion|El furgón de ayer|Con la jornada cerrada ya no cuenta como el de hoy.
+reloj|Letras del reloj|Trabajo y Semana, con mayúscula.
+60
+volante|Modo cabina|Mientras conduces, lo importante en grande.
+luna|Modo noche|La pantalla en rojo tenue, con la jornada abierta.
+resumen|Resumen de la jornada|Un aviso al acabar, con todo lo del día.
+paleta|Colores de camión y furgón|Se eligen en Personalizar.
+reloj|Estilos del reloj|De color, cuadro o clásico.
+calendario|Vacaciones|Cuánto falta para las próximas.
+59
+camion|Dos vehículos el mismo día|Con las horas de cada uno.
+bluetooth|Cambio de vehículo|Espera un minuto y te pregunta antes de cambiar.
+calendario|Festivos en rojo|Los de Galicia y los de tu ayuntamiento.
+copia|Copia de seguridad|Dice con qué versión se hizo.
