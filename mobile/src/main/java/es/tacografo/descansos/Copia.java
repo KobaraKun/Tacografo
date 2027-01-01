@@ -20,7 +20,7 @@ final class Copia {
     /** Lo que se copia. Lo demas es del momento (avisos, enlace con el reloj) y no pinta nada en otro movil. */
     static final List<String> MAIN = Arrays.asList("s", "compensados", "callado", "salida", "salidaPuesta", "salidaRuta", "rutas", "nombre", "turnos", "servicios", "dias", "vehiculos", "camiones",
             "modo", "coche", "cochePalabra", "cocheSolo", "familiaEnviado", "vacaciones", "vacacionesLab", "copiaCada", "ayuntamiento",
-            "estiloColor", "estiloFondo", "estiloEsquinas", "estiloHora", "estiloLetra", "estiloTarjetas", "estiloWidget", "estiloFilas", "estiloAbrir", "estiloPaso", "estiloOculto", "estiloTurnos", "estiloCortos", "estiloCamion", "estiloFurgon", "estiloNoche", "estiloNocheDe", "estiloNocheA", "estiloReloj"), ALARM = Arrays.asList("segundos", "cada", "veces");
+            "estiloColor", "estiloFondo", "estiloEsquinas", "estiloHora", "estiloLetra", "estiloTarjetas", "estiloWidget", "estiloFilas", "estiloAbrir", "estiloPaso", "estiloBarra", "estiloBarraColor", "estiloOculto", "estiloTurnos", "estiloCortos", "estiloCamion", "estiloFurgon", "estiloNoche", "estiloNocheDe", "estiloNocheA", "estiloReloj"), ALARM = Arrays.asList("segundos", "cada", "veces");
 
     LocalDateTime when;
     /** La version de la app con la que se hizo; vacia en las de antes de la 1.59. */

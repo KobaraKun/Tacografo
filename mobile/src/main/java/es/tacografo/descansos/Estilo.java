@@ -44,7 +44,7 @@ final class Estilo {
     static String hidden = "";
     /** De entrada, el resumen del mes no sale. */
     private static final String HIDDEN = "mes";
-    static final String[] OPEN = {"Según el día", "Hoy", "Turnos"}, MOVE = {"Suave", "Deslizar", "Fundido", "Nada"};
+    static final String[] OPEN = {"Según el día", "Hoy", "Turnos"}, MOVE = {"Suave", "Deslizar", "Fundido", "Nada"}, BAR = {"Flotante", "Con marca", "Iconos", "De antes"};
     static final String[] ICONS = {"Verde", "Azul", "Morado", "Verde lleno", "Azul lleno"}, ALIAS = {"MainActivity", "IconoAzul", "IconoMorado", "IconoVerde", "IconoLleno"};
     static final int[] ICON = {R.mipmap.ic_launcher, R.mipmap.ic_azul, R.mipmap.ic_morado, R.mipmap.ic_verde, R.mipmap.ic_lleno};
     private static final Map<String, Integer> tints = new HashMap<>();

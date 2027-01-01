@@ -246,12 +246,12 @@ public class HoyActivity extends Activity {
         root.addView(trialClock, lp(-1, -2, 0));
         android.widget.FrameLayout body = new android.widget.FrameLayout(this);
         for (ScrollView v : tabs) if (v != null) body.addView(v, new android.widget.FrameLayout.LayoutParams(-1, -1));
-        root.addView(body, lp(-1, 0, 1));
-        root.addView(bar = Nav.bar(this, this::go), lp(-1, -2, 0));
+        Nav.place(this, root, body, bar = Nav.bar(this, this::go));
         android.widget.FrameLayout all = new android.widget.FrameLayout(this);
         all.addView(root);
         all.addView(cabina = new Cabina(this, type -> { Store.switchTo(this, type); refresh(); }, () -> { cabinOff = driving; refresh(); }));
         cabina.setVisibility(View.GONE);
+        cabina.setOnApplyWindowInsetsListener((v, i) -> { v.setPadding(v.getPaddingLeft(), v.getPaddingTop(), v.getPaddingRight(), dp(16) + i.getSystemWindowInsetBottom()); return i; });
         setContentView(all);
         go(b == null ? getIntent().getIntExtra("tab", Nav.TODAY) : b.getInt("tab"));
         fresh = true;
@@ -701,6 +701,7 @@ public class HoyActivity extends Activity {
         long now = Store.now(this);
         List<Engine.Ev> evs = Store.load(this);
         Engine.Status s = Store.status(this, evs, now, Store.testing(this));
+        Nav.tint(bar, s);
         muted.setVisibility(Alerts.enabled(this) ? View.GONE : View.VISIBLE);
         stopRing.setVisibility(Ring.on ? View.VISIBLE : View.GONE);
         noVolume.setVisibility(Alerts.alarmMuted(this) ? View.VISIBLE : View.GONE);
@@ -1609,6 +1610,6 @@ public class HoyActivity extends Activity {
     private final int look = Estilo.turn;
     /** Recien abierta, o abierta a proposito en esta pantalla. */
     private boolean fresh;
-    @Override protected void onResume() { super.onResume(); if (look != Estilo.turn) { recreate(); return; } if (!fresh && Estilo.stale() && Estilo.opens(this) == Nav.SHIFTS) shifts(); else Paso.enter(tabs[tab], tab); fresh = false; if (Copias.pending != null) { String s = Copias.pending; Copias.pending = null; Copias.offer(this, s); } Ask.open = true; Sync.pull(this); autoUpdate(); Novedades.check(this); Alerts.back(this); Alerts.schedule(this); h.post(tick); }
+    @Override protected void onResume() { super.onResume(); if (look != Estilo.turn) { recreate(); return; } if (!fresh && Estilo.stale() && Estilo.opens(this) == Nav.SHIFTS) shifts(); else if (Paso.left()) { Nav.select(bar, tab); Paso.enter(tabs[tab], tab); } fresh = false; if (Copias.pending != null) { String s = Copias.pending; Copias.pending = null; Copias.offer(this, s); } Ask.open = true; Sync.pull(this); autoUpdate(); Novedades.check(this); Alerts.back(this); Alerts.schedule(this); h.post(tick); }
     @Override protected void onPause() { Estilo.leave(); Paso.finish(); Ask.open = false; h.removeCallbacks(tick); super.onPause(); }
 }

@@ -1,4 +1,5 @@
 65
+barra|Barra de abajo flotante|Con el color de lo que estés haciendo. La de antes y otras dos, en Personalizar.
 paso|Animación entre pestañas|Al pasar de una a otra. Se cambia o se quita en Personalizar.
 64
 reloj|Cuenta atrás en la esfera|Si sales antes de completar el descanso, cuenta hasta tu salida.

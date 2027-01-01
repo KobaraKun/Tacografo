@@ -84,8 +84,7 @@ public class VehiculosActivity extends Activity {
         LinearLayout root = new LinearLayout(this), bar = Nav.bar(this, this::tab);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(Estilo.c(0xFF0F1317));
-        root.addView(scroll, lp(-1, 0, 1));
-        root.addView(bar, lp(-1, -2, 0));
+        Nav.place(this, root, scroll, bar);
         Nav.select(bar, Nav.MORE);
         setContentView(root);
         list();
