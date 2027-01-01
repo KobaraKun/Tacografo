@@ -84,5 +84,8 @@ for hueco in range(6):
         print(hueco, tipo, o.strip()[-110:])
         if 'fail' not in o: break
 time.sleep(5); foto('r-15esfera')
+# Si sale antes de las 45 h, la esfera cuenta hasta la salida.
+for n, horas, falta in (('a-salida', 26, 5), ('b-sin-salir', 26, 30), ('c-hecho', 46, 3)):
+    estado(*semana, (1, 10 * M), (0, 3 * H), (3, horas * H), salidas=f'{int(time.time() + falta * H) * 1000}|1|4|0|Mar-Norte|0'); sh('input keyevent KEYCODE_HOME'); time.sleep(8); foto('r-24' + n); print([x for x, _ in textos()])
 c = adb('logcat', '-d', '-b', 'crash'); avisa('sin cierres', P not in c, c[-1500:] if P in c else '')
 raise SystemExit(1 if mal else 0)
