@@ -1,18 +1,9 @@
 Performing Streamed Install
 Success
 
-Novedades
-  bien: recién instalada no sale
-  bien: apunta la última
-  bien: todas en Más
-Performing Streamed Install
-Success
-
-  bien: al actualizar sale en Turnos
-  bien: y solo una vez
-  bien: al actualizar sale en Hoy
-  bien: y solo una vez
-  bien: si se salta una, las dos
-  bien: conduciendo no sale
-  bien: sin cierres
-REPASO CORRECTO: 10 comprobaciones
+Animación entre pestañas
+  bien: suave: de Hoy a Semana queda solo Semana
+  bien: suave: de Semana a Turnos queda solo Turnos
+  bien: suave: de Turnos a Más queda solo Más
+  bien: suave: de Más a Hoy queda solo Hoy
+FALLO en suave: con prisa, también: ['Turnos']
