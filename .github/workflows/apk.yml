@@ -4,8 +4,19 @@ on:
   workflow_dispatch:
 permissions: { contents: read }
 jobs:
+  # El numero de version lo pone la primera linea de las novedades. Si ya esta publicado, se para antes de gastar media hora.
+  numero:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          N=$(head -1 mobile/src/main/res/raw/novedades.txt); U=$(gh release view --json tagName -q .tagName | sed 's/^v1\.//')
+          echo "Publicada: 1.$U. Esta: 1.$N"
+          if ! [ "$N" -eq "$((U + 1))" ]; then echo "::error::La primera linea de novedades.txt tiene que ser $((U + 1))"; exit 1; fi
   # Android virtual que usa la app como una persona. Si algo no cuadra, no se publica.
   repaso:
+    needs: numero
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
@@ -70,7 +81,8 @@ jobs:
           cp mobile/build/outputs/apk/release/mobile-release.apk descansos-movil.apk
           cp wear/build/outputs/apk/release/wear-release.apk descansos-reloj.apk
           for e in disco gigante agujas cuadro aros digital diario; do cp esferas/build/outputs/apk/$e/release/*.apk esfera-$e.apk; done
-          echo "$GITHUB_RUN_NUMBER" > version.txt
+          N=$(head -1 mobile/src/main/res/raw/novedades.txt)
+          echo "$N" > version.txt
           # familia.txt se cambia a mano: la ultima version que toca algo de lo que ve quien solo mira los turnos.
           cp mobile/src/main/res/raw/festivos.txt . # para los moviles que no actualizan la app
-          gh release create "v1.$GITHUB_RUN_NUMBER" descansos-movil.apk descansos-reloj.apk esfera-*.apk version.txt familia.txt festivos.txt --latest --target "$GITHUB_SHA" --title "Descansos 1.$GITHUB_RUN_NUMBER" --notes "descansos-movil.apk va en el teléfono y descansos-reloj.apk en el reloj. Las esferas se instalan desde la app del reloj."
+          gh release create "v1.$N" descansos-movil.apk descansos-reloj.apk esfera-*.apk version.txt familia.txt festivos.txt --latest --target "$GITHUB_SHA" --title "Descansos 1.$N" --notes "descansos-movil.apk va en el teléfono y descansos-reloj.apk en el reloj. Las esferas se instalan desde la app del reloj."

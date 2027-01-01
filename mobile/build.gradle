@@ -7,7 +7,8 @@ android {
         applicationId 'es.tacografo.descansos' // el mismo en movil y reloj: lo exige la sincronizacion
         minSdk 26
         targetSdk 34
-        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int)
+        // El numero esta en la primera linea de las novedades: se cambia a mano y solo se gasta si llega a publicarse.
+        versionCode(rootProject.file('mobile/src/main/res/raw/novedades.txt').readLines().first().trim() as int)
         versionName "1.${versionCode}"
     }
     signingConfigs {
