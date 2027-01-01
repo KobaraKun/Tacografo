@@ -270,14 +270,16 @@ public class HoyActivity extends Activity {
     @SuppressWarnings("deprecation") @Override public void onBackPressed() { if (cabina != null && cabina.getVisibility() == View.VISIBLE) { cabinOff = driving; refresh(); } else if (tab != Nav.TODAY) go(Nav.TODAY); else super.onBackPressed(); }
 
     private void go(int n) {
-        if (n == Nav.SHIFTS) {
-            startActivity(new android.content.Intent(this, CuadranteActivity.class).addFlags(android.content.Intent.FLAG_ACTIVITY_NO_ANIMATION));
-            return;
-        }
+        if (n == Nav.SHIFTS) { Paso.leave(tabs[tab], tab); shifts(); return; }
+        int before = tab;
+        Paso.finish();
         tab = n;
         for (int i = 0; i < tabs.length; i++) if (tabs[i] != null) tabs[i].setVisibility(i == n ? View.VISIBLE : View.GONE);
         Nav.select(bar, n);
+        if (!Paso.enter(tabs[n], n) && before != n) Paso.cross(tabs[before], tabs[n], n > before);
     }
+
+    private void shifts() { startActivity(new android.content.Intent(this, CuadranteActivity.class).addFlags(android.content.Intent.FLAG_ACTIVITY_NO_ANIMATION)); }
 
     private ScrollView scroller(View v) {
         ScrollView s = new ScrollView(this);
@@ -1607,6 +1609,6 @@ public class HoyActivity extends Activity {
     private final int look = Estilo.turn;
     /** Recien abierta, o abierta a proposito en esta pantalla. */
     private boolean fresh;
-    @Override protected void onResume() { super.onResume(); if (look != Estilo.turn) { recreate(); return; } if (!fresh && Estilo.stale() && Estilo.opens(this) == Nav.SHIFTS) go(Nav.SHIFTS); fresh = false; if (Copias.pending != null) { String s = Copias.pending; Copias.pending = null; Copias.offer(this, s); } Ask.open = true; Sync.pull(this); autoUpdate(); Novedades.check(this); Alerts.back(this); Alerts.schedule(this); h.post(tick); }
-    @Override protected void onPause() { Estilo.leave(); Ask.open = false; h.removeCallbacks(tick); super.onPause(); }
+    @Override protected void onResume() { super.onResume(); if (look != Estilo.turn) { recreate(); return; } if (!fresh && Estilo.stale() && Estilo.opens(this) == Nav.SHIFTS) shifts(); else Paso.enter(tabs[tab], tab); fresh = false; if (Copias.pending != null) { String s = Copias.pending; Copias.pending = null; Copias.offer(this, s); } Ask.open = true; Sync.pull(this); autoUpdate(); Novedades.check(this); Alerts.back(this); Alerts.schedule(this); h.post(tick); }
+    @Override protected void onPause() { Estilo.leave(); Paso.finish(); Ask.open = false; h.removeCallbacks(tick); super.onPause(); }
 }

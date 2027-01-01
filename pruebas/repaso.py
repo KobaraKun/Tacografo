@@ -536,6 +536,7 @@ def otros():
     toca('Siempre', False); time.sleep(2); foto('52c-noche'); toca('Nunca', False); time.sleep(1); comprueba('noche nunca', re.search(r'estiloNoche" value="0"', sh(f'run-as {P} cat shared_prefs/estado.xml')))
     pestana('Turnos'); foto('52d-turnos'); mete(CUADRANTE)
     novedades()
+    pestanas()
 
 
 def novedades():
@@ -552,9 +553,27 @@ def novedades():
     fecha('011212002027'); t = int(sh('date +%s')) * 1000; mete(CUADRANTE + f'<int name="novedadesVista" value="{V[1]}" /><string name="s">1:{t - 7200000};0:{t - 3600000};</string><long name="v" value="9" />'); time.sleep(4); foto('53d-conduciendo'); comprueba('conduciendo no sale', not abierta() and f'novedadesVista" value="{V[1]}"' in sh(f'run-as {P} cat shared_prefs/estado.xml'))
     mete(CUADRANTE)
 
+def pestanas():
+    """La animacion entre pestanas, diez veces mas lenta para poder verla a medias. Al acabar no queda nada de la otra."""
+    adb('root'); time.sleep(4); sh('settings put global auto_time 0'); fecha('011212002027'); print('Animación entre pestañas')
+    def toque(t):
+        b = next(b for _, d, b in nodos() if d == 'Ir a ' + t); return f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}'
+    def quedan(): time.sleep(4); l = nodos(); return ['Hoy'] * any(x == 'Dispon.' for x, _, _ in l) + [x for x, _, b in l if x in ('Turnos', 'Semana', 'Más') and b[3] < 520]
+    ahora = int(sh('date +%s')) * 1000; datos = CUADRANTE + f'<string name="s">3:{ahora - 60 * 3600000};1:{ahora - 20 * 3600000};3:{ahora - 12 * 3600000};</string><long name="v" value="{ahora}" />'
+    sh('settings put global animator_duration_scale 10')
+    for m, nombre in enumerate(('suave', 'deslizar', 'fundido', 'nada')):
+        mete(datos + f'<int name="estiloPaso" value="{m}" />'); time.sleep(4); ir = {t: toque(t) for t in ('Hoy', 'Turnos', 'Semana', 'Más')}
+        for de, a in (('Hoy', 'Semana'), ('Semana', 'Turnos'), ('Turnos', 'Más'), ('Más', 'Hoy')):
+            sh(ir[a]); time.sleep(.5); foto(f'54{m}-{de}-{a}'); n = quedan(); comprueba(f'{nombre}: de {de} a {a} queda solo {a}', n == [a], n)
+        for a in ('Semana', 'Turnos', 'Más', 'Hoy', 'Más', 'Semana'): sh(ir[a]); time.sleep(.3)
+        time.sleep(3); n = quedan(); comprueba(f'{nombre}: con prisa, también', n == ['Semana'], n)
+        sh(ir['Turnos']); time.sleep(4); sh('input keyevent KEYCODE_BACK'); time.sleep(.5); foto(f'54{m}-atras'); n = quedan(); comprueba(f'{nombre}: atrás desde Turnos', n == ['Semana'], n)
+    sh('settings put global animator_duration_scale 0'); mete(CUADRANTE)
+    pestana('Más'); toca('Personalizar'); pulsa_dentro('Deslizar'); foto('55-personalizar'); comprueba('se guarda', 'name="estiloPaso" value="1"' in sh(f'run-as {P} cat shared_prefs/estado.xml')); mete(CUADRANTE)
 
-partes = [x for x in sys.argv if x in ('cuentas', 'avisos', 'turnos', 'familia', 'otros', 'novedades')]
-for nombre, f in (('cuentas', cuentas), ('avisos', avisos), ('turnos', turnos), ('familia', familia), ('otros', otros), ('novedades', novedades)):
+
+partes = [x for x in sys.argv if x in ('cuentas', 'avisos', 'turnos', 'familia', 'otros', 'novedades', 'pestanas')]
+for nombre, f in (('cuentas', cuentas), ('avisos', avisos), ('turnos', turnos), ('familia', familia), ('otros', otros), ('novedades', novedades), ('pestanas', pestanas)):
     if not partes or nombre in partes: f()
 c = adb('logcat', '-d', '-b', 'crash')
 comprueba('sin cierres', P not in c, c[-1500:])

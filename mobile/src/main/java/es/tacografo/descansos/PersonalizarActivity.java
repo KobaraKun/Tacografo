@@ -20,7 +20,7 @@ import java.util.function.IntConsumer;
 /** Mas › Personalizar: el color de la app y de los turnos, el fondo, las esquinas y que sale en Hoy. Todo se ve al tocarlo. */
 public class PersonalizarActivity extends Activity {
     private static final int WHITE = 0xFFFFFFFF, DIM = RingView.DIM, DARK = 0xFF101418, CARD = 0xFF171C22;
-    private static final String[] KEYS = {"estiloColor", "estiloFondo", "estiloEsquinas", "estiloHora", "estiloLetra", "estiloTarjetas", "estiloWidget", "estiloFilas", "estiloAbrir", "estiloOculto", "estiloTurnos", "estiloCortos", "estiloCamion", "estiloFurgon", "estiloNoche", "estiloNocheDe", "estiloNocheA", "estiloReloj"};
+    private static final String[] KEYS = {"estiloColor", "estiloFondo", "estiloEsquinas", "estiloHora", "estiloLetra", "estiloTarjetas", "estiloWidget", "estiloFilas", "estiloAbrir", "estiloPaso", "estiloOculto", "estiloTurnos", "estiloCortos", "estiloCamion", "estiloFurgon", "estiloNoche", "estiloNocheDe", "estiloNocheA", "estiloReloj"};
     private static final String[][] PARTS = {{"salida", "Próxima salida", "A qué hora sales y cuánto habrás descansado"}, {"cuentas", "Conducción y descanso", "Las dos tarjetas con lo que llevas"},
             {"largo", "Descanso largo", "El interruptor de los avisos sin sonido"}, {"equipo", "En equipo", "Con otro conductor a bordo"}, {"vacaciones", "Vacaciones", "Los días que faltan, cuando las tengas marcadas"}},
             CAB = {{"cabina", "Modo cabina", "Al marcar Conducción, el velocímetro y los botones en grande"}},
@@ -75,6 +75,7 @@ public class PersonalizarActivity extends Activity {
     }
 
     private void tab(int n) {
+        Paso.leave(scroll, Nav.MORE);
         if (n == Nav.SHIFTS) startActivity(new Intent(this, CuadranteActivity.class).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION));
         else startActivity(new Intent(this, HoyActivity.class).putExtra("tab", n).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_NO_ANIMATION));
         finish();
@@ -163,6 +164,12 @@ public class PersonalizarActivity extends Activity {
         l = card("Al abrir la app");
         segments(l, Estilo.OPEN, Estilo.prefs(this).getInt("estiloAbrir", 0), "estiloAbrir");
         v = text("Según el día: Hoy si trabajas y Turnos si libras.", 14, DIM, false);
+        v.setPadding(0, dp(10), 0, 0);
+        l.addView(v);
+
+        l = card("Al cambiar de pestaña");
+        segments(l, Estilo.MOVE, Estilo.prefs(this).getInt("estiloPaso", 0), "estiloPaso");
+        v = text("Si en el móvil tienes quitadas las animaciones, aquí tampoco salen.", 14, DIM, false);
         v.setPadding(0, dp(10), 0, 0);
         l.addView(v);
 

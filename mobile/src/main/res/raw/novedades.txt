@@ -1,3 +1,5 @@
+65
+paso|Animación entre pestañas|Al pasar de una a otra. Se cambia o se quita en Personalizar.
 64
 reloj|Cuenta atrás en la esfera|Si sales antes de completar el descanso, cuenta hasta tu salida.
 63
