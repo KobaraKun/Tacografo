@@ -124,8 +124,7 @@ public class CuadranteActivity extends Activity {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(Estilo.c(0xFF0F1317));
-        root.addView(scroll, lp(-1, 0, 1));
-        root.addView(bar = Nav.bar(this, this::tab), lp(-1, -2, 0));
+        Nav.place(this, root, scroll, bar = Nav.bar(this, this::tab));
         Nav.select(bar, getIntent().getBooleanExtra("horas", false) ? Nav.MORE : Nav.SHIFTS);
         setContentView(root);
         if (getIntent().getBooleanExtra("horas", false)) screen = HOURS;

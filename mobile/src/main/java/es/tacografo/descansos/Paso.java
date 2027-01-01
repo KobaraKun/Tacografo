@@ -24,7 +24,8 @@ import android.view.animation.PathInterpolator;
 final class Paso {
     private static final int SOFT = 0, SLIDE = 1, NONE = 3;
     private static final int[] TIME = {260, 300, 220};
-    private static final TimeInterpolator EASE = new PathInterpolator(.22f, .6f, .25f, 1);
+    static final int LONG = 260;
+    static final TimeInterpolator EASE = new PathInterpolator(.22f, .6f, .25f, 1);
     /** La foto de la que se va, de que pestana era y a que altura estaba. */
     private static Bitmap photo;
     private static int from, top;
@@ -43,6 +44,8 @@ final class Paso {
         int n = Estilo.prefs(c).getInt("estiloPaso", SOFT);
         return !ValueAnimator.areAnimatorsEnabled() || n < 0 || n >= NONE ? NONE : n;
     }
+
+    static boolean moves(Context c) { return mode(c) != NONE; }
 
     /** Antes de abrir otra pantalla. Recien abierta la app todavia no hay nada que mover. */
     static void leave(View v, int tab) {

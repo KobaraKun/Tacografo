@@ -46,11 +46,17 @@ def subir(larga=False):
 def bajar(): sh('input swipe 700 2300 700 1200 400'); time.sleep(1)
 
 
+def tope(l):
+    """Donde empieza la barra de abajo: lo que pasa por detras no se puede pulsar. En las ventanas no hay barra."""
+    return min([b[1] for _, d, b in l if d.startswith('Ir a ')] or [2950]) - 12
+
+
 def busca(t):
-    for x, _, b in nodos():
+    l = nodos(); fin = tope(l)
+    for x, _, b in l:
         if x == t or (t.endswith('…') and x.startswith(t[:-1])):
             y = (b[1] + b[3]) // 2
-            if 200 < y < 2950 and b[3] - b[1] > 20: return (b[0] + b[2]) // 2, y
+            if 200 < y < fin and b[3] - b[1] > 20: return (b[0] + b[2]) // 2, y
 
 
 def toca(t, desplaza=True):
@@ -450,8 +456,9 @@ def familia():
 def pulsa_dentro(que):
     """Por su descripcion, bajando hasta que salga."""
     for i in range(36):
-        for _, d, b in nodos():
-            if d == que and b[3] - b[1] > 40 and b[3] < 2780: sh(f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}'); return
+        l = nodos(); fin = tope(l)
+        for _, d, b in l:
+            if d == que and b[3] - b[1] > 40 and b[3] < min(fin, 2780): sh(f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}'); return
         sh('input swipe 700 2300 700 1200 600' if i < 22 else 'input swipe 700 1200 700 2300 600'); time.sleep(1.2)
     raise SystemExit('No encuentro ' + que)
 
@@ -569,10 +576,18 @@ def pestanas():
         n = quedan(); comprueba(f'{nombre}: con prisa, también', n == ['Más'], n)
         for a in ('Turnos', 'Semana', 'Turnos', 'Hoy', 'Semana'): sh(ir[a]); time.sleep(2)  # a medias; Turnos es otra pantalla y aqui tarda en abrirse
         n = quedan(); comprueba(f'{nombre}: y pasando por Turnos', n == ['Semana'], n)
-        for _ in range(3): sh(ir['Turnos']); time.sleep(4); sh(ir['Hoy']); time.sleep(.2); sh(ir['Semana']); print('MIRA', nombre, 'saliendo de Turnos con prisa', quedan()); sh(ir['Semana']); time.sleep(3)
         sh(ir['Turnos']); time.sleep(4); sh('input keyevent KEYCODE_BACK'); time.sleep(.5); foto(f'54{m}-atras'); n = quedan(); comprueba(f'{nombre}: atrás desde Turnos', n == ['Semana'], n)
     sh('settings put global animator_duration_scale 0'); mete(CUADRANTE)
-    pestana('Más'); toca('Personalizar'); pulsa_dentro('Deslizar'); foto('55-personalizar'); comprueba('se guarda', 'name="estiloPaso" value="1"' in sh(f'run-as {P} cat shared_prefs/estado.xml')); mete(CUADRANTE)
+    pestana('Más'); toca('Personalizar'); toca('Deslizar'); foto('55-personalizar'); comprueba('se guarda', 'name="estiloPaso" value="1"' in sh(f'run-as {P} cat shared_prefs/estado.xml')); mete(CUADRANTE)
+    print('Barra de abajo')
+    t = lambda acto, h=1: datos.split('<string name="s">')[0] + f'<string name="s">3:{ahora - 60 * 3600000};{acto}:{ahora - h * 3600000};</string><long name="v" value="{ahora}" />'
+    for acto, h, nombre in ((3, 12, 'descanso'), (1, 1, 'trabajo'), (2, 1, 'dispon'), (0, 6, 'pasado')): mete(t(acto, h)); time.sleep(4); foto('56-' + nombre)
+    for m, nombre in enumerate(('flotante', 'marca', 'iconos', 'antes')):
+        mete(datos + f'<int name="estiloBarra" value="{m}" />'); time.sleep(4); pestana('Semana'); foto('57-' + nombre); pestana('Turnos'); time.sleep(2); pestana('Más'); time.sleep(1)
+        for _ in range(4): sh('input swipe 700 2300 700 700 200')
+        time.sleep(1); l = nodos(); u = [b for x, _, b in l if x == 'Borrar todo y empezar de cero']; foto('57b-' + nombre); comprueba(f'{nombre}: lo último no queda tapado', u and u[0][3] < tope(l), (u, tope(l)))
+    mete(datos); pestana('Más'); toca('Personalizar'); pulsa_dentro('Barra morado'); time.sleep(1); foto('58-morado'); comprueba('color fijo', 'name="estiloBarraColor" value="7"' in sh(f'run-as {P} cat shared_prefs/estado.xml'))
+    toca('Automático'); comprueba('y vuelve a Automático', 'name="estiloBarraColor" value="-1"' in sh(f'run-as {P} cat shared_prefs/estado.xml')); toca('De antes'); foto('58b-antes'); toca('Flotante'); time.sleep(1); foto('58c-flotante'); mete(CUADRANTE)
 
 
 partes = [x for x in sys.argv if x in ('cuentas', 'avisos', 'turnos', 'familia', 'otros', 'novedades', 'pestanas')]

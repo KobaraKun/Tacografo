@@ -20,7 +20,7 @@ import java.util.function.IntConsumer;
 /** Mas › Personalizar: el color de la app y de los turnos, el fondo, las esquinas y que sale en Hoy. Todo se ve al tocarlo. */
 public class PersonalizarActivity extends Activity {
     private static final int WHITE = 0xFFFFFFFF, DIM = RingView.DIM, DARK = 0xFF101418, CARD = 0xFF171C22;
-    private static final String[] KEYS = {"estiloColor", "estiloFondo", "estiloEsquinas", "estiloHora", "estiloLetra", "estiloTarjetas", "estiloWidget", "estiloFilas", "estiloAbrir", "estiloPaso", "estiloOculto", "estiloTurnos", "estiloCortos", "estiloCamion", "estiloFurgon", "estiloNoche", "estiloNocheDe", "estiloNocheA", "estiloReloj"};
+    private static final String[] KEYS = {"estiloColor", "estiloFondo", "estiloEsquinas", "estiloHora", "estiloLetra", "estiloTarjetas", "estiloWidget", "estiloFilas", "estiloAbrir", "estiloPaso", "estiloBarra", "estiloBarraColor", "estiloOculto", "estiloTurnos", "estiloCortos", "estiloCamion", "estiloFurgon", "estiloNoche", "estiloNocheDe", "estiloNocheA", "estiloReloj"};
     private static final String[][] PARTS = {{"salida", "Próxima salida", "A qué hora sales y cuánto habrás descansado"}, {"cuentas", "Conducción y descanso", "Las dos tarjetas con lo que llevas"},
             {"largo", "Descanso largo", "El interruptor de los avisos sin sonido"}, {"equipo", "En equipo", "Con otro conductor a bordo"}, {"vacaciones", "Vacaciones", "Los días que faltan, cuando las tengas marcadas"}},
             CAB = {{"cabina", "Modo cabina", "Al marcar Conducción, el velocímetro y los botones en grande"}},
@@ -61,12 +61,10 @@ public class PersonalizarActivity extends Activity {
     /** Se vuelve a dibujar entera, sin moverse del sitio. */
     private void show() {
         int at = scroll.getScrollY();
-        if (scroll.getParent() != null) ((LinearLayout) scroll.getParent()).removeView(scroll);
         LinearLayout root = new LinearLayout(this), bar = Nav.bar(this, this::tab);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(Estilo.c(0xFF0F1317));
-        root.addView(scroll, lp(-1, 0, 1));
-        root.addView(bar, lp(-1, -2, 0));
+        Nav.place(this, root, scroll, bar);
         Nav.select(bar, Nav.MORE);
         setContentView(root);
         page.removeAllViews();
@@ -164,6 +162,17 @@ public class PersonalizarActivity extends Activity {
         l = card("Al abrir la app");
         segments(l, Estilo.OPEN, Estilo.prefs(this).getInt("estiloAbrir", 0), "estiloAbrir");
         v = text("Según el día: Hoy si trabajas y Turnos si libras.", 14, DIM, false);
+        v.setPadding(0, dp(10), 0, 0);
+        l.addView(v);
+
+        l = card("Barra de abajo");
+        segments(l, Estilo.BAR, Nav.look(this), "estiloBarra");
+        int tone = Nav.chosen(this);
+        l.addView(choice("Automático", tone == Nav.AUTO, () -> put("estiloBarraColor", Nav.AUTO)), new LinearLayout.LayoutParams(-1, dp(46)) {{ topMargin = dp(12); }});
+        String[] tones = new String[Estilo.APP.length];
+        for (int i = 0; i < tones.length; i++) tones[i] = "Barra " + Estilo.NAMES[i].toLowerCase();
+        l.addView(dots(Estilo.APP, tones, tone, 9, n -> put("estiloBarraColor", n)), gap(12));
+        v = text("En Automático va con lo que estés haciendo: naranja al conducir, verde al descansar… y rojo si te pasas.", 14, DIM, false);
         v.setPadding(0, dp(10), 0, 0);
         l.addView(v);
 
