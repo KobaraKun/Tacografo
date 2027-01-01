@@ -565,6 +565,11 @@ def pestanas():
     adb('root'); time.sleep(4); sh('settings put global auto_time 0'); fecha('011212002027'); print('Animación entre pestañas')
     def toque(t):
         b = next(b for _, d, b in nodos() if d == 'Ir a ' + t); return f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}'
+    def delante(pantalla):
+        for _ in range(40):
+            if pantalla in sh('dumpsys window | grep mCurrentFocus'): break
+            time.sleep(.2)
+        time.sleep(.4)
     def quedan(): time.sleep(4); l = nodos(); return ['Hoy'] * any(x == 'Dispon.' for x, _, _ in l) + [x for x, _, b in l if x in ('Turnos', 'Semana', 'Más') and b[3] < 520]
     ahora = int(sh('date +%s')) * 1000; datos = CUADRANTE + f'<string name="s">3:{ahora - 60 * 3600000};1:{ahora - 20 * 3600000};3:{ahora - 12 * 3600000};</string><long name="v" value="{ahora}" />'
     sh('settings put global animator_duration_scale 10')
@@ -574,7 +579,7 @@ def pestanas():
             sh(ir[a]); time.sleep(.5); [foto(f'54{m}-{de}-{a}{k}') for k in range(4 if 'Turnos' in (de, a) else 1)]; n = quedan(); comprueba(f'{nombre}: de {de} a {a} queda solo {a}', n == [a], n)
         for a in ('Semana', 'Más', 'Hoy', 'Más', 'Semana', 'Hoy', 'Semana', 'Más'): sh(ir[a]); time.sleep(.2)
         n = quedan(); comprueba(f'{nombre}: con prisa, también', n == ['Más'], n)
-        for a in ('Turnos', 'Semana', 'Turnos', 'Hoy', 'Semana'): sh(ir[a]); time.sleep(2)  # a medias; Turnos es otra pantalla y aqui tarda en abrirse
+        for a in ('Turnos', 'Semana', 'Turnos', 'Hoy', 'Semana'): sh(ir[a]); delante('CuadranteActivity' if a == 'Turnos' else 'HoyActivity')  # a medias
         n = quedan(); comprueba(f'{nombre}: y pasando por Turnos', n == ['Semana'], n)
         sh(ir['Turnos']); time.sleep(4); sh('input keyevent KEYCODE_BACK'); time.sleep(.5); foto(f'54{m}-atras'); n = quedan(); comprueba(f'{nombre}: atrás desde Turnos', n == ['Semana'], n)
     sh('settings put global animator_duration_scale 0'); mete(CUADRANTE)
