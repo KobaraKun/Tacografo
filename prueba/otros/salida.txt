@@ -6,4 +6,4 @@ Animación entre pestañas
   bien: suave: de Semana a Turnos queda solo Turnos
   bien: suave: de Turnos a Más queda solo Más
   bien: suave: de Más a Hoy queda solo Hoy
-FALLO en suave: con prisa, también: ['Turnos']
+FALLO en suave: con prisa, también: ['Más']
