@@ -3,6 +3,7 @@ Success
 
 Foto del cuadrante
   bien: foto en el móvil
+  (el Android virtual se ha atascado)
   bien: nombre escrito
   bien: selector de fotos
 
@@ -86,8 +87,9 @@ Dos vehiculos el mismo dia
   bien: cambia y avisa
   bien: se deshace
 Cambio de esfera
-  bien: interruptor
   bien: avisa del día libre
+  bien: interruptor
+  bien: y se borra solo
   bien: avisa de que toca trabajar
   bien: y vuelve
 Volcar turnos de otra app
@@ -101,4 +103,4 @@ Empezar sin abrir la app
   bien: elegido
   bien: se quita el aviso
   bien: sin cierres
-REPASO CORRECTO: 80 comprobaciones
+REPASO CORRECTO: 81 comprobaciones
