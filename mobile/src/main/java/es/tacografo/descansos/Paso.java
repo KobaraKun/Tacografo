@@ -9,6 +9,7 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.drawable.BitmapDrawable;
+import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
@@ -148,6 +149,16 @@ final class Paso {
 
     private static void still(View v) { v.setAlpha(1); v.setTranslationX(0); v.setLayerType(View.LAYER_TYPE_NONE, null); }
 
-    /** Al volver atras a la pestana de antes, sin la animacion de Android por encima. */
-    @SuppressWarnings("deprecation") static void quiet(Activity a) { if (left()) a.overridePendingTransition(0, 0); }
+    /**
+     * Cierra una pantalla al ir a otra pestana, sin el deslizamiento del movil: se lleva la barra de abajo con lo demas.
+     * Desde Android 14 hay que decirlo antes de cerrar; en los de antes, despues.
+     */
+    @SuppressWarnings("deprecation") static void close(Activity a, Runnable how) {
+        if (Build.VERSION.SDK_INT >= 34) {
+            a.overrideActivityTransition(Activity.OVERRIDE_TRANSITION_OPEN, 0, 0);
+            a.overrideActivityTransition(Activity.OVERRIDE_TRANSITION_CLOSE, 0, 0);
+        }
+        how.run();
+        a.overridePendingTransition(0, 0);
+    }
 }

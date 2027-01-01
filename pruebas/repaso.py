@@ -583,6 +583,13 @@ def pestanas():
         sh(ir['Turnos']); time.sleep(4); sh('input keyevent KEYCODE_BACK'); time.sleep(.5); foto(f'54{m}-atras'); n = quedan(); comprueba(f'{nombre}: atrás desde Turnos', n == ['Semana'], n)
     sh('settings put global animator_duration_scale 0'); mete(CUADRANTE)
     pestana('Más'); toca('Personalizar'); toca('Deslizar'); foto('55-personalizar'); comprueba('se guarda', 'name="estiloPaso" value="1"' in sh(f'run-as {P} cat shared_prefs/estado.xml')); mete(CUADRANTE)
+    # Con los efectos del movil encendidos, que los hay que arrastran la pantalla entera: la barra no se tiene que mover.
+    for x in ('window_animation_scale', 'transition_animation_scale', 'animator_duration_scale'): sh(f'settings put global {x} 10')
+    mete(datos); time.sleep(3); ir = {t: toque(t) for t in ('Hoy', 'Turnos', 'Semana', 'Más')}
+    for a in ('Turnos', 'Semana', 'Turnos', 'Hoy'):
+        sh(ir[a]); [foto(f'60-{a}{k}') for k in range(5)]; n = quedan(); comprueba(f'con los efectos del móvil, a {a}', n == [a], n)
+    sh(ir['Turnos']); time.sleep(5); sh('input keyevent KEYCODE_BACK'); [foto(f'60-atras{k}') for k in range(5)]; n = quedan(); comprueba('con los efectos del móvil, atrás', n == ['Hoy'], n)
+    for x in ('window_animation_scale', 'transition_animation_scale', 'animator_duration_scale'): sh(f'settings put global {x} 0')
     print('Barra de abajo')
     t = lambda acto, h=1: datos.split('<string name="s">')[0] + f'<string name="s">3:{ahora - 60 * 3600000};{acto}:{ahora - h * 3600000};</string><long name="v" value="{ahora}" />'
     for acto, h, nombre in ((3, 12, 'descanso'), (1, 1, 'trabajo'), (2, 1, 'dispon'), (0, 6, 'pasado')): mete(t(acto, h)); time.sleep(4); foto('56-' + nombre)

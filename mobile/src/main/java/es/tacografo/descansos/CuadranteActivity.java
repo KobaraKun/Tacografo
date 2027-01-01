@@ -156,8 +156,7 @@ public class CuadranteActivity extends Activity {
         boolean apart = getIntent().getBooleanExtra("horas", false);
         if (screen == WEEKS || apart) {
             if (!apart && !isTaskRoot() && !Intent.ACTION_SEND.equals(getIntent().getAction())) Paso.leave(scroll, Nav.SHIFTS);
-            super.onBackPressed();
-            Paso.quiet(this);
+            if (Paso.left()) Paso.close(this, super::onBackPressed); else super.onBackPressed();
             return;
         }
         if (screen == REVIEW) new Ventana(this).setTitle("¿Salir sin guardar?").setPositiveButton("Salir", (d, w) -> go(WEEKS)).setNegativeButton("Seguir", null).show();
@@ -173,8 +172,7 @@ public class CuadranteActivity extends Activity {
     }
 
     private void open(int n) {
-        startActivity(new Intent(this, HoyActivity.class).putExtra("tab", n).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_NO_ANIMATION));
-        finish();
+        Paso.close(this, () -> { startActivity(new Intent(this, HoyActivity.class).putExtra("tab", n).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_NO_ANIMATION)); finish(); });
     }
 
     /** Semanas o mes, en el mismo sitio. */
