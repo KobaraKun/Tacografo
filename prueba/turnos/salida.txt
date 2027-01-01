@@ -3,7 +3,6 @@ Success
 
 Foto del cuadrante
   bien: foto en el móvil
-  (el Android virtual se ha atascado)
   bien: nombre escrito
   bien: selector de fotos
 

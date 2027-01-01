@@ -2,7 +2,6 @@ Performing Streamed Install
 Success
 
 Revision con el movil bloqueado
-  (el Android virtual se ha atascado)
   bien: suena bloqueado
   bien: pantalla completa
   bien: deslizar poco no la para
