@@ -564,8 +564,8 @@ def pestanas():
     for m, nombre in enumerate(('suave', 'deslizar', 'fundido', 'nada')):
         mete(datos + f'<int name="estiloPaso" value="{m}" />'); time.sleep(4); ir = {t: toque(t) for t in ('Hoy', 'Turnos', 'Semana', 'Más')}
         for de, a in (('Hoy', 'Semana'), ('Semana', 'Turnos'), ('Turnos', 'Más'), ('Más', 'Hoy')):
-            sh(ir[a]); time.sleep(.5); foto(f'54{m}-{de}-{a}'); n = quedan(); comprueba(f'{nombre}: de {de} a {a} queda solo {a}', n == [a], n)
-        for a in ('Semana', 'Turnos', 'Más', 'Hoy', 'Más', 'Semana'): sh(ir[a]); time.sleep(.3)
+            sh(ir[a]); time.sleep(.5); [foto(f'54{m}-{de}-{a}{k}') for k in range(4 if 'Turnos' in (de, a) else 1)]; n = quedan(); comprueba(f'{nombre}: de {de} a {a} queda solo {a}', n == [a], n)
+        for a in ('Semana', 'Turnos', 'Más', 'Hoy', 'Más', 'Semana'): sh(ir[a]); time.sleep(2 if a == 'Turnos' else .3)  # Turnos es otra pantalla y aqui tarda en abrirse
         time.sleep(3); n = quedan(); comprueba(f'{nombre}: con prisa, también', n == ['Semana'], n)
         sh(ir['Turnos']); time.sleep(4); sh('input keyevent KEYCODE_BACK'); time.sleep(.5); foto(f'54{m}-atras'); n = quedan(); comprueba(f'{nombre}: atrás desde Turnos', n == ['Semana'], n)
     sh('settings put global animator_duration_scale 0'); mete(CUADRANTE)
