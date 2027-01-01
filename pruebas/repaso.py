@@ -34,8 +34,13 @@ def foto(n):
 
 
 def subir():
-    for _ in range(4): sh('input swipe 700 900 700 2800 120')
-    time.sleep(1)
+    """Hasta arriba del todo: en las páginas largas, hasta que ya no se mueva nada."""
+    antes = None
+    for _ in range(6):
+        for _ in range(4): sh('input swipe 700 900 700 2800 120')
+        time.sleep(1); ahora = [b for _, _, b in nodos()]
+        if ahora == antes: return
+        antes = ahora
 
 
 def bajar(): sh('input swipe 700 2300 700 1200 400'); time.sleep(1)
